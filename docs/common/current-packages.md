@@ -17,13 +17,15 @@ Python Runtime `3.3.1` is the first Python connector on Core `3.3`. Both
 install names resolve to the same platform wheel. [Python release record](../coakka-runtime/releases/2026-12-02-pypi-python-runtime-3.3.1.md).
 
 CoAkka Runtime `3.3.1` means connector revision 1 on Core generation `3.3`.
-Core build `f9e5a632d2d046a5b4e89d5ce0c9042aee5c7b45` uses ABI 1. The matching
+Core build `16bdd692faf918d1a959c073ad20318392659f4b` uses ABI 1. The matching
 Core comes with the package or its exact Runtime dependency. Each connector
 can advance its own revision on that Core generation. CoAkka HTTP Runtime and
 CoAkka Logger have their own release versions.
 
 The [Runtime 3.3.1 changelog](../coakka-runtime/CHANGELOG.md#runtime-331)
-indexes the release records, including the Android and Mojo previews.
+links to the published connector releases. Android and Mojo are listed under
+[source archives and previews](#runtime-source-archives-and-previews) with
+their own published versions.
 
 For package contents, execution evidence and platform limits, see
 [Runtime Package And Platform Evidence](../coakka-runtime/reference/runtime-package-platform-evidence.md).
