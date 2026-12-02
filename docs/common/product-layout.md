@@ -37,7 +37,8 @@ packages installed from ecosystem registries. Start in the owning product:
 | Product | SDK and test packages |
 | --- | --- |
 | CoAkka Runtime | [Native SDK](https://github.com/phuong-tran/coakka-publish/tree/main/coakka-runtime/native) and [Runtime Test](https://github.com/phuong-tran/coakka-publish/tree/main/coakka-runtime/coakka-runtime-test) |
-| CoAkka HTTP Runtime | [Native SDK](https://github.com/phuong-tran/coakka-publish/tree/main/coakka-http-runtime/native) and [HTTP Runtime Test](https://github.com/phuong-tran/coakka-publish/tree/main/coakka-http-runtime/runtime-test) |
+| CoAkka Runtime tools and addons | [Client and Inspect](https://github.com/phuong-tran/coakka-publish/tree/main/coakka-runtime/tools) and [Addon archives](https://github.com/phuong-tran/coakka-publish/tree/main/coakka-runtime/addons) |
+| CoAkka HTTP Runtime | [Native SDK](https://github.com/phuong-tran/coakka-publish/tree/main/coakka-http-runtime/native) and [HTTP Runtime Test](https://github.com/phuong-tran/coakka-publish/tree/main/coakka-http-runtime/runtime-test) and [HTTP Runtime Inspect](https://github.com/phuong-tran/coakka-publish/tree/main/coakka-http-runtime/inspect) |
 
 Samples owns consumer programs and their pinned install instructions. Each
 example resolves its matching SDK or registry package through the public

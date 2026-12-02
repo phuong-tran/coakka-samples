@@ -11,4 +11,4 @@ than language-binding basics.
   browser control and optional-audio recording.
 
 Download the Pi 5 and macOS ARM64 archives from the
-[camera 1.1.2 release](https://github.com/phuong-tran/coakka-publish/tree/main/samples/runtime/native/rpi-camera/releases/1.1.2).
+[camera 1.1.2 release](https://github.com/phuong-tran/coakka-publish/tree/main/coakka-runtime/demos/rpi-camera/releases/1.1.2).

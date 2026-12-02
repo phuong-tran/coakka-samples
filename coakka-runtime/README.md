@@ -101,7 +101,7 @@ addon bindings are not currently released. Add only the capability you need.
 
 [Understand the workflow](../docs/coakka-runtime/guides/runtime-addons.md) ·
 [Choose a provider example](addons/README.md) ·
-[Package and compatibility catalog](https://github.com/phuong-tran/coakka-publish/blob/main/runtime-addons/README.md).
+[Package and compatibility catalog](https://github.com/phuong-tran/coakka-publish/blob/main/coakka-runtime/addons/README.md).
 
 ## Runtime companion tools
 

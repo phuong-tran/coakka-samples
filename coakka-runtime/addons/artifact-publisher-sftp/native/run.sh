@@ -6,8 +6,7 @@ repo_root="$(cd "${script_dir}/../../../.." && pwd)"
 core_root="${COAKKA_CORE_ROOT:-${repo_root}/../coakkaCoreNativeDev}"
 publish_root="${COAKKA_PUBLISH_ROOT:-${repo_root}/../coakka-publish}"
 addon_version="1.2.0"
-addon_release="1.2.0+88b9a047"
-addon_artifact="runtime-addons/artifact-publisher-sftp/native/releases/${addon_release}/coakka-runtime-addon-artifact-publisher-sftp-native-${addon_version}.tar.gz"
+
 
 # shellcheck disable=SC1091
 source "${repo_root}/scripts/resolve-artifact.sh"
@@ -142,7 +141,7 @@ run_with_native_libraries() {
 run_candidate() {
   local mode="$1"
   local platform runtime_version artifact_rel expected_sha runtime_archive
-  local addon_archive
+  local addon_download addon_artifact addon_sha addon_archive
   local workspace runtime_package_root addon_package_root core_build consumer_build
   local runtime_native addon_native sshd_bin username sftp_port receiver_port
   local host_key client_key authorized_keys payload sshd_config sshd_log pid_file
@@ -218,8 +217,10 @@ run_candidate() {
     addon_package_root="${workspace}/coakka-runtime-addon-artifact-publisher-sftp-native-source"
     stage_addon_package "${platform}" "${core_build}" "${addon_package_root}"
   else
-    addon_archive="$(coakka_resolve_artifact \
-      "${publish_root}" "${addon_artifact}" "${workspace}/addon.tar.gz")"
+    addon_download="$(coakka_runtime_public_archive_fields artifact-publisher-sftp native)"
+    IFS='|' read -r addon_artifact addon_sha <<<"${addon_download}"
+    addon_archive="$(coakka_resolve_pinned_artifact \
+      "${publish_root}" "${addon_artifact}" "${workspace}/addon.tar.gz" "${addon_sha}")"
     mkdir -p "${workspace}/addon-package"
     tar -C "${workspace}/addon-package" -xzf "${addon_archive}"
     addon_package_root="${workspace}/addon-package/coakka-runtime-addon-artifact-publisher-sftp-native-${addon_version}"

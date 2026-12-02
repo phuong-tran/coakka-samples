@@ -83,3 +83,7 @@ and the [recorded package scope](https://github.com/phuong-tran/coakka-publish/b
 [HTTP documentation](../docs/coakka-http-runtime/README.md) · [Other products](../README.md).
 
 [HTTP version exercises](../docs/coakka-http-runtime/guides/http-versions/README.md) cover HTTP/1.1, HTTP/2, HTTP/3 and listener V1.
+
+## HTTP Runtime Inspect
+
+[Try the installed HTTP Runtime Inspect tool](inspect/README.md) with a local service.

@@ -19,6 +19,11 @@ records and versions.
 The standalone archive carries C ABI 1 and five native libraries built
 from `16bdd692f`. [Download and verify the SDK](releases/2026-12-02-core-runtime-3.3.md).
 
+### Runtime Client and Runtime Inspect 3.3.1
+
+Both tools bundle Core 3.3 across five native packages.
+[Install and verify the tools](releases/2026-12-03-runtime-tools-3.3.1.md).
+
 ### Android 3.3.1 preview
 
 The standalone AAR bundles Core 3.3 on all four Android ABIs.

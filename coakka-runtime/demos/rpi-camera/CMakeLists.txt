@@ -102,7 +102,7 @@ if(COAKKA_HTTP_HOST_LIBRARY)
   unset(_coakka_http_stage_links_remaining)
   unset(_coakka_http_stage_real_file)
 else()
-  find_package(CoAkkaHttpHost 2.0.1 EXACT CONFIG REQUIRED)
+  find_package(CoAkkaHttpHost 2.3.0 EXACT CONFIG REQUIRED)
 endif()
 find_package(Threads REQUIRED)
 

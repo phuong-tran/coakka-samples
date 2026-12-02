@@ -6,6 +6,7 @@ repo_root="$(cd "${script_dir}/../../.." && pwd)"
 publish_root="${COAKKA_PUBLISH_ROOT:-${repo_root}/../coakka-publish}"
 source "${repo_root}/scripts/resolve-artifact.sh"
 source "${repo_root}/scripts/sample-utils.sh"
+source "${repo_root}/coakka-runtime/scripts/sample-metadata.sh"
 
 COAKKA_RUNTIME_CLIENT_DOCKER_BUNDLE_RELEASE_ID="${COAKKA_RUNTIME_CLIENT_DOCKER_BUNDLE_RELEASE_ID:-2.5.1+26f7944de4a4e0598845a54e4775f9463a9e33be}"
 COAKKA_RUNTIME_CLIENT_DOCKER_BUNDLE_VERSION="${COAKKA_RUNTIME_CLIENT_DOCKER_BUNDLE_VERSION:-2.5.1}"
@@ -94,28 +95,17 @@ coakka_runtime_client_docker_platform() {
   esac
 }
 
-coakka_runtime_client_release_fields() {
-  case "$1" in
-    macos-aarch64|linux-aarch64|linux-x86_64|windows-aarch64|windows-x86_64)
-      printf '%s|%s\n' \
-        "${COAKKA_RUNTIME_CLIENT_DOCKER_BUNDLE_VERSION}" \
-        "${COAKKA_RUNTIME_CLIENT_DOCKER_BUNDLE_RELEASE_ID}" ;;
-    *) return 1 ;;
-  esac
-}
-
 coakka_runtime_client_run() {
   if [[ "$#" -lt 1 ]]; then
     coakka_die "usage: coakka_runtime_client_run <command> [args...]"
   fi
 
-  local platform version release_id artifact_name artifact_rel tmp_dir package_path package_root cli_path
+  local platform version download artifact_name artifact_rel expected_sha tmp_dir package_path package_root cli_path
   platform="$(coakka_runtime_client_platform)"
-  IFS='|' read -r version release_id <<<"$(
-    coakka_runtime_client_release_fields "${platform}"
-  )"
-  artifact_name="coakka-client-v2-${version}-${platform}.tar.gz"
-  artifact_rel="coakka-tools/coakka-client/releases/${release_id}/${artifact_name}"
+  version="${COAKKA_RUNTIME_TOOLS_VERSION}"
+  download="$(coakka_runtime_public_archive_fields coakka-client "${platform}")"
+  IFS='|' read -r artifact_rel expected_sha <<<"${download}"
+  artifact_name="${artifact_rel##*/}"
 
   coakka_require_command tar "Install tar, then retry."
 
@@ -123,7 +113,8 @@ coakka_runtime_client_run() {
   tmp_dir="$(mktemp -d)"
   coakka_runtime_client_tmp_dir="${tmp_dir}"
 
-  package_path="$(coakka_resolve_artifact "${publish_root}" "${artifact_rel}" "${tmp_dir}/artifacts/${artifact_name}")"
+  package_path="$(coakka_resolve_pinned_artifact \
+    "${publish_root}" "${artifact_rel}" "${tmp_dir}/artifacts/${artifact_name}" "${expected_sha}")"
   mkdir -p "${tmp_dir}/package"
   tar -C "${tmp_dir}/package" -xzf "${package_path}"
 

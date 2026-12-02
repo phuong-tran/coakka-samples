@@ -109,15 +109,15 @@ See the [Android preview record](../coakka-runtime/releases/2026-12-03-android-r
 ## Runtime Artifact And Source-Package Entrypoints
 
 The standalone Core 3.3 SDK is available for direct download. The Runtime
-Test runners bundle that same SDK. The tools listed below retain their own versions.
+Test runners bundle that same SDK. The tools listed below bundle Core 3.3.
 
 | Surface | Exact coordinate |
 | --- | --- |
 | Native C ABI | [Core 3.3 SDK and SHA-256](../coakka-runtime/releases/2026-12-02-core-runtime-3.3.md) |
 | Runtime Test | [Core 3.3 runner downloads and SHA-256](https://github.com/phuong-tran/coakka-publish/tree/main/coakka-runtime/coakka-runtime-test/releases/3.3%2B16bdd692faf918d1a959c073ad20318392659f4b) |
 | Historical connector archives | `runtime/<lane>/releases/2.5.1+26f7944de4a4e0598845a54e4775f9463a9e33be-0ba485e/` |
-| coakka-client | [coakka-client 3.2.1](https://github.com/phuong-tran/coakka-publish/tree/86aa17f3d2af26bfd0faee3c02fbd9e82750592e/coakka-tools/coakka-client/releases/3.2.1%2Bf9e5a632d2d046a5b4e89d5ce0c9042aee5c7b45) |
-| coakka-runtime-inspect | [coakka-runtime-inspect 3.2.1](https://github.com/phuong-tran/coakka-publish/tree/86aa17f3d2af26bfd0faee3c02fbd9e82750592e/coakka-tools/coakka-runtime-inspect/releases/3.2.1%2Bf9e5a632d2d046a5b4e89d5ce0c9042aee5c7b45) |
+| coakka-client | [coakka-client 3.3.1](https://github.com/phuong-tran/coakka-publish/tree/main/coakka-runtime/tools/coakka-client/releases/3.3.1%2B16bdd692faf918d1a959c073ad20318392659f4b) |
+| coakka-runtime-inspect | [coakka-runtime-inspect 3.3.1](https://github.com/phuong-tran/coakka-publish/tree/main/coakka-runtime/tools/coakka-runtime-inspect/releases/3.3.1%2B16bdd692faf918d1a959c073ad20318392659f4b) |
 
 Client and Inspect 3.2.1 each bundle Core 3.2 and provide five native archives.
 The [tool release record](../coakka-runtime/releases/2026-11-05-runtime-tools-3.2.1.md)
@@ -161,7 +161,7 @@ targets. SFTP is independently published at replacement native
 
 ```text
 coakka-runtime/addons/artifact-publisher-<source>/native/releases/1.1.0+d1032f6d/
-runtime-addons/artifact-publisher-sftp/native/releases/1.2.0+88b9a047/
+coakka-runtime/addons/artifact-publisher-sftp/native/releases/1.2.0+88b9a047/
   coakka-runtime-addon-artifact-publisher-sftp-native-1.2.0.tar.gz
 ```
 

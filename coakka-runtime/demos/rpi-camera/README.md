@@ -8,20 +8,13 @@ This sample has two native applications:
   serves the local camera UI, and records Matroska video with optional AAC
   audio.
 
-This is an evaluation demo for Stream Lane publication, subscription, bounded
-backpressure, cancellation, and shutdown. Its executables are provided so users
-can test those runtime paths on their own hardware; they are not a separate
-CoAkka product or a production camera support promise. The current source uses
-the released CoAkka HTTP Runtime native SDK `2.0.1` (C ABI 10) for the UI,
-MJPEG, WebSocket control, outbound profile requests, and the Pi profile
-endpoint. CoAkka Runtime native `2.5.1+26f7944de4a4e0598845a54e4775f9463a9e33be`
-owns Stream Lane.
+The demo exercises Stream Lane publication, subscription, backpressure,
+cancellation, and shutdown. The current source builds against CoAkka Runtime
+SDK 3.3 (ABI 1) for video and audio and CoAkka HTTP Runtime SDK 2.3.0 (ABI 10)
+for the UI, MJPEG, WebSocket control and profile requests.
 
-On a physical Raspberry Pi 5 and a macOS ARM64 host, the browser received
-camera frames and confirmed `1280x720 → 800x600 → 1280x720` through the normal
-native outbound path to `192.168.1.13`. The workaround for HTTP Runtime
-`1.1.2` has been removed. The published camera v1.1.0 archives retain their
-original build and qualification scope.
+The versioned 1.1.2 binaries retain the Runtime and HTTP Runtime versions in
+their release manifest. They are evaluation binaries for the listed hosts.
 
 The web listener is intentionally restricted to `127.0.0.1`. The Pi listener
 uses a bearer token and is intended for a trusted private network. This sample
@@ -47,7 +40,7 @@ memory, device, shutdown, and evidence boundaries are in
 The focused public source belongs in
 [`coakka-samples`](https://github.com/phuong-tran/coakka-samples/tree/main/coakka-runtime/demos/rpi-camera).
 Prebuilt evaluation binaries belong in the versioned
-[`coakka-publish` camera 1.1.2](https://github.com/phuong-tran/coakka-publish/tree/main/samples/runtime/native/rpi-camera/releases/1.1.2)
+[`coakka-publish` camera 1.1.2](https://github.com/phuong-tran/coakka-publish/tree/main/coakka-runtime/demos/rpi-camera/releases/1.1.2)
 lane. Neither repository uses GitHub Releases for this sample; merging reviewed
 content to `main` is the publication event.
 
@@ -69,11 +62,11 @@ plus verified convenience binaries provides both properties.
 
 | Application | Verified target | Archive |
 | --- | --- | --- |
-| Pi publisher | Raspberry Pi 5, Debian 13 ARM64 | [Linux ARM64](https://raw.githubusercontent.com/phuong-tran/coakka-publish/main/samples/runtime/native/rpi-camera/releases/1.1.2/coakka-camera-pi-1.1.2-linux-arm64.tar.gz) |
-| Host gateway | macOS ARM64 | [macOS ARM64](https://raw.githubusercontent.com/phuong-tran/coakka-publish/main/samples/runtime/native/rpi-camera/releases/1.1.2/coakka-camera-host-1.1.2-macos-arm64.tar.gz) |
+| Pi publisher | Raspberry Pi 5, Debian 13 ARM64 | [Linux ARM64](https://raw.githubusercontent.com/phuong-tran/coakka-publish/main/coakka-runtime/demos/rpi-camera/releases/1.1.2/coakka-camera-pi-1.1.2-linux-arm64.tar.gz) |
+| Host gateway | macOS ARM64 | [macOS ARM64](https://raw.githubusercontent.com/phuong-tran/coakka-publish/main/coakka-runtime/demos/rpi-camera/releases/1.1.2/coakka-camera-host-1.1.2-macos-arm64.tar.gz) |
 
-Verify the archive against [SHA256SUMS](https://raw.githubusercontent.com/phuong-tran/coakka-publish/main/samples/runtime/native/rpi-camera/releases/1.1.2/SHA256SUMS).
-See [the 1.1.2 release](https://github.com/phuong-tran/coakka-publish/tree/main/samples/runtime/native/rpi-camera/releases/1.1.2) for library requirements and
+Verify the archive against [SHA256SUMS](https://raw.githubusercontent.com/phuong-tran/coakka-publish/main/coakka-runtime/demos/rpi-camera/releases/1.1.2/SHA256SUMS).
+See [the 1.1.2 release](https://github.com/phuong-tran/coakka-publish/tree/main/coakka-runtime/demos/rpi-camera/releases/1.1.2) for library requirements and
 [the v1.1.0 catalog](https://github.com/phuong-tran/coakka-publish/tree/main/samples/runtime/native/rpi-camera/releases/1.1.0)
 for the previous Linux x86-64 and Windows x86-64 host archives.
 
@@ -96,9 +89,9 @@ smoke. Verify `SHA256SUMS` before running the archive.
 ## Runtime Dependencies
 
 Current source builds require the published
-[CoAkka Runtime native `2.5.1+26f7944d` archive](https://github.com/phuong-tran/coakka-publish/tree/main/runtime/native/releases/2.5.1%2B26f7944de4a4e0598845a54e4775f9463a9e33be)
+[CoAkka Runtime native SDK 3.3](https://github.com/phuong-tran/coakka-publish/tree/main/coakka-runtime/native)
 and the
-[CoAkka HTTP Runtime native `2.0.1` SDK](https://github.com/phuong-tran/coakka-publish/tree/main/coakka-http-runtime/native/releases/2.0.1)
+[CoAkka HTTP Runtime native SDK 2.3.0](https://github.com/phuong-tran/coakka-publish/tree/main/coakka-http-runtime/native/releases/2.3.0)
 for the build host. HTTP Runtime Core owns the listener, routing, framing,
 WebSocket sessions, response pressure, outbound requests, and drain.
 
@@ -311,17 +304,16 @@ On Raspberry Pi OS, install `build-essential`, `cmake`, `ninja-build`, and
 ```sh
 git clone https://github.com/phuong-tran/coakka-samples.git
 cd coakka-samples/coakka-runtime/demos/rpi-camera
-export RUNTIME_ROOT=/absolute/path/to/coakka-runtime-native-v2-2.5.1
-export HTTP_ROOT=/absolute/path/to/coakka-http-runtime-native-2.0.1
+export RUNTIME_ROOT=/absolute/path/to/coakka-runtime-native-v2-3.3
+export HTTP_ROOT=/absolute/path/to/coakka-http-runtime-native-2.3.0
 ```
 
-The Runtime `2.5.1` Linux ARM64 evaluation library targets Debian 12 / glibc
-2.36 and can be used directly on Raspberry Pi OS 12:
+Build the publisher on the Raspberry Pi with the two Linux ARM64 SDK packages:
 
 ```sh
 cmake -S . -B build/pi -G Ninja \
   -DCMAKE_BUILD_TYPE=Release \
-  -DCMAKE_PREFIX_PATH="$RUNTIME_ROOT/cmake;$HTTP_ROOT" \
+  -DCMAKE_PREFIX_PATH="$RUNTIME_ROOT;$HTTP_ROOT" \
   -DCOAKKA_CAMERA_BUILD_HOST=OFF \
   -DCOAKKA_CAMERA_BUILD_PI=ON
 cmake --build build/pi --parallel 4
@@ -334,7 +326,7 @@ Build the host app on macOS or Linux:
 ```sh
 cmake -S . -B build/host -G Ninja \
   -DCMAKE_BUILD_TYPE=Release \
-  -DCMAKE_PREFIX_PATH="$RUNTIME_ROOT/cmake;$HTTP_ROOT" \
+  -DCMAKE_PREFIX_PATH="$RUNTIME_ROOT;$HTTP_ROOT" \
   -DCOAKKA_CAMERA_BUILD_HOST=ON \
   -DCOAKKA_CAMERA_BUILD_PI=OFF
 cmake --build build/host --parallel 4
@@ -360,7 +352,7 @@ Download `SHA256SUMS` and the archive for the target machine directly from the
 Publish repository. For example, on macOS ARM64:
 
 ```sh
-base='https://raw.githubusercontent.com/phuong-tran/coakka-publish/main/samples/runtime/native/rpi-camera/releases/1.1.2'
+base='https://raw.githubusercontent.com/phuong-tran/coakka-publish/main/coakka-runtime/demos/rpi-camera/releases/1.1.2'
 curl -fLO "$base/SHA256SUMS"
 curl -fLO "$base/coakka-camera-host-1.1.2-macos-arm64.tar.gz"
 shasum -a 256 -c --ignore-missing SHA256SUMS

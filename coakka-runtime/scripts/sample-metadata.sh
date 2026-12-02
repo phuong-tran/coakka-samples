@@ -108,6 +108,24 @@ COAKKA_RUNTIME_ARTIFACT_ROWS=(
   "coakka-runtime-inspect windows-aarch64 2.5.1|coakka-tools/coakka-runtime-inspect/releases/2.5.1+26f7944de4a4e0598845a54e4775f9463a9e33be/coakka-runtime-inspect-v2-2.5.1-windows-aarch64.tar.gz"
 )
 
+COAKKA_RUNTIME_TOOLS_VERSION="3.3.1"
+COAKKA_RUNTIME_TOOLS_RELEASE="3.3.1+16bdd692faf918d1a959c073ad20318392659f4b"
+coakka_runtime_download_catalog="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/../artifacts/runtime-public-downloads.tsv"
+
+coakka_runtime_public_archive_fields() {
+  awk -F '\t' -v product="$1" -v target="$2" '
+    $1 == product && $2 == target && NF == 4 {
+      path = $3
+      sha256 = $4
+      matches++
+    }
+    END {
+      if (matches != 1 || length(sha256) != 64 || sha256 !~ /^[0-9a-f]+$/) exit 1
+      print path "|" sha256
+    }
+  ' "${coakka_runtime_download_catalog}"
+}
+
 coakka_runtime_native_package_fields() {
   if [[ "$#" -lt 1 || "$#" -gt 2 ]]; then
     printf 'usage: coakka_runtime_native_package_fields <platform> [addon]\n' >&2
