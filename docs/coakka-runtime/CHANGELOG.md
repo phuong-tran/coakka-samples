@@ -14,6 +14,14 @@ names and [first runs](getting-started.md) for the current sample pins.
 Native SDK archives, companion tools and previews have their own release
 records and versions.
 
+### Tauri Intents, Mojo and Zig 3.3.1
+
+Released 2026-12-02 as source archives with Core 3.3 and ABI 1.
+Tauri Intents keeps its single-intent adapter. Mojo exposes request and
+reply through its installed module and uses WSL2 on Windows. Zig exposes
+scoped request and ticket operations.
+[Downloads, checksums and verified hosts](releases/2026-12-02-tauri-mojo-zig-runtime-3.3.1-source.md).
+
 ### Rust 3.3.1
 
 Released 2026-12-02 as a source archive with Core 3.3 and ABI 1.
