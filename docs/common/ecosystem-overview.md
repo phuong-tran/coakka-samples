@@ -26,7 +26,7 @@ deadletters and delivery diagnostics.
 | CoAkka Runtime | Distributed target-based delivery, replies, deadletters, File Lane and Stream Lane. | [Runtime integration](../coakka-runtime/guides/runtime-integration-guide.md), [published packages](current-packages.md) |
 | CoAkka Logger | Bounded logging with explicit admission, delivery and pressure outcomes. | [Logger documentation](../coakka-logger/README.md) |
 | Runtime Addons | Optional integration capabilities composed with Runtime, such as acquiring a file before File Lane delivery. | [Runtime addons](../coakka-runtime/guides/runtime-addons.md) |
-| CoAkka HTTP Runtime | Independent HTTP server/client: routing, static files, streaming, SSE, WebSocket, TLS/mTLS, monitoring and graceful shutdown. | [HTTP samples](https://github.com/phuong-tran/coakka-samples/tree/main/coakka-http-runtime), [archive catalog](https://github.com/phuong-tran/coakka-publish/tree/main/coakka-http-runtime) |
+| CoAkka HTTP Runtime | Independent HTTP server/client: routing, static files, streaming, SSE, WebSocket, TLS/mTLS, monitoring and graceful shutdown. | [HTTP samples](https://github.com/phuong-tran/coakka-samples/tree/main/coakka-http-runtime), [package catalog](https://github.com/phuong-tran/coakka-publish/tree/main/coakka-http-runtime) |
 
 HTTP Runtime is not a new name for CoAkka Runtime or a required layer around
 it. An HTTP handler can call a Runtime target, but each product keeps its own
@@ -43,10 +43,10 @@ source archives, depending on the language. Use [Current Packages](current-packa
 for the actual coordinate; matching version numbers across products are not
 required.
 
-HTTP Runtime is newer and currently distributed as checksum-pinned repository
-archives on `coakka-publish/main`, with archive-backed samples. It has no npm,
-PyPI, Maven Central or tagged Go-module release in this distribution. Installing
-a Runtime/Logger package does not install HTTP Runtime.
+Choose the HTTP Runtime package for your language in the
+[HTTP Runtime catalog](https://github.com/phuong-tran/coakka-publish/tree/main/coakka-http-runtime).
+Python users can install [CoAkka HTTP Runtime from PyPI](https://pypi.org/project/coakka-http-runtime-python/).
+Each product can be installed independently.
 
 ## Repository Boundaries
 
