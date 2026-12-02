@@ -4,6 +4,6 @@
   "private": true,
   "type": "module",
   "dependencies": {
-    "coakka-v2-connector-bun": "3.2.1"
+    "coakka-runtime-bun": "3.3.1"
   }
 }

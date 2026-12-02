@@ -46,7 +46,7 @@ all 3 on one TLS port.
 Build a basket in your browser. Node.js sends it to a separate Python process,
 which returns item prices, shipping and the total through CoAkka Runtime.
 
-**[Run the demo and read the walkthrough](coakka-runtime/scenarios/order-quote-node-python/README.md)** · Published npm/PyPI **3.2.1** packages · Two terminals, no Docker required.
+**[Run the demo and read the walkthrough](coakka-runtime/scenarios/order-quote-node-python/README.md)** · Published npm/PyPI **3.3.1** packages · Two terminals, no Docker required.
 
 [![Node–Python demo: change the basket and receive an updated quote from Python.](docs/coakka-runtime/assets/node-python-order-quote-demo.gif)](coakka-runtime/scenarios/order-quote-node-python/README.md)
 
@@ -95,9 +95,12 @@ A connector fix can advance its own revision to `3.1.2` while using the
 same Core SDK and native checksums. When the connector adopts Core `3.2`,
 its first release on that generation is `3.2.1`.
 
-On npm, Node.js, Bun and Electron `3.2.1` use Core 3.2. Electron installs
-Node.js `3.2.1` as its exact dependency. See the [npm release record](docs/coakka-runtime/releases/2026-11-05-npm-node-bun-electron-runtime-3.2.1.md)
+On npm, Node.js, Bun and Electron `3.3.1` use Core 3.3. Electron installs
+`coakka-runtime-node@3.3.1` as its exact dependency. See the [npm release record](docs/coakka-runtime/releases/2026-12-02-npm-node-bun-electron-runtime-3.3.1.md)
 and [current package versions](docs/common/current-packages.md).
+
+Go module `github.com/phuong-tran/coakka-runtime-go/v3` uses Core 3.3 at tag
+`v3.3.1`. [Go installation and release record](docs/coakka-runtime/releases/2026-12-02-go-runtime-3.3.1-github.md).
 
 ## CoAkka Runtime addons
 

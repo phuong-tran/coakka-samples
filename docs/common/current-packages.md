@@ -6,13 +6,23 @@ Runtime, and CoAkka Logger.
 [Runtime](#coakka-runtime) · [HTTP Runtime](#coakka-http-runtime) ·
 [Logger](#coakka-logger) · [Source archives and previews](#runtime-source-archives-and-previews)
 
-CoAkka Runtime `3.2.1` means connector revision 1 on Core generation `3.2`.
+C# Runtime `3.3.1` bundles Core 3.3 for .NET 8 or later. The C# first-run
+project pins 3.3.1. [NuGet release record](../coakka-runtime/releases/2026-12-02-nuget-csharp-runtime-3.3.1.md).
+
+Node.js, Bun and Electron Runtime `3.3.1` use Core 3.3. The table lists both
+install names for each host. The JavaScript first runs pin the recommended names at 3.3.1.
+[Install or upgrade](../coakka-runtime/releases/2026-12-02-npm-node-bun-electron-runtime-3.3.1.md).
+
+Python Runtime `3.3.1` is the first Python connector on Core `3.3`. Both
+install names resolve to the same platform wheel. [Python release record](../coakka-runtime/releases/2026-12-02-pypi-python-runtime-3.3.1.md).
+
+CoAkka Runtime `3.3.1` means connector revision 1 on Core generation `3.3`.
 Core build `f9e5a632d2d046a5b4e89d5ce0c9042aee5c7b45` uses ABI 1. The matching
 Core comes with the package or its exact Runtime dependency. Each connector
 can advance its own revision on that Core generation. CoAkka HTTP Runtime and
 CoAkka Logger have their own release versions.
 
-The [Runtime 3.2.1 changelog](../coakka-runtime/CHANGELOG.md#321)
+The [Runtime 3.3.1 changelog](../coakka-runtime/CHANGELOG.md#runtime-331)
 indexes the release records, including the Android and Mojo previews.
 
 For package contents, execution evidence and platform limits, see
@@ -29,16 +39,20 @@ Each first run shows the prerequisites, command and expected result.
 
 | Host | Install or dependency coordinate | First run |
 | --- | --- | --- |
-| Node.js | [`npm install coakka-v2-connector-node@3.2.1`](https://www.npmjs.com/package/coakka-v2-connector-node/v/3.2.1) | [Run the sample](https://github.com/phuong-tran/coakka-samples/tree/main/coakka-runtime/node/registry-basic) |
-| Bun | [`bun add coakka-v2-connector-bun@3.2.1`](https://www.npmjs.com/package/coakka-v2-connector-bun/v/3.2.1) | [Run the sample](https://github.com/phuong-tran/coakka-samples/tree/main/coakka-runtime/bun/registry-basic) |
-| Electron | [`npm install coakka-v2-connector-electron@3.2.1`](https://www.npmjs.com/package/coakka-v2-connector-electron/v/3.2.1) | [Run the sample](https://github.com/phuong-tran/coakka-samples/tree/main/coakka-runtime/electron/registry-basic) |
-| Python | [`python -m pip install coakka-v2-connector==3.2.1`](https://pypi.org/project/coakka-v2-connector/3.2.1/) | [Run the sample](https://github.com/phuong-tran/coakka-samples/tree/main/coakka-runtime/python/registry-basic) |
-| C# / .NET | [`dotnet add package CoAkka.Runtime --version 3.2.1`](https://www.nuget.org/packages/CoAkka.Runtime/3.2.1) | [Run the sample](https://github.com/phuong-tran/coakka-samples/tree/main/coakka-runtime/csharp/registry-basic) |
-| Java / Kotlin | [`io.github.phuong-tran.coakka:runtime:3.2.1`](https://central.sonatype.com/artifact/io.github.phuong-tran.coakka/runtime/3.2.1) | [Run the sample](https://github.com/phuong-tran/coakka-samples/tree/main/coakka-runtime/jvm/registry-basic) |
-| Spring Boot | [`io.github.phuong-tran.coakka:spring-boot-starter:3.2.1`](https://central.sonatype.com/artifact/io.github.phuong-tran.coakka/spring-boot-starter/3.2.1) | [Run the sample](https://github.com/phuong-tran/coakka-samples/tree/main/coakka-runtime/scenarios/customer-crud/framework-registry) |
-| Quarkus | [`io.github.phuong-tran.coakka:quarkus-extension:3.2.1`](https://central.sonatype.com/artifact/io.github.phuong-tran.coakka/quarkus-extension/3.2.1) | [Run the sample](https://github.com/phuong-tran/coakka-samples/tree/main/coakka-runtime/scenarios/customer-crud/framework-registry) |
-| Go | [`go get github.com/phuong-tran/coakka-runtime-go/v3@v3.2.1`](https://pkg.go.dev/github.com/phuong-tran/coakka-runtime-go/v3@v3.2.1) | [Run the sample](https://github.com/phuong-tran/coakka-samples/tree/main/coakka-runtime/go/registry-basic) |
-| Swift | [`.package(url: "https://github.com/phuong-tran/coakka-runtime-swift.git", exact: "3.2.1")`](https://github.com/phuong-tran/coakka-runtime-swift/releases/tag/v3.2.1) | [Run the sample](https://github.com/phuong-tran/coakka-samples/tree/main/coakka-runtime/swift/registry-basic) |
+| Node.js | [`npm install coakka-runtime-node@3.3.1`](https://www.npmjs.com/package/coakka-runtime-node/v/3.3.1) | [Run the sample](https://github.com/phuong-tran/coakka-samples/tree/main/coakka-runtime/node/registry-basic) |
+| Bun | [`bun add coakka-runtime-bun@3.3.1`](https://www.npmjs.com/package/coakka-runtime-bun/v/3.3.1) | [Run the sample](https://github.com/phuong-tran/coakka-samples/tree/main/coakka-runtime/bun/registry-basic) |
+| Electron | [`npm install coakka-runtime-electron@3.3.1`](https://www.npmjs.com/package/coakka-runtime-electron/v/3.3.1) | [Run the sample](https://github.com/phuong-tran/coakka-samples/tree/main/coakka-runtime/electron/registry-basic) |
+| Node.js (existing install name) | [`npm install coakka-v2-connector-node@3.3.1`](https://www.npmjs.com/package/coakka-v2-connector-node/v/3.3.1) | [Run the sample](https://github.com/phuong-tran/coakka-samples/blob/main/docs/coakka-runtime/releases/2026-12-02-npm-node-bun-electron-runtime-3.3.1.md#install-or-upgrade) |
+| Bun (existing install name) | [`npm install coakka-v2-connector-bun@3.3.1`](https://www.npmjs.com/package/coakka-v2-connector-bun/v/3.3.1) | [Run the sample](https://github.com/phuong-tran/coakka-samples/blob/main/docs/coakka-runtime/releases/2026-12-02-npm-node-bun-electron-runtime-3.3.1.md#install-or-upgrade) |
+| Electron (existing install name) | [`npm install coakka-v2-connector-electron@3.3.1`](https://www.npmjs.com/package/coakka-v2-connector-electron/v/3.3.1) | [Run the sample](https://github.com/phuong-tran/coakka-samples/blob/main/docs/coakka-runtime/releases/2026-12-02-npm-node-bun-electron-runtime-3.3.1.md#install-or-upgrade) |
+| Python | [`python -m pip install coakka-runtime-python==3.3.1`](https://pypi.org/project/coakka-runtime-python/3.3.1/) | [Run the sample](https://github.com/phuong-tran/coakka-samples/tree/main/coakka-runtime/python/registry-basic) |
+| Python (existing install name) | [`python -m pip install coakka-v2-connector==3.3.1`](https://pypi.org/project/coakka-v2-connector/3.3.1/) | [Run the sample](https://github.com/phuong-tran/coakka-samples/tree/main/coakka-runtime/python/registry-basic) |
+| C# / .NET | [`dotnet add package CoAkka.Runtime --version 3.3.1`](https://www.nuget.org/packages/CoAkka.Runtime/3.3.1) | [Run the sample](https://github.com/phuong-tran/coakka-samples/tree/main/coakka-runtime/csharp/registry-basic) |
+| Java / Kotlin | [`io.github.phuong-tran.coakka:runtime:3.3.1`](https://central.sonatype.com/artifact/io.github.phuong-tran.coakka/runtime/3.3.1) | [Run the sample](https://github.com/phuong-tran/coakka-samples/tree/main/coakka-runtime/jvm/registry-basic) |
+| Spring Boot | [`io.github.phuong-tran.coakka:spring-boot-starter:3.3.1`](https://central.sonatype.com/artifact/io.github.phuong-tran.coakka/spring-boot-starter/3.3.1) | [Run the sample](https://github.com/phuong-tran/coakka-samples/tree/main/coakka-runtime/scenarios/customer-crud/framework-registry) |
+| Quarkus | [`io.github.phuong-tran.coakka:quarkus-extension:3.3.1`](https://central.sonatype.com/artifact/io.github.phuong-tran.coakka/quarkus-extension/3.3.1) | [Run the sample](https://github.com/phuong-tran/coakka-samples/tree/main/coakka-runtime/scenarios/customer-crud/framework-registry) |
+| Go | [`go get github.com/phuong-tran/coakka-runtime-go/v3@v3.3.1`](https://pkg.go.dev/github.com/phuong-tran/coakka-runtime-go/v3@v3.3.1) | [Run the sample](https://github.com/phuong-tran/coakka-samples/tree/main/coakka-runtime/go/registry-basic) |
+| Swift | [`.package(url: "https://github.com/phuong-tran/coakka-runtime-swift.git", exact: "3.3.1")`](https://github.com/phuong-tran/coakka-runtime-swift/releases/tag/v3.3.1) | [Run the sample](https://github.com/phuong-tran/coakka-samples/tree/main/coakka-runtime/swift/registry-basic) |
 
 ### CoAkka HTTP Runtime
 
@@ -88,7 +102,7 @@ Linux ARM64.
 Rust 3.2.1 and Tauri Intents 3.2.1 use checksum-pinned source archives with
 embedded Core 3.2. Tauri WebView execution was verified on macOS ARM64.
 
-Node.js, Bun, and Electron are three distinct npm packages. Android 3.2.1
+Android 3.2.1
 is a standalone preview AAR
 with Core 3.2 and four ABIs: `arm64-v8a`, `armeabi-v7a`, `x86`, `x86_64`.
 Installed emulator tests and lifecycle soak passed on API 24 x86_64

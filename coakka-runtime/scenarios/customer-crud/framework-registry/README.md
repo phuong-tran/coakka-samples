@@ -1,6 +1,6 @@
 # Spring Boot And Quarkus: Customer Application
 
-Use Runtime and framework packages **3.2.1** from Maven Central.
+Use Runtime and framework packages **3.3.1** from Maven Central.
 Choose one application, create a customer and see the list change.
 
 **You need:** JDK 17 and a [Samples checkout](../../../../docs/coakka-runtime/getting-started.md#get-the-examples).
@@ -50,3 +50,7 @@ remain separate from these published-package commands.
 
 [Choose another use case](../../../../docs/coakka-runtime/guides/examples-and-use-cases.md) ·
 [Runtime integration](../../../../docs/coakka-runtime/guides/runtime-integration-guide.md).
+
+## Upgrade to CoAkka Runtime 3.3.1
+
+Set the Spring Boot starter or Quarkus extension dependency to `3.3.1` and run the same example. If the application also declares Runtime directly, use `3.3.1` for both.

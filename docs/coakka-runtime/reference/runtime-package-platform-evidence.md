@@ -1,9 +1,9 @@
 # Runtime Package And Platform Evidence
 
-CoAkka Runtime 3.2.1 uses Core 3.2, build
-`f9e5a632d2d046a5b4e89d5ce0c9042aee5c7b45`, ABI 1. See
+The published Runtime 3.3.1 connector packages use Core 3.3, build
+`16bdd692faf918d1a959c073ad20318392659f4b`, ABI 1. See
 [Current Packages](../../common/current-packages.md) for install coordinates
-and the [3.2.1 changelog](../CHANGELOG.md#321) for each package's
+and the [3.3.1 changelog](../CHANGELOG.md#runtime-331) for each package's
 release record. The historical archive sections below retain their own
 version, checksum and execution scope.
 
@@ -78,7 +78,7 @@ retroactively broaden this receipt.
 
 | Surface | Exact artifact coordinate | Native payloads | Release evidence |
 | --- | --- | --- | --- |
-| JVM | `io.github.phuong-tran.coakka:runtime:3.2.1` | All five | Maven Central signed publication, native identity gate, Java package checks, and clean consumers pass. |
+| JVM | `io.github.phuong-tran.coakka:runtime:3.3.1` | All five | Maven Central signed publication, native identity gate, Java package checks, and clean consumers pass. |
 | Historical connector archives | `runtime/<lane>/releases/2.5.1+26f7944de4a4e0598845a54e4775f9463a9e33be-0ba485e/` | All five where supported | Frozen connector packages pass the public artifact-surface verifier against the exact C1 native archive. Registry versions remain independently listed below. |
 | Android preview | [Android 3.2.1 AAR](../releases/2026-11-05-android-runtime-3.2.1-preview.md) | `arm64-v8a`, `armeabi-v7a`, `x86`, `x86_64` | Installed app tests passed on API 24 x86-64 and API 36 ARM64 emulators. |
 | Historical Android candidate | signed internal `1.2.0` candidate | `arm64-v8a`, `armeabi-v7a`, `x86`, `x86_64` | Exact tagged AAR passed clean build, package/ABI checks, R8 name verification, and the release-minified API 36 ARM64 Runtime/request/File/Stream smoke. |
@@ -120,13 +120,13 @@ coordinates are:
 
 | Registry | Current verified coordinate | Bundled native generation |
 | --- | --- | --- |
-| Maven Central | `io.github.phuong-tran.coakka:runtime:3.2.1` | `3.2+f9e5a632d2d046a5b4e89d5ce0c9042aee5c7b45` |
-| npm (Node.js and Bun) | `coakka-v2-connector-{node,bun}@3.2.1` | `3.2+f9e5a632d2d046a5b4e89d5ce0c9042aee5c7b45` |
-| npm (Electron) | `coakka-v2-connector-electron@3.2.1` | `3.2+f9e5a632d2d046a5b4e89d5ce0c9042aee5c7b45` via Node `3.2.1` |
-| PyPI | `coakka-v2-connector==3.2.1` | `3.2+f9e5a632d2d046a5b4e89d5ce0c9042aee5c7b45` |
-| NuGet | `CoAkka.Runtime==3.2.1` | `3.2+f9e5a632d2d046a5b4e89d5ce0c9042aee5c7b45` |
-| Go modules | `github.com/phuong-tran/coakka-runtime-go/v3@v3.2.1` | `3.2+f9e5a632d2d046a5b4e89d5ce0c9042aee5c7b45` |
-| SwiftPM | `github.com/phuong-tran/coakka-runtime-swift@v3.2.1` | `3.2+f9e5a632d2d046a5b4e89d5ce0c9042aee5c7b45` |
+| Maven Central | `io.github.phuong-tran.coakka:runtime:3.3.1` | `3.3+16bdd692faf918d1a959c073ad20318392659f4b` |
+| npm (Node.js and Bun) | `coakka-runtime-{node,bun}@3.3.1` | `3.3+16bdd692faf918d1a959c073ad20318392659f4b` |
+| npm (Electron) | `coakka-runtime-electron@3.3.1` | `3.3+16bdd692faf918d1a959c073ad20318392659f4b` via Node `3.3.1` |
+| PyPI | `coakka-runtime-python==3.3.1` requires `coakka-v2-connector==3.3.1` | `3.3+16bdd692faf918d1a959c073ad20318392659f4b` |
+| NuGet | `CoAkka.Runtime 3.3.1` | `3.3+16bdd692faf918d1a959c073ad20318392659f4b` |
+| Go modules | `github.com/phuong-tran/coakka-runtime-go/v3@v3.3.1` | `3.3+16bdd692faf918d1a959c073ad20318392659f4b` |
+| SwiftPM | `github.com/phuong-tran/coakka-runtime-swift@v3.3.1` | `3.3+16bdd692faf918d1a959c073ad20318392659f4b` |
 
 Maven Runtime `2.5.3`, npm `2.5.3`, PyPI `2.5.3`, NuGet `2.5.3`, Go `v1.8.3`,
 and Swift `v2.5.3` expose typed replica-owner File and Stream Lane grants.
@@ -165,6 +165,12 @@ For code and ownership details, read [Runtime File Transfer](../guides/runtime-f
 [Envelope And Deadletter Map](envelope-deadletter-map.md), and
 [TLS And mTLS](tls-and-mtls.md).
 
+## C# Runtime 3.3.1
+
+The [NuGet release record](../releases/2026-12-02-nuget-csharp-runtime-3.3.1.md) lists the
+qualified and repository-signed package digests, native platforms,
+minimum runtime and installed consumer verification.
+
 ## C# Runtime 3.2.1
 
 NuGet repository signing preserves every qualified package member. A clean
@@ -183,6 +189,11 @@ qualification. See the [3.1.1 release receipt](../releases/2026-11-04-nuget-csha
 
 NuGet `CoAkka.Runtime 3.0.0` contains one `lib/net8.0` managed asset and five native RIDs: macOS ARM64, Linux ARM64/x64 and Windows ARM64/x64. All original candidate member bytes match the registry archive; NuGet adds only its repository signature. Full signature verification and a fresh NuGet-only .NET 8/macOS ARM64 consumer pass. Earlier .NET 8/9/10 registry observations above describe 2.5.3 and Logger, not a new 3.0.0 run on every runtime. The exact executable payload retains its prior five-target qualification. See [the release receipt](../releases/2026-10-30-nuget-csharp-runtime-3.0.0.md).
 
+## Python Runtime 3.3.1
+
+Both packages and their six verified downloads are recorded in the
+[Python release record](../releases/2026-12-02-pypi-python-runtime-3.3.1.md).
+
 ## Python Runtime 3.2.1
 
 All five wheels downloaded from PyPI match the qualified SHA-256 values. A
@@ -199,6 +210,12 @@ macOS ARM64 install from PyPI only passes the ordinary sample and public
 Runtime/File/Stream consumer. This is not a new post-upload run on every OS.
 PyPy and free-threaded Python remain outside this qualification.
 See [the Python release receipt](../releases/2026-10-30-pypi-python-runtime-3.0.0.md).
+
+## npm Runtime 3.3.1
+
+The [npm release record](../releases/2026-12-02-npm-node-bun-electron-runtime-3.3.1.md) gives the
+SHA-256 and byte size of the three implementation packages and three forwarding
+packages, along with the scope of registry install verification.
 
 ## npm Runtime 3.2.1
 
@@ -233,6 +250,15 @@ Earlier exact executable target qualification is retained; this is not a new
 post-upload execution on every OS. Bun on Windows ARM64 requires 1.4.0.
 See [the npm release receipt](../releases/2026-10-30-npm-node-bun-electron-runtime-3.0.0.md).
 
+## Go Runtime 3.3.1
+
+The module bundles Core 3.3 for macOS ARM64, Linux x64 and ARM64, and
+Windows x64 and ARM64. Both a fresh public Go proxy install and an upgrade
+from v3.2.1 passed request/reply on macOS ARM64. The macOS 13.0 ARM64 floor application used Go
+1.22.12 and cgo to build against the sealed module, loaded the expected
+Core image and received `accepted-hello`.
+[Release record and module identity](../releases/2026-12-02-go-runtime-3.3.1-github.md).
+
 ## Go Runtime 3.2.1
 
 The [GitHub release](https://github.com/phuong-tran/coakka-runtime-go/releases/tag/v3.2.1) and its archive checksum were verified
@@ -253,6 +279,15 @@ default-path execution. All 57 production/header/native members remain exact
 from the qualified package; prior matching-host five-target/race/resource
 evidence is retained, not claimed as a new post-upload run on every target.
 See [the release receipt](../releases/2026-10-30-go-runtime-3.0.0-github.md).
+
+## Swift Runtime 3.3.1
+
+The GitHub tag and both release downloads matched the sealed package. SwiftPM
+on macOS ARM64 resolved and ran a fresh consumer and a 3.2.1 upgrade. Both loaded
+the expected Core 3.3 image and received the sample's reply. Linux requires
+glibc 2.36 or newer. All five images include TCP TLS/mTLS, File Lane and Stream
+Lane. Windows ARM64 is a preview with focused correctness coverage.
+[Release record](../releases/2026-12-02-swift-runtime-3.3.1-github.md).
 
 ## Swift Runtime 3.2.1
 
@@ -292,6 +327,14 @@ Installed tests and lifecycle soak passed on API 24 x86_64 (613 cycles)
 and API 36 ARM64 (477 cycles). API 24 ARM64 stopped before APK installation.
 The four ABI payloads passed static checks. See the
 [Android preview release and SHA-256](../releases/2026-11-05-android-runtime-3.2.1-preview.md).
+
+## Maven JVM Runtime 3.3.1
+
+The three Maven Central packages passed signature and download verification.
+Java 8 consumers ran with the public module and POM metadata. Spring Boot
+and Quarkus JVM consumers ran on Java 17. The main JARs retain their
+qualified native and managed identities.
+[Maven release record](../releases/2026-12-02-jvm-spring-quarkus-runtime-3.3.1-maven-central.md).
 
 ## Maven JVM Runtime 3.2.1
 

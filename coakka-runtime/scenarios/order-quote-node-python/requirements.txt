@@ -1,1 +1,1 @@
-coakka-v2-connector==3.2.1
+coakka-runtime-python==3.3.1

@@ -1,5 +1,5 @@
 const { contextBridge, ipcRenderer } = require("electron");
-const { createCoAkkaPreloadApi } = require("coakka-v2-connector-electron/preload");
+const { createCoAkkaPreloadApi } = require("coakka-runtime-electron/preload");
 const api = createCoAkkaPreloadApi(ipcRenderer);
 
 contextBridge.exposeInMainWorld("coakka", {

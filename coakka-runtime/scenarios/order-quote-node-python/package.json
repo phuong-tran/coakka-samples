@@ -13,7 +13,7 @@
     "test:browser": "node --test tests/browser.test.mjs"
   },
   "dependencies": {
-    "coakka-v2-connector-node": "3.2.1"
+    "coakka-runtime-node": "3.3.1"
   },
   "devDependencies": {
     "playwright": "1.64.1"

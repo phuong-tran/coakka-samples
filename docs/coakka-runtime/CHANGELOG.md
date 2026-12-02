@@ -6,6 +6,54 @@ developers; the [current package ledger](../common/current-packages.md) owns
 installation versions, and [release history](releases/README.md) retains the
 individual release records and package details.
 
+## Runtime 3.3.1
+
+The 3.3.1 connector train uses Core 3.3, ABI 1. Use the
+[current package ledger](../common/current-packages.md) for exact install
+names and [first runs](getting-started.md) for the current sample pins.
+Native SDK archives, companion tools and previews have their own release
+records and versions.
+
+### JVM, Spring Boot and Quarkus 3.3.1
+
+Released 2026-12-02 on Maven Central. Java and Kotlin applications can upgrade
+their existing Runtime dependency. The framework adapters use the same Runtime
+3.3.1 dependency and keep Java 17 as their minimum.
+[Installation and verification](releases/2026-12-02-jvm-spring-quarkus-runtime-3.3.1-maven-central.md).
+
+### Swift 3.3.1
+
+Released 2026-12-02. The SwiftPM package adopts Core 3.3 and keeps the
+`CoAkkaRuntime` product used by 3.2.1. All five native images include TCP
+with TLS/mTLS, File Lane and Stream Lane. Windows ARM64 remains a preview.
+[Installation and verification](releases/2026-12-02-swift-runtime-3.3.1-github.md).
+
+### Go 3.3.1
+
+Released 2026-12-02. Go applications can upgrade the existing `/v3` module
+to `v3.3.1` for Core 3.3. All five native images support TCP TLS/mTLS, File
+Lane and Stream Lane. [Installation and verified module](releases/2026-12-02-go-runtime-3.3.1-github.md).
+
+### C# 3.3.1
+
+Released 2026-12-02. The NuGet coordinate remains `CoAkka.Runtime`.
+Version 3.3.1 bundles Core 3.3 on all five desktop targets, with TLS and
+mutual TLS available for TCP connections. [Installation and verified package](releases/2026-12-02-nuget-csharp-runtime-3.3.1.md).
+
+### Node.js, Bun and Electron 3.3.1
+
+Released 2026-12-02 on Core 3.3. Install `coakka-runtime-node`,
+`coakka-runtime-bun` or `coakka-runtime-electron` for new applications.
+The previous install names now install their corresponding package at exactly
+3.3.1 and support existing imports. [Migration and verified tarballs](releases/2026-12-02-npm-node-bun-electron-runtime-3.3.1.md).
+
+### Python 3.3.1
+
+Released 2026-12-02 on Core 3.3. New installations can use
+`coakka-runtime-python==3.3.1`. Existing projects can upgrade
+`coakka-v2-connector` to the same version and keep their Python imports.
+[Migration and verified wheels](releases/2026-12-02-pypi-python-runtime-3.3.1.md).
+
 ## Core 3.2 native downloads
 
 Released 2026-11-05. The standalone Community SDK exposes C ABI 1.

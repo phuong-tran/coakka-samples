@@ -9,7 +9,7 @@
     "start": "npm run preload && electron ."
   },
   "dependencies": {
-    "coakka-v2-connector-electron": "3.2.1"
+    "coakka-runtime-electron": "3.3.1"
   },
   "devDependencies": {
     "electron": "42.0.0",

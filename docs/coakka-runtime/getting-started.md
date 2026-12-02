@@ -2,7 +2,7 @@
 
 **Choose your language, run one example and see a reply.**
 
-These first-run apps use released Runtime **3.2.1** packages. Start with one
+These first-run apps use released Runtime **3.3.1** packages. Start with one
 language's tools; Docker and Kubernetes are optional later steps. The package
 includes the matching Runtime components.
 
@@ -53,7 +53,7 @@ to that handler and closes cleanly. Read those steps in your language's source.
 This first run is intentionally in one process; choose a larger example next.
 
 Try [Node.js checkout with Python pricing](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-runtime/scenarios/order-quote-node-python/README.md)
-for a two-terminal cart-and-quote example using the published 3.2.1 packages.
+for a two-terminal cart-and-quote example using the published 3.3.1 packages.
 
 ## Choose your next step
 

@@ -1,6 +1,6 @@
 # C# Runtime samples
 
-Use the [3.2.1 first run](registry-basic/README.md) and see the
+Use the [3.3.1 first run](registry-basic/README.md) and see the
 [package ledger](../../docs/common/current-packages.md) for registry availability.
 
 Run the .NET 8 first run from the Samples checkout.
@@ -9,7 +9,7 @@ Run the .NET 8 first run from the Samples checkout.
 dotnet run --project coakka-runtime/csharp/registry-basic/CoAkkaRuntimeFirstRun.csproj
 ```
 
-The 3.2.1 package includes Core 3.2. Migrate and recompile 2.x
+The 3.3.1 package includes Core 3.3. Migrate and recompile 2.x
 applications when adopting the 3.x managed API.
 
 ## Local-feed qualification

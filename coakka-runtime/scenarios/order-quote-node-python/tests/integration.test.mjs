@@ -3,7 +3,7 @@ import { mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
-import { RuntimeHost, outboundOnlyNetwork, DeadletterError } from "coakka-v2-connector-node";
+import { RuntimeHost, outboundOnlyNetwork, DeadletterError } from "coakka-runtime-node";
 import { openQuoteClient, withQuoteClient, TARGET, MAX_BYTES } from "../quote-client.mjs";
 import { readCart } from "../client.mjs";
 

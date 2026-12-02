@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { app, BrowserWindow, ipcMain } from "electron";
 import { dirname, isAbsolute, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
-import { ElectronRuntimeIntentBridge, localRoute, registerElectronIntentIpcHandler } from "coakka-v2-connector-electron";
+import { ElectronRuntimeIntentBridge, localRoute, registerElectronIntentIpcHandler } from "coakka-runtime-electron";
 import { acceptedFrame, createAdmission } from "./lifecycle.mjs";
 
 const root = dirname(fileURLToPath(import.meta.url));

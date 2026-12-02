@@ -237,6 +237,11 @@ and what route table should it start with?"
 | `generation` | Which route snapshot version is active at startup? | Start at `1`; keep it stable for a stable Service DNS route, and increment only when the CoAkka route snapshot changes. |
 | `routes` | Which targets can this process route? | Map target names to local or peer endpoints. |
 
+Core 3.3 normalizes a positive queue-capacity request to a power of two, with a
+minimum effective capacity of two and a bounded production maximum. A request
+of `1` therefore has effective capacity `2`. Inspect Core's accepted settings;
+connectors must not reconstruct the effective capacity from the input.
+
 Conceptual example shape; use the names supplied by the installed connector:
 
 ```text

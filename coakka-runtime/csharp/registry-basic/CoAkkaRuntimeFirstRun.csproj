@@ -8,6 +8,6 @@
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="CoAkka.Runtime" Version="3.2.1" />
+    <PackageReference Include="CoAkka.Runtime" Version="3.3.1" />
   </ItemGroup>
 </Project>

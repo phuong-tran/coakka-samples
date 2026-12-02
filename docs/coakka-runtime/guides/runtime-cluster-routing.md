@@ -483,6 +483,12 @@ These events retain neither endpoint identity nor diagnostic text and may be
 evicted from the bounded ring. The monitor fd remains a doorbell; consumers
 pull event pages through the runtime event-log snapshot ABI.
 
+Core3.3 keeps event sequence IDs monotonic within one Runtime. If the sequence
+reaches `UINT64_MAX`, the recent-event log retains its final bounded history
+and stops recording new entries. Requests and terminal counters continue; a
+cursor at or beyond the final sequence returns an empty page. Older cursors
+can still page the retained history.
+
 ## Design Rule
 
 Cluster routing is a missing runtime capability, not a request for app-hosts to
