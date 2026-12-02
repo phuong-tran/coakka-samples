@@ -92,17 +92,15 @@ and [build a native sample](https://github.com/phuong-tran/coakka-samples/blob/m
 | Channel | Runtime package | Logger package | Sample or guide |
 | --- | --- | --- | --- |
 | Rust source archive | [`coakka-runtime-rs` 3.3.1](https://raw.githubusercontent.com/phuong-tran/coakka-publish/600367eede80808e5e2f7c6cf9b2c5ae7fd298e8/coakka-runtime/rust/releases/3.3.1%2B16bdd692faf918d1a959c073ad20318392659f4b/coakka-runtime-rs-3.3.1.tar.gz) | Use the application's Rust logging policy | [Checksum and host scope](../coakka-runtime/releases/2026-12-02-rust-runtime-3.3.1-source.md) |
-| Tauri source archive | [`coakka-runtime-tauri-intents` 3.2.1](https://raw.githubusercontent.com/phuong-tran/coakka-publish/89e183de62618085a1223c69d8f5ecadf6e7cf7b/coakka-runtime/tauri/releases/3.2.1%2Bf9e5a632d2d046a5b4e89d5ce0c9042aee5c7b45/coakka-runtime-tauri-intents-3.2.1-source.tar.gz) | [`coakka-logger-tauri-intents` 1.2.2 source](https://github.com/phuong-tran/coakka-publish/tree/main/logger/tauri/releases/1.2.1+f50756ebff0d-7718ce6) | [Checksum and WebView scope](../coakka-runtime/releases/2026-11-05-rust-tauri-runtime-3.2.1-source.md) |
+| Tauri source archive | [`coakka-runtime-tauri-intents` 3.3.1](https://raw.githubusercontent.com/phuong-tran/coakka-publish/6fe1f73be0c790142045089a70766759b120ff64/coakka-runtime/tauri/releases/3.3.1%2B16bdd692faf918d1a959c073ad20318392659f4b/coakka-runtime-tauri-intents-3.3.1-source.tar.gz) | [`coakka-logger-tauri-intents` 1.2.2 source](https://github.com/phuong-tran/coakka-publish/tree/main/logger/tauri/releases/1.2.1+f50756ebff0d-7718ce6) | [Checksum and host scope](../coakka-runtime/releases/2026-12-02-tauri-mojo-zig-runtime-3.3.1-source.md) |
 | Android preview | [coakka-runtime-android-3.2.1.aar](https://raw.githubusercontent.com/phuong-tran/coakka-publish/fe81cabbfbeb02672b02b19de8cfbe1a846630aa/coakka-runtime/android/releases/3.2.1%2Bf9e5a632d2d046a5b4e89d5ce0c9042aee5c7b45/coakka-runtime-android-3.2.1.aar) | Use the app's Android logging policy | [Install and verify](../coakka-runtime/releases/2026-11-05-android-runtime-3.2.1-preview.md) |
-| Zig source archive | [`coakka-runtime-zig` 3.2.1](https://raw.githubusercontent.com/phuong-tran/coakka-publish/c426326567f57dc01ca0449c347779802833b66b/coakka-runtime/zig/releases/3.2.1%2Bf9e5a632d2d046a5b4e89d5ce0c9042aee5c7b45/coakka-runtime-zig-3.2.1-source.tar.gz) | Use the application's Zig logging policy | [Checksum and host scope](../coakka-runtime/releases/2026-11-05-zig-mojo-runtime-3.2.1-source.md) |
-| Mojo source preview | [`coakka-runtime-mojo` 3.2.1 preview](https://raw.githubusercontent.com/phuong-tran/coakka-publish/c426326567f57dc01ca0449c347779802833b66b/coakka-runtime/mojo/releases/3.2.1%2Bf9e5a632d2d046a5b4e89d5ce0c9042aee5c7b45/coakka-runtime-mojo-3.2.1-source.tar.gz) | Use the application's Mojo logging policy | [Checksum and preview scope](../coakka-runtime/releases/2026-11-05-zig-mojo-runtime-3.2.1-source.md) |
+| Zig source archive | [`coakka-runtime-zig` 3.3.1](https://raw.githubusercontent.com/phuong-tran/coakka-publish/3a675e2fffde08c5509f05b1524b77b6d4384583/coakka-runtime/zig/releases/3.3.1%2B16bdd692faf918d1a959c073ad20318392659f4b/coakka-runtime-zig-3.3.1-source.tar.gz) | Use the application's Zig logging policy | [Checksum and host scope](../coakka-runtime/releases/2026-12-02-tauri-mojo-zig-runtime-3.3.1-source.md) |
+| Mojo source archive | [`coakka-runtime-mojo` 3.3.1](https://raw.githubusercontent.com/phuong-tran/coakka-publish/22d885f240dd9c458249fe93854a8a7ec8ba0b4a/coakka-runtime/mojo/releases/3.3.1%2B16bdd692faf918d1a959c073ad20318392659f4b/coakka-runtime-mojo-3.3.1-source.tar.gz) | Use the application's Mojo logging policy | [Checksum and host scope](../coakka-runtime/releases/2026-12-02-tauri-mojo-zig-runtime-3.3.1-source.md) |
 
-Zig 3.2.1 and Mojo 3.2.1 preview are checksum-pinned source archives with
-embedded Core 3.2. Mojo preview execution covers macOS ARM64 and Raspberry Pi 5
-Linux ARM64.
-
-Rust 3.3.1 bundles Core 3.3 and uses Rust 1.77.2 or later.
-Tauri Intents 3.2.1 bundles Core 3.2. Its WebView execution was verified on macOS ARM64.
+Rust, Tauri Intents, Mojo and Zig 3.3.1 bundle Core 3.3. The Rust and Tauri
+Intents crates use Rust 1.77.2 or later. Mojo runs on Linux and macOS;
+use WSL2 on Windows x64. See the release records for the verified host
+and runtime floor of each source archive.
 
 Android 3.2.1
 is a standalone preview AAR
