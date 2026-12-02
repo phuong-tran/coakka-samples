@@ -14,6 +14,12 @@ names and [first runs](getting-started.md) for the current sample pins.
 Native SDK archives, companion tools and previews have their own release
 records and versions.
 
+### Rust 3.3.1
+
+Released 2026-12-02 as a source archive with Core 3.3 and ABI 1.
+Use the included Cargo path dependency with Rust 1.77.2 or later.
+[Download, checksum and installed verification](releases/2026-12-02-rust-runtime-3.3.1-source.md).
+
 ### JVM, Spring Boot and Quarkus 3.3.1
 
 Released 2026-12-02 on Maven Central. Java and Kotlin applications can upgrade

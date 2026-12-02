@@ -4,6 +4,7 @@ These records describe their named release, not the current installation.
 Use the [published package ledger](../../common/current-packages.md) for current coordinates.
 For changes and migration by version, read the [Runtime changelog](../CHANGELOG.md).
 
+- [Rust Runtime 3.3.1 source archive](2026-12-02-rust-runtime-3.3.1-source.md)
 - [JVM, Spring Boot and Quarkus 3.3.1 on Maven Central](2026-12-02-jvm-spring-quarkus-runtime-3.3.1-maven-central.md)
 - [Swift Runtime 3.3.1 on GitHub](2026-12-02-swift-runtime-3.3.1-github.md)
 - [Go Runtime 3.3.1 on GitHub](2026-12-02-go-runtime-3.3.1-github.md)
