@@ -57,12 +57,11 @@ for application-owned work behind or beside the HTTP edge.
 
 ## Published Artifacts
 
-Download [coakka-runtime-inspect 3.2.1](https://github.com/phuong-tran/coakka-publish/tree/86aa17f3d2af26bfd0faee3c02fbd9e82750592e/coakka-tools/coakka-runtime-inspect/releases/3.2.1%2Bf9e5a632d2d046a5b4e89d5ce0c9042aee5c7b45) for macOS ARM64, Linux ARM64/x64, or
+Download [coakka-runtime-inspect 3.3.1](https://github.com/phuong-tran/coakka-publish/tree/main/coakka-runtime/tools/coakka-runtime-inspect/releases/3.3.1%2B16bdd692faf918d1a959c073ad20318392659f4b) for macOS ARM64, Linux ARM64/x64, or
 Windows ARM64/x64. The tool bundles Core 3.2 (ABI 1). The
-[release record](../releases/2026-11-05-runtime-tools-3.2.1.md) lists checksums and installed test scope.
+[release record](https://github.com/phuong-tran/coakka-publish/blob/main/coakka-runtime/tools/coakka-runtime-inspect/releases/3.3.1%2B16bdd692faf918d1a959c073ad20318392659f4b/README.md) lists checksums and installed test scope.
 
-The sample runner commands below exercise the pinned 2.5.1 walkthrough.
-For the native 3.2.1 build, unpack the archive and run the executable
+The native walkthrough uses 3.3.1. Unpack the archive and run the executable
 from its package directory.
 
 ## Sample Entry Points

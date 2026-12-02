@@ -51,7 +51,7 @@ class SourceAdmissionTests(unittest.TestCase):
                 bundle.addfile(item, io.BytesIO(content) if kind == tarfile.REGTYPE else None)
         body = data.getvalue()
         self.archive.write_bytes(body)
-        value = dict(schema=1, state="private-candidate", language="mojo", version="3.0.0",
+        value = dict(schema=1, state="published-source", language="mojo", version="3.0.0",
                      coreCommit="f" * 40, archive=dict(file=self.prefix + ".tar.gz", prefix=self.prefix,
                      bytes=len(body), sha256=hashlib.sha256(body).hexdigest()))
         self.catalog.write_text(json.dumps(value))

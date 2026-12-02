@@ -6,9 +6,10 @@ repo_root="$(cd "${script_dir}/../../.." && pwd)"
 publish_root="${COAKKA_PUBLISH_ROOT:-${repo_root}/../coakka-publish}"
 source "${repo_root}/scripts/resolve-artifact.sh"
 source "${repo_root}/scripts/sample-utils.sh"
+source "${repo_root}/coakka-runtime/scripts/sample-metadata.sh"
 
-COAKKA_RUNTIME_INSPECT_RELEASE_ID="${COAKKA_RUNTIME_INSPECT_RELEASE_ID:-2.5.1+26f7944de4a4e0598845a54e4775f9463a9e33be}"
-COAKKA_RUNTIME_INSPECT_RELEASE_VERSION="${COAKKA_RUNTIME_INSPECT_RELEASE_VERSION:-2.5.1}"
+COAKKA_RUNTIME_INSPECT_RELEASE_ID="${COAKKA_RUNTIME_INSPECT_RELEASE_ID:-${COAKKA_RUNTIME_TOOLS_RELEASE}}"
+COAKKA_RUNTIME_INSPECT_RELEASE_VERSION="${COAKKA_RUNTIME_INSPECT_RELEASE_VERSION:-${COAKKA_RUNTIME_TOOLS_VERSION}}"
 COAKKA_RUNTIME_INSPECT_DOCKER_IMAGE_DEFAULT="coakka-runtime-inspect-sample:${COAKKA_RUNTIME_INSPECT_RELEASE_VERSION}-local"
 COAKKA_RUNTIME_INSPECT_DOCKERHUB_IMAGE_DEFAULT="docker.io/gabrielgun1983/coakka-runtime-inspect-sample:2.5.1-26f7944d-remote"
 
@@ -73,12 +74,12 @@ EOF
 
 require_docs() {
   coakka_require_file "${script_dir}/README.md" "The runtime-inspect landing page must be present."
-  coakka_require_file "${script_dir}/docs/README.md" "The runtime-inspect docs index must be present."
-  coakka_require_file "${script_dir}/docs/introduction.md" "The runtime-inspect introduction must be present."
-  coakka_require_file "${script_dir}/docs/usage.md" "The runtime-inspect usage guide must be present."
-  coakka_require_file "${script_dir}/docs/technical-notes.md" "The runtime-inspect technical notes must be present."
-  coakka_require_file "${repo_root}/docs/assets/coakka-runtime-inspect.gif" "The runtime-inspect GIF walkthrough must be present."
-  coakka_require_file "${repo_root}/docs/assets/coakka-runtime-inspect.mp4" "The runtime-inspect MP4 walkthrough must be present."
+  coakka_require_file "${repo_root}/docs/coakka-runtime/tools/coakka-runtime-inspect/README.md" "The runtime-inspect docs index must be present."
+  coakka_require_file "${repo_root}/docs/coakka-runtime/tools/coakka-runtime-inspect/introduction.md" "The runtime-inspect introduction must be present."
+  coakka_require_file "${repo_root}/docs/coakka-runtime/tools/coakka-runtime-inspect/usage.md" "The runtime-inspect usage guide must be present."
+  coakka_require_file "${repo_root}/docs/coakka-runtime/tools/coakka-runtime-inspect/technical-notes.md" "The runtime-inspect technical notes must be present."
+  coakka_require_file "${repo_root}/docs/coakka-runtime/assets/coakka-runtime-inspect.gif" "The runtime-inspect GIF walkthrough must be present."
+  coakka_require_file "${repo_root}/docs/coakka-runtime/assets/coakka-runtime-inspect.mp4" "The runtime-inspect MP4 walkthrough must be present."
 }
 
 require_self_contained_dockerfiles() {
@@ -148,13 +149,24 @@ coakka_runtime_inspect_docker_platform_arg() {
 
 resolve_published_archive() {
   local platform="$1"
-  local artifact_name artifact_rel release_id version
+  local artifact_name artifact_rel release_id version download expected_sha
   release_id="$(coakka_runtime_inspect_release_id_for_platform "${platform}")"
   version="$(coakka_runtime_inspect_version_for_platform "${platform}")"
+  mkdir -p "${tmp_dir}/artifacts"
+
+  if [[ "${release_id}" == "${COAKKA_RUNTIME_TOOLS_RELEASE}" ]]; then
+    [[ "${version}" == "${COAKKA_RUNTIME_TOOLS_VERSION}" ]] ||
+      coakka_die "Inspect version does not match the current release."
+    download="$(coakka_runtime_public_archive_fields coakka-runtime-inspect "${platform}")"
+    IFS='|' read -r artifact_rel expected_sha <<<"${download}"
+    artifact_name="${artifact_rel##*/}"
+    coakka_resolve_pinned_artifact \
+      "${publish_root}" "${artifact_rel}" "${tmp_dir}/artifacts/${artifact_name}" "${expected_sha}"
+    return
+  fi
+
   artifact_name="coakka-runtime-inspect-v2-${version}-${platform}.tar.gz"
   artifact_rel="coakka-tools/coakka-runtime-inspect/releases/${release_id}/${artifact_name}"
-
-  mkdir -p "${tmp_dir}/artifacts"
   coakka_resolve_artifact "${publish_root}" "${artifact_rel}" "${tmp_dir}/artifacts/${artifact_name}"
 }
 
@@ -250,7 +262,12 @@ prepare_docker_context() {
   archive_path="$(resolve_published_archive "${platform}")"
   version="$(coakka_runtime_inspect_version_for_platform "${platform}")"
   mkdir -p "${tmp_dir}/package"
-  tar -C "${tmp_dir}/package" -xzf "${archive_path}"
+  if [[ "${archive_path}" == *.zip ]]; then
+    coakka_require_command unzip "Install unzip, then retry."
+    unzip -q "${archive_path}" -d "${tmp_dir}/package"
+  else
+    tar -C "${tmp_dir}/package" -xzf "${archive_path}"
+  fi
   package_root="${tmp_dir}/package/coakka-runtime-inspect-v2-${version}-${platform}"
   coakka_require_executable_file "${package_root}/bin/coakka-runtime-inspect" \
     "The published Linux inspect archive is incomplete."
@@ -277,7 +294,12 @@ run_published_smoke() {
   archive_path="$(resolve_published_archive "${platform}")"
   version="$(coakka_runtime_inspect_version_for_platform "${platform}")"
   mkdir -p "${tmp_dir}/package"
-  tar -C "${tmp_dir}/package" -xzf "${archive_path}"
+  if [[ "${archive_path}" == *.zip ]]; then
+    coakka_require_command unzip "Install unzip, then retry."
+    unzip -q "${archive_path}" -d "${tmp_dir}/package"
+  else
+    tar -C "${tmp_dir}/package" -xzf "${archive_path}"
+  fi
   package_root="${tmp_dir}/package/coakka-runtime-inspect-v2-${version}-${platform}"
   case "${platform}" in
     windows-*) published_bin="${package_root}/bin/coakka-runtime-inspect.exe" ;;

@@ -28,12 +28,26 @@ also owns its runner and supporting tools. A scenario may use another product
 without merging their lifecycle or package identities. Versioned source mirrors
 retain their recorded locations and contents.
 
-Publish is a versioned artifact warehouse. Product directories provide the
-current catalog and integration entrypoints. Existing release archives, Maven
-coordinates, checksum files, receipts and their recorded paths remain stable.
-Older warehouse directories may therefore remain beside the product catalog.
-Follow the catalog's exact artifact URL; never derive a download path from a
-sample directory or rewrite a pinned URL to match the navigation layout.
+## Publish and Samples
+
+Publish hosts the native SDK and downloadable connector packages, including
+the binaries, manifest and SHA-256 for each version. The catalog also records
+packages installed from ecosystem registries. Start in the owning product:
+
+| Product | SDK and test packages |
+| --- | --- |
+| CoAkka Runtime | [Native SDK](https://github.com/phuong-tran/coakka-publish/tree/main/coakka-runtime/native) and [Runtime Test](https://github.com/phuong-tran/coakka-publish/tree/main/coakka-runtime/coakka-runtime-test) |
+| CoAkka Runtime tools and addons | [Client and Inspect](https://github.com/phuong-tran/coakka-publish/tree/main/coakka-runtime/tools) and [Addon archives](https://github.com/phuong-tran/coakka-publish/tree/main/coakka-runtime/addons) |
+| CoAkka HTTP Runtime | [Native SDK](https://github.com/phuong-tran/coakka-publish/tree/main/coakka-http-runtime/native) and [HTTP Runtime Test](https://github.com/phuong-tran/coakka-publish/tree/main/coakka-http-runtime/runtime-test) and [HTTP Runtime Inspect](https://github.com/phuong-tran/coakka-publish/tree/main/coakka-http-runtime/inspect) |
+
+Samples owns consumer programs and their pinned install instructions. Each
+example resolves its matching SDK or registry package through the public
+coordinate. The private development repository owns Core implementation and
+development evidence.
+
+Older warehouse directories retain their original URLs and release bytes.
+Their READMEs identify legacy entries and point to the current product. Use
+the product catalog for new installs and the recorded URLs for old pins.
 
 Each product versions independently. Adding a future product means adding one
 stable directory and an ecosystem entrypoint, with its own lifecycle,

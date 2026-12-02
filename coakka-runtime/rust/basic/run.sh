@@ -3,7 +3,7 @@ set -euo pipefail
 
 script_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 repo_root="$(cd "${script_dir}/../../.." && pwd)"
-: "${COAKKA_RUST_ARCHIVE:?Select the exact private Rust candidate archive}"
+: "${COAKKA_RUST_ARCHIVE:?Select the exact published Rust source archive}"
 : "${COAKKA_SAMPLE_WORK_ROOT:?Select a fresh absolute external work directory}"
 : "${COAKKA_RUST_CARGO:?Select the absolute Cargo executable path}"
 : "${COAKKA_RUST_CARGO_HOME:?Select an existing absolute offline Cargo cache}"

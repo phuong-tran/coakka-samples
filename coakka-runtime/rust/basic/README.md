@@ -1,10 +1,10 @@
 # Rust Runtime Basic
 
-Download the archive and SHA-256 from the [3.2.1 release record](../../../docs/coakka-runtime/releases/2026-11-05-rust-tauri-runtime-3.2.1-source.md).
+Download the archive and SHA-256 from the [3.3.1 release record](../../../docs/coakka-runtime/releases/2026-12-02-rust-runtime-3.3.1-source.md).
 
-This standalone Cargo app consumes the exact Rust 3.2.1 source archive with
-Core 3.2. The basic runner covers macOS ARM64, Linux ARM64 and Windows x64.
-Choose the [3.2.1 archive and toolchain](../../../docs/coakka-runtime/previews/3.2.1/runtime-rust-candidate.md),
+This standalone Cargo app consumes the exact Rust 3.3.1 source archive with
+Core 3.3. The basic runner covers macOS ARM64, Linux ARM64 and Windows x64.
+Choose the [3.3.1 archive and toolchain](../../../docs/coakka-runtime/releases/2026-12-02-rust-runtime-3.3.1-source.md),
 then run from the Samples root:
 
 ```sh
@@ -19,7 +19,7 @@ connection/monitor tuning or native override is required in application code.
 Expected output includes the running Core identity and typed results:
 
 ```text
-runtime=3.2 git=f9e5a632d2d046a5b4e89d5ce0c9042aee5c7b45 abi=1 cpu_policy=0 connection_mode=3 monitor=false delivery=2/2
+runtime=3.3 git=16bdd692faf918d1a959c073ad20318392659f4b abi=1 cpu_policy=0 connection_mode=3 monitor=false delivery=2/2
 response={"customer":"Ada"} deadletter=2 original=samples.customer.missing pending=0
 CoAkka Rust sample ok
 ```

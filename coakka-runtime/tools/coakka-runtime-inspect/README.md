@@ -5,7 +5,7 @@ It is the visual sibling of `coakka-client`: both point at a caller-supplied
 runtime address, both use runtime-owned truth, and both keep route try behavior
 aligned with `call` / `ask`.
 
-The native [coakka-runtime-inspect 3.2.1](https://github.com/phuong-tran/coakka-publish/tree/86aa17f3d2af26bfd0faee3c02fbd9e82750592e/coakka-tools/coakka-runtime-inspect/releases/3.2.1%2Bf9e5a632d2d046a5b4e89d5ce0c9042aee5c7b45) archives use Core 3.2.
+The native [coakka-runtime-inspect 3.3.1](https://github.com/phuong-tran/coakka-publish/tree/main/coakka-runtime/tools/coakka-runtime-inspect/releases/3.3.1%2B16bdd692faf918d1a959c073ad20318392659f4b) archives use Core 3.3.
 The sample runner and Docker walkthrough below exercise the 2.5.1 snapshot.
 
 This sample lane can verify the published macOS ARM64, Linux x86_64, Linux
@@ -82,10 +82,10 @@ are explicitly labelled `local-linked-runtime`.
 
 ## Published Release
 
-Download [coakka-runtime-inspect 3.2.1](https://github.com/phuong-tran/coakka-publish/tree/86aa17f3d2af26bfd0faee3c02fbd9e82750592e/coakka-tools/coakka-runtime-inspect/releases/3.2.1%2Bf9e5a632d2d046a5b4e89d5ce0c9042aee5c7b45) and unpack the archive for your platform.
+Download [coakka-runtime-inspect 3.3.1](https://github.com/phuong-tran/coakka-publish/tree/main/coakka-runtime/tools/coakka-runtime-inspect/releases/3.3.1%2B16bdd692faf918d1a959c073ad20318392659f4b) and unpack the archive for your platform.
 Run `bin/coakka-runtime-inspect version` on macOS/Linux or
-`bin\coakka-runtime-inspect.exe version` on Windows. The command reports Core 3.2.
-See the [archive checksums and verification](https://github.com/phuong-tran/coakka-publish/blob/main/docs/coakka-runtime/releases/2026-11-05-runtime-tools-3.2.1.md).
+`bin\coakka-runtime-inspect.exe version` on Windows. The command reports Core 3.3.
+See the [archive checksums and verification](https://github.com/phuong-tran/coakka-publish/tree/main/coakka-runtime/tools/coakka-runtime-inspect/releases/3.3.1%2B16bdd692faf918d1a959c073ad20318392659f4b/README.md).
 
 ## Docker
 

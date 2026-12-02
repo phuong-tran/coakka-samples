@@ -3,7 +3,7 @@
 `coakka-runtime-client` is the CLI runtime client lane for CoAkka Runtime.
 The published command and archive names use `coakka-client`.
 
-The native [coakka-client 3.2.1](https://github.com/phuong-tran/coakka-publish/tree/86aa17f3d2af26bfd0faee3c02fbd9e82750592e/coakka-tools/coakka-client/releases/3.2.1%2Bf9e5a632d2d046a5b4e89d5ce0c9042aee5c7b45) archives use Core 3.2.
+The native [coakka-client 3.3.1](https://github.com/phuong-tran/coakka-publish/tree/main/coakka-runtime/tools/coakka-client/releases/3.3.1%2B16bdd692faf918d1a959c073ad20318392659f4b) archives use Core 3.3.
 The sample runner and Docker walkthrough below exercise the 2.5.1 snapshot.
 
 Run `coakka-client help` after unpacking a published archive. If
@@ -132,10 +132,10 @@ docker run --rm docker.io/gabrielgun1983/coakka-runtime-client-demo:2.5.1-26f794
 
 ## Published Release
 
-Download [coakka-client 3.2.1](https://github.com/phuong-tran/coakka-publish/tree/86aa17f3d2af26bfd0faee3c02fbd9e82750592e/coakka-tools/coakka-client/releases/3.2.1%2Bf9e5a632d2d046a5b4e89d5ce0c9042aee5c7b45) and unpack the archive for your platform.
+Download [coakka-client 3.3.1](https://github.com/phuong-tran/coakka-publish/tree/main/coakka-runtime/tools/coakka-client/releases/3.3.1%2B16bdd692faf918d1a959c073ad20318392659f4b) and unpack the archive for your platform.
 Run `bin/coakka-client version` on macOS/Linux or
-`bin\coakka-client.exe version` on Windows. The command reports Core 3.2.
-See the [archive checksums and verification](https://github.com/phuong-tran/coakka-publish/blob/main/docs/coakka-runtime/releases/2026-11-05-runtime-tools-3.2.1.md).
+`bin\coakka-client.exe version` on Windows. The command reports Core 3.3.
+See the [archive checksums and verification](https://github.com/phuong-tran/coakka-publish/tree/main/coakka-runtime/tools/coakka-client/releases/3.3.1%2B16bdd692faf918d1a959c073ad20318392659f4b/README.md).
 
 The matching Docker verification release is:
 

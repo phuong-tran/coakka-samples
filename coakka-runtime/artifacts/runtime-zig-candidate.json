@@ -1,13 +1,13 @@
 {
   "schema": 1,
-  "state": "private-candidate",
+  "state": "published-source",
   "language": "zig",
-  "version": "3.2.1",
-  "coreCommit": "f9e5a632d2d046a5b4e89d5ce0c9042aee5c7b45",
+  "version": "3.3.1",
+  "coreCommit": "16bdd692faf918d1a959c073ad20318392659f4b",
   "archive": {
-    "file": "coakka-runtime-zig-3.2.1-source.tar.gz",
-    "prefix": "coakka-runtime-zig-3.2.1-source",
-    "bytes": 4264372,
-    "sha256": "7190852f0988df959260cfa4ed7bedb9cf0a5cb3bc4cab3ae82a07059b0948ae"
+    "file": "coakka-runtime-zig-3.3.1-source.tar.gz",
+    "prefix": "coakka-runtime-zig-3.3.1-source",
+    "bytes": 15849615,
+    "sha256": "260eeaff7797d112e595001904a53436aab197a9812a23137fad4100d5c226d6"
   }
 }

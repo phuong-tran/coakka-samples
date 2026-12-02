@@ -1,6 +1,6 @@
 # Run the HTTP version samples
 
-Use connector 2.3.1 or Core SDK 2.3.0 for these exercises.
+Use connector 2.3.1 or the [Core SDK 2.3.0 for your platform](https://github.com/phuong-tran/coakka-publish/tree/main/coakka-http-runtime/native/releases/2.3.0) for these exercises.
 
 Each sample serves `GET /hello` and returns `hello`. Start one mode,
 run the matching curl command, then stop the sample before starting a

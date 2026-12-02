@@ -6,7 +6,6 @@ repo_root="$(cd "${script_dir}/../../.." && pwd)"
 core_root="${COAKKA_CORE_ROOT:-${repo_root}/../coakkaCoreNativeDev}"
 publish_root="${COAKKA_PUBLISH_ROOT:-${repo_root}/../coakka-publish}"
 addon_version="1.1.0"
-addon_release="1.1.0+d1032f6d"
 
 # shellcheck disable=SC1091
 source "${repo_root}/scripts/resolve-artifact.sh"
@@ -117,7 +116,7 @@ source_url_for_addon() {
 run_published() {
   local addon="$1"
   local platform runtime_version runtime_artifact expected_sha runtime_archive
-  local addon_artifact addon_archive workspace runtime_root addon_root build_dir
+  local addon_download addon_sha addon_artifact addon_archive workspace runtime_root addon_root build_dir
   local payload artifact_sha256 artifact_size staging_root drop_root destination
   local receiver_log ready_file runtime_native addon_native receiver_port
   local server_pid="" receiver_pid="" port_file fixture_port source_url=""
@@ -147,7 +146,7 @@ run_published() {
   trap cleanup_sample EXIT
 
   IFS='|' read -r runtime_version runtime_artifact expected_sha <<<"$(
-    coakka_runtime_native_package_fields "${platform}"
+    coakka_runtime_native_package_fields "${platform}" addon
   )"
   if [[ -n "${expected_sha}" ]]; then
     runtime_archive="$(coakka_resolve_pinned_artifact \
@@ -161,9 +160,10 @@ run_published() {
   tar -C "${workspace}/runtime-package" -xzf "${runtime_archive}"
   runtime_root="${workspace}/runtime-package/coakka-runtime-native-v2-${runtime_version}"
 
-  addon_artifact="runtime-addons/artifact-publisher-${addon}/native/releases/${addon_release}/coakka-runtime-addon-artifact-publisher-${addon}-native-${addon_version}.tar.gz"
-  addon_archive="$(coakka_resolve_artifact \
-    "${publish_root}" "${addon_artifact}" "${workspace}/addon.tar.gz")"
+  addon_download="$(coakka_runtime_public_archive_fields "artifact-publisher-${addon}" native)"
+  IFS='|' read -r addon_artifact addon_sha <<<"${addon_download}"
+  addon_archive="$(coakka_resolve_pinned_artifact \
+    "${publish_root}" "${addon_artifact}" "${workspace}/addon.tar.gz" "${addon_sha}")"
   mkdir -p "${workspace}/addon-package"
   tar -C "${workspace}/addon-package" -xzf "${addon_archive}"
   addon_root="${workspace}/addon-package/coakka-runtime-addon-artifact-publisher-${addon}-native-${addon_version}"

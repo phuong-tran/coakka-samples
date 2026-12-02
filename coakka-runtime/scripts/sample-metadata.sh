@@ -2,9 +2,11 @@
 # Variables are the sourced manifest API consumed by repository/product callers.
 # shellcheck disable=SC2034
 
-COAKKA_RUNTIME_NATIVE_VERSION="2.5.1"
-COAKKA_RUNTIME_NATIVE_RELEASE="2.5.1+26f7944de4a4e0598845a54e4775f9463a9e33be"
-COAKKA_RUNTIME_NATIVE_ARTIFACT="runtime/native/releases/${COAKKA_RUNTIME_NATIVE_RELEASE}/coakka-runtime-native-v2-${COAKKA_RUNTIME_NATIVE_VERSION}.tar.gz"
+COAKKA_RUNTIME_NATIVE_VERSION="3.3"
+COAKKA_RUNTIME_NATIVE_RELEASE="3.3+16bdd692faf918d1a959c073ad20318392659f4b"
+COAKKA_RUNTIME_NATIVE_ARTIFACT="coakka-runtime/native/releases/${COAKKA_RUNTIME_NATIVE_RELEASE}/coakka-runtime-native-v2-${COAKKA_RUNTIME_NATIVE_VERSION}.tar.gz"
+COAKKA_RUNTIME_NATIVE_SHA256="5d0f27c564ab92f09ef2c3ffb551fb4295f4ed74771fec1cced29bf5e524f504"
+COAKKA_RUNTIME_ADDON_NATIVE_ARTIFACT="runtime/native/releases/2.5.1+26f7944de4a4e0598845a54e4775f9463a9e33be/coakka-runtime-native-v2-2.5.1.tar.gz"
 
 COAKKA_RUNTIME_SAMPLE_ROWS=(
   "runtime|jvm|basic|Run one local request/reply echo on JVM"
@@ -64,7 +66,8 @@ COAKKA_ADDON_ROWS=(
 )
 
 COAKKA_RUNTIME_ARTIFACT_ROWS=(
-  "runtime Native package|${COAKKA_RUNTIME_NATIVE_ARTIFACT}"
+  # The historical Publish inventory also covers the addon compatibility SDK.
+  "runtime Native package|${COAKKA_RUNTIME_ADDON_NATIVE_ARTIFACT}"
   "runtime addon HTTPS native|runtime-addons/artifact-publisher-https/native/releases/1.1.0+d1032f6d/coakka-runtime-addon-artifact-publisher-https-native-1.1.0.tar.gz"
   "runtime addon S3 native|runtime-addons/artifact-publisher-s3/native/releases/1.1.0+d1032f6d/coakka-runtime-addon-artifact-publisher-s3-native-1.1.0.tar.gz"
   "runtime addon Local Drop native|runtime-addons/artifact-publisher-local-drop/native/releases/1.1.0+d1032f6d/coakka-runtime-addon-artifact-publisher-local-drop-native-1.1.0.tar.gz"
@@ -105,17 +108,42 @@ COAKKA_RUNTIME_ARTIFACT_ROWS=(
   "coakka-runtime-inspect windows-aarch64 2.5.1|coakka-tools/coakka-runtime-inspect/releases/2.5.1+26f7944de4a4e0598845a54e4775f9463a9e33be/coakka-runtime-inspect-v2-2.5.1-windows-aarch64.tar.gz"
 )
 
+COAKKA_RUNTIME_TOOLS_VERSION="3.3.1"
+COAKKA_RUNTIME_TOOLS_RELEASE="3.3.1+16bdd692faf918d1a959c073ad20318392659f4b"
+coakka_runtime_download_catalog="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/../artifacts/runtime-public-downloads.tsv"
+
+coakka_runtime_public_archive_fields() {
+  awk -F '\t' -v product="$1" -v target="$2" '
+    $1 == product && $2 == target && NF == 4 {
+      path = $3
+      sha256 = $4
+      matches++
+    }
+    END {
+      if (matches != 1 || length(sha256) != 64 || sha256 !~ /^[0-9a-f]+$/) exit 1
+      print path "|" sha256
+    }
+  ' "${coakka_runtime_download_catalog}"
+}
+
 coakka_runtime_native_package_fields() {
-  if [[ "$#" -ne 1 ]]; then
-    printf 'usage: coakka_runtime_native_package_fields <platform>\n' >&2
+  if [[ "$#" -lt 1 || "$#" -gt 2 ]]; then
+    printf 'usage: coakka_runtime_native_package_fields <platform> [addon]\n' >&2
     return 2
   fi
 
   case "$1" in
     macos-aarch64|linux-aarch64|linux-x86_64)
-      printf '%s|%s|\n' \
-        "${COAKKA_RUNTIME_NATIVE_VERSION}" \
-        "${COAKKA_RUNTIME_NATIVE_ARTIFACT}"
+      case "${2:-}" in
+        addon)
+          # Existing addon archives were qualified with this compatibility SDK.
+          printf '%s|%s|\n' '2.5.1' \
+            "${COAKKA_RUNTIME_ADDON_NATIVE_ARTIFACT}" ;;
+        '')
+          printf '%s|%s|%s\n' "${COAKKA_RUNTIME_NATIVE_VERSION}" \
+            "${COAKKA_RUNTIME_NATIVE_ARTIFACT}" "${COAKKA_RUNTIME_NATIVE_SHA256}" ;;
+        *) printf 'unsupported native runtime package consumer: %s\n' "$2" >&2; return 1 ;;
+      esac
       ;;
     *)
       printf 'unsupported native runtime package platform: %s\n' "$1" >&2

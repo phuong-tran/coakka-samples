@@ -1,13 +1,12 @@
 # Native C/C++ Runtime v2 Samples
 
-These samples consume the published runtime v2 native C/C++ archive from
-`coakka-publish`.
+These samples consume the [Core 3.3 Native SDK](https://github.com/phuong-tran/coakka-publish/tree/main/coakka-runtime/native).
 
-The native package is not a Maven artifact. On macOS ARM64 and Linux
-ARM64/x86-64, the sample runner resolves:
+On macOS ARM64 and Linux ARM64/x86-64 the sample runner resolves this
+archive in `coakka-publish` and checks its SHA-256 before extraction.
 
 ```text
-runtime/native/releases/2.5.0+4b65d0b2256037bf7fc180bfa6df8c41efc1dd6a/coakka-runtime-native-v2-2.5.0.tar.gz
+coakka-runtime/native/releases/3.3+16bdd692faf918d1a959c073ad20318392659f4b/coakka-runtime-native-v2-3.3.tar.gz
 ```
 
 The same archive contains the exact five-platform matrix; the sample runner

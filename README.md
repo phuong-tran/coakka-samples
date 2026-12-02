@@ -41,6 +41,12 @@ all 3 on one TLS port.
 [All HTTP Runtime examples](coakka-http-runtime/README.md) ·
 [Current packages](docs/common/current-packages.md)
 
+## Native examples and matching packages
+
+- [CoAkka Runtime C/C++ examples](coakka-runtime/native/README.md)
+- [CoAkka HTTP Runtime protocol examples](coakka-http-runtime/protocol-listeners/README.md#c-and-c)
+- [Product layout and package downloads](docs/common/product-layout.md)
+
 ## Try the Node–Python web demo
 
 Build a basket in your browser. Node.js sends it to a separate Python process,
@@ -116,7 +122,7 @@ before selecting one.
 
 [Understand the workflow](docs/coakka-runtime/guides/runtime-addons.md) ·
 [Choose a provider example](coakka-runtime/addons/README.md) ·
-[Package and compatibility catalog](https://github.com/phuong-tran/coakka-publish/blob/main/runtime-addons/README.md).
+[Package and compatibility catalog](https://github.com/phuong-tran/coakka-publish/blob/main/coakka-runtime/addons/README.md).
 
 ## CoAkka Runtime Client and Inspect
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build-only installed desktop consumer of the fixed private Tauri candidate."""
+"""Build-only installed desktop consumer of the pinned published Tauri source archive."""
 from __future__ import annotations
 
 import argparse
