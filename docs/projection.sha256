@@ -220,7 +220,7 @@ d3f86e1a74c8f2d8ea5bec63bc0c20d826ef130c97f6679013b541e88fa1d8fd  docs/coakka-ht
 9e46347e92dd4e065f2c125ebe2ef9fcebfee800653ab673dc6cf1899953f4b3  docs/coakka-logger/first-node-record.md
 aa47b319a76b590708abeec2914f40b1810ecff4b637d7923574b52af08c7d6f  docs/coakka-logger/releases/2026-08-17-logger-jvm-maven-central-1.2.2.md
 3925c507cf5ba0fc7a2278b218e3315e4c21d34c74ea2f09f7871a5f136da83f  docs/coakka-logger/releases/README.md
-17c488c47b87bd8d1b4af4786516c4535651ff2d1d2b601ef0a139e72016d8ff  docs/coakka-runtime/CHANGELOG.md
+e3045feb641db2a2a28a18c8d2c2f0a91a3e2dfda7534c6ef39004761edf0abe  docs/coakka-runtime/CHANGELOG.md
 05dcef25c0083965fc47ceffbea58d4ab1be5ea77b442fb3450655aca8d3a3f7  docs/coakka-runtime/README.md
 5aced136bdd90070a2a446a4b82affe66514f2e93fe908bd8d66527c3d1f6186  docs/coakka-runtime/assets/coakka-runtime-bun.gif
 0cf0879b5672c72e32ab7b248bd550e1eb9261268dabc82947494ebf9f56ca5f  docs/coakka-runtime/assets/coakka-runtime-bun.mp4
@@ -378,8 +378,9 @@ a8c101c37de53b1d733806619dd1c33b90857760520dbc49fdfee934af4bea99  docs/coakka-ru
 8763b2da8bc0417b7a731cc900f7a286c033a31d3df2d5b2aa080b07082950d7  docs/coakka-runtime/releases/2026-12-02-npm-node-bun-electron-runtime-3.3.1.md
 11005de94d1863daf4be7fe0268689fecb9318ce3a8e10ed0c3d5e33c6dba1e6  docs/coakka-runtime/releases/2026-12-02-nuget-csharp-runtime-3.3.1.md
 6861d3b57e15e897664698792eeb540e0d632a87c47de5f8bd3301b78fdf8e84  docs/coakka-runtime/releases/2026-12-02-pypi-python-runtime-3.3.1.md
+4319e2c60b3f6c9643a87c613da67c4bb0ccd068e61fb374bb7d86707ecb199d  docs/coakka-runtime/releases/2026-12-02-rust-runtime-3.3.1-source.md
 7bb62daf376a6de6d34798a23650fd81d114b9cfb6aaf002cab1bb3702ebb28c  docs/coakka-runtime/releases/2026-12-02-swift-runtime-3.3.1-github.md
-0fa240af9013dd663db0286eca2c6cfcbb7f81aa1bc43fd894cd8a179251a691  docs/coakka-runtime/releases/README.md
+0fa172b0ff6c1d290cf27452051aac2584d4f7102b3749509a4544568319303f  docs/coakka-runtime/releases/README.md
 cb918405c4d9cadeca0fec70a980cc8cae92460d348022926df229c1f457fc76  docs/coakka-runtime/tools/coakka-client/README.md
 2b80406c270ef60f288d3bd469f559fa7dda56887285a7703488c92142f50f41  docs/coakka-runtime/tools/coakka-client/introduction.md
 511f7477bfdd8dfaa0ceae0c55c71df06a8a63a0c29a9aab042548dddd605f54  docs/coakka-runtime/tools/coakka-client/technical-notes.md
@@ -402,7 +403,7 @@ d47c7641e81844da64ed0826007588c68b40d615d82992806c576bfaae485ed8  docs/common/as
 de812af159147a3b18f560d9b275a4c8a12ff74184ffa62e14e739813deb8d6a  docs/common/brand-assets.md
 6ec33ca34a47368194f9c934cdd837a82f560eed0b653f3defd8a3748cbf6039  docs/common/coakka-ecosystem-naming.md
 14b81cbe2fd99c0135e055ef52fc98bad9db7d81dd97a7a5cdfb7e8869d1dcc0  docs/common/contact-and-support.md
-b5c2c9f2ba3a1697e18f087a0480ed4a65e692c4b45fdb74304ea4a662f93b91  docs/common/current-packages.md
+6c3417db36f598e596c4c299619a40c8bed2fb9aa161d9008cca25e2012ae100  docs/common/current-packages.md
 d2d0e2a1edfc4f12c19d6833ac9909ef2d243568a41edfec814cd1b2126227c5  docs/common/ecosystem-overview.md
 cc63d02caf09126933fff28fd53fb24bb497b3ba3dfc1e539633925271e1773e  docs/common/new-to-coakka.md
 d37e9a10935c509e27f6f68cea77ced5f827fa5a8d9714b885a4b0d6e49ed571  docs/common/package-licensing.md
