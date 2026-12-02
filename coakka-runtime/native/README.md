@@ -2,8 +2,12 @@
 
 These samples consume the [Core 3.3 Native SDK](https://github.com/phuong-tran/coakka-publish/tree/main/coakka-runtime/native).
 
-On macOS ARM64 and Linux ARM64/x86-64 the sample runner resolves this
-archive in `coakka-publish` and checks its SHA-256 before extraction.
+## Run the C and C++ examples
+
+Install CMake 3.20 or later and C and C++ compilers. From the root of the
+Samples checkout, run the Bash launcher on macOS ARM64 or Linux ARM64/x86-64.
+It downloads or opens this archive in `coakka-publish` and checks its SHA-256
+before extraction.
 
 ```text
 coakka-runtime/native/releases/3.3+16bdd692faf918d1a959c073ad20318392659f4b/coakka-runtime-native-v2-3.3.tar.gz
@@ -25,6 +29,16 @@ Run the native runtime sample:
 bash run.sh coakka-runtime native basic
 ```
 
+If macOS reports a linker or SDK version error, select the tools and SDK from
+the same active Xcode installation and rerun the sample:
+
+```sh
+export SDKROOT="$(xcrun --sdk macosx --show-sdk-path)"
+export CC="$(xcrun --sdk macosx --find clang)"
+export CXX="$(xcrun --sdk macosx --find clang++)"
+bash run.sh coakka-runtime native basic
+```
+
 Watch the Native C/C++ runtime walkthrough:
 
 ![CoAkka Runtime Native C/C++ walkthrough](../../docs/coakka-runtime/assets/coakka-runtime-native.gif)
@@ -32,8 +46,17 @@ Watch the Native C/C++ runtime walkthrough:
 Full recording: [coakka-runtime-native.mp4](../../docs/coakka-runtime/assets/coakka-runtime-native.mp4)
 
 The basic sample uses the public C ABI directly from both C and C++. It starts
-a runtime, applies a route snapshot, submits a one-way request to a missing
-route, and verifies route-miss/deadletter diagnostics.
+a runtime, applies a route snapshot and submits a one-way request to a missing
+route. Expect separate C and C++ output with `abi=1`, `version=3.3` and positive
+`routeMisses` and `deadletters` counters. Both programs exit successfully
+after observing those diagnostics.
+
+To send requests and receive replies through the C ABI, follow
+[CoAkka Runtime Test](https://github.com/phuong-tran/coakka-publish/tree/main/coakka-runtime/coakka-runtime-test).
+Its prebuilt Core 3.3 smoke runs on native Windows x86-64 and ARM64 as well as
+macOS and Linux. The Bash examples on this page use POSIX file descriptors.
+Windows users can build the portable Runtime Test C sources against the SDK
+with CMake and MSVC.
 
 Run the native pressure sample:
 
@@ -63,6 +86,7 @@ Stream Lane code, follow [AI-Assisted Integration](../../docs/coakka-runtime/gui
 It links the canonical feature guides, exact package catalog, and platform
 evidence, and it defines when only workflow pseudocode is justified.
 
-The current public package train includes File Lane and Stream Lane. Use the
-exact public contract and lifecycle rules shipped by the `2.5.0` archive when
-integrating either lane.
+Core 3.3 includes File Lane and Stream Lane. Use the headers shipped with your
+SDK and follow the [File Lane guide](../../docs/coakka-runtime/guides/runtime-file-transfer.md)
+and [Stream Lane guide](../../docs/coakka-runtime/guides/runtime-streaming.md)
+for lifecycle and example requirements.

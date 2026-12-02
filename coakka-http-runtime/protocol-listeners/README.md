@@ -14,28 +14,47 @@ example.
 | [`http3`](../../docs/coakka-http-runtime/guides/http-versions/http3.md) | `https://127.0.0.1:8443/hello` | HTTP/3, QUIC over UDP |
 | [`multi`](../../docs/coakka-http-runtime/guides/http-versions/multi.md) | `https://127.0.0.1:8443/hello` | One HTTPS port for HTTP/1.1, HTTP/2 and HTTP/3 |
 
-Start in the root of this repository. For HTTPS, generate short-lived
-loopback credentials and keep the absolute directory for the launch commands:
+## Prepare the samples
+
+From a shell with Git, clone the samples and enter the checkout. If you
+already have a checkout, start at its root.
 
 ```sh
-bash coakka-http-runtime/scripts/generate-test-certificates.sh ./http-test-tls
+git clone https://github.com/phuong-tran/coakka-samples.git
+cd coakka-samples
 certs="$PWD/http-test-tls"
 cd coakka-http-runtime/protocol-listeners
 ```
 
-For the plain HTTP/1.1 case, you may set `certs="$PWD/http-test-tls"` and
-skip certificate generation. The sample reads certificates only for HTTPS.
-In the commands below, change `http1` to `http2` or `http3` to run the
-corresponding single-protocol example. The startup message prints the
-address. Use the curl command in the mode's linked guide to check both
-the status and the negotiated version. The Go, Node.js, Bun, Python, Java,
-Kotlin, C# and Swift examples also accept `multi`. The C and C++ examples below
-use the standalone API.
+Run your language's `http1` command below. From another terminal, make a
+plain HTTP/1.1 request after the server prints its address.
+
+```sh
+curl --noproxy '*' --http1.1 --fail --max-time 5 http://127.0.0.1:8080/hello
+```
+
+Expected body is `hello`. Stop the server with Ctrl+C, or press Enter for
+C/C++. The C# and Swift samples exit after serving the request.
+
+### Try HTTPS
+
+Generate short-lived loopback credentials before selecting `http2`, `http3`
+or `multi`. The sample reads credentials only in these modes.
+
+```sh
+bash ../scripts/generate-test-certificates.sh "$certs"
+```
+
+Use the curl command in the mode's linked guide from the root of the Samples
+checkout to check the status and negotiated version. The Go, Node.js, Bun,
+Python, Java, Kotlin, C# and Swift examples support `multi`. The C and C++
+samples use standalone listeners.
 
 ## Node.js or Bun
 
-Install the connector from npm using the package manager for your runtime.
-Both runtimes use [the same sample](server.mjs).
+Use Node.js 22 or newer, or Bun 1.2.22 or newer, and
+[prepare the samples](#prepare-the-samples). Both runtimes use
+[the same sample](server.mjs).
 
 ```sh
 npm install --no-save coakka-http-runtime-node@2.3.1
@@ -44,12 +63,13 @@ node server.mjs http1 "$certs"
 
 ```sh
 bun add coakka-http-runtime-bun@2.3.1
-bun server.mjs multi "$certs"
+bun server.mjs http1 "$certs"
 ```
 
 ## Python
 
-Use CPython 3.11 or newer and install the wheel from PyPI.
+Use CPython 3.11 or newer and [prepare the samples](#prepare-the-samples).
+Install the wheel from PyPI.
 [Python source](server.py)
 
 ```sh
@@ -60,8 +80,9 @@ python3 -m venv .venv
 
 ## Go
 
-Install the platform SDK 2.3.0 and set `sdk` to its absolute extracted
-directory. Go resolves the 2.3.1 module from the module path in
+After you [prepare the samples](#prepare-the-samples), install the platform
+SDK 2.3.0 and set `sdk` to its absolute extracted directory. Go resolves
+the 2.3.1 module from the module path in
 [`go.mod`](go/go.mod). The following linker flags work on Linux and macOS.
 Use the platform-specific instructions for Windows.
 [Go installation guide](https://github.com/phuong-tran/coakka-publish/blob/main/coakka-http-runtime/go/README.md)
@@ -75,8 +96,9 @@ CGO_ENABLED=1 CGO_CFLAGS="-I$sdk/include" \
 
 ## Java and Kotlin
 
-Use Maven coordinate `io.github.phuong-tran.coakka:coakka-http-runtime-jvm:2.3.1`
-and its matching native classifier.
+After you [prepare the samples](#prepare-the-samples), use Maven coordinate
+`io.github.phuong-tran.coakka:coakka-http-runtime-jvm:2.3.1` and its matching
+native classifier.
 
 Resolve the JVM 2.3.1 JAR and matching platform classifier ZIP from Maven
 Central, using either Maven or Gradle. The connector requires Kotlin
@@ -101,14 +123,17 @@ java -Djava.library.path="$native_dir" \
   -cp "classes:$connector_jar:$kotlin_stdlib" ServerKt http1 "$certs"
 ```
 
-These commands use Unix shell syntax. On Windows use `;` between JARs
-and use the Python executable under `.venv\Scripts`.
+These commands use Unix shell syntax. On Windows use `;` between JARs,
+`curl.exe` to send the request, and the Python executable under
+`.venv\Scripts` if you run the Python example. From the checkout root,
+set `$certs = Join-Path $PWD "http-test-tls"` before entering the sample directory.
 
 ## C and C++
 
-Set `sdk` to the absolute directory of the extracted SDK 2.3.0.
-CMake uses its installed C ABI. The C++ example compiles the same
-listener and route with the C++ compiler.
+Use CMake 3.24 or newer and [prepare the samples](#prepare-the-samples).
+Set `sdk` to the absolute directory of the verified and extracted
+[SDK 2.3.0](https://github.com/phuong-tran/coakka-publish/tree/main/coakka-http-runtime/native/releases/2.3.0).
+The C++ example compiles the same listener and route with the C++ compiler.
 [C source](server.c) · [C++ entry point](server.cpp)
 
 ```sh
@@ -119,9 +144,13 @@ cmake --build build
 ./build/coakka-http-cpp http1 "$certs"
 ```
 
+With Visual Studio on Windows, build with `cmake --build build --config Release`
+and run `build\Release\coakka-http-c.exe` or `build\Release\coakka-http-cpp.exe`
+with the same arguments.
+
 ## C#
 
-From the `protocol-listeners` directory, run the [C# project](csharp/) with
+After you [prepare the samples](#prepare-the-samples), run the [C# project](csharp/) with
 .NET 8 or later. The project restores `CoAkka.Http.Runtime` 2.3.1
 from NuGet. Use one mode at a time.
 
@@ -136,7 +165,7 @@ mode or three requests in `multi` mode, then drains the listener.
 
 ## Swift
 
-Run the [SwiftPM project](swift/) with Swift 6.0 or later. Its manifest
+After you [prepare the samples](#prepare-the-samples), run the [SwiftPM project](swift/) with Swift 6.0 or later. Its manifest
 resolves `coakka-http-runtime-swift` 2.3.1 and imports `CoAkkaHttp`.
 On macOS 14 or newer on Apple silicon, run the project from the `protocol-listeners` directory.
 

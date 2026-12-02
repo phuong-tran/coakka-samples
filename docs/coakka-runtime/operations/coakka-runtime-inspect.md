@@ -58,7 +58,7 @@ for application-owned work behind or beside the HTTP edge.
 ## Published Artifacts
 
 Download [coakka-runtime-inspect 3.3.1](https://github.com/phuong-tran/coakka-publish/tree/main/coakka-runtime/tools/coakka-runtime-inspect/releases/3.3.1%2B16bdd692faf918d1a959c073ad20318392659f4b) for macOS ARM64, Linux ARM64/x64, or
-Windows ARM64/x64. The tool bundles Core 3.2 (ABI 1). The
+Windows ARM64/x64. The tool bundles Core 3.3 (ABI 1). The
 [release record](https://github.com/phuong-tran/coakka-publish/blob/main/coakka-runtime/tools/coakka-runtime-inspect/releases/3.3.1%2B16bdd692faf918d1a959c073ad20318392659f4b/README.md) lists checksums and installed test scope.
 
 The native walkthrough uses 3.3.1. Unpack the archive and run the executable
@@ -77,7 +77,10 @@ bash run.sh coakka-runtime inspect docker-serve
 bash run.sh coakka-runtime inspect dockerhub-smoke
 ```
 
-For the Docker Hub zero-install path:
+The historical Docker Hub image uses Core 2.5.1. Use the native 3.3.1
+archive above to evaluate the current Inspect release.
+
+To run the historical image:
 
 ```sh
 docker run --rm docker.io/gabrielgun1983/coakka-runtime-inspect-sample:2.5.1-26f7944d-remote

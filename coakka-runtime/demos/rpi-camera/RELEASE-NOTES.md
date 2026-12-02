@@ -13,9 +13,17 @@ WebSocket profile control. The host recorded an MJPEG-only file and an MJPEG
 file with AAC audio from the USB microphone. Both applications exited cleanly.
 The [1.1.2 download catalog](https://github.com/phuong-tran/coakka-publish/tree/main/samples/runtime/native/rpi-camera/releases/1.1.2) covers this two-machine pairing.
 
-## Current Source After v1.1.0
+## Current source
 
-Current source uses HTTP Runtime native SDK `2.0.1` (C ABI 10) for
+The [source build](README.md#build-from-public-source) uses CoAkka Runtime SDK
+3.3 (ABI 1) and CoAkka HTTP Runtime SDK 2.3.0 (ABI 10). The 1.1.2 binaries
+described above retain their release dependencies.
+
+<a id="current-source-after-v110"></a>
+
+## Historical source update after v1.1.0
+
+The source update after v1.1.0 used HTTP Runtime native SDK `2.0.1` (C ABI 10) for
 UI, MJPEG, WebSocket control and both sides of profile control. The released
 SDK fixes outbound classification of numeric LAN targets, so the temporary
 camera workaround was removed. The source passed the exact-package test suite

@@ -54,7 +54,15 @@ the full boundary and comparison.
 | [Dropbox](artifact-publisher-dropbox/README.md) | Exact Dropbox `rev:` content. | Native `1.1.0+d1032f6d`; Runtime `2.4.0+`. |
 | [SFTP](artifact-publisher-sftp/README.md) | Host-key-pinned SFTP file. | Native `1.2.0+88b9a047`; Runtime `2.3.0+`. |
 
-Run one addon or the full native matrix from the repository root:
+The versions in the table are the minimum Runtime required by each addon
+manifest. The sample runner uses a separate Runtime 2.5.1 SDK on macOS ARM64
+and Linux ARM64/x86-64. The
+[Runtime 3.0.0 checks](../../docs/coakka-runtime/guides/native-addons-runtime3.md)
+have their own Windows x86-64 and WSL2 scope. These results do not qualify the
+addons on Core 3.3.
+
+From the Samples root on a supported POSIX host, run one addon or all of the
+native fixtures:
 
 ```sh
 bash run.sh coakka-runtime addons https

@@ -13,6 +13,8 @@ stay with the right service, resources are released, and failures are handled.
 
 ## Run the HTTP version samples
 
+[Start with one HTTP request on 2.3.1](../docs/coakka-http-runtime/getting-started.md).
+
 ### New: C# and Swift 2.3.1
 
 | Language | Requirements and installation | Runnable sample |
@@ -34,7 +36,7 @@ For currently available packages, see the
 
 ## Historical examples for 2.0.1
 
-[Run your first request](registry-basic/README.md) · [C and C++ examples](native/host-server/README.md)
+[2.0.1 registry examples](registry-basic/README.md) · [2.0.1 C and C++ examples](native/host-server/README.md)
 
 | Host | HTTP Runtime 2.0.1 |
 | --- | --- |
@@ -50,10 +52,11 @@ Read `2.0.1` as Core generation `2.0` and connector revision `1`. A connector fi
 
 ## CoAkka HTTP Runtime Inspect
 
+<a name="http-runtime-inspect"></a>
 Inspect can browse a service’s published routes, try requests and export
 OpenAPI. Its packages target macOS ARM64 and Linux ARM64. The service must
 enable inspection before the companion can connect.
-[Walkthrough](https://github.com/phuong-tran/coakka-publish/blob/main/coakka-http-runtime/inspect/walkthrough.md) · [Integration status](https://github.com/phuong-tran/coakka-publish/blob/main/docs/coakka-http-runtime/inspect/metadata-and-openapi.md#current-package-integration)
+[Try Inspect 2.3.0 with a Node.js 2.3.1 service](inspect/README.md) · [Integration status](https://github.com/phuong-tran/coakka-publish/blob/main/docs/coakka-http-runtime/inspect/metadata-and-openapi.md#current-package-integration)
 
 ## Languages
 
@@ -75,15 +78,15 @@ enable inspection before the companion can connect.
 
 ## Verify a change
 
-For contributors verifying all language examples, `bash coakka-http-runtime/run.sh verify`
-runs the full suite and needs all corresponding tools. This is separate from
-running your first language example. See [feature coverage](../docs/coakka-http-runtime/reference/FEATURES.md)
-and the [recorded package scope](https://github.com/phuong-tran/coakka-publish/blob/main/coakka-http-runtime/README.md).
+For the current release, build and run the applicable
+[2.3.1 protocol sample](protocol-listeners/README.md).
+For package-level checks, run the [installed SDK 2.3.0 tests](coakka-http-runtime-test.md).
+
+The command `bash coakka-http-runtime/run.sh verify` exercises the
+[historical 1.0.0 feature examples](#languages) against their original
+candidate archives. See [feature coverage](../docs/coakka-http-runtime/reference/FEATURES.md)
+for the versions and scope of each recorded run.
 
 [HTTP documentation](../docs/coakka-http-runtime/README.md) · [Other products](../README.md).
 
 [HTTP version exercises](../docs/coakka-http-runtime/guides/http-versions/README.md) cover HTTP/1.1, HTTP/2, HTTP/3 and listener V1.
-
-## HTTP Runtime Inspect
-
-[Try the installed HTTP Runtime Inspect tool](inspect/README.md) with a local service.

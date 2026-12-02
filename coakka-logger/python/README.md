@@ -1,7 +1,10 @@
 # Python Logger Samples
 
-Python samples consume `coakka-logger==1.2.2` from PyPI. The immutable
-`coakka-publish` lane remains the checksum-tracked artifact mirror.
+The basic and pressure launchers both install the pinned PyPI distribution
+`coakka-logger==1.2.2`. The
+[Python Logger archive history](https://github.com/phuong-tran/coakka-publish/tree/main/logger/python/releases)
+has its own release identifiers. Use the PyPI version in Python dependency
+files.
 
 Current samples:
 

@@ -180,12 +180,13 @@ start with [CoAkka Runtime](../../common/new-to-coakka.md).
 
 ## Try It And Read Further
 
-HTTP Runtime 2.0.1 is available from npm, PyPI, Maven Central and the tagged Go
-module. The native SDK supplies the C headers and matching libraries.
-[Package catalog](https://github.com/phuong-tran/coakka-publish/blob/main/coakka-http-runtime/README.md#version-201) · [Native SDK](https://github.com/phuong-tran/coakka-publish/tree/main/coakka-http-runtime/native/releases/2.0.1)
+HTTP Runtime connectors at 2.3.1 are available from npm, PyPI, Maven Central,
+NuGet, and the tagged Go and Swift packages. Native SDK 2.3.0 supplies the C
+headers and matching libraries.
+[Package catalog](https://github.com/phuong-tran/coakka-publish/blob/main/coakka-http-runtime/README.md) · [Native SDK](https://github.com/phuong-tran/coakka-publish/tree/main/coakka-http-runtime/native/releases/2.3.0)
 
-1. Choose a language in the [HTTP sample guide](https://github.com/phuong-tran/coakka-samples/tree/main/coakka-http-runtime).
-2. Run a [2.0.1 registry sample](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-http-runtime/registry-basic/README.md) or use the matching native SDK.
+1. Choose a language and [run your first HTTP request](../getting-started.md).
+2. Try a [protocol exercise](https://github.com/phuong-tran/coakka-samples/tree/main/coakka-http-runtime/protocol-listeners) with 2.3.1 or the matching native SDK.
 3. Explore the feature index above, then [operations](https://github.com/phuong-tran/coakka-publish/blob/main/docs/coakka-http-runtime/operations/operations.md).
 4. Read [Pi 5 benchmark results](https://github.com/phuong-tran/coakka-publish/blob/main/coakka-http-runtime/benchmark/README.md)
    with their payload, CPU configuration, machine and measurement conditions;

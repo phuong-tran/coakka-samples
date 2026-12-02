@@ -1,6 +1,7 @@
 # CoAkka HTTP Runtime roadmap
 
-HTTP Runtime 2.0.1 is available through public package channels. This page records what shipped and outlines future work.
+HTTP Runtime connectors at 2.3.1 are available through public package channels.
+This page records what shipped and outlines ongoing work.
 
 ## Contents
 
@@ -12,15 +13,16 @@ HTTP Runtime 2.0.1 is available through public package channels. This page recor
 
 ## Package distribution
 
-Version 2.0.1 ships Node.js and Bun packages on npm, Python wheels on PyPI,
-JVM artifacts for Java and Kotlin on Maven Central, and a tagged Go module.
-The native SDK is available as checksum-pinned archives. See the
-[package catalog](https://github.com/phuong-tran/coakka-publish/blob/main/coakka-http-runtime/README.md#version-201)
-and [first-request samples](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-http-runtime/registry-basic/README.md).
+Version 2.3.1 ships Node.js and Bun packages on npm, Python wheels on PyPI,
+JVM artifacts for Java and Kotlin on Maven Central, C# on NuGet, and tagged
+Go and Swift packages. The native SDK 2.3.0 is available as checksum-pinned
+archives. See the
+[package catalog](https://github.com/phuong-tran/coakka-publish/blob/main/coakka-http-runtime/README.md)
+and [first-request guide](../getting-started.md).
 
 ## Certificate lifecycle
 
-HTTP Runtime 2.0.1 supports explicit TLS and mTLS credential reload
+HTTP Runtime supports explicit TLS and mTLS credential reload
 for secure listeners. Operators submit a new credential set with the expected
 effective generation. A rejected update preserves the current generation.
 New handshakes use the accepted credentials, while existing sessions follow
@@ -31,12 +33,10 @@ operations guide for both procedures.
 
 ## More language connectors
 
-Planned connector expansion includes
-**C#/.NET** and **Swift**, followed by other languages as priorities and
-verification mature. Each connector should remain idiomatic and thin, with
-configuration, HTTP mechanics and effective-state truth owned by the shared
-Core. These are HTTP Runtime plans, separate from connector availability for
-the distributed CoAkka Runtime product.
+**C#/.NET** and **Swift** are available in 2.3.1. Both have standalone and
+shared-port protocol examples in the
+[first-request guide](../getting-started.md). Future HTTP Runtime connector
+work follows its own support and verification requirements.
 
 ## Inspect integration
 
@@ -44,10 +44,11 @@ Core already supports route API metadata, including parameters, request bodies,
 responses and schemas. Inspect already consumes that metadata and projects
 OpenAPI 3.0.3; its standalone application has its own qualified packages.
 
-JavaScript/TypeScript, Python, Go and JVM connectors expose route metadata
-and authenticated inspection. See the standalone Inspect walkthrough for a tested 2.0.1 Node.js service,
-route requests and OpenAPI export. See [metadata and OpenAPI](https://github.com/phuong-tran/coakka-publish/blob/main/docs/coakka-http-runtime/inspect/metadata-and-openapi.md)
-for the distinction between route snapshots and schema publication.
+The [Inspect 2.3.0 walkthrough](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-http-runtime/inspect/README.md)
+uses a Node.js 2.3.1 service to show route requests and OpenAPI export.
+See [metadata and OpenAPI](https://github.com/phuong-tran/coakka-publish/blob/main/docs/coakka-http-runtime/inspect/metadata-and-openapi.md)
+for package integration and the distinction between route snapshots and schema
+publication.
 
 ## Current guides
 

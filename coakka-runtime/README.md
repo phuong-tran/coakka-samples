@@ -69,16 +69,18 @@ files, streams and device examples.
 
 ## Other languages and evaluations
 
-| Language | Exact source/package path |
+| Application | Current first run |
 | --- | --- |
-| C/C++ | [Released older snapshot](https://github.com/phuong-tran/coakka-samples/tree/d401e4a62359dcf245ffda093f2cbea21fe5f39a/runtime/native) · [Local 3.0.0 evaluation](native/README.md) |
-| Rust | [Released older snapshot](https://github.com/phuong-tran/coakka-samples/tree/d401e4a62359dcf245ffda093f2cbea21fe5f39a/runtime/rust) · [3.3.1 source archive example](rust/README.md) |
-| Tauri | [Released older snapshot](https://github.com/phuong-tran/coakka-samples/tree/d401e4a62359dcf245ffda093f2cbea21fe5f39a/runtime/tauri) · [3.3.1 source archive example](tauri/README.md) |
-| Zig | [Released older snapshot](https://github.com/phuong-tran/coakka-samples/tree/d401e4a62359dcf245ffda093f2cbea21fe5f39a/runtime/zig) · [3.3.1 source archive example](zig/README.md) |
-| Android / Mojo | [Android](android/README.md) · [Mojo 3.3.1 preview](mojo/README.md): evaluation previews |
+| C or C++ | [Core 3.3 native SDK example](native/README.md) |
+| Rust | [3.3.1 source archive example](rust/README.md) |
+| Tauri | [3.3.1 intents source archive example](tauri/README.md) |
+| Zig | [3.3.1 source archive example](zig/README.md) |
+| Android preview | [3.3.1 AAR integration recipe](android/README.md) |
+| Mojo preview | [3.3.1 source archive example](mojo/README.md) |
 
-These paths keep their own version and prerequisites. [Local evaluation guides](../docs/coakka-runtime/previews/README.md)
-are for checking selected packages, not a prerequisite for the published first runs.
+The [archived Samples snapshot](https://github.com/phuong-tran/coakka-samples/tree/d401e4a62359dcf245ffda093f2cbea21fe5f39a/runtime)
+and [historical evaluation guides](../docs/coakka-runtime/previews/README.md)
+preserve older sample and package pairings.
 
 The [Node-to-Python container demo](containers/node-python/README.md) uses
 historical 1.x images. It demonstrates two processes but is not the current

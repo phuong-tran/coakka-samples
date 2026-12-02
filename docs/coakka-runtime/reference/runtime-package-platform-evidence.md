@@ -4,10 +4,23 @@ The published Runtime 3.3.1 connector packages use Core 3.3, build
 `16bdd692faf918d1a959c073ad20318392659f4b`, ABI 1. See
 [Current Packages](../../common/current-packages.md) for install coordinates
 and the [3.3.1 changelog](../CHANGELOG.md#runtime-331) for each package's
-release record. The historical archive sections below retain their own
-version, checksum and execution scope.
+release record.
 
-Historical 2.5.1 native and connector archives:
+## Current Runtime 3.3 and connector 3.3.1 evidence
+
+- [Core 3.3 SDK](../releases/2026-12-02-core-runtime-3.3.md) ships public C ABI 1
+  and five native builds for macOS ARM64, Linux ARM64/x86-64 and Windows ARM64/x86-64.
+- [Runtime Test](https://github.com/phuong-tran/coakka-publish/blob/main/coakka-runtime/coakka-runtime-test/README.md) gives the matching binaries, smoke commands
+  and host coverage for each archive.
+- [Registry coordinates](#registry-coordinates) and the per-language sections
+  list installed-package evidence. Rust, Tauri Intents, Zig, Mojo and Android
+  publish versioned archives through the [package ledger](../../common/current-packages.md).
+- [Client and Inspect 3.3.1](../releases/2026-12-03-runtime-tools-3.3.1.md)
+  record the tools' bundled Core and installed checks.
+
+## Historical 2.5.1 native and connector archives
+
+These archives retain their original version, checksum and execution scope.
 
 ```text
 native runtime:   2.5.1+26f7944de4a4e0598845a54e4775f9463a9e33be
@@ -19,7 +32,7 @@ connector artifacts: 2.5.1+26f7944de4a4e0598845a54e4775f9463a9e33be-0ba485e
 
 | Term | Exact meaning |
 | --- | --- |
-| Published artifact | The immutable file is in `coakka-publish`, checksum-pinned by `artifacts/public-artifacts.tsv`. |
+| Published artifact | The immutable file is in `coakka-publish` with a release manifest and SHA-256. Older artifacts may be listed in `artifacts/public-artifacts.tsv`. |
 | Registry-published | The exact coordinate is available from npm, PyPI, NuGet, Maven, or a Git tag. |
 | Contains | The package includes a native payload for the named OS and CPU. |
 | Verified | Binary format, architecture, exports, dependency policy, and digest gates pass. |

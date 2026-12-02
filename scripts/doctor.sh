@@ -172,6 +172,11 @@ print_artifact_source() {
 cat <<'EOF'
 coakka-samples doctor
 
+The default `bash run.sh` quickstart uses CPython 3.11+ with venv and installs
+coakka-runtime-python==3.3.1 from the registry. It needs no Docker, Node.js,
+separate Core installation or private candidate package. Run `bash run.sh help`
+for explicit product commands; container examples run only when selected.
+
 Install only the toolchain for the language you want to try. Missing commands
 below only affect the matching samples.
 
@@ -206,6 +211,9 @@ print_artifact_source
 cat <<'EOF'
 
 Runtime samples:
+  The root quickstart runs the current published Python registry example.
+  Other explicitly named samples retain their own versions and prerequisites;
+  the artifact inventory above describes archive-backed and legacy lanes.
   Runtime JVM, Python, Node.js, Go, C#, Rust, native C/C++, Spring Boot, and
   Quarkus samples are backed by the published artifact surface. Zig and
   Mojo runtime samples use public source connector packages. Zig and Mojo

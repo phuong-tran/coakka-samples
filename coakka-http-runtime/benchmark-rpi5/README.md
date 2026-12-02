@@ -1,8 +1,9 @@
 # Raspberry Pi 5 Benchmark Methodology
 
-The results below are from HTTP Runtime `1.1.2` and the explicitly named
-earlier runs. Use `2.0.1` for new installs. The `2.0.1` baseline is deferred.
-See the [benchmark version note](https://github.com/phuong-tran/coakka-publish/blob/main/coakka-http-runtime/benchmark/README.md).
+This historical campaign used HTTP Runtime `1.1.2` and the explicitly named
+earlier runs. Follow the [package catalog](https://github.com/phuong-tran/coakka-publish/tree/main/coakka-http-runtime)
+for a new installation. The [published benchmark index](https://github.com/phuong-tran/coakka-publish/blob/main/coakka-http-runtime/benchmark/README.md)
+identifies the exact release measured in each campaign.
 
 [Published results by campaign](https://github.com/phuong-tran/coakka-publish/blob/main/coakka-http-runtime/benchmark/README.md) · [Evidence and reproduction](https://github.com/phuong-tran/coakka-publish/blob/main/coakka-http-runtime/benchmark/evidence-rpi5.md)
 

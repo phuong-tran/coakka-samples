@@ -4,21 +4,21 @@ repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 source "${repo_root}/scripts/sample-utils.sh"
 source "${repo_root}/scripts/sample-metadata.sh"
 quickstart() {
-  bash "${repo_root}/scripts/doctor.sh"
-  if { command -v docker >/dev/null 2>&1 && docker info >/dev/null 2>&1; } ||
-     { command -v podman >/dev/null 2>&1 && podman info >/dev/null 2>&1; }; then
-    local status=0
-    bash "${repo_root}/coakka-runtime/run.sh" containers node-python smoke || status=$?
-    bash "${repo_root}/coakka-runtime/run.sh" containers node-python down >/dev/null 2>&1 || true
-    return "${status}"
-  fi
-  bash "${repo_root}/coakka-runtime/run.sh" node basic
+  coakka_note 'Quickstart: CPython 3.11+ with venv; install coakka-runtime-python==3.3.1 from the registry.'
+  coakka_note 'The temporary virtual environment is removed after the sample exits. Expected reply: accepted-hello'
+  PIP_ONLY_BINARY=:all: coakka_with_python_package_env \
+    'coakka-runtime-python==3.3.1' \
+    "${repo_root}/coakka-runtime/python/registry-basic/main.py"
 }
 case "${1:-quickstart}" in
   quickstart|start|try) quickstart ;;
-  list) coakka_print_samples ;;
+  list)
+    coakka_note 'Current registry first run: bash run.sh quickstart (Runtime 3.3.1; CPython 3.11+).'
+    coakka_note 'Named examples below retain their own package versions and prerequisites.'
+    coakka_print_samples ;;
   doctor) exec bash "${repo_root}/scripts/doctor.sh" ;;
   all)
+    coakka_note 'all runs the existing Logger and Runtime sample batches, with their individual prerequisites; use quickstart for the current registry first run.'
     bash "${repo_root}/coakka-logger/run.sh" all
     exec bash "${repo_root}/coakka-runtime/run.sh" all ;;
   coakka-runtime|runtime) shift; exec bash "${repo_root}/coakka-runtime/run.sh" "$@" ;;
@@ -37,6 +37,8 @@ case "${1:-quickstart}" in
     exec bash "${repo_root}/coakka-runtime/run.sh" "$@" ;;
   help|-h|--help)
     printf '%s\n' 'Usage: bash run.sh [list|doctor|quickstart|all]' \
+      '  quickstart (default): Runtime 3.3.1 Python request/reply; CPython 3.11+ with venv' \
+      '  all: existing Logger and Runtime batches; each sample keeps its own prerequisites' \
       '  bash run.sh coakka-runtime <language> <sample>' \
       '  bash run.sh coakka-runtime [coakka-runtime-test|client|inspect|addons|containers|scenarios|scenario] ...' \
       '  bash run.sh coakka-logger <language> <sample>' \
