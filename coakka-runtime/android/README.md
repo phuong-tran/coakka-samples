@@ -20,18 +20,17 @@ choose for a consuming app.
 
 ## Preview AAR
 
-The 3.2.1 preview uses Core `3.2+f9e5a632d2d046a5b4e89d5ce0c9042aee5c7b45`
-(ABI 1). The evaluation AAR has SHA-256 `1ce5d292305988b506f388ee5561b7b6f446ed80205e365c3cc9d56f417fb3df` and is 3,007,524 bytes.
-It includes `arm64-v8a`, `armeabi-v7a`, `x86` and `x86_64`.
-The minimum API is 24 and the build uses compile SDK 36.1.
-Download the [standalone preview AAR](https://raw.githubusercontent.com/phuong-tran/coakka-publish/fe81cabbfbeb02672b02b19de8cfbe1a846630aa/coakka-runtime/android/releases/3.2.1%2Bf9e5a632d2d046a5b4e89d5ce0c9042aee5c7b45/coakka-runtime-android-3.2.1.aar) and verify it with
-[SHA256SUMS](https://raw.githubusercontent.com/phuong-tran/coakka-publish/fe81cabbfbeb02672b02b19de8cfbe1a846630aa/coakka-runtime/android/releases/3.2.1%2Bf9e5a632d2d046a5b4e89d5ce0c9042aee5c7b45/SHA256SUMS).
+Android 3.3.1 uses Core `16bdd692faf918d1a959c073ad20318392659f4b` (ABI 1).
+Download [coakka-runtime-android-3.3.1.aar](https://raw.githubusercontent.com/phuong-tran/coakka-publish/main/coakka-runtime/android/releases/3.3.1%2B16bdd692faf918d1a959c073ad20318392659f4b/coakka-runtime-android-3.3.1.aar) and verify it with [SHA256SUMS](https://raw.githubusercontent.com/phuong-tran/coakka-publish/main/coakka-runtime/android/releases/3.3.1%2B16bdd692faf918d1a959c073ad20318392659f4b/SHA256SUMS).
+The AAR is 11,951,985 bytes and includes `arm64-v8a`, `armeabi-v7a`, `x86`
+and `x86_64`. Use Android API 24 or later and compile SDK 36.1 or later.
 
-The exact AAR passed installed-app tests and about three minutes of
-lifecycle soak on each emulator: API 24 x86_64 (613 cycles) and
-API 36 ARM64 (477 cycles). The API 24 ARM64 emulator failed to boot
-before APK installation. The 32-bit payloads were inspected as binaries.
-Physical-device execution and field soak are outside this evidence.
+This preview packages four ABIs. The exact AAR passed installed-app tests
+on Windows x86-64 emulators at API 24 and API 37. The API 24 replay checks
+request/reply, lifecycle, and File and Stream delivery in direct, TLS and
+mutual TLS modes. The other three ABIs passed native package inspection.
+See the [release record](../../docs/coakka-runtime/releases/2026-12-03-android-runtime-3.3.1-preview.md)
+for the exact evidence and package pin.
 
 The [older Android 1.2.0 source snapshot](../../source-mirrors/android-runtime/1.2.0/README.md)
 is retained for historical reference.
@@ -49,12 +48,12 @@ dependencyResolutionManagement {
 }
 ```
 
-Copy the verified preview AAR to `app/libs/coakka-runtime-android-3.2.1.aar`.
+Copy the verified preview AAR to `app/libs/coakka-runtime-android-3.3.1.aar`.
 Then pin the AAR and Kotlin runtime in `app/build.gradle.kts`:
 
 ```kotlin
 dependencies {
-    implementation(files("libs/coakka-runtime-android-3.2.1.aar"))
+    implementation(files("libs/coakka-runtime-android-3.3.1.aar"))
     implementation("org.jetbrains.kotlin:kotlin-stdlib:2.2.10")
 }
 ```

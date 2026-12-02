@@ -72,10 +72,10 @@ files, streams and device examples.
 | Language | Exact source/package path |
 | --- | --- |
 | C/C++ | [Released older snapshot](https://github.com/phuong-tran/coakka-samples/tree/d401e4a62359dcf245ffda093f2cbea21fe5f39a/runtime/native) · [Local 3.0.0 evaluation](native/README.md) |
-| Rust | [Released older snapshot](https://github.com/phuong-tran/coakka-samples/tree/d401e4a62359dcf245ffda093f2cbea21fe5f39a/runtime/rust) · [3.2.1 source archive example](rust/README.md) |
-| Tauri | [Released older snapshot](https://github.com/phuong-tran/coakka-samples/tree/d401e4a62359dcf245ffda093f2cbea21fe5f39a/runtime/tauri) · [3.2.1 source archive example](tauri/README.md) |
-| Zig | [Released older snapshot](https://github.com/phuong-tran/coakka-samples/tree/d401e4a62359dcf245ffda093f2cbea21fe5f39a/runtime/zig) · [3.2.1 source archive example](zig/README.md) |
-| Android / Mojo | [Android](android/README.md) · [Mojo 3.2.1 preview](mojo/README.md): evaluation previews |
+| Rust | [Released older snapshot](https://github.com/phuong-tran/coakka-samples/tree/d401e4a62359dcf245ffda093f2cbea21fe5f39a/runtime/rust) · [3.3.1 source archive example](rust/README.md) |
+| Tauri | [Released older snapshot](https://github.com/phuong-tran/coakka-samples/tree/d401e4a62359dcf245ffda093f2cbea21fe5f39a/runtime/tauri) · [3.3.1 source archive example](tauri/README.md) |
+| Zig | [Released older snapshot](https://github.com/phuong-tran/coakka-samples/tree/d401e4a62359dcf245ffda093f2cbea21fe5f39a/runtime/zig) · [3.3.1 source archive example](zig/README.md) |
+| Android / Mojo | [Android](android/README.md) · [Mojo 3.3.1 preview](mojo/README.md): evaluation previews |
 
 These paths keep their own version and prerequisites. [Local evaluation guides](../docs/coakka-runtime/previews/README.md)
 are for checking selected packages, not a prerequisite for the published first runs.

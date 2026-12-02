@@ -8,8 +8,8 @@ boundary just to call application-owned capabilities. It needs an app host, a
 supported native runtime package, route snapshots, handlers, and the normal
 platform services around it.
 
-The Android 3.2.1 preview packages Core 3.2 for four ABIs. Installed-app
-tests and lifecycle soak passed on API 24 x86_64 and API 36 ARM64 emulators.
+The Android 3.3.1 preview packages Core 3.3 for four ABIs. Installed app
+checks passed on Windows x86-64 emulators at API 24 and API 37.
 An Android app or background service can own one runtime instance, register
 handlers, and call stable targets. Physical-device evaluation is a separate
 step.
@@ -119,7 +119,7 @@ framework. An Android app or Android background service can host a connector,
 load a native runtime through the Android NDK, register handlers, and call
 stable targets.
 
-Download the [Android 3.2.1 preview AAR](../releases/2026-11-05-android-runtime-3.2.1-preview.md). See the
+Download the [Android 3.3.1 preview AAR](../releases/2026-12-03-android-runtime-3.3.1-preview.md). See the
 [Android integration recipe](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-runtime/android/README.md)
 for the verified download and local Gradle instructions.
 
@@ -157,7 +157,7 @@ Treat this as the support boundary:
 - current public package lanes are the released artifact surface;
 - edge Linux is the first practical expansion target for device and gateway
   validation;
-- Android 3.2.1 is available as a standalone preview AAR for local evaluation;
+- Android 3.3.1 is available as a standalone preview AAR for local evaluation;
 - the installed execution matrix covers API 24 x86_64 and API 36 ARM64.
   API 24 ARM64 did not reach APK installation. The four ABI payloads have
   static inspection evidence;

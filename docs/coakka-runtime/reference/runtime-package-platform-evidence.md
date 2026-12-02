@@ -80,7 +80,8 @@ retroactively broaden this receipt.
 | --- | --- | --- | --- |
 | JVM | `io.github.phuong-tran.coakka:runtime:3.3.1` | All five | Maven Central signed publication, native identity gate, Java package checks, and clean consumers pass. |
 | Historical connector archives | `runtime/<lane>/releases/2.5.1+26f7944de4a4e0598845a54e4775f9463a9e33be-0ba485e/` | All five where supported | Frozen connector packages pass the public artifact-surface verifier against the exact C1 native archive. Registry versions remain independently listed below. |
-| Android preview | [Android 3.2.1 AAR](../releases/2026-11-05-android-runtime-3.2.1-preview.md) | `arm64-v8a`, `armeabi-v7a`, `x86`, `x86_64` | Installed app tests passed on API 24 x86-64 and API 36 ARM64 emulators. |
+| Android preview | [Android 3.3.1 AAR](../releases/2026-12-03-android-runtime-3.3.1-preview.md) | `arm64-v8a`, `armeabi-v7a`, `x86`, `x86_64` | Installed x86-64 emulator tests on API 24 and API 37. API 24 tests include TLS and mTLS on File and Stream. |
+| Historical Android preview | [Android 3.2.1 AAR](../releases/2026-11-05-android-runtime-3.2.1-preview.md) | `arm64-v8a`, `armeabi-v7a`, `x86`, `x86_64` | Installed app tests passed on API 24 x86-64 and API 36 ARM64 emulators. |
 | Historical Android candidate | signed internal `1.2.0` candidate | `arm64-v8a`, `armeabi-v7a`, `x86`, `x86_64` | Exact tagged AAR passed clean build, package/ABI checks, R8 name verification, and the release-minified API 36 ARM64 Runtime/request/File/Stream smoke. |
 
 The frozen desktop archive directories carry a manifest and `SHA256SUMS`.

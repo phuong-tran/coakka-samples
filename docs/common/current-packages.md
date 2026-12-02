@@ -84,7 +84,7 @@ Each first run shows the prerequisites, command and expected result.
 <!-- /package-catalog -->
 
 For CoAkka HTTP Runtime in C or C++, download the
-[Native SDK 2.3.0 and its SHA-256 checksums](https://github.com/phuong-tran/coakka-http-runtime-go/releases/tag/v2.3.1)
+[Native SDK 2.3.0 and its SHA-256 checksums](https://github.com/phuong-tran/coakka-publish/tree/main/coakka-http-runtime/native/releases/2.3.0)
 and [build a native sample](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-http-runtime/protocol-listeners/README.md#c-and-c).
 
 ## Runtime source archives and previews
@@ -93,7 +93,7 @@ and [build a native sample](https://github.com/phuong-tran/coakka-samples/blob/m
 | --- | --- | --- | --- |
 | Rust source archive | [`coakka-runtime-rs` 3.3.1](https://raw.githubusercontent.com/phuong-tran/coakka-publish/600367eede80808e5e2f7c6cf9b2c5ae7fd298e8/coakka-runtime/rust/releases/3.3.1%2B16bdd692faf918d1a959c073ad20318392659f4b/coakka-runtime-rs-3.3.1.tar.gz) | Use the application's Rust logging policy | [Checksum and host scope](../coakka-runtime/releases/2026-12-02-rust-runtime-3.3.1-source.md) |
 | Tauri source archive | [`coakka-runtime-tauri-intents` 3.3.1](https://raw.githubusercontent.com/phuong-tran/coakka-publish/6fe1f73be0c790142045089a70766759b120ff64/coakka-runtime/tauri/releases/3.3.1%2B16bdd692faf918d1a959c073ad20318392659f4b/coakka-runtime-tauri-intents-3.3.1-source.tar.gz) | [`coakka-logger-tauri-intents` 1.2.2 source](https://github.com/phuong-tran/coakka-publish/tree/main/logger/tauri/releases/1.2.1+f50756ebff0d-7718ce6) | [Checksum and host scope](../coakka-runtime/releases/2026-12-02-tauri-mojo-zig-runtime-3.3.1-source.md) |
-| Android preview | [coakka-runtime-android-3.2.1.aar](https://raw.githubusercontent.com/phuong-tran/coakka-publish/fe81cabbfbeb02672b02b19de8cfbe1a846630aa/coakka-runtime/android/releases/3.2.1%2Bf9e5a632d2d046a5b4e89d5ce0c9042aee5c7b45/coakka-runtime-android-3.2.1.aar) | Use the app's Android logging policy | [Install and verify](../coakka-runtime/releases/2026-11-05-android-runtime-3.2.1-preview.md) |
+| Android preview | [coakka-runtime-android-3.3.1.aar](https://raw.githubusercontent.com/phuong-tran/coakka-publish/main/coakka-runtime/android/releases/3.3.1%2B16bdd692faf918d1a959c073ad20318392659f4b/coakka-runtime-android-3.3.1.aar) | Use the app's Android logging policy | [Install and verify](../coakka-runtime/releases/2026-12-03-android-runtime-3.3.1-preview.md) |
 | Zig source archive | [`coakka-runtime-zig` 3.3.1](https://raw.githubusercontent.com/phuong-tran/coakka-publish/3a675e2fffde08c5509f05b1524b77b6d4384583/coakka-runtime/zig/releases/3.3.1%2B16bdd692faf918d1a959c073ad20318392659f4b/coakka-runtime-zig-3.3.1-source.tar.gz) | Use the application's Zig logging policy | [Checksum and host scope](../coakka-runtime/releases/2026-12-02-tauri-mojo-zig-runtime-3.3.1-source.md) |
 | Mojo source archive | [`coakka-runtime-mojo` 3.3.1](https://raw.githubusercontent.com/phuong-tran/coakka-publish/22d885f240dd9c458249fe93854a8a7ec8ba0b4a/coakka-runtime/mojo/releases/3.3.1%2B16bdd692faf918d1a959c073ad20318392659f4b/coakka-runtime-mojo-3.3.1-source.tar.gz) | Use the application's Mojo logging policy | [Checksum and host scope](../coakka-runtime/releases/2026-12-02-tauri-mojo-zig-runtime-3.3.1-source.md) |
 
@@ -102,21 +102,19 @@ Intents crates use Rust 1.77.2 or later. Mojo runs on Linux and macOS;
 use WSL2 on Windows x64. See the release records for the verified host
 and runtime floor of each source archive.
 
-Android 3.2.1
-is a standalone preview AAR
-with Core 3.2 and four ABIs: `arm64-v8a`, `armeabi-v7a`, `x86`, `x86_64`.
-Installed emulator tests and lifecycle soak passed on API 24 x86_64
-(613 cycles) and API 36 ARM64 (477 cycles). API 24 ARM64 stopped before
-APK installation. See the [Android preview record](../coakka-runtime/releases/2026-11-05-android-runtime-3.2.1-preview.md).
+Android 3.3.1 is a standalone preview AAR with Core 3.3 and four ABIs.
+Installed app tests passed on API 24 and API 37 x86-64 emulators.
+See the [Android preview record](../coakka-runtime/releases/2026-12-03-android-runtime-3.3.1-preview.md).
 
 ## Runtime Artifact And Source-Package Entrypoints
 
-The standalone Core 3.2 SDK and Runtime Test archives are available for direct
-download. The 3.2.1 tools below bundle Core 3.2.
+The standalone Core 3.3 SDK is available for direct download. The Runtime
+Test runners bundle that same SDK. The tools listed below retain their own versions.
 
 | Surface | Exact coordinate |
 | --- | --- |
-| Native C ABI and Runtime Test | [Core 3.2 SDK, runner downloads and SHA-256](../coakka-runtime/releases/2026-11-05-core-runtime-test-3.2.md) |
+| Native C ABI | [Core 3.3 SDK and SHA-256](../coakka-runtime/releases/2026-12-02-core-runtime-3.3.md) |
+| Runtime Test | [Core 3.3 runner downloads and SHA-256](https://github.com/phuong-tran/coakka-publish/tree/main/coakka-runtime/coakka-runtime-test/releases/3.3%2B16bdd692faf918d1a959c073ad20318392659f4b) |
 | Historical connector archives | `runtime/<lane>/releases/2.5.1+26f7944de4a4e0598845a54e4775f9463a9e33be-0ba485e/` |
 | coakka-client | [coakka-client 3.2.1](https://github.com/phuong-tran/coakka-publish/tree/86aa17f3d2af26bfd0faee3c02fbd9e82750592e/coakka-tools/coakka-client/releases/3.2.1%2Bf9e5a632d2d046a5b4e89d5ce0c9042aee5c7b45) |
 | coakka-runtime-inspect | [coakka-runtime-inspect 3.2.1](https://github.com/phuong-tran/coakka-publish/tree/86aa17f3d2af26bfd0faee3c02fbd9e82750592e/coakka-tools/coakka-runtime-inspect/releases/3.2.1%2Bf9e5a632d2d046a5b4e89d5ce0c9042aee5c7b45) |
@@ -133,7 +131,7 @@ Connector version `2.3.1` means Core generation `2.3`, connector revision
 See the [release notes](https://github.com/phuong-tran/coakka-publish/blob/main/coakka-http-runtime/docs/release-2.3.1.md) and
 [versioning guide](https://github.com/phuong-tran/coakka-publish/blob/main/coakka-http-runtime/docs/versions.md).
 
-For C, C++ or Go, download the [2.3.0 native SDK and SHA-256 checksums](https://github.com/phuong-tran/coakka-http-runtime-go/releases/tag/v2.3.1).
+For C, C++ or Go, download the [2.3.0 native SDK and SHA-256 checksums](https://github.com/phuong-tran/coakka-publish/tree/main/coakka-http-runtime/native/releases/2.3.0).
 [Run a first request](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-http-runtime/protocol-listeners/README.md).
 
 ## Runtime Addons

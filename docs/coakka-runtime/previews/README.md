@@ -25,6 +25,6 @@ alone is its preview path.
 | Zig | [3.2.1 source package](3.2.1/runtime-zig-candidate.md) · [3.0.0 history](3.0.0/runtime-zig-candidate.md) |
 | Mojo preview | [3.2.1 preview](3.2.1/runtime-mojo-candidate.md) · [3.0.0 history](3.0.0/runtime-mojo-candidate.md) |
 
-The [Android 3.2.1 preview AAR](../releases/2026-11-05-android-runtime-3.2.1-preview.md) can be used as a local Gradle dependency. Mojo also remains a preview.
+The [Android 3.3.1 preview AAR](../releases/2026-12-03-android-runtime-3.3.1-preview.md) can be used as a local Gradle dependency. Mojo also remains a preview.
 Swift is published. Its Windows ARM64 lane remains a preview.
 [Runtime documentation](../README.md).

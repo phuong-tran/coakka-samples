@@ -1,16 +1,16 @@
 {
   "schema": 1,
-  "state": "private-candidate",
-  "version": "3.2.1",
+  "state": "published-source",
+  "version": "3.3.1",
   "rustMinimum": "1.77.2",
-  "coreCommit": "f9e5a632d2d046a5b4e89d5ce0c9042aee5c7b45",
+  "coreCommit": "16bdd692faf918d1a959c073ad20318392659f4b",
   "archive": {
-    "file": "coakka-runtime-rs-3.2.1.tar.gz",
-    "bytes": 4317688,
-    "sha256": "1e213fc11d5ff34bb7893a589f43766f5d24dadb07d4601d9733aaa86affaad2"
+    "file": "coakka-runtime-rs-3.3.1.tar.gz",
+    "bytes": 15856679,
+    "sha256": "8cffca44fa25c4f5966846e0b3fab275e5cfb68d3b385e2a4d2f6d5ae152fdf6"
   },
   "buildTool": {
-    "member": "coakka-runtime-rs-3.2.1/tools/package_tools.py",
-    "sha256": "0a9ac6c65a95a929029a38515701eb5f6293b7f2d271d76a4b6d83cd3eaa707e"
+    "member": "coakka-runtime-rs-3.3.1/tools/package_tools.py",
+    "sha256": "7536ac1eb72c40ebd2859771cc66d630f4c94a87ee10fdce5f4e3dd4e10b44cb"
   }
 }

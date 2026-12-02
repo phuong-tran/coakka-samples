@@ -1,9 +1,9 @@
 {
   "schema": 1,
-  "state": "private-sample-candidate",
-  "aggregateVersion": "3.2.1",
-  "rustCrateVersion": "3.2.1",
-  "intentCrateVersion": "3.2.1",
+  "state": "published-source",
+  "aggregateVersion": "3.3.1",
+  "rustCrateVersion": "3.3.1",
+  "intentCrateVersion": "3.3.1",
   "rustMinimum": "1.77.2",
   "desktop": {
     "rustMinimum": "1.92.0",
@@ -12,14 +12,14 @@
     "linuxBuildBaseline": "Debian 12 ARM64 / GLIBC 2.36",
     "foregroundOnly": true
   },
-  "coreCommit": "f9e5a632d2d046a5b4e89d5ce0c9042aee5c7b45",
+  "coreCommit": "16bdd692faf918d1a959c073ad20318392659f4b",
   "archive": {
-    "file": "coakka-runtime-tauri-intents-3.2.1-source.tar.gz",
-    "bytes": 4353274,
-    "sha256": "81ccf9868d5b89f3c274c07be3de1845cf78048f78acca9bbae2565eb55150d4"
+    "file": "coakka-runtime-tauri-intents-3.3.1-source.tar.gz",
+    "bytes": 15898078,
+    "sha256": "1395cbecf0a9fb616032fb2f15368fd1baa5407de56c5914cd29eb491531e73a"
   },
   "buildTool": {
-    "member": "coakka-runtime-tauri-intents-3.2.1-source/rust/tools/package_tools.py",
-    "sha256": "0a9ac6c65a95a929029a38515701eb5f6293b7f2d271d76a4b6d83cd3eaa707e"
+    "member": "coakka-runtime-tauri-intents-3.3.1-source/rust/tools/package_tools.py",
+    "sha256": "7536ac1eb72c40ebd2859771cc66d630f4c94a87ee10fdce5f4e3dd4e10b44cb"
   }
 }

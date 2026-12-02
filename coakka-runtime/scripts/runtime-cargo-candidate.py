@@ -19,7 +19,7 @@ import sys
 import tarfile
 import time
 
-TOOL_SHA = "0a9ac6c65a95a929029a38515701eb5f6293b7f2d271d76a4b6d83cd3eaa707e"
+TOOL_SHA = "7536ac1eb72c40ebd2859771cc66d630f4c94a87ee10fdce5f4e3dd4e10b44cb"
 SOURCES = ("Cargo.toml", "Cargo.lock", "src/main.rs")
 MACOS_TOOLS = {"strip": Path("/usr/bin/strip"), "codesign": Path("/usr/bin/codesign")}
 MACOS_FLOOR_CHECK = Path(__file__).with_name("runtime-macos-floor.py")
@@ -76,7 +76,7 @@ def pinned_candidate(lane: str, binary: str, *, nested_rust: bool = False) -> Ca
     catalog_path = Path(__file__).resolve().parents[1] / "artifacts" / f"runtime-{lane}-candidate.json"
     catalog = json.loads(regular(catalog_path, 65536))
     version_key = "aggregateVersion" if nested_rust else "version"
-    expected_state = "private-sample-candidate" if nested_rust else "private-candidate"
+    expected_state = "published-source"
     version = catalog.get(version_key) if isinstance(catalog, dict) else None
     if (not isinstance(version, str) or re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+", version) is None
             or type(catalog.get("schema")) is not int or catalog["schema"] != 1

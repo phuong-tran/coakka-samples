@@ -195,7 +195,7 @@ run_candidate() {
   trap cleanup_sftp_sample EXIT
 
   IFS='|' read -r runtime_version artifact_rel expected_sha <<<"$(
-    coakka_runtime_native_package_fields "${platform}"
+    coakka_runtime_native_package_fields "${platform}" addon
   )"
   if [[ -n "${expected_sha}" ]]; then
     runtime_archive="$(coakka_resolve_pinned_artifact \
