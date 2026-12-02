@@ -19,9 +19,9 @@ application-owned work**: for example, a Node.js checkout asking Python to
 calculate a price. Your application keeps its handlers, business rules and data;
 Runtime carries the request and reply across languages, processes and hosts.
 
-Use **HTTP Runtime** for HTTP services and **Logger** for logging with bounded
-storage. Each product can be adopted independently and has its own packages
-and versions.
+Use **HTTP Runtime** to serve browser frontends and APIs, stream data or make
+outbound HTTP requests. Use **Logger** for logging with bounded storage. Each
+product can be adopted independently and has its own packages and versions.
 
 **[Choose your language and run your first example](#choose-what-you-want-to-build)** ·
 [Find packages, downloads and checksums](https://github.com/phuong-tran/coakka-publish/blob/main/docs/common/current-packages.md)
@@ -133,16 +133,34 @@ Each guide records the tool's version, connection setup and inspection scope.
 ## CoAkka HTTP Runtime: shared HTTP, familiar languages
 
 **CoAkka HTTP Runtime** (`coakka-http-runtime`) provides a shared native HTTP
-core for **polyglot HTTP servers and outbound HTTP requests**. Build APIs, web
-frontends, uploads, file delivery, streaming and WebSocket services.
+server and client. One service can deliver a browser frontend, run API handlers
+in your chosen language and call other HTTP services.
+
+- **Web frontends.** Serve built React, Vue, Svelte or other frontend assets
+  alongside your API. Static mounts support index files, cache headers and
+  single-page app (SPA) fallback. Explicit API routes take precedence over the
+  fallback. [Serve frontend and backend](https://github.com/phuong-tran/coakka-publish/blob/main/docs/coakka-http-runtime/explanation/frontend-and-backend.md)
+- **APIs and file transfers.** Route by method and path, accept buffered or
+  streamed bodies, handle bounded uploads, and serve files with cache validators
+  and byte ranges. [File delivery examples](docs/coakka-http-runtime/guides/file-delivery.md)
+- **Streaming and realtime.** Stream response bodies, push browser updates
+  with Server-Sent Events (SSE), or exchange messages over WebSocket.
+  [Feature and example index](docs/coakka-http-runtime/reference/FEATURES.md)
+- **Protocols and security.** Run standalone HTTP/1.1, HTTP/2 or HTTP/3
+  listeners, or use MultiProtocol on one TLS port for buffered requests and
+  responses. Use a standalone listener for streaming, SSE and WebSocket.
+  TLS and mTLS options depend on the listener and package.
+  [Listener examples](coakka-http-runtime/protocol-listeners/README.md)
+- **Outbound HTTP.** Call other HTTP services with bounded capacity,
+  deadlines, cancellation and TLS/mTLS where supported.
+  [Client scope and roadmap](docs/coakka-http-runtime/explanation/introduction.md#outbound-http-and-the-planned-http-client)
+- **Operations.** Inspect health and liveness, enable bounded monitoring,
+  replace handlers or publish route updates, and drain work on shutdown.
+  [Capability matrix](https://github.com/phuong-tran/coakka-publish/blob/main/docs/coakka-http-runtime/reference/capabilities.md)
 
 Language packages share HTTP behavior and fixes while handlers stay in your
 language. An HTTP handler can ask CoAkka Runtime to perform named work; each
 product can also be used independently.
-
-Outbound requests are part of HTTP Runtime's documented package scope. The
-planned standalone **CoAkka HTTP Client** is a separate future product:
-[current client scope and roadmap](docs/coakka-http-runtime/explanation/introduction.md#outbound-http-and-the-planned-http-client).
 
 **CoAkka HTTP Runtime 2.3.1** is available for Node.js and Bun on npm,
 Python on PyPI, Go through the `/v2` module, Java and Kotlin through Maven
