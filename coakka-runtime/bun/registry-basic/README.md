@@ -1,4 +1,4 @@
-# Bun Runtime 3.2.1: First Run
+# Bun Runtime 3.3.1: First Run
 
 Send one request to an application handler and print its reply.
 
@@ -12,7 +12,7 @@ From the Samples repository root:
 
 ~~~sh
 cd coakka-runtime/bun/registry-basic
-bun install
+bun install --frozen-lockfile
 bun main.mjs
 ~~~
 

@@ -1,4 +1,4 @@
-# Electron Runtime 3.2.1: First Run
+# Electron Runtime 3.3.1: First Run
 
 Open a desktop window, submit application work and display its reply.
 
@@ -12,7 +12,7 @@ From the Samples repository root:
 
 ~~~sh
 cd coakka-runtime/electron/registry-basic
-npm install
+npm ci
 npm start
 ~~~
 

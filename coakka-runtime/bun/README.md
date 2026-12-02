@@ -1,6 +1,6 @@
 # Bun Runtime Samples
 
-Use the [3.2.1 first run](registry-basic/README.md) and see the
+Use the [3.3.1 first run](registry-basic/README.md) and see the
 [package ledger](../../docs/common/current-packages.md) for registry availability.
 
 ```sh

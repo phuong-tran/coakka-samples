@@ -11,6 +11,9 @@ plugins {
     id("io.quarkus") apply false
 }
 
+// The registry sample uses one release for Runtime and both adapters.
+extra["coakkaSampleRuntimeVersion"] = "3.3.1"
+
 val workRoot = providers.environmentVariable("COAKKA_SAMPLE_WORK_ROOT").orNull
 allprojects {
     val outputs = workRoot?.let { file(it).resolve("build") } ?: rootDir.resolve("build")

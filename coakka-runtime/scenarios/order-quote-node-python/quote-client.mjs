@@ -1,5 +1,5 @@
 import { randomUUID } from "node:crypto";
-import { RuntimeHost, outboundOnlyNetwork } from "coakka-v2-connector-node";
+import { RuntimeHost, outboundOnlyNetwork } from "coakka-runtime-node";
 
 export const TARGET = "samples.order.quote";
 export const MAX_BYTES = 16 * 1024;

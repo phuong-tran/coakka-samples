@@ -1,5 +1,5 @@
 import { Buffer } from "node:buffer";
-import { RuntimeHost, localRoute } from "coakka-v2-connector-node";
+import { RuntimeHost, localRoute } from "coakka-runtime-node";
 
 const target = "samples.echo";
 const runtime = RuntimeHost.start({

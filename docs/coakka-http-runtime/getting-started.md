@@ -2,29 +2,29 @@
 
 **Choose your language, start a service and send one request.**
 
-Start with the [2.2.1 examples](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-http-runtime/protocol-listeners/README.md) for C, C++, Go, Node.js,
-Bun, Python, Java and Kotlin. Choose HTTP/1.1, HTTP/2 or HTTP/3 and
-check the protocol that curl reports. C, C++ and Go use
-[Core SDK 2.2.0](https://github.com/phuong-tran/coakka-http-runtime-go/releases/tag/v2.2.1).
-
-## First-request examples for 2.0.1
-
-Run a first request with a public HTTP Runtime 2.0.1 package for Node.js, Bun,
-Python, Go or JVM, or use the focused native SDK for C and C++.
-[Registry samples](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-http-runtime/registry-basic/README.md) · [Native SDK](https://github.com/phuong-tran/coakka-publish/tree/main/coakka-http-runtime/native/releases/2.0.1)
+Start with CoAkka HTTP Runtime **2.3.1**. The protocol samples serve
+`GET /hello` and return `hello`. Start with plain HTTP/1.1, or select HTTP/2
+or HTTP/3 and check the negotiated protocol with curl. The Go, Node.js, Bun,
+Python, JVM, C# and Swift samples can also serve all three on one TLS port
+with MultiProtocol.
 
 ## Choose your language
 
-| Your application | Run your first request with 2.0.1 |
-| --- | --- |
-| Node.js or Bun / TypeScript | [Install the package and run the JavaScript sample](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-http-runtime/registry-basic/README.md#nodejs-and-bun) |
-| Python | [Create a virtual environment and run the Python sample](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-http-runtime/registry-basic/README.md#python) |
-| Kotlin or Java | [Get the JVM package and run a first request](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-http-runtime/registry-basic/README.md#jvm) |
-| Go | [Install the Go module and matching native SDK](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-http-runtime/registry-basic/README.md#go) |
-| C or C++ | [Build the native server example](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-http-runtime/native/host-server/README.md) |
+C, C++ and Go use the [matching Core SDK 2.3.0](https://github.com/phuong-tran/coakka-http-runtime-go/releases/tag/v2.3.1).
+The other language samples use the published connector packages.
 
-Expect `HTTP 200 hello` from the registry examples. The native examples
-include their own build commands and expected output.
+| Your application | Run your first request with 2.3.1 |
+| --- | --- |
+| Node.js or Bun / TypeScript | [Install the package and run the JavaScript sample](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-http-runtime/protocol-listeners/README.md#nodejs-or-bun) |
+| Python | [Create a virtual environment and run the Python sample](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-http-runtime/protocol-listeners/README.md#python) |
+| Java or Kotlin | [Run with the JVM package and native classifier](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-http-runtime/protocol-listeners/README.md#java-and-kotlin) |
+| Go | [Build with the Go module and matching native SDK](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-http-runtime/protocol-listeners/README.md#go) |
+| C# | [Run with the NuGet package](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-http-runtime/protocol-listeners/README.md#c) |
+| Swift | [Run the SwiftPM example](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-http-runtime/protocol-listeners/README.md#swift) |
+| C or C++ | [Build with the native SDK](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-http-runtime/protocol-listeners/README.md#c-and-c) |
+
+[All protocol samples](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-http-runtime/protocol-listeners/README.md) ·
+[HTTP Runtime 2.3.1 release notes](https://github.com/phuong-tran/coakka-publish/blob/main/coakka-http-runtime/docs/release-2.3.1.md)
 
 ## After your first response
 
@@ -32,6 +32,13 @@ include their own build commands and expected output.
 - [Read the application model](explanation/introduction.md).
 - [Observe and operate a service](operations/README.md).
 - [Check package/platform scope](https://github.com/phuong-tran/coakka-publish/blob/main/coakka-http-runtime/README.md).
+
+## First-request examples for 2.0.1
+
+The [archived registry samples](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-http-runtime/registry-basic/README.md)
+pin 2.0.1 and print `HTTP 200 hello`. Use their original dependencies and the
+[matching native SDK](https://github.com/phuong-tran/coakka-publish/tree/main/coakka-http-runtime/native/releases/2.0.1)
+to reproduce those examples.
 
 ## Examples for HTTP Runtime 1.0.0
 
