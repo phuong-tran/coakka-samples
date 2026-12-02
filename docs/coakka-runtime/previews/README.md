@@ -1,17 +1,13 @@
 # CoAkka Runtime Evaluation And Local-Package Checks
 
-For a normal installation, start with the [published first-run examples](../getting-started.md).
-Runtime 3.2.1 is released for Node.js, Bun, Electron, Python, C#, Kotlin/Java,
-Go and Swift, together with the Spring Boot and Quarkus adapters.
-The [package ledger](../../common/current-packages.md) owns exact availability.
+Start with the [published first-run examples](../getting-started.md) for Core
+3.3 and connector 3.3.1. The [package ledger](../../common/current-packages.md)
+records current artifacts and host requirements.
 
-The guides below are for checking a selected local package, including an
-already-published version. They are not prerequisites for the published first
-runs. C/C++, Rust, Tauri and Zig retain their own release/evaluation status;
-Android and Mojo remain previews. Swift itself is released; Windows ARM64
-alone is its preview path.
+The table below preserves version-specific checks for archived 3.0.0 and 3.2.1
+packages. Use the exact package named by each guide.
 
-| Host | Local-package check |
+| Host | Archived local-package check |
 | --- | --- |
 | Node.js / Bun | [JavaScript](3.0.0/runtime-js-candidate.md) |
 | Electron | [Electron](3.0.0/runtime-electron-candidate.md) |

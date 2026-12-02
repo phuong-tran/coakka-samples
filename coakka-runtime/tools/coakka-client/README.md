@@ -109,8 +109,7 @@ service=customer-west port=19091 route=customer.west.create
 Then it runs `coakka-client` from the CLI container against both services and
 runs one shell script that switches endpoints inside the same CLI session.
 
-Run the published Docker Hub image when the goal is the lowest-friction Docker
-path:
+Run the historical 2.5.1 Docker Hub image for the two-service walkthrough:
 
 ```sh
 docker run --rm docker.io/gabrielgun1983/coakka-runtime-client-demo:2.5.1-26f7944d-remote
@@ -137,7 +136,7 @@ Run `bin/coakka-client version` on macOS/Linux or
 `bin\coakka-client.exe version` on Windows. The command reports Core 3.3.
 See the [archive checksums and verification](https://github.com/phuong-tran/coakka-publish/tree/main/coakka-runtime/tools/coakka-client/releases/3.3.1%2B16bdd692faf918d1a959c073ad20318392659f4b/README.md).
 
-The matching Docker verification release is:
+The historical Docker walkthrough uses this separate 2.5.1 bundle:
 
 ```text
 coakka-tools/coakka-client/docker-demo/releases/2.5.1+26f7944de4a4e0598845a54e4775f9463a9e33be/
@@ -152,7 +151,7 @@ bundle to bring up two native runtime services and drive them with the packaged
 `coakka-client` inside Docker. That is a sample experience command, not a
 separate published artifact.
 
-The current public Docker Hub demo image is:
+The published Docker Hub image for the historical walkthrough is:
 
 ```text
 docker.io/gabrielgun1983/coakka-runtime-client-demo:2.5.1-26f7944d-remote

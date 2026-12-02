@@ -10,20 +10,21 @@ with MultiProtocol.
 
 ## Choose your language
 
-C, C++ and Go use the [matching Core SDK 2.3.0](https://github.com/phuong-tran/coakka-http-runtime-go/releases/tag/v2.3.1).
+C, C++ and Go use the [matching Core SDK 2.3.0](https://github.com/phuong-tran/coakka-publish/tree/main/coakka-http-runtime/native/releases/2.3.0).
 The other language samples use the published connector packages.
 
-| Your application | Run your first request with 2.3.1 |
-| --- | --- |
-| Node.js or Bun / TypeScript | [Install the package and run the JavaScript sample](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-http-runtime/protocol-listeners/README.md#nodejs-or-bun) |
-| Python | [Create a virtual environment and run the Python sample](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-http-runtime/protocol-listeners/README.md#python) |
-| Java or Kotlin | [Run with the JVM package and native classifier](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-http-runtime/protocol-listeners/README.md#java-and-kotlin) |
-| Go | [Build with the Go module and matching native SDK](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-http-runtime/protocol-listeners/README.md#go) |
-| C# | [Run with the NuGet package](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-http-runtime/protocol-listeners/README.md#c) |
-| Swift | [Run the SwiftPM example](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-http-runtime/protocol-listeners/README.md#swift) |
-| C or C++ | [Build with the native SDK](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-http-runtime/protocol-listeners/README.md#c-and-c) |
+| Your application | Install and run a first request | Protocol exercise |
+| --- | --- | --- |
+| Node.js or Bun / TypeScript | [JavaScript guide](https://github.com/phuong-tran/coakka-publish/blob/main/coakka-http-runtime/javascript/README.md) | [Node.js or Bun](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-http-runtime/protocol-listeners/README.md#nodejs-or-bun) |
+| Python | [Python guide](https://github.com/phuong-tran/coakka-publish/blob/main/coakka-http-runtime/python/README.md) | [Python](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-http-runtime/protocol-listeners/README.md#python) |
+| Java or Kotlin | [JVM guide and native classifier](https://github.com/phuong-tran/coakka-publish/blob/main/coakka-http-runtime/jvm/README.md) | [Java and Kotlin](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-http-runtime/protocol-listeners/README.md#java-and-kotlin) |
+| Go | [Go guide and SDK setup](https://github.com/phuong-tran/coakka-publish/blob/main/coakka-http-runtime/go/README.md) | [Go](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-http-runtime/protocol-listeners/README.md#go) |
+| C# | [NuGet guide](https://github.com/phuong-tran/coakka-publish/blob/main/coakka-http-runtime/csharp/README.md) | [C#](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-http-runtime/protocol-listeners/README.md#c) |
+| Swift | [SwiftPM guide](https://github.com/phuong-tran/coakka-publish/blob/main/coakka-http-runtime/swift/README.md) | [Swift](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-http-runtime/protocol-listeners/README.md#swift) |
+| C or C++ | [Native SDK guide](https://github.com/phuong-tran/coakka-publish/blob/main/coakka-http-runtime/native/README.md) | [C and C++](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-http-runtime/protocol-listeners/README.md#c-and-c) |
 
-[All protocol samples](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-http-runtime/protocol-listeners/README.md) ·
+Read the [shared exercise setup](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-http-runtime/protocol-listeners/README.md#prepare-the-samples)
+before running a sample from the table.
 [HTTP Runtime 2.3.1 release notes](https://github.com/phuong-tran/coakka-publish/blob/main/coakka-http-runtime/docs/release-2.3.1.md)
 
 ## After your first response

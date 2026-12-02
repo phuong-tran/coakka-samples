@@ -70,8 +70,8 @@ for a two-terminal cart-and-quote example using the published 3.3.1 packages.
 - Confirm the working directory and required language version in the selected README.
 - Use the complete sample and its declared package dependency together.
 - Check the [platform requirements](reference/runtime-package-platform-evidence.md).
-  Packages cover macOS ARM64, Linux ARM64/x64 and Windows ARM64/x64; Swift's
-  Windows ARM64 path alone remains preview.
+  The desktop SDK ships macOS ARM64, Linux ARM64/x86-64 and Windows ARM64/x86-64.
+  Check each connector's own scope. Swift's Windows ARM64 path remains a preview.
 - Follow [troubleshooting](operations/troubleshooting.md) before changing advanced settings.
 
 The [package ledger](../common/current-packages.md) records exact released
@@ -79,16 +79,23 @@ coordinates. [The changelog](CHANGELOG.md) explains migration from 2.x.
 
 ## Other languages and evaluation paths
 
-C/C++, Rust, Tauri and Zig have their own released snapshots or local
-evaluation paths; choose their exact source and package together in the
-[Runtime sample index](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-runtime/README.md#other-languages-and-evaluations).
-The [Zig 3.2.1 source archive](releases/2026-11-05-zig-mojo-runtime-3.2.1-source.md) and
-[Mojo 3.2.1 preview](previews/3.2.1/runtime-mojo-candidate.md) use Core 3.2.
-[Rust and Tauri Intents 3.2.1](releases/2026-11-05-rust-tauri-runtime-3.2.1-source.md) are available as
-checksum-pinned source archives.
-Android remains a separate preview.
+| Application | Current package and first step |
+| --- | --- |
+| C or C++ | [Core 3.3 SDK](releases/2026-12-02-core-runtime-3.3.md) · [Native C/C++ samples](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-runtime/native/README.md) |
+| Rust | [Rust 3.3.1 source archive](releases/2026-12-02-rust-runtime-3.3.1-source.md) · [Rust sample](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-runtime/rust/README.md) |
+| Tauri | [Tauri Intents 3.3.1 source archive](releases/2026-12-02-tauri-mojo-zig-runtime-3.3.1-source.md) · [Tauri sample](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-runtime/tauri/README.md) |
+| Zig | [Zig 3.3.1 source archive](releases/2026-12-02-tauri-mojo-zig-runtime-3.3.1-source.md) · [Zig sample](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-runtime/zig/README.md) |
+| Mojo preview | [Mojo 3.3.1 source archive](releases/2026-12-02-tauri-mojo-zig-runtime-3.3.1-source.md) · [Mojo sample](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-runtime/mojo/README.md) |
+| Android preview | [Android 3.3.1 AAR](releases/2026-12-03-android-runtime-3.3.1-preview.md) · [Android integration](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-runtime/android/README.md) |
 
-Local archive/feed tests are for evaluating a package, not a prerequisite for
-using the published packages above. Their instructions stay in the
-[evaluation guides](previews/README.md). HTTP Runtime and Logger use their own
-[get-started paths](../README.md).
+Mojo supports Linux ARM64, WSL2 Linux x86-64 and macOS ARM64 in this release.
+The archive includes Windows Core libraries for artifact consistency. The Mojo
+connector does not run on native Windows.
+
+To try the C ABI before writing code, run the
+[Core 3.3 Runtime Test](https://github.com/phuong-tran/coakka-publish/tree/main/coakka-runtime/coakka-runtime-test)
+for your operating system and CPU. The prebuilt runner includes the matching
+Core and needs no compiler.
+
+[Historical evaluation guides](previews/README.md) are for specific archived
+packages. HTTP Runtime and Logger use their own [get-started paths](../README.md).

@@ -66,6 +66,9 @@ plus verified convenience binaries provides both properties.
 | Host gateway | macOS ARM64 | [macOS ARM64](https://raw.githubusercontent.com/phuong-tran/coakka-publish/main/coakka-runtime/demos/rpi-camera/releases/1.1.2/coakka-camera-host-1.1.2-macos-arm64.tar.gz) |
 
 Verify the archive against [SHA256SUMS](https://raw.githubusercontent.com/phuong-tran/coakka-publish/main/coakka-runtime/demos/rpi-camera/releases/1.1.2/SHA256SUMS).
+The published 1.1.2 archives contain CoAkka Runtime 2.5.1 and CoAkka HTTP
+Runtime 2.0.1. [Build from public source](#build-from-public-source) to use
+CoAkka Runtime 3.3 and CoAkka HTTP Runtime 2.3.0.
 See [the 1.1.2 release](https://github.com/phuong-tran/coakka-publish/tree/main/coakka-runtime/demos/rpi-camera/releases/1.1.2) for library requirements and
 [the v1.1.0 catalog](https://github.com/phuong-tran/coakka-publish/tree/main/samples/runtime/native/rpi-camera/releases/1.1.0)
 for the previous Linux x86-64 and Windows x86-64 host archives.

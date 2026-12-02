@@ -117,7 +117,7 @@ COAKKA_RUNTIME_INSPECT_DOCKER_PORT=18081 \
   bash run.sh coakka-runtime inspect docker-serve
 ```
 
-Run the current public Docker Hub image without preparing a local artifact context:
+Run the historical 2.5.1 Docker Hub image without preparing a local artifact context:
 
 ```sh
 bash run.sh coakka-runtime inspect dockerhub-smoke

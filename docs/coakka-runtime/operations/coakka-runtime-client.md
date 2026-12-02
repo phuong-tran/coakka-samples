@@ -96,7 +96,7 @@ runtime target.
 ## Published Artifacts
 
 Download [coakka-client 3.3.1](https://github.com/phuong-tran/coakka-publish/tree/main/coakka-runtime/tools/coakka-client/releases/3.3.1%2B16bdd692faf918d1a959c073ad20318392659f4b) for macOS ARM64, Linux ARM64/x64, or
-Windows ARM64/x64. The tool bundles Core 3.2 (ABI 1). The
+Windows ARM64/x64. The tool bundles Core 3.3 (ABI 1). The
 [release record](https://github.com/phuong-tran/coakka-publish/blob/main/coakka-runtime/tools/coakka-client/releases/3.3.1%2B16bdd692faf918d1a959c073ad20318392659f4b/README.md) lists checksums and installed test scope.
 
 The native walkthrough uses 3.3.1. Unpack the archive and run the executable
@@ -113,9 +113,9 @@ bash run.sh coakka-runtime client docker-walkthrough
 bash run.sh coakka-runtime client dockerhub-demo
 ```
 
-The Docker bundle and Docker Hub paths run published native services and drive
-them with the packaged `coakka-client`, so users can see a request/reply path
-without building the native runtime locally.
+The Docker bundle and Docker Hub walkthrough use the separate historical
+2.5.1 demo release. They show a request/reply path without building Core.
+Use the native 3.3.1 archive above to evaluate the current Client release.
 
 ## Relationship To Inspect
 

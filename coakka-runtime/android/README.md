@@ -1,9 +1,10 @@
 # Android Runtime Integration
 
-This lane is an integration recipe, not a runnable Android sample project.
-Android builds depend on an SDK, NDK, emulator or device image, application
-namespace, signing setup, and lifecycle policy that this repository cannot
-choose for a consuming app.
+Use this guide to add the published 3.3.1 preview AAR to an existing Android
+application. You need an app module using Gradle and an emulator or device.
+The AAR already includes its native libraries. Start with the
+[Gradle dependency and SDK settings](#gradle-and-local-aar), then follow the
+[device evaluation checklist](#device-evaluation-checklist) for a first run.
 
 ## Contents
 

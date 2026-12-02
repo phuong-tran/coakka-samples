@@ -66,10 +66,10 @@ one way into Samples and Publish. Documentation synchronization does not
 publish packages, admit private candidates, alter released checksums or grant
 new platform support.
 
-Current docs contain no forwarding files at the root. Each product owns its
-release notes and media; only shared brand assets and ecosystem records live
-under common. Runtime-specific guides remain Runtime-owned even when copied
-to several repositories.
+Each product owns its release notes and media. Shared brand assets and
+ecosystem records live under common. A [compatibility link](../package-licensing.md)
+preserves the license guide URL cited in published packages. Runtime-specific
+guides remain Runtime-owned even when copied to several repositories.
 
 Retired documentation URLs are recorded in the internal migration inventory.
 Existing released archives and source snapshots retain exact bytes and URLs;

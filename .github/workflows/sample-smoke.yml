@@ -154,10 +154,6 @@ jobs:
       - name: Run public quickstart
         run: bash run.sh quickstart
 
-      - name: Stop quickstart containers
-        if: always()
-        run: bash run.sh containers node-python down || true
-
       - name: Run public logger package smoke
         run: |
           dotnet --version

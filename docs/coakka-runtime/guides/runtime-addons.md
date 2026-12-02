@@ -172,14 +172,18 @@ failure semantics should remain separate addon products.
 
 ## Package And Compatibility Contract
 
-For the Windows and WSL checks against Runtime 3.0.0, read
-[Native Addons With Runtime 3.0.0](native-addons-runtime3.md). That report lists
-the WebDAV and SFTP limits for the tested addon packages.
+Find current addon downloads, platform lists and manifest requirements in
+the [published Addon catalog](https://github.com/phuong-tran/coakka-publish/tree/main/coakka-runtime/addons).
+The [Samples fixtures](https://github.com/phuong-tran/coakka-samples/tree/main/coakka-runtime/addons)
+use Runtime 2.5.1. The separate
+[Runtime 3.0.0 compatibility checks](native-addons-runtime3.md) cover native
+Windows x86-64 and WSL2 and record WebDAV and SFTP limits. Check the exact
+provider, platform and Core generation before deploying on Core 3.3.
 
 A promoted addon is a separate archive under:
 
 ```text
-runtime-addons/<addon>/native/releases/<release>/
+coakka-runtime/addons/<addon>/native/releases/<release>/
 ```
 
 Its manifest declares:
@@ -196,10 +200,9 @@ crypto, and compression dependencies must be self-contained when their licenses
 permit it; target users must not be asked to install ambient implementation
 libraries. Operating-system libraries remain explicit platform dependencies.
 
-Never infer availability from a source directory or package template. A runtime
-addon is installable only when its immutable archive appears in
-[`artifacts/public-artifacts.tsv`](https://github.com/phuong-tran/coakka-publish/blob/main/artifacts/public-artifacts.tsv)
-with its manifest and `SHA256SUMS`.
+Use a provider's release archive, manifest and `SHA256SUMS` from the catalog.
+The historical archive paths also appear in
+[`artifacts/public-artifacts.tsv`](https://github.com/phuong-tran/coakka-publish/blob/main/artifacts/public-artifacts.tsv).
 
 ## Choose A File Acquisition Provider
 
