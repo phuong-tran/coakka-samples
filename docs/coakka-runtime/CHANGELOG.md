@@ -6,6 +6,13 @@ developers; the [current package ledger](../common/current-packages.md) owns
 installation versions, and [release history](releases/README.md) retains the
 individual release records and package details.
 
+## Rust 3.3.2
+
+The Rust client decodes replies directly from the native frame before releasing
+it. Application replies stay owned by Rust. The second Rust revision uses
+Core 3.3, ABI 1 and Rust 1.77.2 or later.
+[Download and verification](releases/2026-12-03-rust-runtime-3.3.2-source.md).
+
 ## Runtime 3.3.1
 
 The 3.3.1 connector train uses Core 3.3, ABI 1. Use the

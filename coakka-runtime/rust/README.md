@@ -1,7 +1,7 @@
 # Rust Runtime Samples
 
-The Rust 3.3.1 source archive embeds Core 3.3. The
-[3.3.1 guide](../../docs/coakka-runtime/releases/2026-12-02-rust-runtime-3.3.1-source.md)
+The Rust 3.3.2 source archive embeds Core 3.3. The
+[3.3.2 guide](../../docs/coakka-runtime/releases/2026-12-03-rust-runtime-3.3.2-source.md)
 records the matching-host evidence and how to select the pinned archive.
 
 The [basic application](basic/README.md) is a separate Cargo consumer, not the
