@@ -1,10 +1,10 @@
 # Rust Runtime Basic
 
-Download the archive and SHA-256 from the [3.3.1 release record](../../../docs/coakka-runtime/releases/2026-12-02-rust-runtime-3.3.1-source.md).
+Download the archive and SHA-256 from the [3.3.2 release record](../../../docs/coakka-runtime/releases/2026-12-03-rust-runtime-3.3.2-source.md).
 
-This standalone Cargo app consumes the exact Rust 3.3.1 source archive with
+This standalone Cargo app consumes the exact Rust 3.3.2 source archive with
 Core 3.3. The basic runner covers macOS ARM64, Linux ARM64 and Windows x64.
-Choose the [3.3.1 archive and toolchain](../../../docs/coakka-runtime/releases/2026-12-02-rust-runtime-3.3.1-source.md),
+Choose the [3.3.2 archive and toolchain](../../../docs/coakka-runtime/releases/2026-12-03-rust-runtime-3.3.2-source.md),
 then run from the Samples root:
 
 ```sh

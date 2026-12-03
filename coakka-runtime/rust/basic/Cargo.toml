@@ -6,7 +6,7 @@ rust-version = "1.77.2"
 publish = false
 
 [dependencies]
-coakka-runtime-rs = { path = "../RuntimeCandidate", version = "=3.3.1" }
+coakka-runtime-rs = { path = "../RuntimeCandidate", version = "=3.3.2" }
 
 [profile.release]
 opt-level = "s"
