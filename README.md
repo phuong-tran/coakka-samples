@@ -2,6 +2,8 @@
 
 Runnable examples for CoAkka Runtime, HTTP Runtime and Logger.
 
+**Raspberry Pi 5 benchmarks** · **[CoAkka Runtime](https://github.com/phuong-tran/coakka-publish/blob/main/coakka-runtime/benchmark/README.md)** · **[CoAkka HTTP Runtime](https://github.com/phuong-tran/coakka-publish/blob/main/coakka-http-runtime/benchmark/README.md)**
+
 ## Choose what you want to build
 
 | I want to… | Product | Start here |
@@ -66,7 +68,7 @@ all 3 on one TLS port.
 
 - [CoAkka Runtime C/C++ examples](coakka-runtime/native/README.md)
 - [CoAkka HTTP Runtime protocol examples](coakka-http-runtime/protocol-listeners/README.md#c-and-c)
-- [Runtime Test](https://github.com/phuong-tran/coakka-publish/tree/main/coakka-runtime/coakka-runtime-test) · [HTTP Runtime Test](https://github.com/phuong-tran/coakka-publish/tree/main/coakka-http-runtime/runtime-test) · [HTTP benchmarks on Pi 5](https://github.com/phuong-tran/coakka-publish/blob/main/coakka-http-runtime/benchmark/README.md)
+- [Runtime Test](https://github.com/phuong-tran/coakka-publish/tree/main/coakka-runtime/coakka-runtime-test) · [HTTP Runtime Test](https://github.com/phuong-tran/coakka-publish/tree/main/coakka-http-runtime/runtime-test)
 - [Product layout and package downloads](docs/common/product-layout.md)
 
 ## Try the Node–Python web demo
