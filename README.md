@@ -2,7 +2,7 @@
 
 Runnable examples for CoAkka Runtime, HTTP Runtime and Logger.
 
-**Raspberry Pi 5 benchmarks** · **[CoAkka Runtime](https://github.com/phuong-tran/coakka-publish/blob/main/coakka-runtime/benchmark/README.md)** · **[CoAkka HTTP Runtime](https://github.com/phuong-tran/coakka-publish/blob/main/coakka-http-runtime/benchmark/README.md)**
+**Raspberry Pi 5 benchmarks** · **[CoAkka Runtime](https://github.com/phuong-tran/coakka-publish/blob/main/coakka-runtime/benchmark/README.md)** · **[CoAkka HTTP Runtime](https://github.com/phuong-tran/coakka-publish/blob/main/coakka-http-runtime/benchmark/README.md)** · **[Run your first benchmark](https://github.com/phuong-tran/coakka-publish/blob/main/docs/pi5-benchmark-quickstart.md)**
 
 ## Choose what you want to build
 
