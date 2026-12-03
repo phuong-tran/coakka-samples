@@ -180,7 +180,7 @@ b68570722389ecf2498f5ecf9376635a1cdfe8d2e0e3c11ff1605824ec12bc00  coakka-runtime
 0fb46f44671ee0e5997ebbfa61af9b788758b1fd399f10f74a9c30a5ca3041bc  coakka-runtime/swift/registry-basic/README.md
 366449f02cd523dab1667c4f827d604f59c7f8951b32f14c743cf93a6cfd96ee  coakka-runtime/tauri/README.md
 18e22a8f586d16991d2de4d10c38b89b80a1b4b96ad4f82da8d4aee34607717e  coakka-runtime/tauri/desktop-intent/README.md
-de51a4311d039963af700234868088d680f3f60aa33745f8836b6b9c56b0b1d9  coakka-runtime/tauri/intent-command/README.md
+bc0c5a3376ec3371a4b68e52d1d4f38e1eb99bf76893c342da841bb833edd892  coakka-runtime/tauri/intent-command/README.md
 819e4472f82f94354d2e76de7fe555baf4f69f8429f68a04a0fdf6b08af3e838  coakka-runtime/tools/coakka-client/README.md
 7fe0c2773b4831baabc0a5241e6bf24c7a67fb7cbccbe706ec27ed8e9f7158d5  coakka-runtime/tools/coakka-runtime-inspect/README.md
 4439f2119710d350136c7b09cb0c5a9315bce6a448821d7a2143d58c976141f8  coakka-runtime/zig/README.md
@@ -386,7 +386,7 @@ fa529cb96c4373b2e27be67f77d158caea091f9f208ce988677f1fc59939daca  docs/coakka-ru
 056d8fb5f32c6940c06001c49c7bda402e0be6e01adb7086df87b02be6dcde24  docs/coakka-runtime/releases/2026-12-03-android-runtime-3.3.1-preview.md
 00d4e6fc464b6cb09a2d1ea32a7d3264dbce30c3184f8eaa33770596f0ba5da4  docs/coakka-runtime/releases/2026-12-03-runtime-tools-3.3.1.md
 b52a49b102a5e0d9009c3fc28a531e5f530f3945c43eb0e2f048593cc621e578  docs/coakka-runtime/releases/2026-12-03-rust-runtime-3.3.2-source.md
-d1266ced8cdc0910cb4450612e58f2248f9c436a2af5073f0f839d46009736dc  docs/coakka-runtime/releases/2026-12-04-tauri-runtime-3.3.2-source.md
+c71db5d5188d0d4c367c936b001d1eba2f1c97160c9dc847be442a9a399b800d  docs/coakka-runtime/releases/2026-12-04-tauri-runtime-3.3.2-source.md
 4e6706f96d2b1726d9b0d12c31fc0eb97b78cd5b4de99d403e8855ab7bb5597b  docs/coakka-runtime/releases/README.md
 cb918405c4d9cadeca0fec70a980cc8cae92460d348022926df229c1f457fc76  docs/coakka-runtime/tools/coakka-client/README.md
 2b80406c270ef60f288d3bd469f559fa7dda56887285a7703488c92142f50f41  docs/coakka-runtime/tools/coakka-client/introduction.md
