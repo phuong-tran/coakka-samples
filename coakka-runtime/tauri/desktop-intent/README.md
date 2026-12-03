@@ -29,8 +29,9 @@ export COAKKA_RUST_TARGET=macos-aarch64
 bash run.sh coakka-runtime tauri desktop-intent
 ```
 
-Linux and Windows desktop execution, minimum OS validation and installer
-signing require separate qualification for this aggregate.
+This sample's reference build is macOS ARM64. See the
+[release record](../../../docs/coakka-runtime/releases/2026-12-04-tauri-runtime-3.3.2-source.md#qualification)
+for the adapter and WebView checks on Linux and Windows.
 
 The producer builds release code, runs strict Clippy and library tests, and
 installs only the app, native resources and legal material. Move the complete
