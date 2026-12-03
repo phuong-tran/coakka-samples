@@ -7,6 +7,7 @@ For changes and migration by version, read the [Runtime changelog](../CHANGELOG.
 - [Core 3.3 Native SDK](2026-12-02-core-runtime-3.3.md)
 - [Android Runtime 3.3.1 preview](2026-12-03-android-runtime-3.3.1-preview.md)
 - [Runtime Client and Inspect 3.3.1](2026-12-03-runtime-tools-3.3.1.md)
+- [Tauri Intents Runtime 3.3.2 source archive](2026-12-04-tauri-runtime-3.3.2-source.md)
 - [Tauri Intents, Mojo and Zig Runtime 3.3.1 source archives](2026-12-02-tauri-mojo-zig-runtime-3.3.1-source.md)
 - [Rust Runtime 3.3.2 source archive](2026-12-03-rust-runtime-3.3.2-source.md)
 - [Rust Runtime 3.3.1 source archive](2026-12-02-rust-runtime-3.3.1-source.md)

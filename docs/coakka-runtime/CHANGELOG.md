@@ -6,6 +6,12 @@ developers; the [current package ledger](../common/current-packages.md) owns
 installation versions, and [release history](releases/README.md) retains the
 individual release records and package details.
 
+## Tauri Intents 3.3.2
+
+The Tauri source aggregate now bundles the published Rust 3.3.2 connector.
+The single-intent command, Core 3.3 and C ABI 1 are preserved.
+[Download and verification](releases/2026-12-04-tauri-runtime-3.3.2-source.md).
+
 ## Rust 3.3.2
 
 The Rust client decodes replies directly from the native frame before releasing

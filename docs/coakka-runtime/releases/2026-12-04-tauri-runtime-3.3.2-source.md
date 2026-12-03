@@ -1,0 +1,27 @@
+# Tauri Intents Runtime 3.3.2 source archive
+
+`3.3.2` is the second Tauri Intents connector revision on Runtime Core
+`3.3`. The aggregate includes the exact Rust 3.3.2 package and Core
+`16bdd692faf918d1a959c073ad20318392659f4b` with C ABI 1. The trusted host exposes one command per intent to the WebView.
+
+Download the 15,899,218-byte archive and checksum file into the same directory.
+Its SHA-256 is `ffe3a7621b2f3522b0a175063e4141f9e8369dd26a11d4c562be8fbee472f29d`.
+[Archive](https://raw.githubusercontent.com/phuong-tran/coakka-publish/cedac82c4346b1a219cb5428474984fb2afaeb88/coakka-runtime/tauri/releases/3.3.2%2B16bdd692faf918d1a959c073ad20318392659f4b/coakka-runtime-tauri-intents-3.3.2-source.tar.gz) · [Checksums](https://raw.githubusercontent.com/phuong-tran/coakka-publish/cedac82c4346b1a219cb5428474984fb2afaeb88/coakka-runtime/tauri/releases/3.3.2%2B16bdd692faf918d1a959c073ad20318392659f4b/SHA256SUMS) · [Release manifest](https://raw.githubusercontent.com/phuong-tran/coakka-publish/cedac82c4346b1a219cb5428474984fb2afaeb88/coakka-runtime/tauri/releases/3.3.2%2B16bdd692faf918d1a959c073ad20318392659f4b/manifest.json)
+
+```sh
+shasum -a 256 -c SHA256SUMS
+tar -xzf coakka-runtime-tauri-intents-3.3.2-source.tar.gz
+```
+
+The adapter library supports Rust 1.77.2 or later. The locked desktop fixture
+uses Rust 1.92.0 with Tauri 2.11.5. Follow the included `CONSUMING.md` for
+path dependencies, deployment and trusted-host configuration.
+
+## Qualification
+
+The installed archive passed adapter and GUI checks on Raspberry Pi 5,
+WSL2, macOS ARM64 and Windows x64. Platform floors covered glibc 2.36,
+macOS 13.0 and Windows 10 build 19044. Focused Windows ARM64 checks exercised
+the native DLL, TLS/mTLS, File Lane, Stream Lane and WebView2. Resource gates
+included browser shutdown and a Windows x64 idle interval after sustained
+load. ASan/LSan/UBSan, TSan and JSON fuzzing ran separately.

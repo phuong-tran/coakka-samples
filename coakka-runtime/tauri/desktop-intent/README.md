@@ -1,8 +1,8 @@
 # Tauri Desktop Intent
 
-Download the archive and SHA-256 from the [3.3.1 release record](../../../docs/coakka-runtime/releases/2026-12-02-tauri-mojo-zig-runtime-3.3.1-source.md).
+Download the archive and SHA-256 from the [3.3.2 release record](../../../docs/coakka-runtime/releases/2026-12-04-tauri-runtime-3.3.2-source.md).
 
-Foreground desktop sample for the Tauri Intents 3.3.1 aggregate with Core 3.3.
+Foreground desktop sample for the Tauri Intents 3.3.2 aggregate with Core 3.3.
 The WebView evidence for this version covers macOS ARM64 with Tauri 2.11.5.
 The five bundled Core images describe the aggregate payload.
 
@@ -16,11 +16,11 @@ It does not choose an engine, probe the OS, or own native handles.
 Use stable Rust 1.92 or newer with Clippy, Python 3.11+ at build time, prepared
 native GUI/linker tools, and existing offline Cargo/build caches. The framework
 graph is pinned independently of the Rust SDK's 1.77.2 minimum. Consult the
-[release record](../../../docs/coakka-runtime/releases/2026-12-02-tauri-mojo-zig-runtime-3.3.1-source.md) for archive identity
+[release record](../../../docs/coakka-runtime/releases/2026-12-04-tauri-runtime-3.3.2-source.md) for archive identity
 and the trust/cleanup contract. No registry or native rebuild is performed.
 
 ```sh
-export COAKKA_TAURI_ARCHIVE=/absolute/releases/coakka-runtime-tauri-intents-3.3.1-source.tar.gz
+export COAKKA_TAURI_ARCHIVE=/absolute/releases/coakka-runtime-tauri-intents-3.3.2-source.tar.gz
 export COAKKA_SAMPLE_WORK_ROOT=/absolute/build-storage/desktop-new
 export COAKKA_RUST_CARGO=/absolute/rust/bin/cargo
 export COAKKA_RUST_CARGO_HOME=/absolute/offline-cargo-cache
