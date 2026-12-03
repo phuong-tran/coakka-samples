@@ -11,7 +11,25 @@ Its SHA-256 is `ffe3a7621b2f3522b0a175063e4141f9e8369dd26a11d4c562be8fbee472f29d
 ```sh
 shasum -a 256 -c SHA256SUMS
 tar -xzf coakka-runtime-tauri-intents-3.3.2-source.tar.gz
+cd coakka-runtime-tauri-intents-3.3.2-source
 ```
+
+## Manifest locations
+
+The **Release manifest** linked above is `manifest.json` alongside the archive
+on GitHub. It records the archive SHA-256, the Tauri and Rust revisions, and the
+Core commit, ABI and hashes for the five bundled native images.
+
+From the extracted directory, use these paths:
+
+| File | What to verify |
+| --- | --- |
+| `package-manifest.json` | Tauri aggregate version, Core commit and hashes for the files in the archive. |
+| `rust/package-manifest.json` | Bundled Rust package version and hashes for its files. |
+| `rust/native-manifest.json` | Core version, source commit, ABI and the path components and SHA-256 for each native image under `rust/native/`. |
+
+The `coakka-runtime-tauri-package.json` filename in the bundled
+`CONSUMING.md` refers to the 3.3.1 layout. Use the paths above for 3.3.2.
 
 The adapter library supports Rust 1.77.2 or later. The locked desktop fixture
 uses Rust 1.92.0 with Tauri 2.11.5. Follow the included `CONSUMING.md` for
