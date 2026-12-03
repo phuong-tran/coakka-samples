@@ -1,6 +1,6 @@
 # Tauri Runtime Samples
 
-Both samples use the Tauri Intents 3.3.1 aggregate with Core 3.3.
+Both samples use the Tauri Intents 3.3.2 aggregate with Core 3.3.
 The command and WebView evidence for this aggregate covers macOS ARM64.
 
 - [Intent command](intent-command/README.md) exercises typed request/reply and
@@ -8,7 +8,7 @@ The command and WebView evidence for this aggregate covers macOS ARM64.
 - [Desktop intent](desktop-intent/README.md) runs the app-owned WebView
   command, admission policy and joined shutdown.
 
-The [3.3.1 guide](../../docs/coakka-runtime/releases/2026-12-02-tauri-mojo-zig-runtime-3.3.1-source.md)
+The [3.3.2 guide](../../docs/coakka-runtime/releases/2026-12-04-tauri-runtime-3.3.2-source.md)
 records the archive pin and toolchain scope.
 
 ```text

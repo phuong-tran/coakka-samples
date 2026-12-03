@@ -83,7 +83,7 @@ coordinates. [The changelog](CHANGELOG.md) explains migration from 2.x.
 | --- | --- |
 | C or C++ | [Core 3.3 SDK](releases/2026-12-02-core-runtime-3.3.md) · [Native C/C++ samples](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-runtime/native/README.md) |
 | Rust | [Rust 3.3.2 source archive](releases/2026-12-03-rust-runtime-3.3.2-source.md) · [Rust sample](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-runtime/rust/README.md) |
-| Tauri | [Tauri Intents 3.3.1 source archive](releases/2026-12-02-tauri-mojo-zig-runtime-3.3.1-source.md) · [Tauri sample](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-runtime/tauri/README.md) |
+| Tauri | [Tauri Intents 3.3.2 source archive](releases/2026-12-04-tauri-runtime-3.3.2-source.md) · [Tauri sample](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-runtime/tauri/README.md) |
 | Zig | [Zig 3.3.1 source archive](releases/2026-12-02-tauri-mojo-zig-runtime-3.3.1-source.md) · [Zig sample](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-runtime/zig/README.md) |
 | Mojo preview | [Mojo 3.3.1 source archive](releases/2026-12-02-tauri-mojo-zig-runtime-3.3.1-source.md) · [Mojo sample](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-runtime/mojo/README.md) |
 | Android preview | [Android 3.3.1 AAR](releases/2026-12-03-android-runtime-3.3.1-preview.md) · [Android integration](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-runtime/android/README.md) |

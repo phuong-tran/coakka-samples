@@ -323,7 +323,7 @@ dependencies = [
 
 [[package]]
 name = "coakka-runtime-rs"
-version = "3.3.1"
+version = "3.3.2"
 
 [[package]]
 name = "coakka-sample-tauri-desktop-intent"
@@ -342,7 +342,7 @@ dependencies = [
 
 [[package]]
 name = "coakka-tauri-intents"
-version = "3.3.1"
+version = "3.3.2"
 dependencies = [
  "coakka-runtime-rs",
  "serde",
