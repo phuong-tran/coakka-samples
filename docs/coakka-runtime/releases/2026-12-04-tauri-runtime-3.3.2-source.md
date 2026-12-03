@@ -28,6 +28,14 @@ From the extracted directory, use these paths:
 | `rust/package-manifest.json` | Bundled Rust package version and hashes for its files. |
 | `rust/native-manifest.json` | Core version, source commit, ABI and the path components and SHA-256 for each native image under `rust/native/`. |
 
+With Python 3.11 or later, verify the extracted files from this directory
+against the aggregate and Rust package manifests.
+
+```sh
+python3 -B rust/tools/package_tools.py verify .
+python3 -B rust/tools/package_tools.py verify rust
+```
+
 The `coakka-runtime-tauri-package.json` filename in the bundled
 `CONSUMING.md` refers to the 3.3.1 layout. Use the paths above for 3.3.2.
 
