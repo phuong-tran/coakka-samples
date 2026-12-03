@@ -1,9 +1,8 @@
 # Raspberry Pi 5 Benchmark Methodology
 
-This historical campaign used HTTP Runtime `1.1.2` and the explicitly named
-earlier runs. Follow the [package catalog](https://github.com/phuong-tran/coakka-publish/tree/main/coakka-http-runtime)
-for a new installation. The [published benchmark index](https://github.com/phuong-tran/coakka-publish/blob/main/coakka-http-runtime/benchmark/README.md)
-identifies the exact release measured in each campaign.
+This archive records HTTP Runtime `1.1.2` and the earlier runs named in
+the tables. Historical evidence links are pinned to the matching revision.
+For current packages, use the [HTTP Runtime catalog](https://github.com/phuong-tran/coakka-publish/tree/main/coakka-http-runtime).
 
 [Published results by campaign](https://github.com/phuong-tran/coakka-publish/blob/main/coakka-http-runtime/benchmark/README.md) · [Evidence and reproduction](https://github.com/phuong-tran/coakka-publish/blob/main/coakka-http-runtime/benchmark/evidence-rpi5.md)
 
@@ -33,7 +32,7 @@ measurement campaign. Each row reports the median-throughput run and
 uses latency and memory from that same run. The range includes all
 three accepted runs.
 
-[View the results for each accepted run](https://github.com/phuong-tran/coakka-publish/blob/main/coakka-http-runtime/benchmark/benchmark-runs-rpi5.md).
+[View the results for each accepted run](https://github.com/phuong-tran/coakka-publish/blob/550a4196ac23237ae6b6375170632a15dca56eca/coakka-http-runtime/benchmark/benchmark-runs-rpi5.md).
 
 | Connector | Median req/s | Req/s range | p50 (ms) | p95 (ms) | p99 (ms) | RSS (MiB) | Peak RSS (MiB) |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -67,7 +66,7 @@ from that same run. All 4,853,628 native responses were HTTP 200.
 The comparison gives each server two logical CPUs. The Node.js and Bun
 fixtures each run one application process. Observed CPU use and the
 response lifecycle for the Bun pair are recorded with the published
-results. [Observed server CPU](https://github.com/phuong-tran/coakka-publish/blob/main/coakka-http-runtime/benchmark/framework-runs-rpi5.md#observed-server-cpu) · [Bun pair](https://github.com/phuong-tran/coakka-publish/blob/main/coakka-http-runtime/benchmark/bun-serve-runs-rpi5.md)
+results. [Observed server CPU](https://github.com/phuong-tran/coakka-publish/blob/550a4196ac23237ae6b6375170632a15dca56eca/coakka-http-runtime/benchmark/framework-runs-rpi5.md#observed-server-cpu) · [Bun pair](https://github.com/phuong-tran/coakka-publish/blob/550a4196ac23237ae6b6375170632a15dca56eca/coakka-http-runtime/benchmark/bun-serve-runs-rpi5.md)
 
 [Current JVM results](https://github.com/phuong-tran/coakka-publish/blob/main/coakka-http-runtime/benchmark/jvm-full-runs-rpi5.md) · [Evidence and reproduction](https://github.com/phuong-tran/coakka-publish/blob/main/coakka-http-runtime/benchmark/evidence-rpi5.md)
 
@@ -84,8 +83,8 @@ The [JVM framework comparison](https://github.com/phuong-tran/coakka-publish/blo
 Spring MVC on Tomcat, Jetty, WebFlux, Undertow, Vert.x and CoAkka JVM.
 The per-run record explains the admission outcome for every configuration.
 
-The [framework comparison](https://github.com/phuong-tran/coakka-publish/blob/main/coakka-http-runtime/benchmark/framework-runs-rpi5.md) covers Go, Node.js, Bun and Python.
-The [Bun.serve() paired comparison](https://github.com/phuong-tran/coakka-publish/blob/main/coakka-http-runtime/benchmark/bun-serve-runs-rpi5.md) covers Bun's built-in server.
+The [framework comparison](https://github.com/phuong-tran/coakka-publish/blob/550a4196ac23237ae6b6375170632a15dca56eca/coakka-http-runtime/benchmark/framework-runs-rpi5.md) covers Go, Node.js, Bun and Python.
+The [Bun.serve() paired comparison](https://github.com/phuong-tran/coakka-publish/blob/550a4196ac23237ae6b6375170632a15dca56eca/coakka-http-runtime/benchmark/bun-serve-runs-rpi5.md) covers Bun's built-in server.
 Both campaigns use two server CPUs and 64 localhost connections.
 The scope excludes standalone Netty and native-library competitors.
 Spring MVC with Tomcat is one stack, not two independent results. C++ samples
@@ -278,7 +277,7 @@ This directory contains the archive-backed comparison harness. The five
 CoAkka archives used by its preparation script are listed in
 [package-pins.json](../scripts/package-pins.json). To reproduce the
 published 1.1.2 release confirmation, follow its
-[separate reproduction guide](https://github.com/phuong-tran/coakka-publish/tree/main/coakka-http-runtime/benchmark/release-confirmation). The framework
+[separate reproduction guide](https://github.com/phuong-tran/coakka-publish/tree/550a4196ac23237ae6b6375170632a15dca56eca/coakka-http-runtime/benchmark/release-confirmation). The framework
 harness uses Go 1.27.1, Node 22.23.3, Bun 1.4.2,
 Trixie's OpenJDK 21, Python 3.13 and h2load 1.64.0. The separate Go benchmark
 module requires Go 1.25 because its Gin fixture requires it; the CoAkka connector
@@ -378,7 +377,7 @@ p99 and sampled RSS come from the throughput-median run.
 | Bun | Elysia 1.4.30 | 44,384.3 | 42,287.7–45,645.7 | 2.075 | 53.28 | 55.06 |
 | Bun | Hono 4.13.7 | 42,018.5 | 40,215.5–43,785.4 | 2.312 | 49.02 | 50.38 |
 
-[View all 36 individual runs](https://github.com/phuong-tran/coakka-publish/blob/main/coakka-http-runtime/benchmark/framework-runs-rpi5.md#per-run-results).
+[View all 36 individual runs](https://github.com/phuong-tran/coakka-publish/blob/550a4196ac23237ae6b6375170632a15dca56eca/coakka-http-runtime/benchmark/framework-runs-rpi5.md#per-run-results).
 
 ## Bun.serve() paired comparison
 
@@ -392,7 +391,7 @@ p99 and sampled RSS come from the throughput-median run.
 | CoAkka Bun 1.1.2 | 83,623.7 | 83,469.1–83,898.6 | 1.475 | 73.66 | 75.00 |
 | `Bun.serve()` | 46,425.7 | 46,410.9–48,229.1 | 2.223 | 40.01 | 42.14 |
 
-[View all 6 individual runs](https://github.com/phuong-tran/coakka-publish/blob/main/coakka-http-runtime/benchmark/bun-serve-runs-rpi5.md#individual-runs).
+[View all 6 individual runs](https://github.com/phuong-tran/coakka-publish/blob/550a4196ac23237ae6b6375170632a15dca56eca/coakka-http-runtime/benchmark/bun-serve-runs-rpi5.md#individual-runs).
 
 ## Node.js and Bun requests per CPU-second
 
@@ -413,10 +412,10 @@ throughput and p99 all come from that run.
 
 | Application | Requests in 10 s | Server CPU (s) | Req/s | Req/CPU-s | p99 (ms) | Accepted runs |
 | --- | ---: | ---: | ---: | ---: | ---: | --- |
-| Node.js / CoAkka 1.1.2 | 874,042 | 19.0805 | 87,404.2 | 45,808.1 | 0.960 | [1](https://github.com/phuong-tran/coakka-publish/blob/main/coakka-http-runtime/benchmark/node-bun-cpu-runs-rpi5.md#node-coakka-run-1) · [2](https://github.com/phuong-tran/coakka-publish/blob/main/coakka-http-runtime/benchmark/node-bun-cpu-runs-rpi5.md#node-coakka-run-2) · [3](https://github.com/phuong-tran/coakka-publish/blob/main/coakka-http-runtime/benchmark/node-bun-cpu-runs-rpi5.md#node-coakka-run-3) |
-| Node.js / Fastify 5.12.4 | 166,797 | 10.0086 | 16,679.7 | 16,665.4 | 4.184 | [1](https://github.com/phuong-tran/coakka-publish/blob/main/coakka-http-runtime/benchmark/node-bun-cpu-runs-rpi5.md#node-fastify-run-1) · [2](https://github.com/phuong-tran/coakka-publish/blob/main/coakka-http-runtime/benchmark/node-bun-cpu-runs-rpi5.md#node-fastify-run-2) · [3](https://github.com/phuong-tran/coakka-publish/blob/main/coakka-http-runtime/benchmark/node-bun-cpu-runs-rpi5.md#node-fastify-run-3) |
-| Bun / CoAkka 1.1.2 | 822,720 | 18.9202 | 82,272.0 | 43,483.6 | 1.449 | [1](https://github.com/phuong-tran/coakka-publish/blob/main/coakka-http-runtime/benchmark/node-bun-cpu-runs-rpi5.md#bun-coakka-run-1) · [2](https://github.com/phuong-tran/coakka-publish/blob/main/coakka-http-runtime/benchmark/node-bun-cpu-runs-rpi5.md#bun-coakka-run-2) · [3](https://github.com/phuong-tran/coakka-publish/blob/main/coakka-http-runtime/benchmark/node-bun-cpu-runs-rpi5.md#bun-coakka-run-3) |
-| Bun / `Bun.serve()` | 482,802 | 10.0356 | 48,280.2 | 48,108.9 | 2.151 | [1](https://github.com/phuong-tran/coakka-publish/blob/main/coakka-http-runtime/benchmark/node-bun-cpu-runs-rpi5.md#bun-direct-run-1) · [2](https://github.com/phuong-tran/coakka-publish/blob/main/coakka-http-runtime/benchmark/node-bun-cpu-runs-rpi5.md#bun-direct-run-2) · [3](https://github.com/phuong-tran/coakka-publish/blob/main/coakka-http-runtime/benchmark/node-bun-cpu-runs-rpi5.md#bun-direct-run-3) |
+| Node.js / CoAkka 1.1.2 | 874,042 | 19.0805 | 87,404.2 | 45,808.1 | 0.960 | [1](https://github.com/phuong-tran/coakka-publish/blob/550a4196ac23237ae6b6375170632a15dca56eca/coakka-http-runtime/benchmark/node-bun-cpu-runs-rpi5.md#node-coakka-run-1) · [2](https://github.com/phuong-tran/coakka-publish/blob/550a4196ac23237ae6b6375170632a15dca56eca/coakka-http-runtime/benchmark/node-bun-cpu-runs-rpi5.md#node-coakka-run-2) · [3](https://github.com/phuong-tran/coakka-publish/blob/550a4196ac23237ae6b6375170632a15dca56eca/coakka-http-runtime/benchmark/node-bun-cpu-runs-rpi5.md#node-coakka-run-3) |
+| Node.js / Fastify 5.12.4 | 166,797 | 10.0086 | 16,679.7 | 16,665.4 | 4.184 | [1](https://github.com/phuong-tran/coakka-publish/blob/550a4196ac23237ae6b6375170632a15dca56eca/coakka-http-runtime/benchmark/node-bun-cpu-runs-rpi5.md#node-fastify-run-1) · [2](https://github.com/phuong-tran/coakka-publish/blob/550a4196ac23237ae6b6375170632a15dca56eca/coakka-http-runtime/benchmark/node-bun-cpu-runs-rpi5.md#node-fastify-run-2) · [3](https://github.com/phuong-tran/coakka-publish/blob/550a4196ac23237ae6b6375170632a15dca56eca/coakka-http-runtime/benchmark/node-bun-cpu-runs-rpi5.md#node-fastify-run-3) |
+| Bun / CoAkka 1.1.2 | 822,720 | 18.9202 | 82,272.0 | 43,483.6 | 1.449 | [1](https://github.com/phuong-tran/coakka-publish/blob/550a4196ac23237ae6b6375170632a15dca56eca/coakka-http-runtime/benchmark/node-bun-cpu-runs-rpi5.md#bun-coakka-run-1) · [2](https://github.com/phuong-tran/coakka-publish/blob/550a4196ac23237ae6b6375170632a15dca56eca/coakka-http-runtime/benchmark/node-bun-cpu-runs-rpi5.md#bun-coakka-run-2) · [3](https://github.com/phuong-tran/coakka-publish/blob/550a4196ac23237ae6b6375170632a15dca56eca/coakka-http-runtime/benchmark/node-bun-cpu-runs-rpi5.md#bun-coakka-run-3) |
+| Bun / `Bun.serve()` | 482,802 | 10.0356 | 48,280.2 | 48,108.9 | 2.151 | [1](https://github.com/phuong-tran/coakka-publish/blob/550a4196ac23237ae6b6375170632a15dca56eca/coakka-http-runtime/benchmark/node-bun-cpu-runs-rpi5.md#bun-direct-run-1) · [2](https://github.com/phuong-tran/coakka-publish/blob/550a4196ac23237ae6b6375170632a15dca56eca/coakka-http-runtime/benchmark/node-bun-cpu-runs-rpi5.md#bun-direct-run-2) · [3](https://github.com/phuong-tran/coakka-publish/blob/550a4196ac23237ae6b6375170632a15dca56eca/coakka-http-runtime/benchmark/node-bun-cpu-runs-rpi5.md#bun-direct-run-3) |
 
 The CoAkka fixtures used about 19 CPU-seconds per median run. Fastify and
 `Bun.serve()` used about 10 each. For these fixtures, CoAkka Node.js
@@ -424,4 +423,4 @@ delivered 2.75× the requests per CPU-second of Fastify. CoAkka Bun
 delivered 1.70× the throughput of `Bun.serve()`, which delivered 10.6%
 more requests per CPU-second.
 
-[Measurement details and all 12 runs](https://github.com/phuong-tran/coakka-publish/blob/main/coakka-http-runtime/benchmark/node-bun-cpu-runs-rpi5.md).
+[Measurement details and all 12 runs](https://github.com/phuong-tran/coakka-publish/blob/550a4196ac23237ae6b6375170632a15dca56eca/coakka-http-runtime/benchmark/node-bun-cpu-runs-rpi5.md).
