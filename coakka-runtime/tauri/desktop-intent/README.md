@@ -11,23 +11,56 @@ to one local Core route and returns the typed result. The UI displays a cold
 Core-issued configuration snapshot, not guessed defaults or live health.
 It does not choose an engine, probe the OS, or own native handles.
 
-## Build and launch
+## Prepare and launch on Mac
 
-Use stable Rust 1.92 or newer with Clippy, Python 3.11+ at build time, prepared
-native GUI/linker tools, and existing offline Cargo/build caches. The framework
-graph is pinned independently of the Rust SDK's 1.77.2 minimum. Consult the
-[release record](../../../docs/coakka-runtime/releases/2026-12-04-tauri-runtime-3.3.2-source.md) for archive identity
-and the trust/cleanup contract. No registry or native rebuild is performed.
+Use macOS ARM64, Xcode command-line tools, Python 3.11 or later and stable
+Rust 1.92 or later with Clippy. With rustup, install Clippy for the selected
+toolchain using `rustup component add clippy`.
+
+Choose a work directory outside the checkout. Follow the
+[3.3.2 release guide](../../../docs/coakka-runtime/releases/2026-12-04-tauri-runtime-3.3.2-source.md)
+there to download, verify and extract the archive. Keep the archive and its
+extracted directory together.
+
+Run from the `coakka-samples` root. Set `tauri_work_dir` to the absolute
+path of that work directory. The initial fetch uses the desktop sample's
+`Cargo.lock` to fill the cache with its Tauri and Rust dependencies. The
+launcher builds offline and uses the Core image from the archive.
 
 ```sh
-export COAKKA_TAURI_ARCHIVE=/absolute/releases/coakka-runtime-tauri-intents-3.3.2-source.tar.gz
-export COAKKA_SAMPLE_WORK_ROOT=/absolute/build-storage/desktop-new
-export COAKKA_RUST_CARGO=/absolute/rust/bin/cargo
-export COAKKA_RUST_CARGO_HOME=/absolute/offline-cargo-cache
-export COAKKA_RUST_TARGET_CACHE=/absolute/desktop-build-cache
+tauri_work_dir=/absolute/path/to/tauri-desktop-work
+tauri_source_dir="$tauri_work_dir/coakka-runtime-tauri-intents-3.3.2-source"
+fetch_root="$tauri_work_dir/cargo-prefetch"
+
+cargo_path="$(rustup which cargo 2>/dev/null || command -v cargo)"
+COAKKA_RUST_CARGO="$(python3 -c 'from pathlib import Path; import sys; print(Path(sys.argv[1]).resolve(strict=True))' "$cargo_path")"
+export COAKKA_RUST_CARGO
+export COAKKA_TAURI_ARCHIVE="$tauri_work_dir/coakka-runtime-tauri-intents-3.3.2-source.tar.gz"
+export COAKKA_SAMPLE_WORK_ROOT="$tauri_work_dir/desktop-build"
+export COAKKA_RUST_CARGO_HOME="$tauri_work_dir/cargo-cache"
+export COAKKA_RUST_TARGET_CACHE="$tauri_work_dir/target-cache"
 export COAKKA_RUST_TARGET=macos-aarch64
+export COAKKA_TAURI_BROWSER_DATA_DIR="$tauri_work_dir/webview-data"
+
+mkdir -p "$COAKKA_RUST_CARGO_HOME" "$COAKKA_RUST_TARGET_CACHE" "$fetch_root/app"
+cp -R coakka-runtime/tauri/desktop-intent/src-tauri "$fetch_root/app/"
+ln -s "$tauri_source_dir" "$fetch_root/RuntimeCandidate"
+PATH="$(dirname "$COAKKA_RUST_CARGO"):$PATH" \
+  CARGO_HOME="$COAKKA_RUST_CARGO_HOME" \
+  "$COAKKA_RUST_CARGO" fetch --locked --target aarch64-apple-darwin \
+    --manifest-path "$fetch_root/app/src-tauri/Cargo.toml"
+
 bash run.sh coakka-runtime tauri desktop-intent
 ```
+
+When the window opens, click **Send Intent**. The result area displays
+a `desktop-intent-…` ID and an echo of `hello-tauri-desktop` for the default
+message. Close the window with its close button or choose
+**Window → Close Window**. The launcher returns to the terminal after
+the app shuts down.
+
+To build again, set `COAKKA_SAMPLE_WORK_ROOT` to an unused directory and
+run the launcher again using the same caches.
 
 This sample's reference build is macOS ARM64. See the
 [release record](../../../docs/coakka-runtime/releases/2026-12-04-tauri-runtime-3.3.2-source.md#qualification)
