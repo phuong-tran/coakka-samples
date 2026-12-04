@@ -5,6 +5,13 @@ surface. It is not a repository release ledger. Artifact versions, manifests,
 and checksums live in the versioned
 [`coakka-publish`](https://github.com/phuong-tran/coakka-publish) warehouse.
 
+## Runtime Go and Swift 3.3.2 — 2026-12-04
+
+- The [Go first run](coakka-runtime/go/registry-basic/) uses the public
+  `/v3` module at `v3.3.2`. The [Swift first run](coakka-runtime/swift/registry-basic/)
+  resolves Git tag `v3.3.2` through SwiftPM. Both print `accepted-hello`
+  with bundled Core 3.3.
+
 ## Runtime Node.js, Bun and Electron 3.3.2 — 2026-12-04
 
 - Updated the [Node.js](coakka-runtime/node/registry-basic/),

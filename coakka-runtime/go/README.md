@@ -6,6 +6,9 @@ v3.3.2 module. The sample prints `accepted-hello`.
 The basic/deadletter/fanout wrappers remain controlled
 [local-module qualification](../../docs/coakka-runtime/previews/3.0.0/runtime-go-candidate.md).
 
+Go runtime v3 samples have a Go 1.22 compatibility floor. Use a currently
+supported Go release for production builds.
+
 ## Historical v1 walkthrough
 
 The recordings and snippets below describe the older unsuffixed v1 module.
@@ -49,9 +52,6 @@ Watch the Go runtime walkthrough:
 
 Full recording: [coakka-runtime-go.mp4](../../docs/coakka-runtime/assets/coakka-runtime-go.mp4)
 
-Go runtime v3 samples have a Go 1.22 compatibility floor. Use a currently
-supported Go release for production builds.
-
 ## Integration Recipe
 
 Install the package through normal Go module resolution:
@@ -60,8 +60,8 @@ Install the package through normal Go module resolution:
 go get github.com/phuong-tran/coakka-runtime-go@v1.8.2
 ```
 
-The samples create a disposable Go module, require that public coordinate, run
-the sample, and remove the temporary workspace on exit.
+The commands in this integration recipe illustrate the frozen v1 module.
+The [current first run](registry-basic/README.md) uses the public v3 module.
 
 Start one runtime host per process:
 
@@ -237,6 +237,5 @@ Stream Lane code, follow [AI-Assisted Integration](../../docs/coakka-runtime/gui
 It links the canonical feature guides, exact package catalog, and platform
 evidence, and it defines when only workflow pseudocode is justified.
 
-The current public package train includes File Lane and Stream Lane. Use the
-exact connector names and lifecycle rules shipped by `v1.8.2` when integrating
-either lane.
+For File Lane and Stream Lane with the current connector, follow the linked
+integration guides and read the API for the resolved v3 package.
