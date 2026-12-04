@@ -1,6 +1,6 @@
 # JVM Runtime Samples
 
-Use these samples with CoAkka Runtime 3.3.1 from Maven Central.
+Use these samples with CoAkka Runtime 3.3.2 from Maven Central.
 
 | App host | Quickstart |
 | --- | --- |

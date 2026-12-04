@@ -60,7 +60,7 @@ files, streams and device examples.
 - [Node.js checkout, Python pricing](scenarios/order-quote-node-python/README.md):
   edit a browser basket and receive a quote across two processes using Node.js 3.3.2 and Python 3.3.1.
 - [Customer applications](scenarios/customer-crud/framework-registry/README.md):
-  Spring Boot or Quarkus with Runtime 3.3.1 from Maven Central.
+  Spring Boot or Quarkus with Runtime 3.3.2 from Maven Central.
 - [Electron application](electron/registry-basic/README.md): a window sends work
   through its main process.
 - [Files](../docs/coakka-runtime/guides/runtime-file-transfer.md) and

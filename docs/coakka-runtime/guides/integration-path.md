@@ -50,7 +50,7 @@ deployment topology can wait until you need them.
 ## Step 5: Move To A Real Workflow
 
 [Choose an example by use case](examples-and-use-cases.md). The Node.js customer
-walkthrough and Spring Boot/Quarkus registry build use released 3.3.1 packages.
+walkthrough and Spring Boot/Quarkus registry build use released 3.3.2 packages.
 The framework application lets you create, list, update and delete customers.
 
 ## Step 6: Add Processes And Deployment

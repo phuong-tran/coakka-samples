@@ -1,6 +1,6 @@
-# JVM Runtime 3.3.1: First Run
+# JVM Runtime 3.3.2: First Run
 
-Choose Kotlin or Java. Both examples use Runtime 3.3.1 from Maven Central.
+Choose Kotlin or Java. Both examples use Runtime 3.3.2 from Maven Central.
 
 **You need:** JDK 17 for the sample build and a
 [Samples checkout](../../../docs/coakka-runtime/getting-started.md#get-the-examples).
@@ -60,6 +60,6 @@ A separate Core installation is not needed.
 Local-package checks have [separate evaluation instructions](../../../docs/coakka-runtime/previews/README.md);
 they are not needed for the commands above.
 
-## Upgrade to CoAkka Runtime 3.3.1
+## Upgrade to CoAkka Runtime 3.3.2
 
-Change the Runtime dependency to `io.github.phuong-tran.coakka:runtime:3.3.1` and run the same example.
+Change the Runtime dependency to `io.github.phuong-tran.coakka:runtime:3.3.2` and run the same example.
