@@ -1,8 +1,8 @@
 # Go Runtime Samples
 
-The [Go v3.3.1 release](https://github.com/phuong-tran/coakka-runtime-go/releases/tag/v3.3.1)
+The [Go v3.3.2 release](https://github.com/phuong-tran/coakka-runtime-go/releases/tag/v3.3.2)
 uses `github.com/phuong-tran/coakka-runtime-go/v3`. Follow the [first-run sample](registry-basic/README.md) to run the pinned
-v3.3.1 module. The sample prints `accepted-hello`.
+v3.3.2 module. The sample prints `accepted-hello`.
 The basic/deadletter/fanout wrappers remain controlled
 [local-module qualification](../../docs/coakka-runtime/previews/3.0.0/runtime-go-candidate.md).
 

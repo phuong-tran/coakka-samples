@@ -136,10 +136,10 @@ coordinates are:
 | Maven Central | `io.github.phuong-tran.coakka:runtime:3.3.2` | `3.3+16bdd692faf918d1a959c073ad20318392659f4b` |
 | npm (Node.js and Bun) | `coakka-runtime-{node,bun}@3.3.2` | `3.3+16bdd692faf918d1a959c073ad20318392659f4b` |
 | npm (Electron) | `coakka-runtime-electron@3.3.2` | `3.3+16bdd692faf918d1a959c073ad20318392659f4b` via Node `3.3.2` |
-| PyPI | `coakka-runtime-python==3.3.1` requires `coakka-v2-connector==3.3.1` | `3.3+16bdd692faf918d1a959c073ad20318392659f4b` |
-| NuGet | `CoAkka.Runtime 3.3.1` | `3.3+16bdd692faf918d1a959c073ad20318392659f4b` |
-| Go modules | `github.com/phuong-tran/coakka-runtime-go/v3@v3.3.1` | `3.3+16bdd692faf918d1a959c073ad20318392659f4b` |
-| SwiftPM | `github.com/phuong-tran/coakka-runtime-swift@v3.3.1` | `3.3+16bdd692faf918d1a959c073ad20318392659f4b` |
+| PyPI | `coakka-runtime-python==3.3.2` requires `coakka-v2-connector==3.3.2` | `3.3+16bdd692faf918d1a959c073ad20318392659f4b` |
+| NuGet | `CoAkka.Runtime 3.3.2` | `3.3+16bdd692faf918d1a959c073ad20318392659f4b` |
+| Go modules | `github.com/phuong-tran/coakka-runtime-go/v3@v3.3.2` | `3.3+16bdd692faf918d1a959c073ad20318392659f4b` |
+| SwiftPM | `github.com/phuong-tran/coakka-runtime-swift@v3.3.2` | `3.3+16bdd692faf918d1a959c073ad20318392659f4b` |
 
 Maven Runtime `2.5.3`, npm `2.5.3`, PyPI `2.5.3`, NuGet `2.5.3`, Go `v1.8.3`,
 and Swift `v2.5.3` expose typed replica-owner File and Stream Lane grants.

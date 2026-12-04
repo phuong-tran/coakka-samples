@@ -1,4 +1,4 @@
-# Python Runtime 3.3.1 first run
+# Python Runtime 3.3.2 first run
 
 Send one request to a Python handler and print its reply.
 
@@ -14,7 +14,7 @@ macOS or Linux:
 
 ~~~sh
 python3 -m venv .venv
-.venv/bin/python -m pip install --only-binary=:all: coakka-runtime-python==3.3.1
+.venv/bin/python -m pip install --only-binary=:all: coakka-runtime-python==3.3.2
 .venv/bin/python coakka-runtime/python/registry-basic/main.py
 ~~~
 
@@ -22,11 +22,11 @@ Windows PowerShell:
 
 ~~~powershell
 py -3 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install --only-binary=:all: coakka-runtime-python==3.3.1
+.\.venv\Scripts\python.exe -m pip install --only-binary=:all: coakka-runtime-python==3.3.2
 .\.venv\Scripts\python.exe coakka-runtime/python/registry-basic/main.py
 ~~~
 
-Existing projects may use `coakka-v2-connector==3.3.1` directly. Both names
+Existing projects may use `coakka-v2-connector==3.3.2` directly. Both names
 install the implementation used by the sample's `coakka_v2_connector` import.
 
 Expected output:

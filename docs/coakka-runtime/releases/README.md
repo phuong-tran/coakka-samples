@@ -11,6 +11,7 @@ For changes and migration by version, read the [Runtime changelog](../CHANGELOG.
 - [Tauri Intents, Mojo and Zig Runtime 3.3.1 source archives](2026-12-02-tauri-mojo-zig-runtime-3.3.1-source.md)
 - [Rust Runtime 3.3.2 source archive](2026-12-03-rust-runtime-3.3.2-source.md)
 - [Rust Runtime 3.3.1 source archive](2026-12-02-rust-runtime-3.3.1-source.md)
+- [Python, C#, Go and Swift 3.3.2](2026-12-04-python-csharp-go-swift-runtime-3.3.2.md)
 - [JVM, Spring Boot and Quarkus 3.3.2 on Maven Central](2026-12-04-jvm-spring-quarkus-runtime-3.3.2-maven-central.md)
 - [JVM, Spring Boot and Quarkus 3.3.1 on Maven Central](2026-12-02-jvm-spring-quarkus-runtime-3.3.1-maven-central.md)
 - [Swift Runtime 3.3.1 on GitHub](2026-12-02-swift-runtime-3.3.1-github.md)

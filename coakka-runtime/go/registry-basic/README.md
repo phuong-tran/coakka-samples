@@ -1,4 +1,4 @@
-# Go Runtime 3.3.1: First Run
+# Go Runtime 3.3.2: First Run
 
 Send one request to a Go handler and print its reply.
 
