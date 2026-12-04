@@ -1,1 +1,1 @@
-coakka-runtime-python==3.3.1
+coakka-runtime-python==3.3.2

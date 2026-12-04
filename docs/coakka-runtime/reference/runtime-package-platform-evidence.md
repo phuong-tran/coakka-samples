@@ -1,12 +1,11 @@
 # Runtime Package And Platform Evidence
 
-The published Runtime 3.3.1 connector packages use Core 3.3, build
-`16bdd692faf918d1a959c073ad20318392659f4b`, ABI 1. See
-[Current Packages](../../common/current-packages.md) for install coordinates
-and the [3.3.1 changelog](../CHANGELOG.md#runtime-331) for each package's
-release record.
+Published connectors on Core 3.3 use build
+`16bdd692faf918d1a959c073ad20318392659f4b`, ABI 1. The
+[current package ledger](../../common/current-packages.md) lists the exact
+connector revisions. See the [changelog](../CHANGELOG.md) for release records.
 
-## Current Runtime 3.3 and connector 3.3.1 evidence
+## Current Runtime 3.3 evidence
 
 - [Core 3.3 SDK](../releases/2026-12-02-core-runtime-3.3.md) ships public C ABI 1
   and five native builds for macOS ARM64, Linux ARM64/x86-64 and Windows ARM64/x86-64.
@@ -137,10 +136,10 @@ coordinates are:
 | Maven Central | `io.github.phuong-tran.coakka:runtime:3.3.2` | `3.3+16bdd692faf918d1a959c073ad20318392659f4b` |
 | npm (Node.js and Bun) | `coakka-runtime-{node,bun}@3.3.2` | `3.3+16bdd692faf918d1a959c073ad20318392659f4b` |
 | npm (Electron) | `coakka-runtime-electron@3.3.2` | `3.3+16bdd692faf918d1a959c073ad20318392659f4b` via Node `3.3.2` |
-| PyPI | `coakka-runtime-python==3.3.1` requires `coakka-v2-connector==3.3.1` | `3.3+16bdd692faf918d1a959c073ad20318392659f4b` |
-| NuGet | `CoAkka.Runtime 3.3.1` | `3.3+16bdd692faf918d1a959c073ad20318392659f4b` |
-| Go modules | `github.com/phuong-tran/coakka-runtime-go/v3@v3.3.1` | `3.3+16bdd692faf918d1a959c073ad20318392659f4b` |
-| SwiftPM | `github.com/phuong-tran/coakka-runtime-swift@v3.3.1` | `3.3+16bdd692faf918d1a959c073ad20318392659f4b` |
+| PyPI | `coakka-runtime-python==3.3.2` requires `coakka-v2-connector==3.3.2` | `3.3+16bdd692faf918d1a959c073ad20318392659f4b` |
+| NuGet | `CoAkka.Runtime 3.3.2` | `3.3+16bdd692faf918d1a959c073ad20318392659f4b` |
+| Go modules | `github.com/phuong-tran/coakka-runtime-go/v3@v3.3.2` | `3.3+16bdd692faf918d1a959c073ad20318392659f4b` |
+| SwiftPM | `github.com/phuong-tran/coakka-runtime-swift@v3.3.2` | `3.3+16bdd692faf918d1a959c073ad20318392659f4b` |
 
 Maven Runtime `2.5.3`, npm `2.5.3`, PyPI `2.5.3`, NuGet `2.5.3`, Go `v1.8.3`,
 and Swift `v2.5.3` expose typed replica-owner File and Stream Lane grants.

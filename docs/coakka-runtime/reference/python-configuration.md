@@ -1,11 +1,12 @@
 # Python Runtime Transport Configuration
 
-This guide describes Python connector 3.2.1 on Core 3.2. Use the
-Quick Start in the package README for installation and a small application.
-Older 2.x packages keep their version's constructor and inspection contracts.
+This guide describes Python connector 3.3.2 on Core 3.3. Use the
+[Python first run](https://github.com/phuong-tran/coakka-samples/tree/main/coakka-runtime/python/registry-basic)
+to install the published wheel and run a small application.
 
-The bundled Core 3.2 does not provide public TCP TLS or mTLS. Security
-apply and reload require Core to report the corresponding capability.
+The Core 3.3 wheels support TCP TLS and mutual TLS. An omitted security
+configuration selects plaintext. Read the capabilities and accepted security
+mode from the loaded Core before choosing or reloading credentials.
 
 The public CoAkka C ABI is the semantic authority. The Python connector copies
 its results into frozen Python values; it does not reinterpret lifecycle,
@@ -23,7 +24,12 @@ fields. Security apply refusal raises `RuntimeTcpSecurityApplyError`, whose
 `.result` retains Core's structured outcome. Failed startup unwinds the owner.
 
 Omit connection intent to select Core `AUTO`; current effective connection
-mode is `MULTIPLEXING`. Omit security to preserve Core defaults. Call
+mode is `MULTIPLEXING`. In this mode Core 3.3 uses up to eight remote calls
+per batch and supports up to 16 in-flight exchanges per connection.
+`PER_EXCHANGE` uses single-call delivery. Read the
+batch limit in `runtime.runtime_startup_config()["delivery"]["remoteBatchMaxCalls"]`
+and the effective mode from `runtime.tcp_connection_config().mode`.
+Omit security to preserve Core defaults. Call
 `RuntimeHost.read_runtime_capabilities(...)` before selecting an optional mode.
 Package names and binary presence do not prove entitlement.
 
@@ -119,6 +125,11 @@ for `PER_EXCHANGE`, `BOUNDED_POOL`, `PERSISTENT_SINGLE_FLIGHT`, and
 
 ## TLS Reload
 
+Start the runtime in the required security mode. To rotate credentials on a
+running TLS or mutual TLS runtime, apply a higher credential generation in
+the same mode under the configured reload policy. Create a new runtime
+instance to change security mode.
+
 ```python
 from coakka_v2_connector import RuntimeTcpSecurityMode, RuntimeTcpSecuritySpec
 
@@ -150,7 +161,7 @@ RPi, BeagleBone, bare metal, industrial Android, and rotation semantics.
 
 ## Errors And Troubleshooting
 
-Candidate calls that require `OK` raise `CoreCallError(RuntimeError)` with the
+Calls that require `OK` raise `CoreCallError(RuntimeError)` with the
 unchanged integer `status` and the failed `operation`. Unknown codes remain
 integers. No retry, NULL-owner diagnosis or error-text classification is
 performed. This generic status contract does not replace structured validation

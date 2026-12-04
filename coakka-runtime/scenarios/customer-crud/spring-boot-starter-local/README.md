@@ -5,7 +5,7 @@ work to local CoAkka handlers. The starter discovers four
 `@CoAkkaHandler` methods, registers their routes and provides the
 `CoAkkaRuntimeClient` used by the controller.
 
-**Start with the [3.3.1 registry build](../framework-registry/README.md).**
+**Start with the [3.3.2 registry build](../framework-registry/README.md).**
 It runs this application's source using Runtime and its framework adapter
 from Maven Central. For verified availability, see
 [Current Packages](../../../../docs/common/current-packages.md).

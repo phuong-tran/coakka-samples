@@ -1,4 +1,4 @@
-# Swift Runtime 3.3.1: First Run
+# Swift Runtime 3.3.2: First Run
 
 Send one request to a Swift handler and print its reply.
 
@@ -22,7 +22,7 @@ Expected output:
 accepted-hello
 ~~~
 
-Swift Package Manager resolves the exact 3.3.1 tag declared in
+Swift Package Manager resolves the exact 3.3.2 tag declared in
 [Package.swift](Package.swift). No separate Core installation is needed.
 
 ## Read the code

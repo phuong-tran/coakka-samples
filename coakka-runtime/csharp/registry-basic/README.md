@@ -1,10 +1,10 @@
-# C# Runtime 3.3.1: First Run
+# C# Runtime 3.3.2: First Run
 
 Send one request to a C# handler and print its reply.
 
 **You need:** .NET SDK 8 or later and a
 [Samples checkout](../../../docs/coakka-runtime/getting-started.md#get-the-examples).
-The project uses CoAkka.Runtime 3.3.1 from NuGet.
+The project uses CoAkka.Runtime 3.3.2 from NuGet.
 
 ## Run
 

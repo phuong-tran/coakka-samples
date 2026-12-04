@@ -1,10 +1,10 @@
 # Python Runtime Samples
 
-Use the [3.3.1 first run](registry-basic/README.md) and see the
+Use the [3.3.2 first run](registry-basic/README.md) and see the
 [package ledger](../../docs/common/current-packages.md) for registry availability.
 
 ```sh
-python -m pip install --only-binary=:all: coakka-runtime-python==3.3.1
+python -m pip install --only-binary=:all: coakka-runtime-python==3.3.2
 python coakka-runtime/python/registry-basic/main.py
 ```
 
@@ -14,7 +14,7 @@ instead perform [exact local-wheel qualification](../../docs/coakka-runtime/prev
 The [package ledger](../../docs/common/current-packages.md) records current versions.
 
 Next, try [Node.js checkout with Python pricing](../scenarios/order-quote-node-python/README.md):
-a cart and quote across two processes using the published 3.3.1 packages.
+a cart and quote across two processes using the published 3.3.2 packages.
 
 ## Historical 2.x walkthrough
 

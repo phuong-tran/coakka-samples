@@ -58,6 +58,8 @@ val admitted = JsonSlurper().parseText(admission) as Map<String, Any>
 @Suppress("UNCHECKED_CAST")
 val memberRows = (admitted["artifacts"] as List<Map<String, Any>>).associateBy { it["path"] as String }
 val coakkaGroup = "io.github.phuong-tran.coakka"
+// This build qualifies the historical local artifact catalog.
+extra["coakkaSampleRuntimeVersion"] = "3.0.0"
 val libraries = mapOf(
     "org.jetbrains:annotations" to "23.0.0",
     "org.jetbrains.kotlin:kotlin-stdlib" to "2.3.10",

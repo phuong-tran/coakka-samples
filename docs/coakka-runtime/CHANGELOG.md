@@ -6,6 +6,12 @@ developers; the [current package ledger](../common/current-packages.md) owns
 installation versions, and [release history](releases/README.md) retains the
 individual release records and package details.
 
+## Python, C#, Go and Swift 3.3.2
+
+The registry and GitHub packages standardize installation, migration,
+Portal and support details on Core 3.3, ABI 1.
+[Install and verify the packages](releases/2026-12-04-python-csharp-go-swift-runtime-3.3.2.md).
+
 ## JVM, Spring Boot and Quarkus 3.3.2
 
 The three Maven packages add quickstart and migration guides, updated Maven

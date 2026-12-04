@@ -312,7 +312,7 @@ Stream Lane code, follow [AI-Assisted Integration](../../docs/coakka-runtime/gui
 It links the canonical feature guides, exact package catalog, and platform
 evidence, and it defines when only workflow pseudocode is justified.
 
-The current public package train includes File Lane and Stream Lane. Use the
-exact connector names and lifecycle rules shipped by JVM distribution `2.5.2`
-over native generation
-`2.5.0+4b65d0b2256037bf7fc180bfa6df8c41efc1dd6a` when integrating either lane.
+The walkthrough above uses the JVM 2.5.2 APIs. For current projects, follow
+the [3.3.2 first run](registry-basic/README.md) and the current
+[File Lane](../../docs/coakka-runtime/guides/runtime-file-transfer.md) and
+[Stream Lane](../../docs/coakka-runtime/guides/runtime-streaming.md) guides.

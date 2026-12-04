@@ -1,6 +1,6 @@
 # Swift Runtime Samples
 
-Swift 3.3.1 is [released on GitHub](https://github.com/phuong-tran/coakka-runtime-swift/releases/tag/v3.3.1) with bundled Core 3.3.
+Swift 3.3.2 is [released on GitHub](https://github.com/phuong-tran/coakka-runtime-swift/releases/tag/v3.3.2) with bundled Core 3.3.
 Start with [the ordinary remote SwiftPM app](registry-basic/README.md).
 Windows ARM64 alone is preview; the Swift package is a published release.
 
