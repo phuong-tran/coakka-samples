@@ -91,7 +91,7 @@ retroactively broaden this receipt.
 
 | Surface | Exact artifact coordinate | Native payloads | Release evidence |
 | --- | --- | --- | --- |
-| JVM | `io.github.phuong-tran.coakka:runtime:3.3.1` | All five | Maven Central signed publication, native identity gate, Java package checks, and clean consumers pass. |
+| JVM | `io.github.phuong-tran.coakka:runtime:3.3.2` | All five | Maven Central signed publication, native identity gate, Java package checks, and clean consumers pass. |
 | Historical connector archives | `runtime/<lane>/releases/2.5.1+26f7944de4a4e0598845a54e4775f9463a9e33be-0ba485e/` | All five where supported | Frozen connector packages pass the public artifact-surface verifier against the exact C1 native archive. Registry versions remain independently listed below. |
 | Android preview | [Android 3.3.1 AAR](../releases/2026-12-03-android-runtime-3.3.1-preview.md) | `arm64-v8a`, `armeabi-v7a`, `x86`, `x86_64` | Installed x86-64 emulator tests on API 24 and API 37. API 24 tests include TLS and mTLS on File and Stream. |
 | Historical Android preview | [Android 3.2.1 AAR](../releases/2026-11-05-android-runtime-3.2.1-preview.md) | `arm64-v8a`, `armeabi-v7a`, `x86`, `x86_64` | Installed app tests passed on API 24 x86-64 and API 36 ARM64 emulators. |
@@ -134,7 +134,7 @@ coordinates are:
 
 | Registry | Current verified coordinate | Bundled native generation |
 | --- | --- | --- |
-| Maven Central | `io.github.phuong-tran.coakka:runtime:3.3.1` | `3.3+16bdd692faf918d1a959c073ad20318392659f4b` |
+| Maven Central | `io.github.phuong-tran.coakka:runtime:3.3.2` | `3.3+16bdd692faf918d1a959c073ad20318392659f4b` |
 | npm (Node.js and Bun) | `coakka-runtime-{node,bun}@3.3.2` | `3.3+16bdd692faf918d1a959c073ad20318392659f4b` |
 | npm (Electron) | `coakka-runtime-electron@3.3.2` | `3.3+16bdd692faf918d1a959c073ad20318392659f4b` via Node `3.3.2` |
 | PyPI | `coakka-runtime-python==3.3.1` requires `coakka-v2-connector==3.3.1` | `3.3+16bdd692faf918d1a959c073ad20318392659f4b` |

@@ -18,7 +18,7 @@ prerequisites, run command, expected result and close behavior. See the
 | Build or learn | Language | Package path | Open |
 | --- | --- | --- | --- |
 | Create a customer through a named application handler | Node.js | Published npm 3.3.1; one process | [No-checkout customer walkthrough](https://github.com/phuong-tran/coakka-samples/blob/main/docs/coakka-runtime/guides/first-npm-smoke.md) |
-| Browser/API application with customer create, read, update and delete | Kotlin on Spring Boot or Quarkus | Published Maven 3.3.1; same-process handlers | [Framework first run](https://github.com/phuong-tran/coakka-samples/tree/main/coakka-runtime/scenarios/customer-crud/framework-registry) |
+| Browser/API application with customer create, read, update and delete | Kotlin on Spring Boot or Quarkus | Published Maven 3.3.2; same-process handlers | [Framework first run](https://github.com/phuong-tran/coakka-samples/tree/main/coakka-runtime/scenarios/customer-crud/framework-registry) |
 | A desktop window submitting application work | Electron | Published npm 3.3.1; Runtime lives in the main process | [Desktop first run and source](https://github.com/phuong-tran/coakka-samples/tree/main/coakka-runtime/electron/registry-basic) |
 
 The customer stores are in-memory teaching examples. The application owns its

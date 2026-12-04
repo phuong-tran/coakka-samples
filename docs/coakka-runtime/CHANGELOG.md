@@ -6,6 +6,12 @@ developers; the [current package ledger](../common/current-packages.md) owns
 installation versions, and [release history](releases/README.md) retains the
 individual release records and package details.
 
+## JVM, Spring Boot and Quarkus 3.3.2
+
+The three Maven packages add quickstart and migration guides, updated Maven
+project metadata and contact details. They use Core 3.3, ABI 1.
+[Install and verify the Maven packages](releases/2026-12-04-jvm-spring-quarkus-runtime-3.3.2-maven-central.md).
+
 ## Node.js, Bun and Electron 3.3.2
 
 Node.js and Bun prepare one additional request batch using the existing
