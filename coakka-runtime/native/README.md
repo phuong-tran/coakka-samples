@@ -51,14 +51,63 @@ route. Expect separate C and C++ output with `abi=1`, `version=3.3` and positive
 `routeMisses` and `deadletters` counters. Both programs exit successfully
 after observing those diagnostics.
 
+### Build the basic samples on native Windows
+
+Install Visual Studio 2022 with Desktop development with C++ and CMake 3.20 or
+later. Download the Core 3.3 archive and its `SHA256SUMS` from the
+[release directory](https://github.com/phuong-tran/coakka-publish/tree/main/coakka-runtime/native/releases/3.3%2B16bdd692faf918d1a959c073ad20318392659f4b).
+From a PowerShell session at the root of the Samples checkout, set
+`$downloadDir` to the directory containing both files.
+
+```powershell
+$downloadDir = "$HOME\Downloads"
+$archiveName = 'coakka-runtime-native-v2-3.3.tar.gz'
+$archive = Join-Path $downloadDir $archiveName
+$checksums = Join-Path $downloadDir 'SHA256SUMS'
+$entry = @(Get-Content $checksums | Where-Object {
+    $_ -match ("^[a-fA-F0-9]{64}\s+\*?" + [regex]::Escape($archiveName) + "$")
+})
+if ($entry.Count -ne 1) { throw "Expected one SHA-256 for $archiveName" }
+$expected = $entry[0].Substring(0, 64)
+if ((Get-FileHash -Algorithm SHA256 $archive).Hash -ine $expected) {
+    throw "SDK checksum mismatch"
+}
+
+New-Item -ItemType Directory -Force .\native-sdk | Out-Null
+tar.exe -xzf $archive -C .\native-sdk
+if ($LASTEXITCODE -ne 0) { throw "SDK extraction failed" }
+$sdk = (Resolve-Path .\native-sdk\coakka-runtime-native-v2-3.3).Path
+
+$vsOptions = @()
+# $vsOptions = @('-DCMAKE_GENERATOR_INSTANCE=C:\Program Files\Microsoft Visual Studio\2022\Community')
+cmake -S coakka-runtime/native/basic -B build-native -G "Visual Studio 17 2022" -A x64 "-DCMAKE_PREFIX_PATH=$sdk" @vsOptions
+if ($LASTEXITCODE -ne 0) { throw "CMake configuration failed" }
+cmake --build build-native --config Release
+if ($LASTEXITCODE -ne 0) { throw "Sample build failed" }
+
+.\build-native\Release\coakka_runtime_v2_native_c_basic.exe
+.\build-native\Release\coakka_runtime_v2_native_cpp_basic.exe
+```
+
+CMake copies the matching SDK DLL next to each executable. Both samples report
+the Core 3.3 identity, one route miss and one deadletter, and exit successfully.
+The build above targets x86-64 Windows.
+
+#### Select a Visual Studio installation
+
+If CMake selects a Visual Studio installation that lacks the x64 toolset,
+uncomment the second `$vsOptions` assignment and set it to the installation
+directory that contains the x64 C++ tools. Use a fresh build directory when
+changing installations.
+
 To send requests and receive replies through the C ABI, follow
 [CoAkka Runtime Test](https://github.com/phuong-tran/coakka-publish/tree/main/coakka-runtime/coakka-runtime-test).
 Its prebuilt Core 3.3 smoke runs on native Windows x86-64 and ARM64 as well as
-macOS and Linux. The Bash examples on this page use POSIX file descriptors.
-Windows users can build the portable Runtime Test C sources against the SDK
-with CMake and MSVC.
+macOS and Linux.
 
-Run the native pressure sample:
+### Run the native pressure sample on macOS or Linux
+
+The pressure sample uses POSIX file descriptors. Run it with the Bash launcher.
 
 ```sh
 bash run.sh coakka-runtime native pressure
