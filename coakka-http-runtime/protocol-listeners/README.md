@@ -136,6 +136,10 @@ Set `sdk` to the absolute directory of the verified and extracted
 The C++ example compiles the same listener and route with the C++ compiler.
 [C source](server.c) · [C++ entry point](server.cpp)
 
+If CMake fails its compiler check on macOS, follow the
+[matching macOS toolchain steps](https://github.com/phuong-tran/coakka-publish/blob/main/coakka-http-runtime/native/README.md#choose-a-matching-macos-compiler-and-sdk)
+and configure again in a fresh build directory.
+
 ```sh
 cmake -S . -B build -DCMAKE_PREFIX_PATH="$sdk"
 cmake --build build
