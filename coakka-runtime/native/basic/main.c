@@ -1,12 +1,17 @@
 #include "coakka/v2/client.h"
 #include "coakka/v2/control.h"
 #include "coakka/v2/runtime.h"
+#include "coakka/v2/transport.h"
 #include "coakka/v2/utils.h"
 
 #include <stdint.h>
 #include <stdio.h>
 #include <string.h>
+#if defined(_WIN32)
+#include <windows.h>
+#else
 #include <unistd.h>
+#endif
 
 static int require_ok(coakka_v2_status_t status, const char* step) {
   if (status == COAKKA_V2_OK) {
@@ -14,25 +19,6 @@ static int require_ok(coakka_v2_status_t status, const char* step) {
   }
   fprintf(stderr, "%s failed: %s\n", step, coakka_v2_status_name(status));
   return 1;
-}
-
-static void close_if_open(int* fd) {
-  if (fd != NULL && *fd >= 0) {
-    close(*fd);
-    *fd = -1;
-  }
-}
-
-static void close_host_handles(coakka_v2_host_handles_t* handles) {
-  if (handles == NULL) {
-    return;
-  }
-  close_if_open(&handles->request_write_fd);
-  close_if_open(&handles->response_read_fd);
-  close_if_open(&handles->deadletter_read_fd);
-  close_if_open(&handles->control_write_fd);
-  close_if_open(&handles->monitor_read_fd);
-  close_if_open(&handles->delivered_request_read_fd);
 }
 
 static int wait_for_route_miss(coakka_v2_runtime_t* runtime, coakka_v2_runtime_stats_t* out_stats) {
@@ -45,7 +31,11 @@ static int wait_for_route_miss(coakka_v2_runtime_t* runtime, coakka_v2_runtime_s
     if (out_stats->route_miss_count >= 1 && out_stats->deadletter_count >= 1) {
       return 0;
     }
+#if defined(_WIN32)
+    Sleep(10);
+#else
     usleep(10000);
+#endif
   }
   return 1;
 }
@@ -74,6 +64,7 @@ int main(void) {
     return 1;
   }
 
+  // This startup path exports the host lanes before starting the runtime.
   coakka_v2_host_handles_t handles;
   memset(&handles, 0, sizeof(handles));
   handles.struct_size = sizeof(handles);
@@ -105,7 +96,7 @@ int main(void) {
 
   if (require_ok(coakka_v2_runtime_apply_control_snapshot(runtime, &snapshot), "apply_snapshot") ||
       require_ok(coakka_v2_runtime_start(runtime), "runtime_start")) {
-    close_host_handles(&handles);
+    coakka_v2_host_handles_close(&handles);
     coakka_v2_runtime_destroy(runtime);
     return 1;
   }
@@ -135,7 +126,7 @@ int main(void) {
                                                    request_frame_len),
                  "submit_envelope")) {
     coakka_v2_client_bytes_release(request_frame);
-    close_host_handles(&handles);
+    coakka_v2_host_handles_close(&handles);
     coakka_v2_runtime_destroy(runtime);
     return 1;
   }
@@ -144,7 +135,7 @@ int main(void) {
   coakka_v2_runtime_stats_t stats;
   if (wait_for_route_miss(runtime, &stats)) {
     fprintf(stderr, "route miss was not observed\n");
-    close_host_handles(&handles);
+    coakka_v2_host_handles_close(&handles);
     coakka_v2_runtime_destroy(runtime);
     return 1;
   }
@@ -156,11 +147,11 @@ int main(void) {
          (unsigned long long)stats.deadletter_count);
 
   if (require_ok(coakka_v2_runtime_stop(runtime), "runtime_stop")) {
-    close_host_handles(&handles);
+    coakka_v2_host_handles_close(&handles);
     coakka_v2_runtime_destroy(runtime);
     return 1;
   }
   coakka_v2_runtime_destroy(runtime);
-  close_host_handles(&handles);
+  coakka_v2_host_handles_close(&handles);
   return 0;
 }

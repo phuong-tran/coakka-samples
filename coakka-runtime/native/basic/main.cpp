@@ -1,29 +1,21 @@
 #include "coakka/v2/client.h"
 #include "coakka/v2/control.h"
 #include "coakka/v2/runtime.h"
+#include "coakka/v2/transport.h"
 #include "coakka/v2/utils.h"
 
 #include <chrono>
 #include <cstdint>
-#include <cstring>
 #include <iostream>
 #include <stdexcept>
 #include <string>
 #include <thread>
-#include <unistd.h>
 
 namespace {
 
 void require_ok(coakka_v2_status_t status, const char* step) {
   if (status != COAKKA_V2_OK) {
     throw std::runtime_error(std::string(step) + " failed: " + coakka_v2_status_name(status));
-  }
-}
-
-void close_if_open(int& fd) noexcept {
-  if (fd >= 0) {
-    close(fd);
-    fd = -1;
   }
 }
 
@@ -35,19 +27,18 @@ public:
     }
     handles_.struct_size = sizeof(handles_);
     handles_.flags = COAKKA_V2_HOST_HANDLES_FLAG_ENABLE_MONITOR;
-    require_ok(coakka_v2_runtime_get_host_handles(runtime_, &handles_), "get_host_handles");
+    const auto status = coakka_v2_runtime_get_host_handles(runtime_, &handles_);
+    if (status != COAKKA_V2_OK) {
+      coakka_v2_runtime_destroy(runtime_);
+      require_ok(status, "get_host_handles");
+    }
   }
 
   ~Runtime() {
     if (runtime_ != nullptr) {
       (void)coakka_v2_runtime_stop(runtime_);
       coakka_v2_runtime_destroy(runtime_);
-      close_if_open(handles_.request_write_fd);
-      close_if_open(handles_.response_read_fd);
-      close_if_open(handles_.deadletter_read_fd);
-      close_if_open(handles_.control_write_fd);
-      close_if_open(handles_.monitor_read_fd);
-      close_if_open(handles_.delivered_request_read_fd);
+      coakka_v2_host_handles_close(&handles_);
     }
   }
 
@@ -137,11 +128,11 @@ int main() {
                                                 &request_frame,
                                                 &request_frame_len),
              "build_raw_request");
-  require_ok(coakka_v2_runtime_submit_envelope(runtime.get(),
-                                               request_frame,
-                                               request_frame_len),
-             "submit_envelope");
+  // Core borrows the frame during submission. Release it before handling any error.
+  const auto submit_status =
+      coakka_v2_runtime_submit_envelope(runtime.get(), request_frame, request_frame_len);
   coakka_v2_client_bytes_release(request_frame);
+  require_ok(submit_status, "submit_envelope");
 
   const auto stats = wait_for_route_miss(runtime.get());
   std::cout << "coakka_runtime_stats generation=" << stats.applied_generation
