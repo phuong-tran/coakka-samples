@@ -3,13 +3,12 @@
 For general questions, sample clarification, integration direction, or public
 sample feedback, contact:
 
-- `gabrielgun1983@gmail.com`
+- [support@coakka.io](mailto:support@coakka.io)
 
 Please use the repository issue tracker for normal sample bugs and documentation
 improvements when public discussion is appropriate.
 
-Feedback, issue reports, docs fixes, and small sponsorships are all
-appreciated.
+For general inquiries or sponsorship, email [contact@coakka.io](mailto:contact@coakka.io).
 
 Please use private contact first for:
 
