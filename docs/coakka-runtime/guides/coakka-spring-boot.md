@@ -144,8 +144,12 @@ also includes separate Java source and a Java run command. Use the
 [local-package guide](../previews/3.0.0/runtime-frameworks-candidate.md) only
 when intentionally qualifying a selected local artifact.
 
-Core chooses CPU placement. Connection and monitor settings keep Core's
-defaults until the application supplies a documented option. Read accepted settings through
+Core chooses CPU placement. If TCP strategy is omitted, Core uses persistent
+multiplexing. To select one TCP connection per exchange, set
+`coakka.runtime.tcp-connection-strategy=per-exchange` in the application
+configuration before startup. Recreate the runtime to change that setting.
+Read the [connection strategy reference](../reference/connection-strategies.md)
+for modes and limits. Read accepted settings through
 `startupConfig()`; do not reconstruct them from application properties.
 Monitor is OFF by default. To request collection for a new runtime instance,
 set `coakka.runtime.monitor-enabled=true` in the framework's configuration.
