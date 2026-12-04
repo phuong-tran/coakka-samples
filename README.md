@@ -1,7 +1,8 @@
 # CoAkka Samples
 
 Run a CoAkka Runtime, HTTP Runtime or Logger example in your language.
-Start with the guide for your product below.
+Start with the guide for your product below. For an app-host sample, install
+the exact published connector from its normal registry or package manager.
 
 **Raspberry Pi 5 benchmarks** · **[CoAkka Runtime](https://github.com/phuong-tran/coakka-publish/blob/main/coakka-runtime/benchmark/README.md)** · **[CoAkka HTTP Runtime](https://github.com/phuong-tran/coakka-publish/blob/main/coakka-http-runtime/benchmark/README.md)** · **[Run your first benchmark](https://github.com/phuong-tran/coakka-publish/blob/main/docs/pi5-benchmark-quickstart.md)**
 
@@ -23,7 +24,7 @@ cd coakka-samples
 bash run.sh quickstart
 ~~~
 
-The launcher installs `coakka-runtime-python==3.3.1` into a temporary virtual
+The launcher installs `coakka-runtime-python==3.3.2` into a temporary virtual
 environment and prints `accepted-hello`. For PowerShell or a manual install, see
 the [Python first run](coakka-runtime/python/registry-basic/README.md).
 
@@ -67,6 +68,12 @@ all 3 on one TLS port.
 
 ## Native examples and matching packages
 
+For a C/C++ app or direct C ABI integration, use a standalone SDK from
+`coakka-publish`. Each SDK guide links the host-specific download, SHA-256,
+and build instructions.
+
+**[Runtime Core 3.3 SDK](https://github.com/phuong-tran/coakka-publish/blob/main/coakka-runtime/native/README.md)** · **[HTTP Runtime SDK 2.3.0](https://github.com/phuong-tran/coakka-publish/blob/main/coakka-http-runtime/native/README.md)**
+
 - [CoAkka Runtime C/C++ examples](coakka-runtime/native/README.md)
 - [CoAkka HTTP Runtime protocol examples](coakka-http-runtime/protocol-listeners/README.md#c-and-c)
 - [Runtime Test](https://github.com/phuong-tran/coakka-publish/tree/main/coakka-runtime/coakka-runtime-test) · [HTTP Runtime Test](https://github.com/phuong-tran/coakka-publish/tree/main/coakka-http-runtime/runtime-test)
@@ -77,7 +84,7 @@ all 3 on one TLS port.
 Build a basket in your browser. Node.js sends it to a separate Python process,
 which returns item prices, shipping and the total through CoAkka Runtime.
 
-**[Run the demo and read the walkthrough](coakka-runtime/scenarios/order-quote-node-python/README.md)** · Node.js **3.3.2** and Python **3.3.1** · Two terminals, no Docker required.
+**[Run the demo and read the walkthrough](coakka-runtime/scenarios/order-quote-node-python/README.md)** · Node.js **3.3.2** and Python **3.3.2** · Two terminals, no Docker required.
 
 [![Node–Python demo: change the basket and receive an updated quote from Python.](docs/coakka-runtime/assets/node-python-order-quote-demo.gif)](coakka-runtime/scenarios/order-quote-node-python/README.md)
 
@@ -123,7 +130,7 @@ On npm, Node.js, Bun and Electron `3.3.2` use Core 3.3. Electron installs
 and [current package versions](docs/common/current-packages.md).
 
 Go module `github.com/phuong-tran/coakka-runtime-go/v3` uses Core 3.3 at tag
-`v3.3.1`. [Go installation and release record](docs/coakka-runtime/releases/2026-12-02-go-runtime-3.3.1-github.md).
+`v3.3.2`. [Go installation and release record](docs/coakka-runtime/releases/2026-12-04-python-csharp-go-swift-runtime-3.3.2.md#install).
 
 ## CoAkka Runtime addons
 
