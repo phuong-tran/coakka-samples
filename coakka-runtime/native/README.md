@@ -96,9 +96,10 @@ The build above targets x86-64 Windows.
 If CMake selects a Visual Studio installation that lacks the x64 toolset, set
 `CMAKE_GENERATOR_INSTANCE` to the installation directory that contains the x64
 C++ tools. Use a fresh build directory when changing installations. For example,
-set this in the same PowerShell session before configuring.
+set both variables in the same PowerShell session before configuring.
 
 ```powershell
+$env:CMAKE_GENERATOR = 'Visual Studio 17 2022'
 $env:CMAKE_GENERATOR_INSTANCE = 'C:\Program Files\Microsoft Visual Studio\2022\Community'
 ```
 
