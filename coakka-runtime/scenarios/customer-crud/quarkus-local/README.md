@@ -5,7 +5,7 @@ customer work uses the local CoAkka target `samples.customer.store`.
 A CDI handler owns the store operation; the extension starts and closes the
 runtime for the application.
 
-**Start with the [3.3.1 registry build](../framework-registry/README.md).**
+**Start with the [3.3.2 registry build](../framework-registry/README.md).**
 It runs this application's source using Runtime and its framework adapter
 from Maven Central. For verified availability, see
 [Current Packages](../../../../docs/common/current-packages.md).

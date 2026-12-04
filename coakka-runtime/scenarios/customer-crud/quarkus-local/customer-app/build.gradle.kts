@@ -8,7 +8,7 @@ val quarkusPlatformGroupId = "io.quarkus.platform"
 val quarkusPlatformArtifactId = "quarkus-bom"
 val quarkusPlatformVersion = System.getenv("COAKKA_SAMPLE_QUARKUS_VERSION") ?: "3.35.2"
 
-val coakkaRuntimeVersion = rootProject.extra.properties["coakkaSampleRuntimeVersion"] as? String ?: "3.2.1"
+val coakkaRuntimeVersion = rootProject.extra["coakkaSampleRuntimeVersion"] as String
 
 dependencies {
     implementation(platform("${quarkusPlatformGroupId}:${quarkusPlatformArtifactId}:${quarkusPlatformVersion}"))

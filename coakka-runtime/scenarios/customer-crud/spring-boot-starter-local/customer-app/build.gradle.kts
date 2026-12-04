@@ -6,7 +6,7 @@ plugins {
     id("org.springframework.boot")
 }
 
-val coakkaRuntimeVersion = rootProject.extra.properties["coakkaSampleRuntimeVersion"] as? String ?: "3.2.1"
+val coakkaRuntimeVersion = rootProject.extra["coakkaSampleRuntimeVersion"] as String
 
 dependencies {
     implementation(platform(SpringBootPlugin.BOM_COORDINATES))

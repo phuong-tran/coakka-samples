@@ -10,6 +10,9 @@ plugins {
 group = "coakka.samples"
 version = "0.1.0"
 
+// The shared Spring Boot and Quarkus samples use this registry release.
+extra["coakkaSampleRuntimeVersion"] = "3.3.2"
+
 val coakkaPublishMavenUrl = providers.gradleProperty("coakkaPublishMavenUrl")
     .orElse(providers.environmentVariable("COAKKA_PUBLISH_MAVEN_URL"))
     .orElse("https://raw.githubusercontent.com/phuong-tran/coakka-publish/main/maven")

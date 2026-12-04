@@ -51,6 +51,13 @@ The sample build uses JDK 17; the plain Runtime library retains Java 8
 compatibility, with ARM64 JDK 11 or later required on native Windows ARM64.
 A separate Core installation is not needed.
 
+## Native cache on an existing workstation
+
+If the loader reports `native module cache is full`, set
+`COAKKA_SAMPLE_WORK_ROOT` to a private, writable absolute directory before
+running either command. The sample uses that directory for build output
+and the native cache. On POSIX, give a precreated directory mode `0700`.
+
 ## Continue
 
 - [Run a Spring Boot or Quarkus customer application](../../scenarios/customer-crud/framework-registry/README.md).

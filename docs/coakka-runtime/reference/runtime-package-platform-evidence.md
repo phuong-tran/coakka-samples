@@ -1,12 +1,11 @@
 # Runtime Package And Platform Evidence
 
-The published Runtime 3.3.1 connector packages use Core 3.3, build
-`16bdd692faf918d1a959c073ad20318392659f4b`, ABI 1. See
-[Current Packages](../../common/current-packages.md) for install coordinates
-and the [3.3.1 changelog](../CHANGELOG.md#runtime-331) for each package's
-release record.
+Published connectors on Core 3.3 use build
+`16bdd692faf918d1a959c073ad20318392659f4b`, ABI 1. The
+[current package ledger](../../common/current-packages.md) lists the exact
+connector revisions. See the [changelog](../CHANGELOG.md) for release records.
 
-## Current Runtime 3.3 and connector 3.3.1 evidence
+## Current Runtime 3.3 evidence
 
 - [Core 3.3 SDK](../releases/2026-12-02-core-runtime-3.3.md) ships public C ABI 1
   and five native builds for macOS ARM64, Linux ARM64/x86-64 and Windows ARM64/x86-64.
