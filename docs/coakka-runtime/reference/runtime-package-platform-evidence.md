@@ -135,8 +135,8 @@ coordinates are:
 | Registry | Current verified coordinate | Bundled native generation |
 | --- | --- | --- |
 | Maven Central | `io.github.phuong-tran.coakka:runtime:3.3.1` | `3.3+16bdd692faf918d1a959c073ad20318392659f4b` |
-| npm (Node.js and Bun) | `coakka-runtime-{node,bun}@3.3.1` | `3.3+16bdd692faf918d1a959c073ad20318392659f4b` |
-| npm (Electron) | `coakka-runtime-electron@3.3.1` | `3.3+16bdd692faf918d1a959c073ad20318392659f4b` via Node `3.3.1` |
+| npm (Node.js and Bun) | `coakka-runtime-{node,bun}@3.3.2` | `3.3+16bdd692faf918d1a959c073ad20318392659f4b` |
+| npm (Electron) | `coakka-runtime-electron@3.3.2` | `3.3+16bdd692faf918d1a959c073ad20318392659f4b` via Node `3.3.2` |
 | PyPI | `coakka-runtime-python==3.3.1` requires `coakka-v2-connector==3.3.1` | `3.3+16bdd692faf918d1a959c073ad20318392659f4b` |
 | NuGet | `CoAkka.Runtime 3.3.1` | `3.3+16bdd692faf918d1a959c073ad20318392659f4b` |
 | Go modules | `github.com/phuong-tran/coakka-runtime-go/v3@v3.3.1` | `3.3+16bdd692faf918d1a959c073ad20318392659f4b` |
@@ -224,6 +224,12 @@ macOS ARM64 install from PyPI only passes the ordinary sample and public
 Runtime/File/Stream consumer. This is not a new post-upload run on every OS.
 PyPy and free-threaded Python remain outside this qualification.
 See [the Python release receipt](../releases/2026-10-30-pypi-python-runtime-3.0.0.md).
+
+## npm Runtime 3.3.2
+
+The six npm tarballs match the release sizes, SHA-256 and SHA-512 integrity.
+The [npm 3.3.2 release record](../releases/2026-12-04-npm-node-bun-electron-runtime-3.3.2.md) lists package
+coordinates, runtime floors and the known Electron sanitizer limitations.
 
 ## npm Runtime 3.3.1
 

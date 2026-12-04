@@ -6,6 +6,13 @@ developers; the [current package ledger](../common/current-packages.md) owns
 installation versions, and [release history](releases/README.md) retains the
 individual release records and package details.
 
+## Node.js, Bun and Electron 3.3.2
+
+Node.js and Bun prepare one additional request batch using the existing
+reader and handler capacity. Electron uses Node.js 3.3.2 through its exact
+npm dependency. All six install names use Core 3.3 and C ABI 1.
+[Install, verified tarballs and Electron known issue](releases/2026-12-04-npm-node-bun-electron-runtime-3.3.2.md).
+
 ## Tauri Intents 3.3.2
 
 The Tauri source aggregate now bundles the published Rust 3.3.2 connector.

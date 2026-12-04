@@ -1,8 +1,8 @@
-# Electron Runtime 3.3.1: First Run
+# Electron Runtime 3.3.2: First Run
 
 Open a desktop window, submit application work and display its reply.
 
-**You need:** Node.js 22 or later, npm, a desktop session and a
+**You need:** Node.js 22.12.0 or later, npm, a desktop session and a
 [Samples checkout](../../../docs/coakka-runtime/getting-started.md#get-the-examples).
 The sample installs Electron 42 and the published Electron connector.
 
