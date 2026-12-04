@@ -91,6 +91,17 @@ CMake copies the matching SDK DLL next to each executable. Both samples report
 the Core 3.3 identity, one route miss and one deadletter, and exit successfully.
 The build above targets x86-64 Windows.
 
+#### Select a Visual Studio installation
+
+If CMake selects a Visual Studio installation that lacks the x64 toolset, set
+`CMAKE_GENERATOR_INSTANCE` to the installation directory that contains the x64
+C++ tools. Use a fresh build directory when changing installations. For example,
+set this in the same PowerShell session before configuring.
+
+```powershell
+$env:CMAKE_GENERATOR_INSTANCE = 'C:\Program Files\Microsoft Visual Studio\2022\Community'
+```
+
 To send requests and receive replies through the C ABI, follow
 [CoAkka Runtime Test](https://github.com/phuong-tran/coakka-publish/tree/main/coakka-runtime/coakka-runtime-test).
 Its prebuilt Core 3.3 smoke runs on native Windows x86-64 and ARM64 as well as

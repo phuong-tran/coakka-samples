@@ -148,9 +148,30 @@ cmake --build build
 ./build/coakka-http-cpp http1 "$certs"
 ```
 
-With Visual Studio on Windows, build with `cmake --build build --config Release`
-and run `build\Release\coakka-http-c.exe` or `build\Release\coakka-http-cpp.exe`
-with the same arguments.
+### C and C++ on native Windows
+
+Install Visual Studio 2022 with Desktop development with C++. Verify the
+Windows x86-64 SDK archive against `SHA256SUMS` in its release directory and
+extract it. In PowerShell at the root of the Samples checkout, set `$sdk` to
+the directory containing the SDK's `include` and `lib` directories.
+
+```powershell
+$sdk = (Resolve-Path .\http-sdk).Path
+$certs = Join-Path $PWD 'http-test-tls'
+cmake -S coakka-http-runtime/protocol-listeners -B build-http -G "Visual Studio 17 2022" -A x64 "-DCMAKE_PREFIX_PATH=$sdk"
+if ($LASTEXITCODE -ne 0) { throw "CMake configuration failed" }
+cmake --build build-http --config Release
+if ($LASTEXITCODE -ne 0) { throw "Sample build failed" }
+.\build-http\Release\coakka-http-c.exe http1 $certs
+```
+
+From another PowerShell session, run
+`curl.exe --noproxy "*" --http1.1 --fail http://127.0.0.1:8080/hello`.
+Expect `hello`. Press Enter to stop the C sample, then repeat with
+`.\build-http\Release\coakka-http-cpp.exe http1 $certs`.
+This mode accepts a certificate directory argument without reading it.
+If several Visual Studio installations are available, see how to
+[select the x64 toolset](../../coakka-runtime/native/README.md#select-a-visual-studio-installation).
 
 ## C#
 
