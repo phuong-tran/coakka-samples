@@ -78,7 +78,9 @@ tar.exe -xzf $archive -C .\native-sdk
 if ($LASTEXITCODE -ne 0) { throw "SDK extraction failed" }
 $sdk = (Resolve-Path .\native-sdk\coakka-runtime-native-v2-3.3).Path
 
-cmake -S coakka-runtime/native/basic -B build-native -G "Visual Studio 17 2022" -A x64 "-DCMAKE_PREFIX_PATH=$sdk"
+$vsOptions = @()
+# $vsOptions = @('-DCMAKE_GENERATOR_INSTANCE=C:\Program Files\Microsoft Visual Studio\2022\Community')
+cmake -S coakka-runtime/native/basic -B build-native -G "Visual Studio 17 2022" -A x64 "-DCMAKE_PREFIX_PATH=$sdk" @vsOptions
 if ($LASTEXITCODE -ne 0) { throw "CMake configuration failed" }
 cmake --build build-native --config Release
 if ($LASTEXITCODE -ne 0) { throw "Sample build failed" }
@@ -93,15 +95,10 @@ The build above targets x86-64 Windows.
 
 #### Select a Visual Studio installation
 
-If CMake selects a Visual Studio installation that lacks the x64 toolset, set
-`CMAKE_GENERATOR_INSTANCE` to the installation directory that contains the x64
-C++ tools. Use a fresh build directory when changing installations. For example,
-set both variables in the same PowerShell session before configuring.
-
-```powershell
-$env:CMAKE_GENERATOR = 'Visual Studio 17 2022'
-$env:CMAKE_GENERATOR_INSTANCE = 'C:\Program Files\Microsoft Visual Studio\2022\Community'
-```
+If CMake selects a Visual Studio installation that lacks the x64 toolset,
+uncomment the second `$vsOptions` assignment and set it to the installation
+directory that contains the x64 C++ tools. Use a fresh build directory when
+changing installations.
 
 To send requests and receive replies through the C ABI, follow
 [CoAkka Runtime Test](https://github.com/phuong-tran/coakka-publish/tree/main/coakka-runtime/coakka-runtime-test).

@@ -158,7 +158,9 @@ the directory containing the SDK's `include` and `lib` directories.
 ```powershell
 $sdk = (Resolve-Path .\http-sdk).Path
 $certs = Join-Path $PWD 'http-test-tls'
-cmake -S coakka-http-runtime/protocol-listeners -B build-http -G "Visual Studio 17 2022" -A x64 "-DCMAKE_PREFIX_PATH=$sdk"
+$vsOptions = @()
+# $vsOptions = @('-DCMAKE_GENERATOR_INSTANCE=C:\Program Files\Microsoft Visual Studio\2022\Community')
+cmake -S coakka-http-runtime/protocol-listeners -B build-http -G "Visual Studio 17 2022" -A x64 "-DCMAKE_PREFIX_PATH=$sdk" @vsOptions
 if ($LASTEXITCODE -ne 0) { throw "CMake configuration failed" }
 cmake --build build-http --config Release
 if ($LASTEXITCODE -ne 0) { throw "Sample build failed" }
@@ -170,7 +172,8 @@ From another PowerShell session, run
 Expect `hello`. Press Enter to stop the C sample, then repeat with
 `.\build-http\Release\coakka-http-cpp.exe http1 $certs`.
 This mode accepts a certificate directory argument without reading it.
-If several Visual Studio installations are available, see how to
+If CMake chooses the wrong Visual Studio installation, use the optional
+`$vsOptions` line and see how to
 [select the x64 toolset](../../coakka-runtime/native/README.md#select-a-visual-studio-installation).
 
 ## C#
