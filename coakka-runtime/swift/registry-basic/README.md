@@ -75,6 +75,20 @@ try {
 }
 ~~~
 
+### Linux and WSL2 toolchain libraries
+
+Use a [Swift build for your Linux distribution](https://www.swift.org/install/linux/).
+The Swift 6.0.3 build for Ubuntu 22.04 needs `libxml2.so.2` and its matching ICU
+libraries. If a newer WSL2 distribution reports that `libxml2.so.2` is missing,
+choose a matching toolchain or provide its compatible libraries for the Swift
+command. For an existing directory of matching libraries, run this from the
+sample directory.
+
+~~~sh
+LD_LIBRARY_PATH="/path/to/swift-compat-libs" \
+  swift run --force-resolved-versions -c release CoAkkaFirstRun
+~~~
+
 ### Linux ARM64 linker selection
 
 If the linker reports a `LOAD segment with RWX permissions` on Raspberry Pi,
