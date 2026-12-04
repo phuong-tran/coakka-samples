@@ -10,8 +10,10 @@ with MultiProtocol.
 
 ## Choose your language
 
-C, C++ and Go use the [matching Core SDK 2.3.0](https://github.com/phuong-tran/coakka-publish/tree/main/coakka-http-runtime/native/releases/2.3.0).
-The other language samples use the published connector packages.
+Start app-host samples with the exact published connector from the language’s
+registry or package manager. C and C++ link directly against the native SDK.
+Go also needs the matching native SDK. Use
+[Core SDK 2.3.0 downloads, checksums and build instructions](https://github.com/phuong-tran/coakka-publish/blob/main/coakka-http-runtime/native/README.md).
 
 | Your application | Install and run a first request | Protocol exercise |
 | --- | --- | --- |

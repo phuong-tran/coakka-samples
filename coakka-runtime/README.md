@@ -29,7 +29,8 @@ those guides rather than applying one package's support scope to another.
 
 ## First run: choose your language
 
-These apps use published packages on **Core 3.3**. Each README gives prerequisites,
+These apps use published connector packages on **Core 3.3**. Install the pinned
+version through the language’s registry or package manager. Each README gives prerequisites,
 a command, expected output, the source file and how the app closes.
 
 | Your application | First run |
@@ -58,7 +59,7 @@ files, streams and device examples.
 - [Node.js customer operation](../docs/coakka-runtime/guides/first-npm-smoke.md):
   a published-package walkthrough without cloning this repository.
 - [Node.js checkout, Python pricing](scenarios/order-quote-node-python/README.md):
-  edit a browser basket and receive a quote across two processes using Node.js 3.3.2 and Python 3.3.1.
+  edit a browser basket and receive a quote across two processes using Node.js 3.3.2 and Python 3.3.2.
 - [Customer applications](scenarios/customer-crud/framework-registry/README.md):
   Spring Boot or Quarkus with Runtime 3.3.2 from Maven Central.
 - [Electron application](electron/registry-basic/README.md): a window sends work
@@ -69,11 +70,14 @@ files, streams and device examples.
 
 ## Other languages and evaluations
 
+Use the [standalone Core 3.3 SDK](https://github.com/phuong-tran/coakka-publish/blob/main/coakka-runtime/native/README.md) from `coakka-publish` for C/C++
+or direct C ABI work. Verify the archive checksum before building.
+
 | Application | Current first run |
 | --- | --- |
 | C or C++ | [Core 3.3 native SDK example](native/README.md) |
-| Rust | [3.3.1 source archive example](rust/README.md) |
-| Tauri | [3.3.1 intents source archive example](tauri/README.md) |
+| Rust | [3.3.2 source archive example](rust/README.md) |
+| Tauri | [3.3.2 intents source archive example](tauri/README.md) |
 | Zig | [3.3.1 source archive example](zig/README.md) |
 | Android preview | [3.3.1 AAR integration recipe](android/README.md) |
 | Mojo preview | [3.3.1 source archive example](mojo/README.md) |

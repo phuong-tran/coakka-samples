@@ -14,6 +14,9 @@ stay with the right service, resources are released, and failures are handled.
 ## Run the HTTP version samples
 
 [Start with one HTTP request on 2.3.1](../docs/coakka-http-runtime/getting-started.md).
+Install the exact published connector for your language through its registry
+or package manager. For C/C++ and the Go sample’s native dependency, see
+[SDK 2.3.0 downloads, checksums and build instructions](https://github.com/phuong-tran/coakka-publish/blob/main/coakka-http-runtime/native/README.md).
 
 ### New: C# and Swift 2.3.1
 

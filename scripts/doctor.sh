@@ -173,7 +173,7 @@ cat <<'EOF'
 coakka-samples doctor
 
 The default `bash run.sh` quickstart uses CPython 3.11+ with venv and installs
-coakka-runtime-python==3.3.1 from the registry. It needs no Docker, Node.js,
+the Python connector pinned in run.sh from PyPI. It needs no Docker, Node.js,
 separate Core installation or private candidate package. Run `bash run.sh help`
 for explicit product commands; container examples run only when selected.
 
