@@ -24,6 +24,20 @@ accepted-hello
 Go resolves the exact public /v3 module declared in [go.mod](go.mod).
 No separate Core installation is needed.
 
+### Windows x64
+
+Use a C compiler that cgo supports, such as [LLVM-MinGW](https://github.com/mstorsjo/llvm-mingw)
+for x86-64 Windows. In PowerShell, set `CC` to the compiler's executable and
+enable cgo before running the sample. Replace the path with your installation.
+
+~~~powershell
+$env:CC = 'C:\toolchains\llvm-mingw\bin\clang.exe'
+$env:CGO_ENABLED = '1'
+go run -mod=readonly .
+~~~
+
+### macOS toolchain selection
+
 If macOS reports a malformed system library or an unknown architecture while
 linking, select the SDK from the active Xcode installation and retry.
 
