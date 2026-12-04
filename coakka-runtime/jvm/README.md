@@ -1,6 +1,20 @@
 # JVM Runtime Samples
 
-For the published Runtime 3.3.1 API, start with [the Maven Central Java/Kotlin example](registry-basic/README.md). It resolves the public package and reuses the ordinary handler sources. The older walkthrough below records its named2.x train; the checked local candidate workflows remain available for reproduction.
+Use these samples with CoAkka Runtime 3.3.1 from Maven Central.
+
+| App host | Quickstart |
+| --- | --- |
+| Java | [Java first run](registry-basic/README.md#java) |
+| Kotlin | [Kotlin first run](registry-basic/README.md#kotlin) |
+| Spring Boot | [Spring Boot customer app](../scenarios/customer-crud/framework-registry/README.md#spring-boot) |
+| Quarkus | [Quarkus customer app](../scenarios/customer-crud/framework-registry/README.md#quarkus) |
+
+The Samples build uses JDK 17. The plain JVM connector supports Java 8, and the
+framework adapters require Java 17. See the
+[Java, Kotlin and framework package guide](https://github.com/phuong-tran/coakka-publish/blob/main/coakka-runtime/jvm/README.md)
+for Maven and Gradle coordinates, the Core pin, transport features and help.
+
+## Historical 2.x walkthrough
 
 This branch's four Kotlin/Java apps use the
 [exact private ProGuard candidate workflow](../../docs/coakka-runtime/previews/3.0.0/runtime-jvm-candidate.md).
