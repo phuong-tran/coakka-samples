@@ -18,14 +18,9 @@ please report it privately first.
 
 Please do not open a public issue first for a suspected security problem.
 
-Instead:
-
-- contact the maintainers through the repository security reporting flow if it
-  is enabled
-- or open a private maintainer contact through the repository owner profile
-  and clearly mark the report as a security issue
-- or contact `gabrielgun1983@gmail.com` directly and clearly mark the report as
-  a security issue
+Use the repository’s private security reporting flow when available. You can
+also email [support@coakka.io](mailto:support@coakka.io) and mark the message
+as a security report.
 
 General support contact is listed in [SUPPORT.md](../SUPPORT.md).
 

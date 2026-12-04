@@ -1,6 +1,7 @@
 # CoAkka Samples
 
-Runnable examples for CoAkka Runtime, HTTP Runtime and Logger.
+Run a CoAkka Runtime, HTTP Runtime or Logger example in your language.
+Start with the guide for your product below.
 
 **Raspberry Pi 5 benchmarks** · **[CoAkka Runtime](https://github.com/phuong-tran/coakka-publish/blob/main/coakka-runtime/benchmark/README.md)** · **[CoAkka HTTP Runtime](https://github.com/phuong-tran/coakka-publish/blob/main/coakka-http-runtime/benchmark/README.md)** · **[Run your first benchmark](https://github.com/phuong-tran/coakka-publish/blob/main/docs/pi5-benchmark-quickstart.md)**
 
@@ -231,4 +232,9 @@ and versioned downloads. [Product layout](docs/common/product-layout.md) explain
 
 [Contributing](CONTRIBUTING.md) · [Support](SUPPORT.md) · [Changelog](CHANGELOG.md)
 
-Contact: gabrielgun1983@gmail.com
+## Support and contact
+
+For help running a sample or integrating a connector, email [support@coakka.io](mailto:support@coakka.io).
+For general inquiries or partnerships, email [contact@coakka.io](mailto:contact@coakka.io).
+See [Contact and support](docs/common/contact-and-support.md) for issue trackers
+and private reporting.

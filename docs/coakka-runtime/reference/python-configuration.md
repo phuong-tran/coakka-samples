@@ -167,5 +167,6 @@ Python projection.
 Use [common troubleshooting](https://github.com/phuong-tran/coakka-publish/blob/main/docs/coakka-runtime/operations/troubleshooting.md)
 for native loading, capability, TLS material, platform trust/signing, and
 reload failures. Publisher signing is currently absent and reported separately
-from digest and execution evidence. Contact
-`gabrielgun1983@gmail.com` or use the public issue tracker for support.
+from digest and execution evidence. For support, email
+[support@coakka.io](mailto:support@coakka.io) or use the public issue
+tracker.

@@ -16,17 +16,17 @@ or confidential logs to a public issue.
 
 ## Direct Contact
 
-For general support, release coordination, sensitive integration details, or
-questions that should not begin publicly, contact:
-
-- `gabrielgun1983@gmail.com`
+- For technical support, artifact questions or sensitive integration details,
+  email [support@coakka.io](mailto:support@coakka.io).
+- For general inquiries, partnerships or licensing, email [contact@coakka.io](mailto:contact@coakka.io).
 
 ## Security Reports
 
 Do not open a public issue first for a suspected vulnerability, leaked secret,
 artifact-integrity problem, or misleading security default. Use the repository
 private security reporting flow when available, or email
-`gabrielgun1983@gmail.com` and clearly mark the message as a security report.
+[support@coakka.io](mailto:support@coakka.io) and clearly mark the
+message as a security report.
 
 Include the affected artifact or package identity, digest when relevant,
 reproduction, impact, and whether the issue may span source, publish, and
