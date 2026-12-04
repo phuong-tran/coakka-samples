@@ -5,6 +5,15 @@ surface. It is not a repository release ledger. Artifact versions, manifests,
 and checksums live in the versioned
 [`coakka-publish`](https://github.com/phuong-tran/coakka-publish) warehouse.
 
+## Runtime Node.js, Bun and Electron 3.3.2 — 2026-12-04
+
+- Updated the [Node.js](coakka-runtime/node/registry-basic/),
+  [Bun](coakka-runtime/bun/registry-basic/) and
+  [Electron](coakka-runtime/electron/registry-basic/) first runs with exact
+  npm pins and lockfiles. Electron resolves Node.js 3.3.2. The
+  [Node.js and Python quote](coakka-runtime/scenarios/order-quote-node-python/)
+  sample pins Node.js 3.3.2 and Python 3.3.1.
+
 ## HTTP Runtime 2.3.1 — 2026-11-18
 
 - Add runnable HTTP/1.1, HTTP/2, HTTP/3 and shared TLS listener samples

@@ -21,7 +21,7 @@ its matching native Runtime; no separate Core installation is needed.
 Runtime integrations include **JavaScript and TypeScript (Node.js / Bun),
 Python, Java, Kotlin, C#, Go and Swift**, with **Spring Boot** and **Quarkus**
 framework adapters and **Electron** desktop support. The language table below
-leads to the released 3.3.1 first runs.
+leads to the current first runs.
 
 **Tauri**, C/C++, Rust and Zig use version-specific source/archive guides;
 Android and Mojo remain previews. Choose the exact version and platform in
@@ -29,7 +29,7 @@ those guides rather than applying one package's support scope to another.
 
 ## First run: choose your language
 
-These apps use **published 3.3.1 packages**. Each README gives prerequisites,
+These apps use published packages on **Core 3.3**. Each README gives prerequisites,
 a command, expected output, the source file and how the app closes.
 
 | Your application | First run |
@@ -58,7 +58,7 @@ files, streams and device examples.
 - [Node.js customer operation](../docs/coakka-runtime/guides/first-npm-smoke.md):
   a published-package walkthrough without cloning this repository.
 - [Node.js checkout, Python pricing](scenarios/order-quote-node-python/README.md):
-  edit a browser basket and receive a quote across two processes using published 3.3.1 packages.
+  edit a browser basket and receive a quote across two processes using Node.js 3.3.2 and Python 3.3.1.
 - [Customer applications](scenarios/customer-crud/framework-registry/README.md):
   Spring Boot or Quarkus with Runtime 3.3.1 from Maven Central.
 - [Electron application](electron/registry-basic/README.md): a window sends work

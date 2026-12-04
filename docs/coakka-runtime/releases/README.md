@@ -15,6 +15,7 @@ For changes and migration by version, read the [Runtime changelog](../CHANGELOG.
 - [Swift Runtime 3.3.1 on GitHub](2026-12-02-swift-runtime-3.3.1-github.md)
 - [Go Runtime 3.3.1 on GitHub](2026-12-02-go-runtime-3.3.1-github.md)
 - [C# Runtime 3.3.1 on NuGet](2026-12-02-nuget-csharp-runtime-3.3.1.md)
+- [Node.js, Bun and Electron Runtime 3.3.2 on npm](2026-12-04-npm-node-bun-electron-runtime-3.3.2.md)
 - [Node.js, Bun and Electron Runtime 3.3.1 on npm](2026-12-02-npm-node-bun-electron-runtime-3.3.1.md)
 - [Python Runtime 3.3.1 on PyPI](2026-12-02-pypi-python-runtime-3.3.1.md)
 - [Core 3.2 SDK and CoAkka Runtime Test](2026-11-05-core-runtime-test-3.2.md)

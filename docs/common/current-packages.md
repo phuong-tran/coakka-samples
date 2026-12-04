@@ -9,9 +9,9 @@ Runtime, and CoAkka Logger.
 C# Runtime `3.3.1` bundles Core 3.3 for .NET 8 or later. The C# first-run
 project pins 3.3.1. [NuGet release record](../coakka-runtime/releases/2026-12-02-nuget-csharp-runtime-3.3.1.md).
 
-Node.js, Bun and Electron Runtime `3.3.1` use Core 3.3. The table lists both
-install names for each host. The JavaScript first runs pin the recommended names at 3.3.1.
-[Install or upgrade](../coakka-runtime/releases/2026-12-02-npm-node-bun-electron-runtime-3.3.1.md).
+Node.js, Bun and Electron Runtime `3.3.2` use Core 3.3. The table lists both
+install names for each host. The JavaScript first runs pin the recommended names at 3.3.2.
+[Install or upgrade](../coakka-runtime/releases/2026-12-04-npm-node-bun-electron-runtime-3.3.2.md).
 
 Python Runtime `3.3.1` is the first Python connector on Core `3.3`. Both
 install names resolve to the same platform wheel. [Python release record](../coakka-runtime/releases/2026-12-02-pypi-python-runtime-3.3.1.md).
@@ -41,12 +41,12 @@ Each first run shows the prerequisites, command and expected result.
 
 | Host | Install or dependency coordinate | First run |
 | --- | --- | --- |
-| Node.js | [`npm install coakka-runtime-node@3.3.1`](https://www.npmjs.com/package/coakka-runtime-node/v/3.3.1) | [Run the sample](https://github.com/phuong-tran/coakka-samples/tree/main/coakka-runtime/node/registry-basic) |
-| Bun | [`bun add coakka-runtime-bun@3.3.1`](https://www.npmjs.com/package/coakka-runtime-bun/v/3.3.1) | [Run the sample](https://github.com/phuong-tran/coakka-samples/tree/main/coakka-runtime/bun/registry-basic) |
-| Electron | [`npm install coakka-runtime-electron@3.3.1`](https://www.npmjs.com/package/coakka-runtime-electron/v/3.3.1) | [Run the sample](https://github.com/phuong-tran/coakka-samples/tree/main/coakka-runtime/electron/registry-basic) |
-| Node.js (existing install name) | [`npm install coakka-v2-connector-node@3.3.1`](https://www.npmjs.com/package/coakka-v2-connector-node/v/3.3.1) | [Run the sample](https://github.com/phuong-tran/coakka-samples/blob/main/docs/coakka-runtime/releases/2026-12-02-npm-node-bun-electron-runtime-3.3.1.md#install-or-upgrade) |
-| Bun (existing install name) | [`npm install coakka-v2-connector-bun@3.3.1`](https://www.npmjs.com/package/coakka-v2-connector-bun/v/3.3.1) | [Run the sample](https://github.com/phuong-tran/coakka-samples/blob/main/docs/coakka-runtime/releases/2026-12-02-npm-node-bun-electron-runtime-3.3.1.md#install-or-upgrade) |
-| Electron (existing install name) | [`npm install coakka-v2-connector-electron@3.3.1`](https://www.npmjs.com/package/coakka-v2-connector-electron/v/3.3.1) | [Run the sample](https://github.com/phuong-tran/coakka-samples/blob/main/docs/coakka-runtime/releases/2026-12-02-npm-node-bun-electron-runtime-3.3.1.md#install-or-upgrade) |
+| Node.js | [`npm install coakka-runtime-node@3.3.2`](https://www.npmjs.com/package/coakka-runtime-node/v/3.3.2) | [Run the sample](https://github.com/phuong-tran/coakka-samples/tree/main/coakka-runtime/node/registry-basic) |
+| Bun | [`bun add coakka-runtime-bun@3.3.2`](https://www.npmjs.com/package/coakka-runtime-bun/v/3.3.2) | [Run the sample](https://github.com/phuong-tran/coakka-samples/tree/main/coakka-runtime/bun/registry-basic) |
+| Electron | [`npm install coakka-runtime-electron@3.3.2`](https://www.npmjs.com/package/coakka-runtime-electron/v/3.3.2) | [Run the sample](https://github.com/phuong-tran/coakka-samples/tree/main/coakka-runtime/electron/registry-basic) |
+| Node.js (existing install name) | [`npm install coakka-v2-connector-node@3.3.2`](https://www.npmjs.com/package/coakka-v2-connector-node/v/3.3.2) | [Run the sample](https://github.com/phuong-tran/coakka-samples/blob/main/docs/coakka-runtime/releases/2026-12-04-npm-node-bun-electron-runtime-3.3.2.md#install-or-upgrade) |
+| Bun (existing install name) | [`npm install coakka-v2-connector-bun@3.3.2`](https://www.npmjs.com/package/coakka-v2-connector-bun/v/3.3.2) | [Run the sample](https://github.com/phuong-tran/coakka-samples/blob/main/docs/coakka-runtime/releases/2026-12-04-npm-node-bun-electron-runtime-3.3.2.md#install-or-upgrade) |
+| Electron (existing install name) | [`npm install coakka-v2-connector-electron@3.3.2`](https://www.npmjs.com/package/coakka-v2-connector-electron/v/3.3.2) | [Run the sample](https://github.com/phuong-tran/coakka-samples/blob/main/docs/coakka-runtime/releases/2026-12-04-npm-node-bun-electron-runtime-3.3.2.md#install-or-upgrade) |
 | Python | [`python -m pip install coakka-runtime-python==3.3.1`](https://pypi.org/project/coakka-runtime-python/3.3.1/) | [Run the sample](https://github.com/phuong-tran/coakka-samples/tree/main/coakka-runtime/python/registry-basic) |
 | Python (existing install name) | [`python -m pip install coakka-v2-connector==3.3.1`](https://pypi.org/project/coakka-v2-connector/3.3.1/) | [Run the sample](https://github.com/phuong-tran/coakka-samples/tree/main/coakka-runtime/python/registry-basic) |
 | C# / .NET | [`dotnet add package CoAkka.Runtime --version 3.3.1`](https://www.nuget.org/packages/CoAkka.Runtime/3.3.1) | [Run the sample](https://github.com/phuong-tran/coakka-samples/tree/main/coakka-runtime/csharp/registry-basic) |

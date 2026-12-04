@@ -1,6 +1,6 @@
 # Node.js Runtime Samples
 
-Use the [3.3.1 first run](registry-basic/README.md) and see the
+Use the [3.3.2 first run](registry-basic/README.md) and see the
 [package ledger](../../docs/common/current-packages.md) for registry availability.
 
 ```sh
@@ -15,7 +15,7 @@ host adapters. The basic/deadletter wrappers instead perform
 Use the [package ledger](../../docs/common/current-packages.md) for versions.
 
 Next, try [Node.js checkout with Python pricing](../scenarios/order-quote-node-python/README.md):
-a cart and quote across two processes using the published 3.3.1 packages.
+a cart and quote across two processes using the published 3.3.2 packages.
 
 ## Historical 2.x walkthrough
 
