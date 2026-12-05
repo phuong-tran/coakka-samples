@@ -5,7 +5,7 @@ Kotlin, Java, Python, Node.js, Bun, C# and Swift. Each service runs its own inst
 Application handlers use their language API while the native runtime handles
 HTTP delivery, limits and shutdown.
 
-[HTTP documentation](../docs/coakka-http-runtime/README.md) · [Pi 5 benchmark](https://github.com/phuong-tran/coakka-publish/blob/main/coakka-http-runtime/benchmark/README.md) · [GitHub Sponsors](https://github.com/sponsors/phuong-tran) · [Ko-fi](https://ko-fi.com/phuongnamtran)
+[CoAkka Portal](https://coakka.io) · [HTTP documentation](../docs/coakka-http-runtime/README.md) · [Pi 5 benchmark](https://github.com/phuong-tran/coakka-publish/blob/main/coakka-http-runtime/benchmark/README.md) · [Pi 5 replay guide](https://github.com/phuong-tran/coakka-publish/blob/main/docs/pi5-benchmark-quickstart.md) · [GitHub Sponsors](https://github.com/sponsors/phuong-tran) · [Ko-fi](https://ko-fi.com/phuongnamtran)
 
 **[coakka-http-runtime-test](coakka-http-runtime-test.md)** — read and run the public C and C++
 tests against the SDK you install. See how the tests check that requests
