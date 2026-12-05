@@ -37,6 +37,14 @@ Node.js 22.12.0 or later.
   migration, versioning, support, the [CoAkka Portal](https://coakka.io)
   and [Sponsorship](https://github.com/sponsors/phuong-tran).
 
+## Pi 5 benchmark
+
+The 3.3.1 and 3.3.2 npm connectors use the same Core 3.3 build. In the
+32 B Native C → app-host replay, Node.js and Bun gained throughput at
+C8 and C64. Electron was close to 3.3.1 at C8 and recorded lower throughput
+and higher p99 at C64.
+[C8/C64 comparison and individual runs](https://github.com/phuong-tran/coakka-publish/blob/main/coakka-runtime/benchmark/README.md#connector-332-comparison).
+
 ## Tarball identity
 
 | npm package | Bytes | SHA-256 |

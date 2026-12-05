@@ -22,6 +22,13 @@ The client decodes a reply from the Core-owned frame and releases the frame
 once decoding completes. The application receives owned Rust values. Reply
 and deadletter validation and ticket handling use the same public contract.
 
+## Pi 5 benchmark
+
+Both Rust releases use the same Core 3.3 build. In the 32 B Native C →
+Rust replay, revision 2 increased median throughput by 21.85% at C8 and
+28.54% at C64, with lower p99 at both levels.
+[C8/C64 comparison and individual runs](https://github.com/phuong-tran/coakka-publish/blob/main/coakka-runtime/benchmark/README.md#connector-332-comparison).
+
 ## Qualification
 
 Installed checks exercised Linux ARM64 on a Pi 5, Linux x86-64 on WSL2,

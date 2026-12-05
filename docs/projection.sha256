@@ -385,11 +385,11 @@ a8c101c37de53b1d733806619dd1c33b90857760520dbc49fdfee934af4bea99  docs/coakka-ru
 fa529cb96c4373b2e27be67f77d158caea091f9f208ce988677f1fc59939daca  docs/coakka-runtime/releases/2026-12-02-tauri-mojo-zig-runtime-3.3.1-source.md
 056d8fb5f32c6940c06001c49c7bda402e0be6e01adb7086df87b02be6dcde24  docs/coakka-runtime/releases/2026-12-03-android-runtime-3.3.1-preview.md
 00d4e6fc464b6cb09a2d1ea32a7d3264dbce30c3184f8eaa33770596f0ba5da4  docs/coakka-runtime/releases/2026-12-03-runtime-tools-3.3.1.md
-b52a49b102a5e0d9009c3fc28a531e5f530f3945c43eb0e2f048593cc621e578  docs/coakka-runtime/releases/2026-12-03-rust-runtime-3.3.2-source.md
+bd1dbb025e594ae896d79d6da5cdbbad3541a30252fc6ca391e77fa173d042d7  docs/coakka-runtime/releases/2026-12-03-rust-runtime-3.3.2-source.md
 aced7a8284d3bb7aeb068ca4f3f38d218b4e3496ef2be026494123f667bf9e06  docs/coakka-runtime/releases/2026-12-04-jvm-spring-quarkus-runtime-3.3.2-maven-central.md
-3b520795c9c78971f597ceb240f1db2e24d79058120098f06a041689f3cdcb52  docs/coakka-runtime/releases/2026-12-04-npm-node-bun-electron-runtime-3.3.2.md
+9d0351d4a27994c4a1c7711b52cedd42c516e221d4bde9ba0dad813a68e0ce83  docs/coakka-runtime/releases/2026-12-04-npm-node-bun-electron-runtime-3.3.2.md
 46dad42e9b1755b52d57f7e2ece773335aa2eee6e26284ca01028dc67f87f8f5  docs/coakka-runtime/releases/2026-12-04-python-csharp-go-swift-runtime-3.3.2.md
-c71db5d5188d0d4c367c936b001d1eba2f1c97160c9dc847be442a9a399b800d  docs/coakka-runtime/releases/2026-12-04-tauri-runtime-3.3.2-source.md
+3181867b85f64f860e338deb367b1a243e87ef927e78be64f8b2212596ee1f8b  docs/coakka-runtime/releases/2026-12-04-tauri-runtime-3.3.2-source.md
 1f59786f435f4e30c00e843b8eb3375159d83195046a50a3777b235590d31672  docs/coakka-runtime/releases/README.md
 cb918405c4d9cadeca0fec70a980cc8cae92460d348022926df229c1f457fc76  docs/coakka-runtime/tools/coakka-client/README.md
 2b80406c270ef60f288d3bd469f559fa7dda56887285a7703488c92142f50f41  docs/coakka-runtime/tools/coakka-client/introduction.md
