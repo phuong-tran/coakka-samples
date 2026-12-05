@@ -10,7 +10,7 @@ service profiles.
 
 Generate the [local certificates](README.md#prepare-local-tls-files) and run
 the [sample for your language](../../../../coakka-http-runtime/protocol-listeners/README.md)
-in `multi` mode with connector 2.3.1.
+in `multi` mode with connector 2.3.2.
 
 | Language | API | Complete README example |
 | --- | --- | --- |

@@ -1,7 +1,7 @@
 # Try CoAkka HTTP Runtime Inspect
 
 Run a local HTTP service with Node.js 22 or later and the HTTP Runtime
-connector 2.3.1. Use the standalone Inspect 2.3.0 on macOS ARM64 or
+connector 2.3.2. Use the standalone Inspect 2.3.0 on macOS ARM64 or
 Linux ARM64 to view its declared routes and export OpenAPI.
 [Download and verify Inspect](https://github.com/phuong-tran/coakka-publish/blob/main/coakka-http-runtime/inspect/README.md#install).
 
@@ -13,7 +13,7 @@ enables authenticated inspection only on loopback at port 9000.
 
 ```sh
 cd coakka-http-runtime/inspect
-npm install --no-save coakka-http-runtime-node@2.3.1
+npm install --no-save coakka-http-runtime-node@2.3.2
 token_file="$PWD/inspect.token"
 (umask 077; openssl rand -hex 32 | tr -d '\n' > "$token_file")
 node inspect-demo.mjs "$token_file"

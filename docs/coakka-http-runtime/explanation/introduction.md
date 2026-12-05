@@ -5,9 +5,9 @@
 One shared native HTTP runtime, with idiomatic application APIs across languages.
 
 CoAkka HTTP Runtime is the HTTP server and client product in the CoAkka
-ecosystem. It lets applications use C/C++, Go, Kotlin/Java, Python, or
-JavaScript/TypeScript on Node.js and Bun while sharing the implementation of
-HTTP transport, routing, resource limits and lifecycle.
+ecosystem. It gives C, C++, Go, Java, Kotlin, Python, Node.js, Bun, C# and
+Swift applications language-native APIs backed by the same HTTP transport,
+routing, bounded admission and lifecycle.
 
 It is independent of **CoAkka Runtime**, the distributed target/message runtime.
 HTTP Runtime handles HTTP requests; Runtime routes application-owned work to
@@ -15,6 +15,7 @@ targets. An application can use either alone or compose them at its handler.
 
 ## Contents
 
+- [Outbound HTTP](#outbound-http)
 - [Why It Exists](#why-it-exists)
 - [What A Shared Runtime Gives You](#what-a-shared-runtime-gives-you)
 - [How Application Code Fits](#how-application-code-fits)
@@ -25,11 +26,23 @@ targets. An application can use either alone or compose them at its handler.
 - [When To Use It](#when-to-use-it)
 - [Try It And Read Further](#try-it-and-read-further)
 
-## Outbound HTTP and the planned HTTP Client
+<a id="outbound-http-and-the-planned-http-client"></a>
 
-HTTP Runtime includes outbound request APIs for calls your application makes
-to other HTTP endpoints. Each language guide describes the APIs its package
-supports. CoAkka HTTP Client is a separate planned product.
+## Outbound HTTP
+
+HTTP Runtime includes an HTTP/1.1 client. Configure a logical upstream target
+with an endpoint and a security mode (plaintext, TLS or mTLS). Core bounds
+outbound work, enforces the deadline and produces a terminal result. Applications
+submit calls through their connector, consume the result and can request
+cancellation. The outbound protocol is independent of the inbound listener,
+which can serve HTTP/1.1, HTTP/2 or HTTP/3.
+
+- [C#/.NET API](https://github.com/phuong-tran/coakka-publish/blob/main/coakka-http-runtime/csharp/README.md#build-on-the-example) uses `OutboundOptions`, `SubmitOutbound`, `TakeOutbound` and `CancelOutbound`.
+- [Swift API and runnable upstream example](https://github.com/phuong-tran/coakka-publish/blob/main/coakka-http-runtime/swift/README.md#call-an-upstream-http-service) shows target configuration, result ownership and cancellation.
+- [Other language guides](../getting-started.md#choose-your-language) cover their respective APIs and supported platforms.
+
+The roadmap's separate CoAkka HTTP Client product is a distinct project. The
+APIs above are available in HTTP Runtime today.
 
 ## Why It Exists
 
@@ -102,6 +115,8 @@ An application host adds its own cost, sometimes called a language “tax”.
 | Python | Native-boundary crossings, Python objects/reference management, interpreter execution and scheduling; GIL constraints apply to the tested conventional CPython configuration. |
 | Node.js | Native-boundary crossings, JavaScript value conversion, event-loop scheduling, allocation and garbage collection. |
 | Bun | Native-boundary crossings, JavaScript value conversion, event-loop scheduling, allocation and garbage collection; its costs must be measured separately from Node.js. |
+| C#/.NET | Native interop, managed allocation and buffer projection, task scheduling, JIT warm-up and garbage collection. |
+| Swift | C interop, buffer and value projection, reference counting and task scheduling where used. |
 
 These are cost categories, not measured percentages. They overlap and depend on
 payload, handler work, concurrency, versions, CPU budget and enabled features.
@@ -180,14 +195,14 @@ start with [CoAkka Runtime](../../common/new-to-coakka.md).
 
 ## Try It And Read Further
 
-HTTP Runtime connectors at 2.3.1 are available from npm, PyPI, Maven Central,
+HTTP Runtime connectors at 2.3.2 are available from npm, PyPI, Maven Central,
 NuGet, and the tagged Go and Swift packages. Native SDK 2.3.0 supplies the C
 headers and matching libraries.
 [Package catalog](https://github.com/phuong-tran/coakka-publish/blob/main/coakka-http-runtime/README.md) · [Native SDK](https://github.com/phuong-tran/coakka-publish/tree/main/coakka-http-runtime/native/releases/2.3.0)
 
 1. Choose a language and [run your first HTTP request](../getting-started.md).
-2. Try a [protocol exercise](https://github.com/phuong-tran/coakka-samples/tree/main/coakka-http-runtime/protocol-listeners) with 2.3.1 or the matching native SDK.
+2. Try a [protocol exercise](https://github.com/phuong-tran/coakka-samples/tree/main/coakka-http-runtime/protocol-listeners) with 2.3.2 or the matching native SDK.
 3. Explore the feature index above, then [operations](https://github.com/phuong-tran/coakka-publish/blob/main/docs/coakka-http-runtime/operations/operations.md).
 4. Read [Pi 5 benchmark results](https://github.com/phuong-tran/coakka-publish/blob/main/coakka-http-runtime/benchmark/README.md)
-   with their payload, CPU configuration, machine and measurement conditions;
-   unmeasured comparisons remain pending.
+   measured with connector 2.3.1 and native SDK 2.3.0. The report identifies
+   payload, CPU configuration, machine and measurement conditions.

@@ -1,6 +1,6 @@
 # Choose an HTTP version
 
-Use connector 2.3.1 or Core SDK 2.3.0 for these exercises. In the
+Use connector 2.3.2 or Core SDK 2.3.0 for these exercises. In the
 connector version, `2.3` identifies the Core generation and the final `1`
 is the connector's first revision on that Core.
 [Version and SDK compatibility](https://github.com/phuong-tran/coakka-publish/blob/main/coakka-http-runtime/docs/versions.md)
@@ -24,7 +24,7 @@ Go, Node.js, Bun, Python, Java, Kotlin, C# and Swift expose standalone selection
 and the shared listener. The C and C++ exercises show standalone selection.
 Native applications can also use the shared listener through the optional
 ABI 10 extension. See the
-[feature and profile map](../../reference/FEATURES.md#what-you-can-use-in-231)
+[feature and profile map](../../reference/FEATURES.md#what-you-can-use-in-232)
 before combining protocol settings with advanced features.
 
 ## Prepare local TLS files
