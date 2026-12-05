@@ -43,6 +43,13 @@ The adapter library supports Rust 1.77.2 or later. The locked desktop fixture
 uses Rust 1.92.0 with Tauri 2.11.5. Follow the included `CONSUMING.md` for
 path dependencies, deployment and trusted-host configuration.
 
+## Pi 5 benchmark
+
+The Tauri revision updates the bundled Rust connector to 3.3.2 and uses
+the same Core 3.3 build as Tauri 3.3.1. The 32 B Native C → Tauri intent
+replay saw throughput within 0.4% at C8 and 2.3% lower at C64.
+[C8/C64 comparison and individual runs](https://github.com/phuong-tran/coakka-publish/blob/main/coakka-runtime/benchmark/README.md#connector-332-comparison).
+
 ## Qualification
 
 The installed archive passed adapter and GUI checks on Raspberry Pi 5,
