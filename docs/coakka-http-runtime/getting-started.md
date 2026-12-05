@@ -2,7 +2,8 @@
 
 **Choose your language, start a service and send one request.**
 
-Start with CoAkka HTTP Runtime **2.3.1**. The protocol samples serve
+Start with connector **2.3.2** or native SDK **2.3.0** (C ABI 10).
+The protocol samples serve
 `GET /hello` and return `hello`. Start with plain HTTP/1.1, or select HTTP/2
 or HTTP/3 and check the negotiated protocol with curl. The Go, Node.js, Bun,
 Python, JVM, C# and Swift samples can also serve all three on one TLS port
@@ -27,7 +28,7 @@ Go also needs the matching native SDK. Use
 
 Read the [shared exercise setup](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-http-runtime/protocol-listeners/README.md#prepare-the-samples)
 before running a sample from the table.
-[HTTP Runtime 2.3.1 release notes](https://github.com/phuong-tran/coakka-publish/blob/main/coakka-http-runtime/docs/release-2.3.1.md)
+[HTTP Runtime 2.3.2 release notes](https://github.com/phuong-tran/coakka-publish/blob/main/coakka-http-runtime/docs/release-2.3.2.md)
 
 ## After your first response
 

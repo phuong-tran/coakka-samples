@@ -13,12 +13,14 @@ stay with the right service, resources are released, and failures are handled.
 
 ## Run the HTTP version samples
 
-[Start with one HTTP request on 2.3.1](../docs/coakka-http-runtime/getting-started.md).
+[Start with one HTTP request on 2.3.2](../docs/coakka-http-runtime/getting-started.md).
 Install the exact published connector for your language through its registry
 or package manager. For C/C++ and the Go sample’s native dependency, see
 [SDK 2.3.0 downloads, checksums and build instructions](https://github.com/phuong-tran/coakka-publish/blob/main/coakka-http-runtime/native/README.md).
 
-### New: C# and Swift 2.3.1
+<a id="new-c-and-swift-231"></a>
+
+### C# and Swift protocol exercises
 
 | Language | Requirements and installation | Runnable sample |
 | --- | --- | --- |
@@ -29,13 +31,14 @@ Choose `http1`, `http2`, `http3` or `multi` in either project. The
 walkthrough shows the commands, certificate setup and expected responses.
 The `multi` example serves all 3 HTTP versions on one TLS port.
 
-The [protocol samples](protocol-listeners/README.md) use connector 2.3.1
+The [protocol samples](protocol-listeners/README.md) use connector 2.3.2
 or Core SDK 2.3.0. They cover standalone HTTP/1.1, HTTP/2 and HTTP/3,
 plus a shared TLS listener for Go, Node.js, Bun, Python, Java, Kotlin,
 C# and Swift.
 
-For currently available packages, see the
-[CoAkka HTTP Runtime download catalog](https://github.com/phuong-tran/coakka-publish/tree/main/coakka-http-runtime).
+Find installed versions in the [download catalog](https://github.com/phuong-tran/coakka-publish/tree/main/coakka-http-runtime)
+and changes in the [release notes](../docs/coakka-http-runtime/releases/2026-12-05-connectors-2.3.2.md). The published Pi 5 benchmark
+records the connectors measured at 2.3.1.
 
 ## Historical examples for 2.0.1
 
@@ -59,7 +62,7 @@ Read `2.0.1` as Core generation `2.0` and connector revision `1`. A connector fi
 Inspect can browse a service’s published routes, try requests and export
 OpenAPI. Its packages target macOS ARM64 and Linux ARM64. The service must
 enable inspection before the companion can connect.
-[Try Inspect 2.3.0 with a Node.js 2.3.1 service](inspect/README.md) · [Integration status](https://github.com/phuong-tran/coakka-publish/blob/main/docs/coakka-http-runtime/inspect/metadata-and-openapi.md#current-package-integration)
+[Try Inspect 2.3.0 with a Node.js 2.3.2 service](inspect/README.md) · [Integration status](https://github.com/phuong-tran/coakka-publish/blob/main/docs/coakka-http-runtime/inspect/metadata-and-openapi.md#current-package-integration)
 
 ## Languages
 
@@ -82,7 +85,7 @@ enable inspection before the companion can connect.
 ## Verify a change
 
 For the current release, build and run the applicable
-[2.3.1 protocol sample](protocol-listeners/README.md).
+[2.3.2 protocol sample](protocol-listeners/README.md).
 For package-level checks, run the [installed SDK 2.3.0 tests](coakka-http-runtime-test.md).
 
 The command `bash coakka-http-runtime/run.sh verify` exercises the

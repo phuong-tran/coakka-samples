@@ -51,9 +51,11 @@ product can be adopted independently and has its own packages and versions.
 **[Choose your language and run your first example](#choose-what-you-want-to-build)** ·
 [Find packages, downloads and checksums](https://github.com/phuong-tran/coakka-publish/blob/main/docs/common/current-packages.md)
 
-## New in CoAkka HTTP Runtime: C# and Swift
+<a id="new-in-coakka-http-runtime-c-and-swift"></a>
 
-**C# and Swift 2.3.1 are now available**, alongside Go, Node.js, Bun,
+## CoAkka HTTP Runtime protocol examples for C# and Swift
+
+**C# and Swift 2.3.2 are available**, alongside Go, Node.js, Bun,
 Python, Java and Kotlin. Use .NET 8 or later for C#, or Swift 6.0 or later.
 Run HTTP/1.1, HTTP/2 or HTTP/3 separately, then use MultiProtocol to serve
 all 3 on one TLS port.
@@ -183,7 +185,7 @@ in your chosen language and call other HTTP services.
   [Listener examples](coakka-http-runtime/protocol-listeners/README.md)
 - **Outbound HTTP.** Call other HTTP services with bounded capacity,
   deadlines, cancellation and TLS/mTLS where supported.
-  [Client scope and roadmap](docs/coakka-http-runtime/explanation/introduction.md#outbound-http-and-the-planned-http-client)
+  [Client scope and roadmap](docs/coakka-http-runtime/explanation/introduction.md#outbound-http)
 - **Operations.** Inspect health and liveness, enable bounded monitoring,
   replace handlers or publish route updates, and drain work on shutdown.
   [Capability matrix](https://github.com/phuong-tran/coakka-publish/blob/main/docs/coakka-http-runtime/reference/capabilities.md)
@@ -192,12 +194,12 @@ Language packages share HTTP behavior and fixes while handlers stay in your
 language. An HTTP handler can ask CoAkka Runtime to perform named work; each
 product can also be used independently.
 
-**CoAkka HTTP Runtime 2.3.1** is available for Node.js and Bun on npm,
+**CoAkka HTTP Runtime connector 2.3.2** is available for Node.js and Bun on npm,
 Python on PyPI, Go through the `/v2` module, Java and Kotlin through Maven
 Central, C# on NuGet and Swift through SwiftPM.
 
 The first two numbers identify the Core generation; the last identifies that
-connector's revision on that Core. For example, `2.3.1` is revision 1 on Core
+connector's revision on that Core. For example, `2.3.2` is revision 2 on Core
 `2.3`. If Go alone publishes `2.3.2`, it still uses Core `2.3` and the same
 native SDK. See [how to read HTTP Runtime versions](https://github.com/phuong-tran/coakka-publish/blob/main/coakka-http-runtime/docs/versions.md)
 and [run your first HTTP request](docs/coakka-http-runtime/getting-started.md).

@@ -1,6 +1,6 @@
 # Run the HTTP version samples
 
-Use connector 2.3.1 or the [Core SDK 2.3.0 for your platform](https://github.com/phuong-tran/coakka-publish/tree/main/coakka-http-runtime/native/releases/2.3.0) for these exercises.
+Use connector 2.3.2 or the [Core SDK 2.3.0 for your platform](https://github.com/phuong-tran/coakka-publish/tree/main/coakka-http-runtime/native/releases/2.3.0) for these exercises.
 
 Each sample serves `GET /hello` and returns `hello`. Start one mode,
 run the matching curl command, then stop the sample before starting a
@@ -57,12 +57,12 @@ Use Node.js 22 or newer, or Bun 1.2.22 or newer, and
 [the same sample](server.mjs).
 
 ```sh
-npm install --no-save coakka-http-runtime-node@2.3.1
+npm install --no-save coakka-http-runtime-node@2.3.2
 node server.mjs http1 "$certs"
 ```
 
 ```sh
-bun add coakka-http-runtime-bun@2.3.1
+bun add coakka-http-runtime-bun@2.3.2
 bun server.mjs http1 "$certs"
 ```
 
@@ -74,7 +74,7 @@ Install the wheel from PyPI.
 
 ```sh
 python3 -m venv .venv
-.venv/bin/python -m pip install coakka-http-runtime-python==2.3.1
+.venv/bin/python -m pip install coakka-http-runtime-python==2.3.2
 .venv/bin/python server.py http1 "$certs"
 ```
 
@@ -82,7 +82,7 @@ python3 -m venv .venv
 
 After you [prepare the samples](#prepare-the-samples), install the platform
 SDK 2.3.0 and set `sdk` to its absolute extracted directory. Go resolves
-the 2.3.1 module from the module path in
+the 2.3.2 module from the module path in
 [`go.mod`](go/go.mod). The following linker flags work on Linux and macOS.
 Use the platform-specific instructions for Windows.
 [Go installation guide](https://github.com/phuong-tran/coakka-publish/blob/main/coakka-http-runtime/go/README.md)
@@ -97,10 +97,10 @@ CGO_ENABLED=1 CGO_CFLAGS="-I$sdk/include" \
 ## Java and Kotlin
 
 After you [prepare the samples](#prepare-the-samples), use Maven coordinate
-`io.github.phuong-tran.coakka:coakka-http-runtime-jvm:2.3.1` and its matching
+`io.github.phuong-tran.coakka:coakka-http-runtime-jvm:2.3.2` and its matching
 native classifier.
 
-Resolve the JVM 2.3.1 JAR and matching platform classifier ZIP from Maven
+Resolve the JVM 2.3.2 JAR and matching platform classifier ZIP from Maven
 Central, using either Maven or Gradle. The connector requires Kotlin
 stdlib 2.3.10 at runtime. Extract the ZIP and set `native_dir` to the
 directory containing both native libraries. Set `connector_jar` and
@@ -179,7 +179,7 @@ If CMake chooses the wrong Visual Studio installation, use the optional
 ## C#
 
 After you [prepare the samples](#prepare-the-samples), run the [C# project](csharp/) with
-.NET 8 or later. The project restores `CoAkka.Http.Runtime` 2.3.1
+.NET 8 or later. The project restores `CoAkka.Http.Runtime` 2.3.2
 from NuGet. Use one mode at a time.
 
 ```sh
@@ -194,7 +194,7 @@ mode or three requests in `multi` mode, then drains the listener.
 ## Swift
 
 After you [prepare the samples](#prepare-the-samples), run the [SwiftPM project](swift/) with Swift 6.0 or later. Its manifest
-resolves `coakka-http-runtime-swift` 2.3.1 and imports `CoAkkaHttp`.
+resolves `coakka-http-runtime-swift` 2.3.2 and imports `CoAkkaHttp`.
 On macOS 14 or newer on Apple silicon, run the project from the `protocol-listeners` directory.
 
 ```sh

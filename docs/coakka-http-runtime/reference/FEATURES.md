@@ -1,7 +1,7 @@
 # Feature Samples And Coverage
 
 For a first application, start with your language's
-[installation and integration guide](../../../coakka-http-runtime/README.md#languages). This page is the
+[first-request guide](../getting-started.md). This page is the
 cross-language feature and evidence index, not the first-run tutorial.
 
 This index separates a supported API from a runnable example and from a
@@ -9,9 +9,10 @@ verified test. **Example** means source exists; it does not mean every failure
 path or every platform has been exercised. **Gap** is work still required, not
 an unsupported-product claim. The current checks use exact offline candidates.
 
-## What you can use in 2.3.1
+## What you can use in 2.3.2
 
 <a id="what-you-can-use-in-221"></a>
+<a id="what-you-can-use-in-231"></a>
 
 | Goal | API or profile | Start here |
 | --- | --- | --- |
@@ -21,11 +22,11 @@ an unsupported-product claim. The current checks use exact offline candidates.
 | Push updates to a client | Standalone SSE; for bidirectional messaging, use the HTTP/1.1 WebSocket recipe | [SSE and WebSocket recipes](#try-the-existing-routes) |
 | Serve assets, a single-page app or a selected download | Standalone static mounts and confined file responses | [File, range and cache examples](#try-the-existing-routes) |
 | Secure an endpoint or verify client identity | Standalone TLS/mTLS as allowed by the protocol; V1 uses a server certificate | [Security examples by language](#find-the-source) |
-| Call an upstream HTTP service | Outbound targets with explicit trust, deadlines, cancellation and terminal results | [Outbound and TLS examples](#find-the-source) |
+| Call an upstream HTTP service | Outbound targets with explicit trust, deadlines, cancellation and terminal results | [Outbound client by language](../explanation/introduction.md#outbound-http) |
 | Change a handler while serving traffic | Generation-checked rebind on standalone; Node.js/Bun `swapHandler()` on V1 | [Route and handler recipes](#feature-matrix) |
 | Observe live behavior | Pull health, routes and effective settings; reserve bounded monitoring at startup | [Monitoring and runtime information](#configuration-and-ownership) |
 
-The protocol exercises are pinned to 2.3.1 and SDK 2.3.0. The longer
+The protocol exercises are pinned to 2.3.2 and SDK 2.3.0. The longer
 feature applications and historical verification records below retain
 their own package pins. Use a standalone listener for features that
 need more than V1's buffered request/reply profile.
@@ -40,6 +41,8 @@ need more than V1's buffered request/reply profile.
 - [Verification Boundaries](#verification-boundaries)
 
 ## Find The Source
+
+Current C# and Swift services are covered by the [protocol exercises](../../../coakka-http-runtime/protocol-listeners/README.md). The older feature applications below use their original pins.
 
 | Host | Feature application | Security application | Guide |
 | --- | --- | --- | --- |

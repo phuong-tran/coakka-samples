@@ -8,7 +8,7 @@ if let path = ProcessInfo.processInfo.environment["COAKKA_HTTP_SWIFT_PACKAGE"] {
     dependency = .package(name: "coakka-http-runtime-swift", path: path)
 } else {
     dependency = .package(
-        url: "https://github.com/phuong-tran/coakka-http-runtime-swift.git", exact: "2.3.1")
+        url: "https://github.com/phuong-tran/coakka-http-runtime-swift.git", exact: "2.3.2")
 }
 
 let package = Package(
