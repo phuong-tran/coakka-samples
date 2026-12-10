@@ -1,0 +1,10 @@
+.venv/
+.inference-smoke-*/
+.runtime-native/
+__pycache__/
+go-client/inference-client
+go-client/inference-client.exe
+jvm-client/.gradle/
+jvm-client/.kotlin/
+jvm-client/build/
+jvm-client/target/
