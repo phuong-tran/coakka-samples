@@ -8,11 +8,15 @@
   },
   "scripts": {
     "quote": "node client.mjs",
+    "checkout-api": "node coakka-edge.mjs",
     "test": "node --test tests/integration.test.mjs tests/web.test.mjs",
+    "test:checkout-api": "node --test tests/coakka-edge.test.mjs",
     "web": "node web.mjs",
     "test:browser": "node --test tests/browser.test.mjs"
   },
   "dependencies": {
+    "coakka-http-runtime-node": "2.3.2",
+    "coakka-logger-node": "1.2.7",
     "coakka-runtime-node": "3.3.2"
   },
   "devDependencies": {
