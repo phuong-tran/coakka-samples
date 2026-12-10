@@ -8,6 +8,9 @@ example keeps those rules in Python: Node sends a cart to the named work
 CoAkka Runtime carries the request and reply between the two processes.
 The browser talks to the Node web app; Node asks Python through Runtime.
 
+[Try the HTTP API variant](#checkout-api-with-all-three-coakka-products) to use
+CoAkka HTTP Runtime, CoAkka Runtime and CoAkka Logger in one application.
+
 Both apps use published **Node.js 3.3.2** and **Python 3.3.2** packages from npm and PyPI. Run them in two
 terminals on one computer. Each app starts its own Runtime; no separate Runtime
 server, Docker installation or Core build is needed.
@@ -221,6 +224,63 @@ The example listens only on `127.0.0.1`. It teaches two processes on one
 computer; open the exact local URL printed by Node. The web edge limits request
 size and concurrent work and does not retry quotes automatically. A multi-machine
 or public deployment needs its own network, authentication and security setup.
+
+## Checkout API with all three CoAkka products
+
+This variant serves the same `POST /api/quote` and reuses the existing pricing
+worker and Runtime caller. [coakka-edge.mjs](coakka-edge.mjs) owns the HTTP
+listener and Logger. [quote-client.mjs](quote-client.mjs) owns the Node.js
+Runtime caller, and [pricing_service.py](pricing_service.py) registers
+`samples.order.quote` in Python. Python still owns the pricing rules.
+
+Install as above, then run `npm run checkout-api` in the Node terminal while
+Python is running. This is a loopback HTTP/1.1 API exercise. The command
+prints its local address. Run this from the example directory in another
+terminal:
+
+~~~sh
+curl -i http://127.0.0.1:8080/api/quote \
+  -H 'Content-Type: application/json' --data-binary @cart.json
+~~~
+
+The response is HTTP 200 with `totalCents: 4800` and an
+`x-correlation-id` header for the Node-side request log. An unknown SKU
+returns HTTP 422 with `INVALID_CART`. An unavailable or slow worker returns
+HTTP 503. Each HTTP quote makes one Runtime call without an application retry.
+The 16 KiB request-body limit is configured on the HTTP listener.
+
+Stop the Node application first while the worker is available. The HTTP
+listener drains active handlers before Checkout closes its Runtime caller.
+The sample reads the bounded log records and counters, closes Logger and
+prints the results. Compare the response correlation ID with a record's `requestId`.
+The ID correlates the HTTP response and the Node log. The Python worker
+continues to use the existing Runtime request/reply contract.
+
+The lockfile pins HTTP Runtime Node `2.3.2`, Runtime Node `3.3.2` and Logger
+Node `1.2.7`. The pricing worker still uses Runtime Python `3.3.2`.
+Run `npm run test:checkout-api` to check HTTP validation, quoting, business
+rejection, worker loss, timeout, log correlation and port reuse after drain.
+Run `npm test` for the original Browser/CLI integration regression suite.
+
+To adapt this project with a coding assistant, specify the product,
+language/runtime, operating system, CPU and pinned package. Give the
+assistant the exact sample files and the test command. For a different
+language, use the language's own entry in the
+[public package catalog](../../../docs/common/current-packages.md) and its
+linked runnable example. For example, a Swift HTTP listener should start
+from the Swift HTTP sample, even when the business receipts need to match
+this Node.js API.
+
+### Check a coding assistant's result
+
+Run suggested changes in an isolated copy of the sample.
+
+| Ask the assistant to | Check the result |
+| --- | --- |
+| Change the shipping fee to $7 for orders below $50 | The supplied cart returns $50.00, including $7.00 shipping. Four teas still get free shipping. The rule changes in Python. |
+| Exercise Checkout while the Python worker is unavailable or exceeds the time limit | The API returns HTTP 503. The correlation ID matches a failure log and the caller makes one attempt. Run the Checkout API tests. |
+| Write an Embedded CoAkka Runtime handler in Go that returns `greeting-hello` | Use the [Go first-run sample](../../go/registry-basic/README.md), its pinned module and its own lifecycle. The program prints `greeting-hello` and closes. |
+| Find the official Rust HTTP Runtime connector to run HTTP/3 | Check the HTTP Runtime entries in the package catalog. An answer should state the missing connector evidence and cite the catalog. |
 
 ## Read the code and reuse the pattern
 
