@@ -87,12 +87,13 @@ def profile(path: Path, language: str) -> dict:
     value = json_object(regular(path, MAX_JSON))
     if (set(value) != {"schema", "state", "language", "version", "coreCommit", "archive"}
             or type(value["schema"]) is not int or value["schema"] != 1
-            or value["state"] != "published-source" or value["language"] != language
+            or value["state"] not in ("published-source", "local-candidate")
+            or value["language"] != language
             or not isinstance(value["version"], str)
             or re.fullmatch(r"(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)", value["version"]) is None
             or not isinstance(value["coreCommit"], str)
             or re.fullmatch(r"[0-9a-f]{40}", value["coreCommit"]) is None):
-        raise ValueError("published source-package catalog identity refused")
+        raise ValueError("source-package catalog identity refused")
     archive = value["archive"]
     # Product metadata owns the version. The fixed source-package suffix
     # belongs to archive naming and must never be folded into that version.

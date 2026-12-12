@@ -5,11 +5,11 @@
     "": {
       "name": "coakka-bun-first-run",
       "dependencies": {
-        "coakka-runtime-bun": "3.3.2",
+        "coakka-runtime-bun": "3.4.1",
       },
     },
   },
   "packages": {
-    "coakka-runtime-bun": ["coakka-runtime-bun@3.3.2", "", {}, "sha512-Ne5oqnMceBuPEfdXPim5trzXmjzEyTusYCbFWR6zUIxPIOrJ/bWFO5zplFSz8T/46fyaSWrIOPkK9pKPRWs2Lg=="],
+    "coakka-runtime-bun": ["coakka-runtime-bun@3.4.1", "", {}, "sha512-RgZj28wygsJdfR3d4yClFeYfBxuXD3vDQpGPDAkCjllj2zoW2BnIKPmBsoXyWAgQHhDvlX3a0qOG9EoDKqIK1w=="],
   }
 }

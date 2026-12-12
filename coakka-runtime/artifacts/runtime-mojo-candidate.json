@@ -1,13 +1,13 @@
 {
   "schema": 1,
-  "state": "published-source",
+  "state": "local-candidate",
   "language": "mojo",
-  "version": "3.3.1",
-  "coreCommit": "16bdd692faf918d1a959c073ad20318392659f4b",
+  "version": "3.4.1",
+  "coreCommit": "2af7d7bbff82400ef7a4193ea74e764c67c8e5e8",
   "archive": {
-    "file": "coakka-runtime-mojo-3.3.1-source.tar.gz",
-    "prefix": "coakka-runtime-mojo-3.3.1-source",
-    "bytes": 15886642,
-    "sha256": "a9b1a9cc78086d92d81294f7c1efa7e42c510f81df115d3830545bf5f143e5c1"
+    "file": "coakka-runtime-mojo-3.4.1-source.tar.gz",
+    "prefix": "coakka-runtime-mojo-3.4.1-source",
+    "bytes": 15895692,
+    "sha256": "67de4fe220574c40357f007d68d355b0929b217b75747361b303bda0bcb5cb68"
   }
 }

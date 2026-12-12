@@ -76,11 +76,10 @@ def pinned_candidate(lane: str, binary: str, *, nested_rust: bool = False) -> Ca
     catalog_path = Path(__file__).resolve().parents[1] / "artifacts" / f"runtime-{lane}-candidate.json"
     catalog = json.loads(regular(catalog_path, 65536))
     version_key = "aggregateVersion" if nested_rust else "version"
-    expected_state = "published-source"
     version = catalog.get(version_key) if isinstance(catalog, dict) else None
     if (not isinstance(version, str) or re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+", version) is None
             or type(catalog.get("schema")) is not int or catalog["schema"] != 1
-            or catalog.get("state") != expected_state):
+            or catalog.get("state") not in ("published-source", "local-candidate")):
         raise ValueError("invalid Cargo sample catalog")
     prefix = (f"coakka-runtime-tauri-intents-{version}-source" if nested_rust
               else f"coakka-runtime-rs-{version}")
