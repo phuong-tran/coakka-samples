@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.20)
-project(CoAkkaRpiCameraSample VERSION 1.1.2 LANGUAGES C CXX)
+project(CoAkkaRpiCameraSample VERSION 1.1.3 LANGUAGES C CXX)
 
 include(CTest)
 
@@ -26,10 +26,29 @@ if(COAKKA_RUNTIME_LIBRARY)
   set_target_properties(CoAkkaRuntimeNativeV2::runtime_v2 PROPERTIES
     IMPORTED_LOCATION "${COAKKA_RUNTIME_LIBRARY}"
     INTERFACE_INCLUDE_DIRECTORIES "${COAKKA_RUNTIME_INCLUDE_DIR}")
-  set(CoAkkaRuntimeNativeV2_NATIVE_LIBRARY "${COAKKA_RUNTIME_LIBRARY}")
 else()
-  find_package(CoAkkaRuntimeNativeV2 CONFIG REQUIRED)
+  find_package(CoAkkaRuntimeNativeV2 3.4 EXACT CONFIG REQUIRED)
 endif()
+
+# Both applications ship the image selected by this imported target. Check its
+# identity before linking, including when a toolchain supplies a direct library.
+# These are the five images in the qualified 3.4 SDK archive, SHA-256
+# 79e06520d250fb234ee3d8dc6413b65d10649dddf54840b55e13045a15395d0a.
+set(camera_runtime_image_hashes
+  71729e8c8291b77fa70fa2022ec4643886106031b84cd1d3307a676aef8a6f2f # Linux x64
+  4f428b1dcae65c789cd0af46b9c953e405b0073230aa782811b4f9685b70096e # Linux arm64
+  dfdbc6a5998eee07be2f6c1e4cdfda386f2afbf8f476a2aef984537520322764 # macOS arm64
+  c155a8d6d44f3bdf16e1328f1f3b89045b7b034fe2e9e52ed29c3e67e36f8660 # Windows x64
+  cdce8abc16bf679bc6d5831fed190cc609b56908ca7eda62ffb353ede1b14b6a # Windows arm64
+)
+get_target_property(camera_runtime_image CoAkkaRuntimeNativeV2::runtime_v2 IMPORTED_LOCATION)
+set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS "${camera_runtime_image}")
+file(SHA256 "${camera_runtime_image}" camera_runtime_image_sha256)
+if(NOT camera_runtime_image_sha256 IN_LIST camera_runtime_image_hashes)
+  message(FATAL_ERROR "Camera requires the qualified CoAkka Runtime 3.4 image. "
+    "Selected ${camera_runtime_image} (SHA-256 ${camera_runtime_image_sha256}).")
+endif()
+
 if(COAKKA_HTTP_HOST_LIBRARY)
   if(NOT COAKKA_HTTP_HOST_INCLUDE_DIR)
     message(FATAL_ERROR
@@ -160,13 +179,15 @@ if(BUILD_TESTING)
 endif()
 
 if(WIN32)
-  if(NOT COAKKA_RUNTIME_IMPORT_LIBRARY)
-    message(FATAL_ERROR
-      "Set COAKKA_RUNTIME_IMPORT_LIBRARY to the import library matching "
-      "libcoakka_runtime_v2.dll")
+  if(COAKKA_RUNTIME_LIBRARY)
+    if(NOT COAKKA_RUNTIME_IMPORT_LIBRARY)
+      message(FATAL_ERROR
+        "Set COAKKA_RUNTIME_IMPORT_LIBRARY to the import library matching "
+        "libcoakka_runtime_v2.dll")
+    endif()
+    set_target_properties(CoAkkaRuntimeNativeV2::runtime_v2 PROPERTIES
+      IMPORTED_IMPLIB "${COAKKA_RUNTIME_IMPORT_LIBRARY}")
   endif()
-  set_target_properties(CoAkkaRuntimeNativeV2::runtime_v2 PROPERTIES
-    IMPORTED_IMPLIB "${COAKKA_RUNTIME_IMPORT_LIBRARY}")
   if(COAKKA_HTTP_HOST_LIBRARY)
     if(NOT COAKKA_HTTP_HOST_IMPORT_LIBRARY)
       message(FATAL_ERROR
