@@ -2,7 +2,7 @@
 
 **Choose your language, run one example and see a reply.**
 
-These first-run apps use published Runtime **3.3.2** connector packages. Install
+The registry first-run apps use published Runtime **3.4.1** connector packages. Install
 the pinned dependency through the language’s registry or package manager.
 The package includes the matching Runtime components.
 
@@ -53,7 +53,7 @@ to that handler and closes cleanly. Read those steps in your language's source.
 This first run is intentionally in one process; choose a larger example next.
 
 Try [Node.js checkout with Python pricing](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-runtime/scenarios/order-quote-node-python/README.md)
-for a two-terminal cart-and-quote example using the published 3.3.2 packages.
+for a two-terminal cart-and-quote example using the published 3.4.1 packages.
 
 ## Choose your next step
 

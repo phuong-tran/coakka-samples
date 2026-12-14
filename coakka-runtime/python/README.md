@@ -1,10 +1,10 @@
 # Python Runtime Samples
 
-Use the [3.3.2 first run](registry-basic/README.md) and see the
+Use the [3.4.1 first run](registry-basic/README.md) and see the
 [package ledger](../../docs/common/current-packages.md) for registry availability.
 
 ```sh
-python -m pip install --only-binary=:all: coakka-runtime-python==3.3.2
+python -m pip install --only-binary=:all: coakka-runtime-python==3.4.1
 python coakka-runtime/python/registry-basic/main.py
 ```
 

@@ -11,7 +11,7 @@ The browser talks to the Node web app; Node asks Python through Runtime.
 [Try the HTTP API variant](#checkout-api-with-all-three-coakka-products) to use
 CoAkka HTTP Runtime, CoAkka Runtime and CoAkka Logger in one application.
 
-Both apps use published **Node.js 3.3.2** and **Python 3.3.2** packages from npm and PyPI. Run them in two
+Both apps use published **Node.js 3.4.1** and **Python 3.4.1** packages from npm and PyPI. Run them in two
 terminals on one computer. Each app starts its own Runtime; no separate Runtime
 server, Docker installation or Core build is needed.
 
@@ -70,8 +70,8 @@ py -3.11 -m venv .venv
 ~~~
 
 No environment activation is needed. [package.json](package.json) pins
-`coakka-runtime-node` to 3.3.2 and [requirements.txt](requirements.txt)
-pins `coakka-runtime-python` to 3.3.2. The Node lockfile fixes its resolved package.
+`coakka-runtime-node` to 3.4.1 and [requirements.txt](requirements.txt)
+pins `coakka-runtime-python` to 3.4.1. The Node lockfile fixes its resolved package.
 
 ## 2. Terminal A: start Python pricing
 
@@ -256,8 +256,8 @@ prints the results. Compare the response correlation ID with a record's `request
 The ID correlates the HTTP response and the Node log. The Python worker
 continues to use the existing Runtime request/reply contract.
 
-The lockfile pins HTTP Runtime Node `2.3.2`, Runtime Node `3.3.2` and Logger
-Node `1.2.7`. The pricing worker still uses Runtime Python `3.3.2`.
+The lockfile pins HTTP Runtime Node `2.3.2`, Runtime Node `3.4.1` and Logger
+Node `1.2.7`. The pricing worker still uses Runtime Python `3.4.1`.
 Run `npm run test:checkout-api` to check HTTP validation, quoting, business
 rejection, worker loss, timeout, log correlation and port reuse after drain.
 Run `npm test` for the original Browser/CLI integration regression suite.

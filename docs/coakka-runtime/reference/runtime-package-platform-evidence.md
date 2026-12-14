@@ -1,11 +1,11 @@
 # Runtime Package And Platform Evidence
 
-Published connectors on Core 3.3 use build
-`16bdd692faf918d1a959c073ad20318392659f4b`, ABI 1. The
+Registry and Git-backed Runtime 3.4.1 connectors use Core build
+`2af7d7bbff82400ef7a4193ea74e764c67c8e5e8`, ABI 1. The
 [current package ledger](../../common/current-packages.md) lists the exact
 connector revisions. See the [changelog](../CHANGELOG.md) for release records.
 
-## Current Runtime 3.3 evidence
+## Published native SDK and archive evidence
 
 - [Core 3.3 SDK](../releases/2026-12-02-core-runtime-3.3.md) ships public C ABI 1
   and five native builds for macOS ARM64, Linux ARM64/x86-64 and Windows ARM64/x86-64.
@@ -13,7 +13,7 @@ connector revisions. See the [changelog](../CHANGELOG.md) for release records.
   and host coverage for each archive.
 - [Registry coordinates](#registry-coordinates) and the per-language sections
   list installed-package evidence. Rust, Tauri Intents, Zig, Mojo and Android
-  publish versioned archives through the [package ledger](../../common/current-packages.md).
+  have their own versioned archives in the [package ledger](../../common/current-packages.md).
 - [Client and Inspect 3.3.1](../releases/2026-12-03-runtime-tools-3.3.1.md)
   record the tools' bundled Core and installed checks.
 
@@ -90,7 +90,7 @@ retroactively broaden this receipt.
 
 | Surface | Exact artifact coordinate | Native payloads | Release evidence |
 | --- | --- | --- | --- |
-| JVM | `io.github.phuong-tran.coakka:runtime:3.3.2` | All five | Maven Central signed publication, native identity gate, Java package checks, and clean consumers pass. |
+| JVM | `io.github.phuong-tran.coakka:runtime:3.4.1` | All five | Maven Central signed publication, native identity gate, Java package checks, and clean consumers pass. |
 | Historical connector archives | `runtime/<lane>/releases/2.5.1+26f7944de4a4e0598845a54e4775f9463a9e33be-0ba485e/` | All five where supported | Frozen connector packages pass the public artifact-surface verifier against the exact C1 native archive. Registry versions remain independently listed below. |
 | Android preview | [Android 3.3.1 AAR](../releases/2026-12-03-android-runtime-3.3.1-preview.md) | `arm64-v8a`, `armeabi-v7a`, `x86`, `x86_64` | Installed x86-64 emulator tests on API 24 and API 37. API 24 tests include TLS and mTLS on File and Stream. |
 | Historical Android preview | [Android 3.2.1 AAR](../releases/2026-11-05-android-runtime-3.2.1-preview.md) | `arm64-v8a`, `armeabi-v7a`, `x86`, `x86_64` | Installed app tests passed on API 24 x86-64 and API 36 ARM64 emulators. |
@@ -133,13 +133,13 @@ coordinates are:
 
 | Registry | Current verified coordinate | Bundled native generation |
 | --- | --- | --- |
-| Maven Central | `io.github.phuong-tran.coakka:runtime:3.3.2` | `3.3+16bdd692faf918d1a959c073ad20318392659f4b` |
-| npm (Node.js and Bun) | `coakka-runtime-{node,bun}@3.3.2` | `3.3+16bdd692faf918d1a959c073ad20318392659f4b` |
-| npm (Electron) | `coakka-runtime-electron@3.3.2` | `3.3+16bdd692faf918d1a959c073ad20318392659f4b` via Node `3.3.2` |
-| PyPI | `coakka-runtime-python==3.3.2` requires `coakka-v2-connector==3.3.2` | `3.3+16bdd692faf918d1a959c073ad20318392659f4b` |
-| NuGet | `CoAkka.Runtime 3.3.2` | `3.3+16bdd692faf918d1a959c073ad20318392659f4b` |
-| Go modules | `github.com/phuong-tran/coakka-runtime-go/v3@v3.3.2` | `3.3+16bdd692faf918d1a959c073ad20318392659f4b` |
-| SwiftPM | `github.com/phuong-tran/coakka-runtime-swift@v3.3.2` | `3.3+16bdd692faf918d1a959c073ad20318392659f4b` |
+| Maven Central | `io.github.phuong-tran.coakka:runtime:3.4.1` | `3.4+2af7d7bbff82400ef7a4193ea74e764c67c8e5e8` |
+| npm (Node.js and Bun) | `coakka-runtime-{node,bun}@3.4.1` | `3.4+2af7d7bbff82400ef7a4193ea74e764c67c8e5e8` |
+| npm (Electron) | `coakka-runtime-electron@3.4.1` | `3.4+2af7d7bbff82400ef7a4193ea74e764c67c8e5e8` via Node `3.4.1` |
+| PyPI | `coakka-runtime-python==3.4.1` requires `coakka-v2-connector==3.4.1` | `3.4+2af7d7bbff82400ef7a4193ea74e764c67c8e5e8` |
+| NuGet | `CoAkka.Runtime 3.4.1` | `3.4+2af7d7bbff82400ef7a4193ea74e764c67c8e5e8` |
+| Go modules | `github.com/phuong-tran/coakka-runtime-go/v3@v3.4.1` | `3.4+2af7d7bbff82400ef7a4193ea74e764c67c8e5e8` |
+| SwiftPM | `github.com/phuong-tran/coakka-runtime-swift@v3.4.1` | `3.4+2af7d7bbff82400ef7a4193ea74e764c67c8e5e8` |
 
 Maven Runtime `2.5.3`, npm `2.5.3`, PyPI `2.5.3`, NuGet `2.5.3`, Go `v1.8.3`,
 and Swift `v2.5.3` expose typed replica-owner File and Stream Lane grants.

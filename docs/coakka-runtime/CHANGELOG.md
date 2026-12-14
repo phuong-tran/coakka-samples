@@ -6,6 +6,38 @@ developers; the [current package ledger](../common/current-packages.md) owns
 installation versions, and [release history](releases/README.md) retains the
 individual release records and package details.
 
+## Go and Swift 3.4.1
+
+The Go module and SwiftPM package adopt Core 3.4 with C ABI 1. Core
+preserves the original deadline across eligible failover and isolates
+late replies to the expired stream on multiplexed TCP.
+[Install and verify the GitHub releases](releases/2026-12-14-go-swift-runtime-3.4.1-github.md).
+
+## JVM, Spring Boot and Quarkus 3.4.1
+
+The three Maven Central packages use Core 3.4 and C ABI 1. The Runtime
+JAR supports Java 8 or later. Spring Boot and Quarkus use Java 17 or later
+on their documented compatible framework versions.
+[Install and verify the Maven packages](releases/2026-12-14-jvm-spring-quarkus-runtime-3.4.1-maven-central.md).
+
+## C# / .NET 3.4.1
+
+`CoAkka.Runtime` adopts Core 3.4 with C ABI 1 and keeps its .NET 8 floor.
+[Install and verify the NuGet package](releases/2026-12-14-nuget-csharp-runtime-3.4.1.md).
+
+## Node.js, Bun and Electron 3.4.1
+
+All six npm install names adopt Core 3.4 with C ABI 1. Core preserves the
+original request deadline across eligible failover and isolates late replies
+to the stream that expired on a multiplexed connection.
+[Install and verify the npm packages](releases/2026-12-14-npm-node-bun-electron-runtime-3.4.1.md).
+
+## Python 3.4.1
+
+Both PyPI install names adopt Core 3.4 with C ABI 1. The original
+`coakka_v2_connector` import works through either name.
+[Install and verify the Python packages](releases/2026-12-14-pypi-python-runtime-3.4.1.md).
+
 ## Python, C#, Go and Swift 3.3.2
 
 The registry and GitHub packages standardize installation, migration,
