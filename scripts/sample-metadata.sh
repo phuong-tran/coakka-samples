@@ -4,7 +4,7 @@
 # Product manifests own their samples and published coordinates; this file only
 # aggregates repository discovery. Artifact paths are not local sample paths.
 coakka_metadata_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-COAKKA_PUBLISH_RAW_BASE_DEFAULT="https://raw.githubusercontent.com/phuong-tran/coakka-publish/9429dd78fee2127e3aacbf0e753ec1a7bc141f6b"
+COAKKA_PUBLISH_RAW_BASE_DEFAULT="https://raw.githubusercontent.com/phuong-tran/coakka-publish/b85879cc9d4010968676218eaac5b84381ff046c"
 source "${coakka_metadata_root}/coakka-logger/scripts/sample-metadata.sh"
 source "${coakka_metadata_root}/coakka-runtime/scripts/sample-metadata.sh"
 COAKKA_SAMPLE_ROWS=("${COAKKA_LOGGER_SAMPLE_ROWS[@]}" "${COAKKA_RUNTIME_SAMPLE_ROWS[@]}")

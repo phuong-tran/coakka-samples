@@ -2,7 +2,7 @@
 
 **Choose your language, run one example and see a reply.**
 
-These first-run apps use published Runtime **3.3.2** connector packages. Install
+The registry first-run apps use published Runtime **3.4.1** connector packages. Install
 the pinned dependency through the language’s registry or package manager.
 The package includes the matching Runtime components.
 
@@ -53,7 +53,7 @@ to that handler and closes cleanly. Read those steps in your language's source.
 This first run is intentionally in one process; choose a larger example next.
 
 Try [Node.js checkout with Python pricing](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-runtime/scenarios/order-quote-node-python/README.md)
-for a two-terminal cart-and-quote example using the published 3.3.2 packages.
+for a two-terminal cart-and-quote example using the published 3.4.1 packages.
 
 ## Choose your next step
 
@@ -81,7 +81,7 @@ coordinates. [The changelog](CHANGELOG.md) explains migration from 2.x.
 
 | Application | Current package and first step |
 | --- | --- |
-| C or C++ | [Core 3.3 SDK downloads, checksums and build instructions](https://github.com/phuong-tran/coakka-publish/blob/main/coakka-runtime/native/README.md) · [Native C/C++ samples](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-runtime/native/README.md) |
+| C or C++ | [Core 3.4 SDK downloads, checksums and build instructions](https://github.com/phuong-tran/coakka-publish/blob/main/coakka-runtime/native/README.md) · [Native C/C++ samples](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-runtime/native/README.md) |
 | Rust | [Rust 3.3.2 source archive](releases/2026-12-03-rust-runtime-3.3.2-source.md) · [Rust sample](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-runtime/rust/README.md) |
 | Tauri | [Tauri Intents 3.3.2 source archive](releases/2026-12-04-tauri-runtime-3.3.2-source.md) · [Tauri sample](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-runtime/tauri/README.md) |
 | Zig | [Zig 3.3.1 source archive](releases/2026-12-02-tauri-mojo-zig-runtime-3.3.1-source.md) · [Zig sample](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-runtime/zig/README.md) |
@@ -93,7 +93,7 @@ The archive includes Windows Core libraries for artifact consistency. The Mojo
 connector does not run on native Windows.
 
 To try the C ABI before writing code, run the
-[Core 3.3 Runtime Test](https://github.com/phuong-tran/coakka-publish/tree/main/coakka-runtime/coakka-runtime-test)
+[Runtime Test source and prebuilt runners](https://github.com/phuong-tran/coakka-publish/tree/main/coakka-runtime/coakka-runtime-test)
 for your operating system and CPU. The prebuilt runner includes the matching
 Core and needs no compiler.
 

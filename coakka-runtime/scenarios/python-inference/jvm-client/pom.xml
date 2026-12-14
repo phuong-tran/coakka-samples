@@ -14,7 +14,7 @@
     <dependency>
       <groupId>io.github.phuong-tran.coakka</groupId>
       <artifactId>runtime</artifactId>
-      <version>3.3.2</version>
+      <version>3.4.1</version>
     </dependency>
   </dependencies>
   <build>

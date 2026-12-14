@@ -1,6 +1,6 @@
 # JVM Runtime Samples
 
-Use these samples with CoAkka Runtime 3.3.2 from Maven Central.
+Use these samples with CoAkka Runtime 3.4.1 from Maven Central.
 
 | App host | Quickstart |
 | --- | --- |
@@ -313,6 +313,6 @@ It links the canonical feature guides, exact package catalog, and platform
 evidence, and it defines when only workflow pseudocode is justified.
 
 The walkthrough above uses the JVM 2.5.2 APIs. For current projects, follow
-the [3.3.2 first run](registry-basic/README.md) and the current
+the [3.4.1 first run](registry-basic/README.md) and the current
 [File Lane](../../docs/coakka-runtime/guides/runtime-file-transfer.md) and
 [Stream Lane](../../docs/coakka-runtime/guides/runtime-streaming.md) guides.

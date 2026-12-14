@@ -17,7 +17,7 @@
   "dependencies": {
     "coakka-http-runtime-node": "2.3.2",
     "coakka-logger-node": "1.2.7",
-    "coakka-runtime-node": "3.3.2"
+    "coakka-runtime-node": "3.4.1"
   },
   "devDependencies": {
     "playwright": "1.64.1"

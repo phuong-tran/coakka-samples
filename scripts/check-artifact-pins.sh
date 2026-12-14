@@ -81,6 +81,7 @@ validate_manifest_rows() {
     fi
     case "${relative_path}" in
       logger/*/releases/*|runtime/*/releases/*|\
+      coakka-runtime/native/releases/*/coakka-runtime-native-v2-*.tar.gz|\
       coakka-runtime/android/releases/*/coakka-runtime-android-*.aar|\
       coakka-runtime/rust/releases/*/coakka-runtime-rs-*.tar.gz|\
       coakka-runtime/tauri/releases/*/coakka-runtime-tauri-intents-*.tar.gz|\

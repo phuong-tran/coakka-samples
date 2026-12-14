@@ -2,10 +2,10 @@
 # Variables are the sourced manifest API consumed by repository/product callers.
 # shellcheck disable=SC2034
 
-COAKKA_RUNTIME_NATIVE_VERSION="3.3"
-COAKKA_RUNTIME_NATIVE_RELEASE="3.3+16bdd692faf918d1a959c073ad20318392659f4b"
+COAKKA_RUNTIME_NATIVE_VERSION="3.4"
+COAKKA_RUNTIME_NATIVE_RELEASE="3.4+2af7d7bbff82400ef7a4193ea74e764c67c8e5e8"
 COAKKA_RUNTIME_NATIVE_ARTIFACT="coakka-runtime/native/releases/${COAKKA_RUNTIME_NATIVE_RELEASE}/coakka-runtime-native-v2-${COAKKA_RUNTIME_NATIVE_VERSION}.tar.gz"
-COAKKA_RUNTIME_NATIVE_SHA256="5d0f27c564ab92f09ef2c3ffb551fb4295f4ed74771fec1cced29bf5e524f504"
+COAKKA_RUNTIME_NATIVE_SHA256="79e06520d250fb234ee3d8dc6413b65d10649dddf54840b55e13045a15395d0a"
 COAKKA_RUNTIME_ADDON_NATIVE_ARTIFACT="runtime/native/releases/2.5.1+26f7944de4a4e0598845a54e4775f9463a9e33be/coakka-runtime-native-v2-2.5.1.tar.gz"
 
 COAKKA_RUNTIME_SAMPLE_ROWS=(
@@ -66,6 +66,7 @@ COAKKA_ADDON_ROWS=(
 )
 
 COAKKA_RUNTIME_ARTIFACT_ROWS=(
+  "CoAkka Runtime Core 3.4 Native SDK|${COAKKA_RUNTIME_NATIVE_ARTIFACT}"
   # The historical Publish inventory also covers the addon compatibility SDK.
   "runtime Native package|${COAKKA_RUNTIME_ADDON_NATIVE_ARTIFACT}"
   "runtime addon HTTPS native|runtime-addons/artifact-publisher-https/native/releases/1.1.0+d1032f6d/coakka-runtime-addon-artifact-publisher-https-native-1.1.0.tar.gz"

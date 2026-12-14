@@ -12,7 +12,7 @@ plugins {
 }
 
 // The registry sample uses one release for Runtime and both adapters.
-extra["coakkaSampleRuntimeVersion"] = "3.3.2"
+extra["coakkaSampleRuntimeVersion"] = "3.4.1"
 
 val workRoot = providers.environmentVariable("COAKKA_SAMPLE_WORK_ROOT").orNull
 allprojects {
