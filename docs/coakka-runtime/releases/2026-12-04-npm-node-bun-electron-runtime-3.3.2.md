@@ -43,7 +43,7 @@ The 3.3.1 and 3.3.2 npm connectors use the same Core 3.3 build. In the
 32 B Native C → app-host replay, Node.js and Bun gained throughput at
 C8 and C64. Electron was close to 3.3.1 at C8 and recorded lower throughput
 and higher p99 at C64.
-[C8/C64 comparison and individual runs](https://github.com/phuong-tran/coakka-publish/blob/main/coakka-runtime/benchmark/README.md#connector-332-comparison).
+[C8/C64 comparison and individual runs](https://github.com/phuong-tran/coakka-publish/blob/199bf71c6601f766bf79d8464dbbd3e600701a7a/coakka-runtime/benchmark/README.md#connector-332-comparison).
 
 ## Tarball identity
 

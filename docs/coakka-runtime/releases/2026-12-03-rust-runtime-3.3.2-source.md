@@ -27,7 +27,7 @@ and deadletter validation and ticket handling use the same public contract.
 Both Rust releases use the same Core 3.3 build. In the 32 B Native C →
 Rust replay, revision 2 increased median throughput by 21.85% at C8 and
 28.54% at C64, with lower p99 at both levels.
-[C8/C64 comparison and individual runs](https://github.com/phuong-tran/coakka-publish/blob/main/coakka-runtime/benchmark/README.md#connector-332-comparison).
+[C8/C64 comparison and individual runs](https://github.com/phuong-tran/coakka-publish/blob/199bf71c6601f766bf79d8464dbbd3e600701a7a/coakka-runtime/benchmark/README.md#connector-332-comparison).
 
 ## Qualification
 
