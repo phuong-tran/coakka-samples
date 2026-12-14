@@ -106,13 +106,14 @@ See the [Android preview record](../coakka-runtime/releases/2026-12-03-android-r
 
 ## Runtime Artifact And Source-Package Entrypoints
 
-The standalone Core 3.3 SDK is available for direct download. The Runtime
-Test runners bundle that same SDK. The tools listed below bundle Core 3.3.
+The standalone Core 3.4 SDK includes five native builds. Runtime Test source
+can be built against that SDK. The prebuilt Runtime Test runners and the
+companion tools listed below bundle Core 3.3.
 
 | Surface | Exact coordinate |
 | --- | --- |
-| Native C ABI | [Core 3.3 SDK and SHA-256](../coakka-runtime/releases/2026-12-02-core-runtime-3.3.md) |
-| Runtime Test | [Core 3.3 runner downloads and SHA-256](https://github.com/phuong-tran/coakka-publish/tree/main/coakka-runtime/coakka-runtime-test/releases/3.3%2B16bdd692faf918d1a959c073ad20318392659f4b) |
+| Native C ABI | [Core 3.4 SDK and SHA-256](https://github.com/phuong-tran/coakka-publish/blob/main/coakka-runtime/native/README.md) |
+| Runtime Test | [Build the Core 3.4 regression suite](https://github.com/phuong-tran/coakka-publish/blob/main/coakka-runtime/coakka-runtime-test/README.md#core-34-installed-regression-tests) · [Core 3.3 runner downloads and SHA-256](https://github.com/phuong-tran/coakka-publish/tree/main/coakka-runtime/coakka-runtime-test/releases/3.3%2B16bdd692faf918d1a959c073ad20318392659f4b) |
 | Historical connector archives | `runtime/<lane>/releases/2.5.1+26f7944de4a4e0598845a54e4775f9463a9e33be-0ba485e/` |
 | coakka-client | [coakka-client 3.3.1](https://github.com/phuong-tran/coakka-publish/tree/main/coakka-runtime/tools/coakka-client/releases/3.3.1%2B16bdd692faf918d1a959c073ad20318392659f4b) |
 | coakka-runtime-inspect | [coakka-runtime-inspect 3.3.1](https://github.com/phuong-tran/coakka-publish/tree/main/coakka-runtime/tools/coakka-runtime-inspect/releases/3.3.1%2B16bdd692faf918d1a959c073ad20318392659f4b) |

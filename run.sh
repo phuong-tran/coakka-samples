@@ -3,7 +3,7 @@ set -euo pipefail
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 source "${repo_root}/scripts/sample-utils.sh"
 source "${repo_root}/scripts/sample-metadata.sh"
-quickstart_version="3.3.2"
+quickstart_version="3.4.1"
 quickstart_package="coakka-runtime-python==${quickstart_version}"
 quickstart() {
   coakka_note "Quickstart: CPython 3.11+ with venv; install ${quickstart_package} from the registry."

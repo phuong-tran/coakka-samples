@@ -1,10 +1,10 @@
 # Python Runtime Transport Configuration
 
-This guide describes Python connector 3.3.2 on Core 3.3. Use the
+This guide describes Python connector 3.4.1 on Core 3.4. Use the
 [Python first run](https://github.com/phuong-tran/coakka-samples/tree/main/coakka-runtime/python/registry-basic)
 to install the published wheel and run a small application.
 
-The Core 3.3 wheels support TCP TLS and mutual TLS. An omitted security
+The Core 3.4 wheels support TCP TLS and mutual TLS. An omitted security
 configuration selects plaintext. Read the capabilities and accepted security
 mode from the loaded Core before choosing or reloading credentials.
 
@@ -24,7 +24,7 @@ fields. Security apply refusal raises `RuntimeTcpSecurityApplyError`, whose
 `.result` retains Core's structured outcome. Failed startup unwinds the owner.
 
 Omit connection intent to select Core `AUTO`; current effective connection
-mode is `MULTIPLEXING`. In this mode Core 3.3 uses up to eight remote calls
+mode is `MULTIPLEXING`. In this mode Core 3.4 uses up to eight remote calls
 per batch and supports up to 16 in-flight exchanges per connection.
 `PER_EXCHANGE` uses single-call delivery. Read the
 batch limit in `runtime.runtime_startup_config()["delivery"]["remoteBatchMaxCalls"]`

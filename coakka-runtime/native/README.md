@@ -1,6 +1,6 @@
 # Native C/C++ Runtime v2 Samples
 
-These samples consume the [Core 3.3 Native SDK](https://github.com/phuong-tran/coakka-publish/tree/main/coakka-runtime/native).
+These samples consume the [Core 3.4 Native SDK](https://github.com/phuong-tran/coakka-publish/tree/main/coakka-runtime/native).
 
 ## Run the C and C++ examples
 
@@ -10,7 +10,7 @@ It downloads or opens this archive in `coakka-publish` and checks its SHA-256
 before extraction.
 
 ```text
-coakka-runtime/native/releases/3.3+16bdd692faf918d1a959c073ad20318392659f4b/coakka-runtime-native-v2-3.3.tar.gz
+coakka-runtime/native/releases/3.4+2af7d7bbff82400ef7a4193ea74e764c67c8e5e8/coakka-runtime-native-v2-3.4.tar.gz
 ```
 
 The same archive contains the exact five-platform matrix; the sample runner
@@ -47,21 +47,21 @@ Full recording: [coakka-runtime-native.mp4](../../docs/coakka-runtime/assets/coa
 
 The basic sample uses the public C ABI directly from both C and C++. It starts
 a runtime, applies a route snapshot and submits a one-way request to a missing
-route. Expect separate C and C++ output with `abi=1`, `version=3.3` and positive
+route. Expect separate C and C++ output with `abi=1`, `version=3.4` and positive
 `routeMisses` and `deadletters` counters. Both programs exit successfully
 after observing those diagnostics.
 
 ### Build the basic samples on native Windows
 
 Install Visual Studio 2022 with Desktop development with C++ and CMake 3.20 or
-later. Download the Core 3.3 archive and its `SHA256SUMS` from the
-[release directory](https://github.com/phuong-tran/coakka-publish/tree/main/coakka-runtime/native/releases/3.3%2B16bdd692faf918d1a959c073ad20318392659f4b).
+later. Download the Core 3.4 archive and its `SHA256SUMS` from the
+[release directory](https://github.com/phuong-tran/coakka-publish/tree/main/coakka-runtime/native/releases/3.4%2B2af7d7bbff82400ef7a4193ea74e764c67c8e5e8).
 From a PowerShell session at the root of the Samples checkout, set
 `$downloadDir` to the directory containing both files.
 
 ```powershell
 $downloadDir = "$HOME\Downloads"
-$archiveName = 'coakka-runtime-native-v2-3.3.tar.gz'
+$archiveName = 'coakka-runtime-native-v2-3.4.tar.gz'
 $archive = Join-Path $downloadDir $archiveName
 $checksums = Join-Path $downloadDir 'SHA256SUMS'
 $entry = @(Get-Content $checksums | Where-Object {
@@ -76,7 +76,7 @@ if ((Get-FileHash -Algorithm SHA256 $archive).Hash -ine $expected) {
 New-Item -ItemType Directory -Force .\native-sdk | Out-Null
 tar.exe -xzf $archive -C .\native-sdk
 if ($LASTEXITCODE -ne 0) { throw "SDK extraction failed" }
-$sdk = (Resolve-Path .\native-sdk\coakka-runtime-native-v2-3.3).Path
+$sdk = (Resolve-Path .\native-sdk\coakka-runtime-native-v2-3.4).Path
 
 $vsOptions = @()
 # $vsOptions = @('-DCMAKE_GENERATOR_INSTANCE=C:\Program Files\Microsoft Visual Studio\2022\Community')
@@ -90,7 +90,7 @@ if ($LASTEXITCODE -ne 0) { throw "Sample build failed" }
 ```
 
 CMake copies the matching SDK DLL next to each executable. Both samples report
-the Core 3.3 identity, one route miss and one deadletter, and exit successfully.
+the Core 3.4 identity, one route miss and one deadletter, and exit successfully.
 The build above targets x86-64 Windows.
 
 #### Select a Visual Studio installation
@@ -135,7 +135,7 @@ Stream Lane code, follow [AI-Assisted Integration](../../docs/coakka-runtime/gui
 It links the canonical feature guides, exact package catalog, and platform
 evidence, and it defines when only workflow pseudocode is justified.
 
-Core 3.3 includes File Lane and Stream Lane. Use the headers shipped with your
+Core 3.4 includes File Lane and Stream Lane. Use the headers shipped with your
 SDK and follow the [File Lane guide](../../docs/coakka-runtime/guides/runtime-file-transfer.md)
 and [Stream Lane guide](../../docs/coakka-runtime/guides/runtime-streaming.md)
 for lifecycle and example requirements.

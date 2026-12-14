@@ -7,10 +7,9 @@ connector revisions. See the [changelog](../CHANGELOG.md) for release records.
 
 ## Published native SDK and archive evidence
 
-- [Core 3.3 SDK](../releases/2026-12-02-core-runtime-3.3.md) ships public C ABI 1
+- [Core 3.4 SDK](https://github.com/phuong-tran/coakka-publish/blob/main/coakka-runtime/native/README.md) ships public C ABI 1
   and five native builds for macOS ARM64, Linux ARM64/x86-64 and Windows ARM64/x86-64.
-- [Runtime Test](https://github.com/phuong-tran/coakka-publish/blob/main/coakka-runtime/coakka-runtime-test/README.md) gives the matching binaries, smoke commands
-  and host coverage for each archive.
+- [Runtime Test](https://github.com/phuong-tran/coakka-publish/blob/main/coakka-runtime/coakka-runtime-test/README.md) gives the Core 3.4 source checks and the Core 3.3 prebuilt runners.
 - [Registry coordinates](#registry-coordinates) and the per-language sections
   list installed-package evidence. Rust, Tauri Intents, Zig, Mojo and Android
   have their own versioned archives in the [package ledger](../../common/current-packages.md).

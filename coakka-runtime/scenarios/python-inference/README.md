@@ -22,7 +22,7 @@ once at startup and replace the rule in [inference_worker.py](worker/inference_w
 | Go caller | Go 1.22.12 or later and a matching C compiler with cgo enabled | `github.com/phuong-tran/coakka-runtime-go/v3@v3.4.1` in [go.mod](go-client/go.mod) |
 | Kotlin/JVM caller | JDK 17 with Maven 3.9 or Gradle 9.2.1 | Maven Central `io.github.phuong-tran.coakka:runtime:3.4.1` in [pom.xml](jvm-client/pom.xml) and [build.gradle.kts](jvm-client/build.gradle.kts) |
 
-The packages use CoAkka Runtime Core 3.3, ABI 1. Check the
+The packages use CoAkka Runtime Core 3.4, ABI 1. Check the
 [platform and package guide](../../../docs/coakka-runtime/reference/runtime-package-platform-evidence.md)
 for the OS and CPU of each process. The commands below assume a POSIX shell
 and this example's directory as the starting point.
