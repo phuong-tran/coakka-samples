@@ -8,7 +8,7 @@ repositories {
 }
 
 dependencies {
-    implementation("io.github.phuong-tran.coakka:runtime:3.3.2")
+    implementation("io.github.phuong-tran.coakka:runtime:3.4.1")
 }
 
 kotlin {
