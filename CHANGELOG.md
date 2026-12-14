@@ -5,6 +5,15 @@ surface. It is not a repository release ledger. Artifact versions, manifests,
 and checksums live in the versioned
 [`coakka-publish`](https://github.com/phuong-tran/coakka-publish) warehouse.
 
+## Runtime Core 3.4 — 2026-12-14
+
+- The native C/C++ basic and queue-pressure samples build against the
+  locked Core 3.4 SDK and verify its archive checksum.
+  [Native examples](coakka-runtime/native/README.md).
+- The registry and Git-based first runs use Runtime 3.4.1 connectors
+  on Core 3.4. [Core 3.4 changelog](docs/coakka-runtime/CHANGELOG.md#core-34) ·
+  [First-run index](docs/coakka-runtime/getting-started.md).
+
 ## Runtime Go and Swift 3.3.2 — 2026-12-04
 
 - The [Go first run](coakka-runtime/go/registry-basic/) uses the public

@@ -6,6 +6,27 @@ developers; the [current package ledger](../common/current-packages.md) owns
 installation versions, and [release history](releases/README.md) retains the
 individual release records and package details.
 
+## Core 3.4
+
+The standalone SDK uses C ABI 1 and the `tcp-frame/1` wire protocol. It
+includes native libraries for Linux x86-64 and ARM64, macOS ARM64, and
+Windows x86-64 and ARM64. Published Runtime connector revision 3.4.1 uses
+this Core generation.
+
+- **Request failover.** Core can try another eligible endpoint after a
+  confirmed refusal before handoff. Each attempt uses the original request
+  deadline. Ambiguous delivery produces one terminal result without an
+  automatic resend.
+- **Multiplexed TCP.** Expiry retires the affected stream and drops its late
+  reply. Other in-flight requests keep their correlation and can continue
+  using the connection.
+- **mTLS on Windows.** Client-pool and single-flight connections report
+  certificate rejection separately from an ordinary connection reset.
+- **Shutdown.** The framed queue reports zero depth when joined stop returns.
+
+[Download the SDK and verify its checksum](https://github.com/phuong-tran/coakka-publish/tree/main/coakka-runtime/native/releases/3.4%2B2af7d7bbff82400ef7a4193ea74e764c67c8e5e8) ·
+[Build and run the Core 3.4 regressions](https://github.com/phuong-tran/coakka-publish/blob/main/coakka-runtime/coakka-runtime-test/README.md#core-34-installed-regression-tests)
+
 ## Go and Swift 3.4.1
 
 The Go module and SwiftPM package adopt Core 3.4 with C ABI 1. Core

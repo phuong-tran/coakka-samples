@@ -4,6 +4,7 @@ These records describe their named release, not the current installation.
 Use the [published package ledger](../../common/current-packages.md) for current coordinates.
 For changes and migration by version, read the [Runtime changelog](../CHANGELOG.md).
 
+- [Core 3.4 Native SDK](../CHANGELOG.md#core-34)
 - [Core 3.3 Native SDK](2026-12-02-core-runtime-3.3.md)
 - [Android Runtime 3.3.1 preview](2026-12-03-android-runtime-3.3.1-preview.md)
 - [Runtime Client and Inspect 3.3.1](2026-12-03-runtime-tools-3.3.1.md)
