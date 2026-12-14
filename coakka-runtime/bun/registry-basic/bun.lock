@@ -10,6 +10,6 @@
     },
   },
   "packages": {
-    "coakka-runtime-bun": ["coakka-runtime-bun@3.4.1", "", {}, "sha512-RgZj28wygsJdfR3d4yClFeYfBxuXD3vDQpGPDAkCjllj2zoW2BnIKPmBsoXyWAgQHhDvlX3a0qOG9EoDKqIK1w=="],
+    "coakka-runtime-bun": ["coakka-runtime-bun@3.4.1", "", {}, "sha512-WeiVLXUTwttpRTKudYXx7cSszJa824eBaBGLpxwapm3QenCBe+asO9jLOnIM/Hy5UPUgi1l8ITp44kwXig47ew=="],
   }
 }
