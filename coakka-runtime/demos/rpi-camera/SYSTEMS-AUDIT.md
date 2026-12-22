@@ -7,6 +7,23 @@ HTTP SDK 2.5.0 through CMake. The Pi publisher and desktop gateway retain
 the same device, stream and shutdown responsibilities. Runtime 3.4 carries
 media. HTTP Runtime owns the web listener and request lifecycle.
 
+### Recording the last video frame on Raspberry Pi 5
+
+[Source `fb7135d`](https://github.com/phuong-tran/coakka-samples/commit/fb7135da98d73c929debc46dcb0289a5f9e0fd8a)
+removes `-shortest` from the [recorder](src/stream_lane_camera_recorder.cc).
+Both tracks can now finish independently. Capture timing, queue sizes and
+the native libraries are unchanged.
+
+- With the same 82 JPEG images and 262 audio blocks, the old recorder
+  produced 81 images and the updated recorder produced all 82. Flash and
+  tone markers at frames 4, 40 and 77 stayed within 1.7 ms of each other
+  in both files. This measures the recording path with known inputs.
+- A new USB camera recording decoded 82 of 82 images with mono AAC at
+  48 kHz. Audio ended 54 ms before video, less than one frame at this
+  cadence. Track end times alone cannot establish physical lip sync.
+  The silent recording decoded 20 of 20 images. No microphone overruns
+  or recording queue drops occurred. JPEG metadata warnings persisted.
+
 ### Microphone startup on Raspberry Pi 5
 
 On the earlier Pi build the microphone filled its 100 ms buffer before the
@@ -30,7 +47,7 @@ device and injected faults.
 - Both recordings decoded. The silent file contained all 43 video frames.
   The other contained a non-silent 48 kHz AAC track. Both recorder queues
   reported zero drops. JPEG metadata warnings persisted.
-- **Separate recording limitation.** The exact video frame count check
+- **Earlier finalization result at `a07f499`.** The exact video frame count check
   failed for the file with audio. The recorder wrote 82 frames to its
   staging file and the final file contained 81. With the same frame rate,
   input count and audio length, a synthetic replay produced 81 frames with
