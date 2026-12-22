@@ -27,6 +27,7 @@ constexpr size_t kQueueFrames = 4u;
 constexpr size_t kAudioFrameBytes = 1920u;
 constexpr size_t kMaxWebsocketPayload = 4ull * 1024ull;
 constexpr size_t kFrameMetadataCapacity = 384u;
+constexpr std::string_view kMultipartEnd = "--coakka-frame--\r\n";
 constexpr uint64_t kDrainTimeoutMs = 1000u;
 constexpr uint64_t kStopTimeoutMs = 2000u;
 constexpr uint64_t kRequestWaitMs = 60ull * 1000ull;
@@ -317,8 +318,8 @@ struct Gateway {
     configuration.limits.max_header_count = 24u;
     configuration.limits.max_header_bytes = 8u * 1024u;
     configuration.limits.max_request_body_bytes = kMaxWebsocketPayload;
-    // One MJPEG response is long-lived, but each accepted DATA chunk must fit
-    // the same Core-owned per-response ceiling as the largest admitted frame.
+    // The response ceiling includes every multipart header and JPEG in a
+    // segment. Keep the same bound for the staging buffer and one HTTP body.
     const uint64_t max_stream_chunk_bytes =
         static_cast<uint64_t>(config.max_frame_bytes) + kFrameMetadataCapacity;
     configuration.limits.max_response_body_bytes = max_stream_chunk_bytes;
@@ -539,7 +540,7 @@ struct Gateway {
       }
       try {
         if (stopping.load(std::memory_order_acquire) ||
-            !livestream_enabled.load(std::memory_order_acquire)) {
+            stream_segment != live_revision.load(std::memory_order_acquire)) {
           finish_stream();
         } else {
           pump_stream();
@@ -569,7 +570,17 @@ struct Gateway {
          event.kind == COAKKA_HTTP_HOST_REQUEST_TERMINAL) &&
         stream_active.load(std::memory_order_acquire) &&
         coakka::camera_http::same_exchange(event.exchange, stream_exchange)) {
+      const bool advance = event.kind == COAKKA_HTTP_HOST_REQUEST_TERMINAL &&
+                           segment_end == SegmentEnd::waiting_for_terminal &&
+                           !stopping.load(std::memory_order_acquire);
+      auto completed = stream_segment;
       clear_stream();
+      if (advance) {
+        // A stop or a new Live command invalidates this exchange. An old
+        // terminal must never reopen the viewer for a different session.
+        live_revision.compare_exchange_strong(completed, completed + 2u,
+                                              std::memory_order_release);
+      }
     }
   }
 
@@ -593,8 +604,22 @@ struct Gateway {
     }
   }
 
+  // Odd revisions identify live segments. Only the control worker toggles
+  // Live, so a concurrent segment advance (+2) cannot undo a stop (+1).
+  static bool live_enabled(uint32_t revision) noexcept {
+    return (revision & 1u) != 0u;
+  }
+
+  void set_livestream(bool enabled) noexcept {
+    if (live_enabled(live_revision.load(std::memory_order_acquire)) != enabled) {
+      live_revision.fetch_add(1u, std::memory_order_release);
+      wake_request_reader();
+    }
+  }
+
   void start_stream(coakka_http_host_exchange_t exchange) {
-    if (!livestream_enabled.load(std::memory_order_acquire)) {
+    const auto revision = live_revision.load(std::memory_order_acquire);
+    if (!live_enabled(revision)) {
       respond(exchange, 503u, "text/plain", "livestream is disabled\n");
       return;
     }
@@ -629,6 +654,7 @@ struct Gateway {
       return;
     }
     stream_exchange = exchange;
+    stream_segment = revision;
     stream_writable = false;
   }
 
@@ -667,7 +693,12 @@ struct Gateway {
   }
 
   void pump_stream() {
-    if (!stream_active.load(std::memory_order_acquire) || !stream_writable) {
+    if (!stream_active.load(std::memory_order_acquire) || !stream_writable ||
+        segment_end == SegmentEnd::waiting_for_terminal) {
+      return;
+    }
+    if (segment_end == SegmentEnd::boundary_pending) {
+      close_segment();
       return;
     }
     size_t frame_size = 0u;
@@ -692,17 +723,30 @@ struct Gateway {
       return;
     }
     const size_t payload_offset = static_cast<size_t>(header_size);
+    const size_t chunk_size = payload_offset + frame_size + 2u;
+    // Rotate only between whole images. The next GET takes the latest frame
+    // from the display queue. The recorder already received this frame.
+    if (chunk_size + kMultipartEnd.size() > frame_chunk.size() - stream_bytes) {
+      if (stream_bytes == 0u) {
+        finish_stream();
+        return;
+      }
+      segment_end = SegmentEnd::boundary_pending;
+      close_segment();
+      return;
+    }
     std::memcpy(frame_chunk.data() + payload_offset, frame_bytes.data(),
                 frame_size);
     frame_chunk[payload_offset + frame_size] = '\r';
     frame_chunk[payload_offset + frame_size + 1u] = '\n';
-    const size_t chunk_size = payload_offset + frame_size + 2u;
     const coakka_http_host_status_t status =
         coakka_http_host_write_response_stream(
             service, stream_exchange,
             {frame_chunk.data(), static_cast<size_t>(chunk_size)});
     if (status == COAKKA_HTTP_HOST_OK) {
-      stream_writable = false;
+      // Core coalesces writable notifications after capacity pressure. A
+      // successful write needs no acknowledgement before the next frame.
+      stream_bytes += chunk_size;
       browser_frames.fetch_add(1u, std::memory_order_relaxed);
       browser_bytes.fetch_add(frame_size, std::memory_order_relaxed);
       return;
@@ -718,13 +762,37 @@ struct Gateway {
     clear_stream();
   }
 
+  void close_segment() noexcept {
+    const auto status = coakka_http_host_write_response_stream(
+        service, stream_exchange, coakka::camera_http::bytes(kMultipartEnd));
+    if (status == COAKKA_HTTP_HOST_CAPACITY_EXHAUSTED) {
+      stream_writable = false;
+      return;
+    }
+    if (status == COAKKA_HTTP_HOST_OK) {
+      finish_stream();
+      return;
+    }
+    if (status != COAKKA_HTTP_HOST_STALE_EXCHANGE &&
+        status != COAKKA_HTTP_HOST_CLOSED) {
+      report_failure("end MJPEG segment", status);
+    }
+    clear_stream();
+  }
+
   void finish_stream() noexcept {
-    if (!stream_active.load(std::memory_order_acquire)) {
+    if (!stream_active.load(std::memory_order_acquire) ||
+        segment_end == SegmentEnd::waiting_for_terminal) {
       return;
     }
     const coakka_http_host_status_t status =
         coakka_http_host_finish_response_stream(service, stream_exchange,
                                                 nullptr, 0u);
+    if (status == COAKKA_HTTP_HOST_OK &&
+        segment_end == SegmentEnd::boundary_pending) {
+      segment_end = SegmentEnd::waiting_for_terminal;
+      return;
+    }
     if (status != COAKKA_HTTP_HOST_OK &&
         status != COAKKA_HTTP_HOST_STALE_EXCHANGE &&
         status != COAKKA_HTTP_HOST_CLOSED) {
@@ -737,6 +805,9 @@ struct Gateway {
     stream_active.store(false, std::memory_order_release);
     stream_writable = false;
     stream_exchange = {};
+    stream_segment = 0u;
+    stream_bytes = 0u;
+    segment_end = SegmentEnd::none;
   }
 
   void run_websockets() noexcept {
@@ -857,6 +928,7 @@ struct Gateway {
         *session = {};
         *close_requested = false;
         control_connected.store(false, std::memory_order_release);
+        set_livestream(false);
       }
       return;
     case COAKKA_HTTP_HOST_WEBSOCKET_ACCEPT_FAILED:
@@ -968,8 +1040,9 @@ struct Gateway {
                           ? "connected"
                           : "disconnected");
     status.add_string("transport", transport_name());
-    status.add_bool("livestream_enabled",
-                    livestream_enabled.load(std::memory_order_acquire));
+    const auto revision = live_revision.load(std::memory_order_acquire);
+    status.add_bool("livestream_enabled", live_enabled(revision));
+    status.add_uint64("livestream_segment", revision);
     status.add_bool("viewer_connected",
                     stream_active.load(std::memory_order_acquire));
     status.add_bool("audio_available", audio_available());
@@ -1041,11 +1114,9 @@ struct Gateway {
     std::string error;
     if (name == "status.get") {
     } else if (name == "livestream.start") {
-      livestream_enabled.store(true, std::memory_order_release);
-      wake_request_reader();
+      set_livestream(true);
     } else if (name == "livestream.stop") {
-      livestream_enabled.store(false, std::memory_order_release);
-      wake_request_reader();
+      set_livestream(false);
     } else if (name == "recording.start") {
       bool with_audio = false;
       const auto *audio = command.find("audio");
@@ -1097,6 +1168,7 @@ struct Gateway {
         }
       }
     } else if (name == "session.disconnect") {
+      set_livestream(false);
       disconnect.store(true, std::memory_order_release);
     } else {
       ok = false;
@@ -1201,11 +1273,16 @@ struct Gateway {
   std::atomic<bool> disconnect{false};
   std::atomic<bool> stopping{false};
   std::atomic<bool> stopped{false};
-  std::atomic<bool> livestream_enabled{false};
+  std::atomic<uint32_t> live_revision{0u};
   std::atomic<bool> stream_active{false};
   std::atomic<bool> control_connected{false};
   std::atomic<bool> websocket_upgrade_pending{false};
   coakka_http_host_service_t *service = nullptr;
+  // Only the request worker edits the current response and its byte count.
+  enum class SegmentEnd { none, boundary_pending, waiting_for_terminal };
+  SegmentEnd segment_end = SegmentEnd::none;
+  uint32_t stream_segment = 0u;
+  size_t stream_bytes = 0u;
   coakka_http_host_exchange_t stream_exchange{};
   bool stream_writable = false;
   std::vector<uint8_t> frame_bytes;

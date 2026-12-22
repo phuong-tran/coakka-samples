@@ -344,32 +344,88 @@ void exercise_gateway() {
   }
   require(start_acknowledged, "livestream command was not acknowledged");
 
-  SocketOwner stream(connect_loopback(port));
-  require(stream.get() != kInvalidSocket, "MJPEG connect failed");
-  const std::string stream_request =
-      "GET /stream.mjpeg HTTP/1.1\r\nHost: " + authority + "\r\n\r\n";
-  require(send_all(stream.get(), stream_request), "MJPEG request send failed");
-  std::this_thread::sleep_for(std::chrono::milliseconds(20));
-  constexpr std::array<uint8_t, 4u> jpeg{{0xffu, 0xd8u, 0xffu, 0xd9u}};
+  const auto wait_status = [&](std::string_view marker) {
+    for (unsigned attempt = 0u; attempt < 6u; ++attempt) {
+      require(take_server_text(websocket.get(), &websocket_buffer, &status),
+              "lost the control connection during MJPEG playback");
+      if (status.find(marker) != std::string::npos) {
+        return;
+      }
+    }
+    require(false, "missing MJPEG control status");
+  };
+
+  // Three parts fit the 4096 + 384 byte response budget. The fourth must
+  // close the multipart response without admitting a partial JPEG.
+  std::array<uint8_t, 1200u> jpeg{};
+  jpeg[0] = 0xffu;
+  jpeg[1] = 0xd8u;
+  jpeg[jpeg.size() - 2u] = 0xffu;
+  jpeg.back() = 0xd9u;
   coakka_v2_stream_frame_t frame{};
   frame.size = jpeg.size();
-  frame.sequence = 1u;
-  frame.captured_mono_ns = 42u;
   frame.flags = COAKKA_V2_STREAM_LANE_FRAME_FLAG_KEYFRAME;
-  require(gateway->consume(jpeg.data(), &frame) == COAKKA_V2_OK,
-          "MJPEG frame admission failed");
-  std::vector<uint8_t> stream_response;
-  while (!buffer_contains(stream_response, "--coakka-frame") ||
-         !buffer_contains(stream_response, "X-CoAkka-Sequence: 1")) {
-    require(stream_response.size() < 64ull * 1024ull &&
-                receive_more(stream.get(), &stream_response),
-            "MJPEG response did not deliver the admitted frame");
+  const auto admit = [&]() {
+    ++frame.sequence;
+    frame.captured_mono_ns += 42u;
+    require(gateway->consume(jpeg.data(), &frame) == COAKKA_V2_OK,
+            "MJPEG frame admission failed");
+  };
+  const std::string stream_request =
+      "GET /stream.mjpeg HTTP/1.1\r\nHost: " + authority + "\r\n\r\n";
+  for (unsigned segment = 0u; segment < 2u; ++segment) {
+    SocketOwner stream(connect_loopback(port));
+    require(stream.get() != kInvalidSocket, "MJPEG connect failed");
+    require(send_all(stream.get(), stream_request),
+            "MJPEG request send failed");
+
+    // Wait for each complete part before the next admission. A burst could
+    // legitimately collapse to the newest frame in the display queue.
+    for (unsigned i = 0u; i < 3u; ++i) {
+      admit();
+      const std::string marker =
+          "X-CoAkka-Sequence: " + std::to_string(frame.sequence) + "\r\n";
+      std::vector<uint8_t> part;
+      while (std::search(part.begin(), part.end(), jpeg.begin(), jpeg.end()) ==
+             part.end()) {
+        require(part.size() < 64ull * 1024ull &&
+                    receive_more(stream.get(), &part),
+                "MJPEG connection did not deliver the next complete frame");
+      }
+      require(buffer_contains(part, "--coakka-frame") &&
+                  buffer_contains(part, marker),
+              "MJPEG part did not match the admitted sequence");
+    }
+
+    if (segment == 0u) {
+      admit();
+      std::vector<uint8_t> ending;
+      while (!buffer_contains(ending, "--coakka-frame--\r\n") ||
+             !buffer_contains(ending, "\r\n0\r\n\r\n")) {
+        require(ending.size() < 4096u && receive_more(stream.get(), &ending),
+                "missing multipart boundary or HTTP final chunk");
+      }
+      require(!buffer_contains(ending, "X-CoAkka-Sequence: 4"),
+              "partial frame crossed the response budget");
+      wait_status(R"("livestream_segment":3,)");
+      require(status.find(R"("viewer_connected":false)") != std::string::npos,
+              "segment advanced before the first viewer retired");
+    } else {
+      require(send_client_text(websocket.get(),
+                               R"({"id":"stop","command":"livestream.stop"})"),
+              "livestream stop command failed");
+      wait_status(R"("request_id":"stop")");
+      require(status.find(R"("livestream_enabled":false)") != std::string::npos,
+              "livestream remained enabled after stop");
+      require(
+          request_http_head(port, stream_request).starts_with("HTTP/1.1 503 "),
+          "gateway reopened a stopped livestream");
+    }
   }
-  stream.reset();
   websocket.reset();
   gateway->stop();
-  require(gateway->snapshot().browser_frames >= 1u,
-          "gateway did not account for the accepted browser frame");
+  require(gateway->snapshot().browser_frames == 6u,
+          "gateway did not account for both sets of three frames");
   std::filesystem::remove_all(recordings, filesystem_error);
 }
 

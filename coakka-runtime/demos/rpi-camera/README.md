@@ -262,6 +262,24 @@ start or stop recording, choose audio per recording, or disconnect the Stream
 Lane session. Choose a resolution and wait for the UI to confirm it on a
 received frame. Ctrl+C also cancels the host session.
 
+### Watch a live preview
+
+Choose **Live** to start the preview. Change the resolution while watching,
+then wait for a frame at the requested size. **Stop live** ends the preview.
+After disconnecting and reconnecting the control channel, choose **Live**
+again to resume.
+
+The browser can make several requests to `/stream.mjpeg` during one viewing
+session. Each response has a budget of 4 MiB plus 384 bytes, including the
+multipart headers and closing boundary. The gateway finishes the response
+between images. The next WebSocket status announces a new
+`livestream_segment`, and the page requests the latest image stream once
+for that segment. A brief pause can occur at the handoff. A client reading
+one URL sees one segment.
+
+Recording uses a separate queue. Choose whether to include microphone audio
+before starting each recording. Stop recording before changing resolution.
+
 Host options:
 
 ```text

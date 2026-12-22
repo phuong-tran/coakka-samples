@@ -8,6 +8,11 @@ The [source build](README.md#build-from-public-source) uses CoAkka Runtime SDK
 3.4 (ABI 1) and CoAkka HTTP Runtime SDK 2.5.0 (ABI 10). The 1.1.2 binaries
 described below retain their release dependencies.
 
+The live preview now sends consecutive images and continues across bounded
+HTTP responses. The browser waits for a new segment from the gateway before
+opening the next response. Stopping Live or disconnecting the control
+channel cancels automatic continuation.
+
 ## Camera 1.1.2
 
 The Pi publisher and macOS host install independently through the CMake `pi`

@@ -71,6 +71,8 @@ std::string_view coakka_v2_camera_web_ui_html() noexcept {
     const ui = Object.fromEntries(['camera','empty','dot','connection','transport','frames','drops','recorded','recordingPath','connect','profile','live','audio','record','stopSession'].map(id => [id, document.getElementById(id)]));
     let socket = null;
     let live = false;
+    let stopPending = false;
+    let requestedSegment = null;
     let recording = false;
     const requestId = () => crypto.randomUUID ? crypto.randomUUID() : `${Date.now()}-${Math.random()}`;
     const send = (command, fields = {}) => {
@@ -82,8 +84,25 @@ std::string_view coakka_v2_camera_web_ui_html() noexcept {
       ui.live.textContent = enabled ? '■ Stop live' : '▶ Live';
       ui.camera.classList.toggle('off', !enabled);
       ui.empty.classList.toggle('hidden', enabled);
-      if (enabled) ui.camera.src = `/stream.mjpeg?t=${Date.now()}`;
-      else ui.camera.removeAttribute('src');
+      if (!enabled) {
+        requestedSegment = null;
+        ui.camera.removeAttribute('src');
+      }
+    };
+    const syncLive = status => {
+      if (!status.livestream_enabled || status.control !== 'connected' || status.transport === 'terminal') {
+        stopPending = false;
+        if (live) setLiveImage(false);
+        return;
+      }
+      if (stopPending || !socket || socket.readyState !== WebSocket.OPEN) return;
+      if (!live) setLiveImage(true);
+      // Only a new gateway segment authorizes another GET. Repeated status
+      // messages, an image error or a lost connection cannot request a retry.
+      const segment = status.livestream_segment;
+      if (!Number.isInteger(segment) || status.viewer_connected || segment === requestedSegment) return;
+      requestedSegment = segment;
+      ui.camera.src = '/stream.mjpeg?segment=' + segment;
     };
     const render = status => {
       const connected = status.control === 'connected';
@@ -104,7 +123,7 @@ std::string_view coakka_v2_camera_web_ui_html() noexcept {
       ui.profile.value = status.profile_state === 'active' && [...ui.profile.options].some(option => option.value === confirmedRequest) ? confirmedRequest : '';
       ui.live.disabled = !connected;
       ui.stopSession.disabled = !connected || status.transport === 'terminal';
-      if (typeof status.livestream_enabled === 'boolean' && status.livestream_enabled !== live) setLiveImage(status.livestream_enabled);
+      syncLive(status);
     };
     const disconnect = () => {
       if (socket) socket.close(1000, 'user disconnect');
@@ -123,9 +142,16 @@ std::string_view coakka_v2_camera_web_ui_html() noexcept {
       const [width, height, fps] = ui.profile.value.split('x').map(Number);
       send('resolution.set', {width, height, fps});
     });
-    ui.live.addEventListener('click', () => send(live ? 'livestream.stop' : 'livestream.start'));
+    ui.live.addEventListener('click', () => {
+      if (stopPending) return;
+      stopPending = live;
+      send(live ? 'livestream.stop' : 'livestream.start');
+    });
     ui.record.addEventListener('click', () => recording ? send('recording.stop') : send('recording.start', {audio: ui.audio.checked}));
-    ui.stopSession.addEventListener('click', () => send('session.disconnect'));
+    ui.stopSession.addEventListener('click', () => {
+      stopPending = true;
+      send('session.disconnect');
+    });
     setLiveImage(false);
     connect();
   </script>

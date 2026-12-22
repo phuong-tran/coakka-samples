@@ -13,6 +13,9 @@ and checksums live in the versioned
 - The [Pi camera 1.1.3 source build](coakka-runtime/demos/rpi-camera/README.md#build-from-public-source)
   uses HTTP Runtime SDK 2.5.0 for the web gateway. The guide pairs it with
   Runtime 3.4 for media and keeps the older binary downloads separate.
+  Live preview now continues past the first image and switches to a fresh
+  HTTP response between frames as each response fills. See the
+  [preview controls](coakka-runtime/demos/rpi-camera/README.md#watch-a-live-preview).
 
 ## HTTP Runtime 2.5.1 — 2026-12-22
 
