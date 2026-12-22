@@ -18,6 +18,7 @@ and checksums live in the versioned
   [preview controls](coakka-runtime/demos/rpi-camera/README.md#watch-a-live-preview).
   The Pi configures the microphone at startup and begins capture on the
   first audio read to avoid a buffer overrun while the subscriber connects.
+  The recorder now keeps the last video frame when the audio ends first.
 
 ## HTTP Runtime 2.5.1 — 2026-12-22
 

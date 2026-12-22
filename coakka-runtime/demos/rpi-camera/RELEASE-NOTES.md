@@ -17,6 +17,10 @@ The Pi now starts microphone capture on the first audio read. This prevents
 the device buffer from filling while the subscriber connects. The buffer
 duration, audio format and recording controls are unchanged.
 
+Recordings with audio now keep the full video and audio tracks. Their end
+times can differ slightly when the last image and audio block end at
+different times.
+
 ## Camera 1.1.2
 
 The Pi publisher and macOS host install independently through the CMake `pi`

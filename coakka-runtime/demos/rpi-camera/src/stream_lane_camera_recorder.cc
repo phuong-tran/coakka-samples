@@ -268,8 +268,7 @@ struct coakka_v2_camera_recorder_t::impl_t {
     if (with_audio) {
       command.insert(command.end(),
                      {"-f", "s16le", "-ar", std::to_string(kAudioSampleRate),
-                      "-ac", "1", "-i", audio_path.string(), "-c:a", "aac",
-                      "-shortest"});
+                      "-ac", "1", "-i", audio_path.string(), "-c:a", "aac"});
     } else {
       command.push_back("-an");
     }
