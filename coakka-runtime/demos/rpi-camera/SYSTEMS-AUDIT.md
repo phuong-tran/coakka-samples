@@ -7,11 +7,41 @@ HTTP SDK 2.5.0 through CMake. The Pi publisher and desktop gateway retain
 the same device, stream and shutdown responsibilities. Runtime 3.4 carries
 media. HTTP Runtime owns the web listener and request lifecycle.
 
-The source tests passed on a physical Raspberry Pi 5 (7/7) and an ARM64 Mac
-(6/6). They include gateway lifecycle, loopback HTTP and WebSocket controls,
-profile status and ownership checks. The installed programs loaded the
-matching HTTP libraries. These checks cover the software path. The live
-camera and recording results below belong to their original archives.
+### Live preview and recording on Raspberry Pi 5
+
+[Camera source `ab3af38`](https://github.com/phuong-tran/coakka-samples/commit/ab3af38095ff0c38a5e22d90adc830e848eadf50)
+passed the Pi suite (7/7). The same gateway and test sources passed the
+macOS ARM64 suite (6/6). Both running Pi programs mapped the installed
+Runtime 3.4 and HTTP 2.5.0 libraries. The Pi hosted both programs on loopback.
+
+The previous test stopped after the first JPEG. The gateway waited for
+another writable notification after each accepted image, so the next
+image stalled. A second limit applies to the entire HTTP response.
+The [gateway](src/stream_lane_camera_web_gateway.cc) now waits for
+writability at startup and after capacity refusal. Its request worker
+counts accepted multipart bytes, reserves space for the closing boundary
+and waits for the matching terminal event before advancing the segment.
+The control worker reports that revision over the existing WebSocket.
+The [page](src/stream_lane_camera_web_ui.cc) requests each revision once.
+Stop and disconnect invalidate the active revision. The display still
+uses the latest available frame. Recording retains its separate queue.
+
+The [integration test](src/stream_lane_camera_http_integration_tests.cc)
+checks three complete images, a multipart boundary and final HTTP chunk,
+three more images on the next response, then refusal after Stop.
+
+- With a USB webcam, the browser displayed 1280×720, 640×480, 800×600,
+  1920×1080 and 1280×720 again. It opened three segments, stopped, then
+  opened one more on manual restart. Reconnecting control left Live off.
+- An independent reader received 88 and 93 complete images across two
+  responses. Cancelling the third response did not advance the segment.
+- Both 720p recordings decoded all 66 images. One file contained only
+  video. The other included mono AAC at 48 kHz with a non-silent signal.
+  The recorder reported zero video and audio queue drops for the latter.
+  The capture session logged one audio overrun. Its timing relative to
+  recording is unknown. JPEG metadata warnings did not prevent decoding.
+  These short checks establish playback and track selection. They do
+  not measure sustained frame rate, uninterrupted capture or audio quality.
 
 ## Camera 1.1.2 archive verification
 
