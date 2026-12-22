@@ -55,10 +55,8 @@ product can be adopted independently and has its own packages and versions.
 
 ## CoAkka HTTP Runtime protocol examples for C# and Swift
 
-**C# and Swift 2.3.2 are available**, alongside Go, Node.js, Bun,
-Python, Java and Kotlin. Use .NET 8 or later for C#, or Swift 6.0 or later.
-Run HTTP/1.1, HTTP/2 or HTTP/3 separately, then use MultiProtocol to serve
-all 3 on one TLS port.
+**C# 2.5.1** uses .NET 8 or later. **Swift 2.5.1** uses Swift 6.0 or later.
+Both packages can serve HTTP/1.1, HTTP/2 and HTTP/3 on a shared TLS port.
 
 | Language | Install and send a first request | Run the protocol examples |
 | --- | --- | --- |
@@ -194,14 +192,13 @@ Language packages share HTTP behavior and fixes while handlers stay in your
 language. An HTTP handler can ask CoAkka Runtime to perform named work; each
 product can also be used independently.
 
-**CoAkka HTTP Runtime connector 2.3.2** is available for Node.js and Bun on npm,
-Python on PyPI, Go through the `/v2` module, Java and Kotlin through Maven
-Central, C# on NuGet and Swift through SwiftPM.
+**HTTP Runtime 2.5.1** is available for Node.js and Bun on npm, Python
+on PyPI, Go through the `/v2` module, Java and Kotlin through Maven Central,
+and C# on NuGet. SwiftPM users can install Swift 2.5.1.
 
-The first two numbers identify the Core generation; the last identifies that
-connector's revision on that Core. For example, `2.3.2` is revision 2 on Core
-`2.3`. If Go alone publishes `2.3.2`, it still uses Core `2.3` and the same
-native SDK. See [how to read HTTP Runtime versions](https://github.com/phuong-tran/coakka-publish/blob/main/coakka-http-runtime/docs/versions.md)
+The first two numbers identify the Core generation. The last number
+identifies the connector revision. Version 2.5.1 is revision 1 on Core 2.5.
+See [how to read HTTP Runtime versions](https://github.com/phuong-tran/coakka-publish/blob/main/coakka-http-runtime/docs/versions.md)
 and [run your first HTTP request](docs/coakka-http-runtime/getting-started.md).
 
 ### CoAkka HTTP Runtime Inspect

@@ -1,6 +1,6 @@
 # Serve HTTP/1.1, HTTP/2 and HTTP/3 on one port
 
-The shared listener in Core SDK 2.3.0 enables HTTPS over
+The shared listener in connector 2.5.1 uses SDK 2.5.0 to serve HTTPS over
 HTTP/1.1, HTTP/2 and HTTP/3. The server opens TCP and UDP on the same
 port. TCP clients negotiate HTTP/1.1 or HTTP/2 during TLS. QUIC clients
 use UDP for HTTP/3. All 3 can call the same buffered request/reply route.
@@ -10,7 +10,7 @@ service profiles.
 
 Generate the [local certificates](README.md#prepare-local-tls-files) and run
 the [sample for your language](../../../../coakka-http-runtime/protocol-listeners/README.md)
-in `multi` mode with connector 2.3.2.
+in `multi` mode with the version listed for your language.
 
 | Language | API | Complete README example |
 | --- | --- | --- |

@@ -61,11 +61,11 @@ learn HTTP methods, paths, cookies, framework middleware, or public status-code
 policy merely to make the integration look complete.
 
 For a new CoAkka-native edge, start with
-[CoAkka HTTP Runtime 2.0.1](introduction.md). It already owns the shared HTTP
+[CoAkka HTTP Runtime 2.5.1](../getting-started.md). Core owns the shared HTTP
 server/client mechanics, streaming, WebSocket sessions, bounded pressure and
 graceful shutdown through the same native Core across its connectors. The
-[native SDK](https://github.com/phuong-tran/coakka-publish/tree/main/coakka-http-runtime/native/releases/2.0.1)
-is the corresponding choice for C and C++ app-hosts.
+[standalone native SDK guide](https://github.com/phuong-tran/coakka-publish/blob/main/coakka-http-runtime/native/README.md)
+covers the C and C++ examples, which use SDK 2.3.0.
 
 This is a recommendation, not a requirement to replace a working framework.
 Node.js, Bun, JVM, Go and other reviewed HTTP stacks remain valid when the

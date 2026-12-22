@@ -9,10 +9,11 @@ verified test. **Example** means source exists; it does not mean every failure
 path or every platform has been exercised. **Gap** is work still required, not
 an unsupported-product claim. The current checks use exact offline candidates.
 
-## What you can use in 2.3.2
+## What the protocol samples cover
 
 <a id="what-you-can-use-in-221"></a>
 <a id="what-you-can-use-in-231"></a>
+<a id="what-you-can-use-in-232"></a>
 
 | Goal | API or profile | Start here |
 | --- | --- | --- |
@@ -26,7 +27,8 @@ an unsupported-product claim. The current checks use exact offline candidates.
 | Change a handler while serving traffic | Generation-checked rebind on standalone; Node.js/Bun `swapHandler()` on V1 | [Route and handler recipes](#feature-matrix) |
 | Observe live behavior | Pull health, routes and effective settings; reserve bounded monitoring at startup | [Monitoring and runtime information](#configuration-and-ownership) |
 
-The protocol exercises are pinned to 2.3.2 and SDK 2.3.0. The longer
+The protocol exercises use 2.5.1 for Go, C#, Java, Kotlin, Node.js, Bun,
+Python and Swift, and SDK 2.3.0 for C/C++. The longer
 feature applications and historical verification records below retain
 their own package pins. Use a standalone listener for features that
 need more than V1's buffered request/reply profile.
@@ -199,11 +201,14 @@ Those runs consume installed packages without rebuilding the runtime or connecto
 Earlier Mac/Pi protocol and named feature receipts above retain their original
 candidate identity; they are not relabeled as fresh r3 Pi sample executions.
 
-The released native SDK 2.0.1 uses public C ABI 10. References to ABI12,
-runtime-info5 and ABI11 above identify historical sample checkpoints.
-Configuration and observed runtime state remain Core-owned. The
-[benchmark records](../../../coakka-http-runtime/benchmark-rpi5/README.md#http-runtime-112-on-raspberry-pi-5)
-describe HTTP Runtime 1.1.2 measurements; 2.0.1 has not been measured yet.
+Connector 2.5.1 uses SDK 2.5.0 and C ABI 10. The standalone C and C++
+examples use SDK 2.3.0 with the same ABI. References to ABI12, runtime-info5
+and ABI11 above identify historical sample checkpoints. Core owns
+configuration and reports effective runtime state.
+
+The [archived measurements](../../../coakka-http-runtime/benchmark-rpi5/README.md#http-runtime-112-on-raspberry-pi-5)
+cover HTTP Runtime 1.1.2. The [Pi 5 report](https://github.com/phuong-tran/coakka-publish/blob/main/coakka-http-runtime/benchmark/README.md)
+covers connector 2.3.1. Both retain the versions measured.
 
 ## Try The Existing Routes
 

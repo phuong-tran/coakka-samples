@@ -58,13 +58,13 @@ Each first run shows the prerequisites, command and expected result.
 
 | Host | Install or dependency coordinate | First run |
 | --- | --- | --- |
-| Node.js | [`npm install coakka-http-runtime-node@2.3.2`](https://www.npmjs.com/package/coakka-http-runtime-node/v/2.3.2) | [Run the sample](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-http-runtime/protocol-listeners/README.md#nodejs-or-bun) |
-| Bun | [`bun add coakka-http-runtime-bun@2.3.2`](https://www.npmjs.com/package/coakka-http-runtime-bun/v/2.3.2) | [Run the sample](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-http-runtime/protocol-listeners/README.md#nodejs-or-bun) |
-| Python | [`python -m pip install coakka-http-runtime-python==2.3.2`](https://pypi.org/project/coakka-http-runtime-python/2.3.2/) | [Run the sample](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-http-runtime/protocol-listeners/README.md#python) |
-| Java / Kotlin | [`io.github.phuong-tran.coakka:coakka-http-runtime-jvm:2.3.2`](https://central.sonatype.com/artifact/io.github.phuong-tran.coakka/coakka-http-runtime-jvm/2.3.2) | [Run the sample](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-http-runtime/protocol-listeners/README.md#java-and-kotlin) |
-| Go | [`go get github.com/phuong-tran/coakka-http-runtime-go/v2@v2.3.2`](https://pkg.go.dev/github.com/phuong-tran/coakka-http-runtime-go/v2@v2.3.2) | [Run the sample](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-http-runtime/protocol-listeners/README.md#go) |
-| C# / .NET | [`dotnet add package CoAkka.Http.Runtime --version 2.3.2`](https://www.nuget.org/packages/CoAkka.Http.Runtime/2.3.2) | [Run the sample](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-http-runtime/protocol-listeners/README.md) |
-| Swift | [`.package(url: "https://github.com/phuong-tran/coakka-http-runtime-swift.git", exact: "2.3.2")`](https://github.com/phuong-tran/coakka-http-runtime-swift/releases/tag/v2.3.2) | [Run the sample](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-http-runtime/protocol-listeners/README.md#swift) |
+| Node.js | [`npm install coakka-http-runtime-node@2.5.1`](https://www.npmjs.com/package/coakka-http-runtime-node/v/2.5.1) | [Run the sample](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-http-runtime/protocol-listeners/README.md#nodejs-or-bun) |
+| Bun | [`bun add coakka-http-runtime-bun@2.5.1`](https://www.npmjs.com/package/coakka-http-runtime-bun/v/2.5.1) | [Run the sample](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-http-runtime/protocol-listeners/README.md#nodejs-or-bun) |
+| Python | [`python -m pip install coakka-http-runtime-python==2.5.1`](https://pypi.org/project/coakka-http-runtime-python/2.5.1/) | [Run the sample](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-http-runtime/protocol-listeners/README.md#python) |
+| Java / Kotlin | [`io.github.phuong-tran.coakka:coakka-http-runtime-jvm:2.5.1`](https://central.sonatype.com/artifact/io.github.phuong-tran.coakka/coakka-http-runtime-jvm/2.5.1) | [Run the sample](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-http-runtime/protocol-listeners/README.md#java-and-kotlin) |
+| Go | [`go get github.com/phuong-tran/coakka-http-runtime-go/v2@v2.5.1`](https://pkg.go.dev/github.com/phuong-tran/coakka-http-runtime-go/v2@v2.5.1) | [Run the sample](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-http-runtime/protocol-listeners/README.md#go) |
+| C# / .NET | [`dotnet add package CoAkka.Http.Runtime --version 2.5.1`](https://www.nuget.org/packages/CoAkka.Http.Runtime/2.5.1) | [Run the sample](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-http-runtime/protocol-listeners/README.md) |
+| Swift | [`.package(url: "https://github.com/phuong-tran/coakka-http-runtime-swift.git", exact: "2.5.1")`](https://github.com/phuong-tran/coakka-http-runtime-swift/releases/tag/v2.5.1) | [Run the sample](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-http-runtime/protocol-listeners/README.md#swift) |
 
 ### CoAkka Logger
 
@@ -125,12 +125,12 @@ lists verified downloads and SHA-256 values. The Docker demos use their own
 
 ## HTTP Runtime SDK
 
-Connector version `2.3.1` means Core generation `2.3`, connector revision
-`1`. It pins native SDK `2.3.0` with C ABI 10.
-See the [release notes](https://github.com/phuong-tran/coakka-publish/blob/main/coakka-http-runtime/docs/release-2.3.1.md) and
-[versioning guide](https://github.com/phuong-tran/coakka-publish/blob/main/coakka-http-runtime/docs/versions.md).
+Connector `2.5.1` is revision `1` on Core `2.5`. It uses SDK `2.5.0`
+and C ABI 10. See the [release notes and checksums](https://github.com/phuong-tran/coakka-publish/blob/main/coakka-http-runtime/docs/release-2.5.1.md)
+and [versioning guide](https://github.com/phuong-tran/coakka-publish/blob/main/coakka-http-runtime/docs/versions.md).
 
-For C, C++ or Go, download the [2.3.0 native SDK and SHA-256 checksums](https://github.com/phuong-tran/coakka-publish/tree/main/coakka-http-runtime/native/releases/2.3.0).
+For Go, install the `/v2` module at `v2.5.1` and the [matching SDK 2.5.0](https://github.com/phuong-tran/coakka-http-runtime-go/releases/tag/v2.5.1).
+The standalone C and C++ examples use the [SDK 2.3.0 downloads and checksums](https://github.com/phuong-tran/coakka-publish/tree/main/coakka-http-runtime/native/releases/2.3.0).
 [Run a first request](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-http-runtime/protocol-listeners/README.md).
 
 ## Runtime Addons

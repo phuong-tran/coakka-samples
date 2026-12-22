@@ -1,8 +1,9 @@
 # Choose an HTTP version
 
-Use connector 2.3.2 or Core SDK 2.3.0 for these exercises. In the
-connector version, `2.3` identifies the Core generation and the final `1`
-is the connector's first revision on that Core.
+The exercises use connector 2.5.1 for Go, C#, Node.js, Bun, Python,
+Java, Kotlin and Swift. The first two numbers identify Core 2.5. The final 1 is the
+first connector revision on that Core. C and C++ use
+SDK 2.3.0. Go needs the [SDK 2.5.0 archive for your host](https://github.com/phuong-tran/coakka-http-runtime-go/releases/tag/v2.5.1).
 [Version and SDK compatibility](https://github.com/phuong-tran/coakka-publish/blob/main/coakka-http-runtime/docs/versions.md)
 
 All four exercises serve `GET /hello` from CoAkka HTTP Runtime and return
@@ -24,7 +25,7 @@ Go, Node.js, Bun, Python, Java, Kotlin, C# and Swift expose standalone selection
 and the shared listener. The C and C++ exercises show standalone selection.
 Native applications can also use the shared listener through the optional
 ABI 10 extension. See the
-[feature and profile map](../../reference/FEATURES.md#what-you-can-use-in-232)
+[feature and profile map](../../reference/FEATURES.md#what-the-protocol-samples-cover)
 before combining protocol settings with advanced features.
 
 ## Prepare local TLS files

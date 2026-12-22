@@ -13,9 +13,9 @@ stay with the right service, resources are released, and failures are handled.
 
 ## Run the HTTP version samples
 
-[Start with one HTTP request on 2.3.2](../docs/coakka-http-runtime/getting-started.md).
+[Start with one HTTP request on 2.5.1](../docs/coakka-http-runtime/getting-started.md).
 Install the exact published connector for your language through its registry
-or package manager. For C/C++ and the Go sample’s native dependency, see
+or package manager. Go 2.5.1 needs the [matching SDK 2.5.0](https://github.com/phuong-tran/coakka-http-runtime-go/releases/tag/v2.5.1). For C/C++, see
 [SDK 2.3.0 downloads, checksums and build instructions](https://github.com/phuong-tran/coakka-publish/blob/main/coakka-http-runtime/native/README.md).
 
 <a id="new-c-and-swift-231"></a>
@@ -31,13 +31,14 @@ Choose `http1`, `http2`, `http3` or `multi` in either project. The
 walkthrough shows the commands, certificate setup and expected responses.
 The `multi` example serves all 3 HTTP versions on one TLS port.
 
-The [protocol samples](protocol-listeners/README.md) use connector 2.3.2
-or Core SDK 2.3.0. They cover standalone HTTP/1.1, HTTP/2 and HTTP/3,
+The [protocol samples](protocol-listeners/README.md) use 2.5.1 for
+Go, C#, Java, Kotlin, Node.js, Bun, Python and Swift.
+The C and C++ exercises use SDK 2.3.0. They cover standalone HTTP/1.1, HTTP/2 and HTTP/3,
 plus a shared TLS listener for Go, Node.js, Bun, Python, Java, Kotlin,
 C# and Swift.
 
 Find installed versions in the [download catalog](https://github.com/phuong-tran/coakka-publish/tree/main/coakka-http-runtime)
-and changes in the [release notes](../docs/coakka-http-runtime/releases/2026-12-05-connectors-2.3.2.md). The published Pi 5 benchmark
+and changes in the [release history](../docs/coakka-http-runtime/releases/README.md). The published Pi 5 benchmark
 records the connectors measured at 2.3.1.
 
 ## Historical examples for 2.0.1
@@ -85,7 +86,7 @@ enable inspection before the companion can connect.
 ## Verify a change
 
 For the current release, build and run the applicable
-[2.3.2 protocol sample](protocol-listeners/README.md).
+[protocol sample](protocol-listeners/README.md).
 For package-level checks, run the [installed SDK 2.3.0 tests](coakka-http-runtime-test.md).
 
 The command `bash coakka-http-runtime/run.sh verify` exercises the

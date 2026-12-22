@@ -34,7 +34,7 @@ and [certificate rotation versus hot reload](https://github.com/phuong-tran/coak
 
 ## 1. Install and prepare
 
-Start with the [2.0.1 registry sample](../../../coakka-http-runtime/registry-basic/README.md).
+Start with the [2.5.1 listener example](../../../coakka-http-runtime/protocol-listeners/README.md#python).
 
 The feature recipes use the 1.0.0 archives selected by
 [`package-pins.json`](../../../coakka-http-runtime/scripts/package-pins.json).

@@ -1,6 +1,6 @@
 # CoAkka HTTP Runtime roadmap
 
-HTTP Runtime connectors at 2.3.2 are available through public package channels.
+Choose the connector version listed for your language in the package catalog.
 This page records what shipped and outlines ongoing work.
 
 ## Contents
@@ -13,29 +13,28 @@ This page records what shipped and outlines ongoing work.
 
 ## Package distribution
 
-Version 2.3.2 ships Node.js and Bun packages on npm, Python wheels on PyPI,
-JVM artifacts for Java and Kotlin on Maven Central, C# on NuGet, and tagged
-Go and Swift packages. The native SDK 2.3.0 is available as checksum-pinned
-archives. See the
+Version 2.5.1 is available for Go, C#, Java and Kotlin, Python, Node.js
+and Bun. Swift 2.5.1 is available through SwiftPM. Go uses the matching
+native SDK 2.5.0 from its GitHub release. See the
 [package catalog](https://github.com/phuong-tran/coakka-publish/blob/main/coakka-http-runtime/README.md)
 and [first-request guide](../getting-started.md).
 
 ## Certificate lifecycle
 
 HTTP Runtime supports explicit TLS and mTLS credential reload
-for secure listeners. Operators submit a new credential set with the expected
+for secure standalone listeners. Operators submit a new credential set with the expected
 effective generation. A rejected update preserves the current generation.
 New handshakes use the accepted credentials, while existing sessions follow
 the listener's retirement policy. Monitoring remains off by default.
 
-For packages without explicit reload, rotate with a replacement service. See the certificate
-operations guide for both procedures.
+For MultiProtocol or a package without explicit reload, rotate credentials
+with a replacement service. See the [certificate operations guide](https://github.com/phuong-tran/coakka-publish/blob/main/docs/coakka-http-runtime/operations/tls-and-mtls.md#credential-operations).
 
 <a id="more-language-connectors"></a>
 
 ## Language connectors and planned ports
 
-**C#/.NET** and **Swift** ship in 2.3.2. The
+**C#/.NET 2.5.1** and **Swift 2.5.1** support all three HTTP versions. The
 [first-request guide](../getting-started.md) links to standalone and
 shared-port server examples. The [outbound guide](../explanation/introduction.md#outbound-http)
 links to the client API for each connector.

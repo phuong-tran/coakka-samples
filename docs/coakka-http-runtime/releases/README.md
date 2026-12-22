@@ -2,6 +2,8 @@
 
 | Date | Distribution |
 | --- | --- |
+| 2026-12-22 | [Swift 2.5.1 on GitHub](2026-12-22-swift-2.5.1.md) |
+| 2026-12-21 | [Go, JVM, Node.js, Bun, C# and Python 2.5.1](2026-12-21-connectors-2.5.1.md) |
 | 2026-12-05 | [Connector revision 2.3.2](2026-12-05-connectors-2.3.2.md) |
 | 2026-11-18 | [Swift 2.3.1 on GitHub](2026-11-18-swift-2.3.1-github.md) |
 | 2026-11-18 | [C# 2.3.1 on NuGet](2026-11-18-csharp-2.3.1-nuget.md) |

@@ -2,7 +2,7 @@
 
 **Start here:** [Installation and integration guide](../../docs/coakka-http-runtime/kotlin/integration.md) — prerequisites,
 package setup, first HTTP request, feature walkthroughs and checked shutdown.
-For a new application, start with the [2.0.1 registry example](../registry-basic/README.md).
+For a new application, start with the [2.5.1 listener example](../protocol-listeners/README.md#java-and-kotlin).
 The full feature sample below uses the historical, checksum-pinned 1.0.0 archive.
 
 Kotlin is the JVM sample language. The application uses builders, data

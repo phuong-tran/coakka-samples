@@ -5,6 +5,16 @@ surface. It is not a repository release ledger. Artifact versions, manifests,
 and checksums live in the versioned
 [`coakka-publish`](https://github.com/phuong-tran/coakka-publish) warehouse.
 
+## HTTP Runtime 2.5.1 — 2026-12-22
+
+- The [HTTP listener examples](coakka-http-runtime/protocol-listeners/README.md)
+  use connector 2.5.1 for Python, C#, Node.js, Bun, Java, Kotlin, Go and Swift.
+  Start a listener, request `GET /hello` and check for `200` and `hello`.
+  See the [first request guide](docs/coakka-http-runtime/getting-started.md).
+- The Go sample pairs its `/v2` module with SDK 2.5.0. The C# project pins
+  `CoAkka.Http.Runtime` and the Swift package pins the exact SwiftPM tag.
+  The standalone C and C++ listeners keep SDK 2.3.0.
+
 ## Runtime Core 3.4 — 2026-12-14
 
 - The native C/C++ basic and queue-pressure samples build against the
