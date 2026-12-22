@@ -7,6 +7,36 @@ HTTP SDK 2.5.0 through CMake. The Pi publisher and desktop gateway retain
 the same device, stream and shutdown responsibilities. Runtime 3.4 carries
 media. HTTP Runtime owns the web listener and request lifecycle.
 
+### Microphone startup on Raspberry Pi 5
+
+On the earlier Pi build the microphone filled its 100 ms buffer before the
+gateway connected. The device entered `XRUN` while the read pointer was
+still zero. That startup reproduction is separate from the earlier
+recording session, which logged a count without a timestamp.
+
+[Camera source `a07f499`](https://github.com/phuong-tran/coakka-samples/commit/a07f499d08bdadbcf0a12b5673d09648f8b57e96)
+keeps device setup in [open](src/alsa_pcm_audio_source.c). The first valid
+read starts capture. A failed start returns an I/O error before waiting.
+A timeout leaves capture running. The existing overrun recovery still
+restarts the device and marks the gap. The Pi suite passed 8/8, including
+the [audio source test](src/alsa_pcm_audio_source_tests.c) with a null
+device and injected faults.
+
+- On a physical Pi 5 the USB microphone stayed prepared until the gateway
+  connected, both normally and with an extra 600 ms delay. Both runs and a
+  separate recording session reported zero overruns. The device buffer
+  stayed at 3,200 samples at 32 kHz. The application still receives mono
+  PCM at 48 kHz. Runtime 3.4 and HTTP Runtime 2.5.0 stayed pinned.
+- Both recordings decoded. The silent file contained all 43 video frames.
+  The other contained a non-silent 48 kHz AAC track. Both recorder queues
+  reported zero drops. JPEG metadata warnings persisted.
+- **Separate recording limitation.** The exact video frame count check
+  failed for the file with audio. The recorder wrote 82 frames to its
+  staging file and the final file contained 81. With the same frame rate,
+  input count and audio length, a synthetic replay produced 81 frames with
+  the [recorder's](src/stream_lane_camera_recorder.cc) `-shortest` option
+  and 82 without it. The microphone change leaves that option unchanged.
+
 ### Live preview and recording on Raspberry Pi 5
 
 [Camera source `ab3af38`](https://github.com/phuong-tran/coakka-samples/commit/ab3af38095ff0c38a5e22d90adc830e848eadf50)
