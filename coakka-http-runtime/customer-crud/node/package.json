@@ -9,6 +9,6 @@
     "start": "node server.mjs"
   },
   "dependencies": {
-    "coakka-http-runtime-node": "2.3.2"
+    "coakka-http-runtime-node": "2.5.1"
   }
 }

@@ -5,7 +5,8 @@ CoAkka HTTP Runtime in its own process and registers ordinary handlers
 through its language connector. Core handles HTTP and route matching. The
 app owns input validation, customer records, and storage.
 
-All three builds use the official **2.3.2** connector on Core **2.3.0**.
+All three builds use [HTTP Runtime 2.5.1](https://github.com/phuong-tran/coakka-publish/blob/main/coakka-http-runtime/docs/release-2.5.1.md)
+on Core 2.5 with SDK 2.5.0 and C ABI 10.
 Run one at a time. The examples listen on `127.0.0.1:8080` by default.
 
 ## Run a server
@@ -48,7 +49,7 @@ handler threads.
 ### Kotlin on JVM
 
 Use JDK 17 and Maven. Pick the native classifier for the operating system
-and CPU used by the Java process. Maven Central supplies the 2.3.2 JVM JAR
+and CPU used by the Java process. Maven Central supplies the 2.5.1 JVM JAR
 and the corresponding native ZIP.
 
 | Host | Classifier |

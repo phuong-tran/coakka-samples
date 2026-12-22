@@ -256,7 +256,7 @@ prints the results. Compare the response correlation ID with a record's `request
 The ID correlates the HTTP response and the Node log. The Python worker
 continues to use the existing Runtime request/reply contract.
 
-The lockfile pins HTTP Runtime Node `2.3.2`, Runtime Node `3.4.1` and Logger
+The lockfile pins HTTP Runtime Node `2.5.1`, Runtime Node `3.4.1` and Logger
 Node `1.2.7`. The pricing worker still uses Runtime Python `3.4.1`.
 Run `npm run test:checkout-api` to check HTTP validation, quoting, business
 rejection, worker loss, timeout, log correlation and port reuse after drain.

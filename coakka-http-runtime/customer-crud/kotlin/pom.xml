@@ -9,7 +9,7 @@
 
   <properties>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-    <coakka.version>2.3.2</coakka.version>
+    <coakka.version>2.5.1</coakka.version>
     <kotlin.version>2.3.10</kotlin.version>
     <maven.compiler.release>17</maven.compiler.release>
   </properties>

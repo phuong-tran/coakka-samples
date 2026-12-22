@@ -721,7 +721,7 @@ CoAkka HTTP Runtime is a separate HTTP server/client product and does support
 WebSocket. For a new CoAkka-native edge, HTTP Runtime is the recommended owner
 of the listener, upgrade, session, bounded send pressure and graceful drain;
 C and C++ hosts can use its
-[native SDK](https://github.com/phuong-tran/coakka-publish/tree/main/coakka-http-runtime/native/releases/2.0.1).
+[native SDK 2.5.0](https://github.com/phuong-tran/coakka-http-runtime-go/releases/tag/v2.5.1).
 This guidance does not invalidate a working Node.js, Bun, JVM, Go or other
 reviewed edge framework.
 

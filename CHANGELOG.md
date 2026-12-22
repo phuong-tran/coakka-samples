@@ -22,6 +22,9 @@ and checksums live in the versioned
 
 ## HTTP Runtime 2.5.1 — 2026-12-22
 
+- [Customer CRUD](coakka-http-runtime/customer-crud/README.md) uses 2.5.1
+  for Node.js, Python and Kotlin. The [Order Quote checkout API](coakka-runtime/scenarios/order-quote-node-python/README.md)
+  also uses HTTP Runtime Node.js 2.5.1. Its pricing worker keeps Runtime 3.4.1.
 - The [HTTP listener examples](coakka-http-runtime/protocol-listeners/README.md)
   use connector 2.5.1 for Python, C#, Node.js, Bun, Java, Kotlin, Go and Swift.
   Start a listener, request `GET /hello` and check for `200` and `hello`.
