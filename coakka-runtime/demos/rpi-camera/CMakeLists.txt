@@ -367,6 +367,23 @@ if(COAKKA_CAMERA_BUILD_PI)
   add_test(NAME coakka_camera_pi_cli_help
     COMMAND coakka_camera_pi --help)
   set_tests_properties(coakka_camera_pi_cli_help PROPERTIES TIMEOUT 10)
+
+  if(BUILD_TESTING)
+    add_executable(coakka_camera_audio_source_tests
+      src/alsa_pcm_audio_source_tests.c
+      src/alsa_pcm_audio_source.c)
+    target_compile_features(coakka_camera_audio_source_tests PRIVATE c_std_11)
+    target_compile_options(coakka_camera_audio_source_tests PRIVATE
+      -Wall -Wextra -Wpedantic -Werror)
+    target_link_libraries(coakka_camera_audio_source_tests PRIVATE
+      CoAkkaRuntimeNativeV2::runtime_v2 ALSA::ALSA)
+    target_link_options(coakka_camera_audio_source_tests PRIVATE
+      "LINKER:--wrap=snd_pcm_start" "LINKER:--wrap=snd_pcm_wait")
+    add_test(NAME coakka_camera_audio_source_tests
+      COMMAND coakka_camera_audio_source_tests)
+    set_tests_properties(coakka_camera_audio_source_tests PROPERTIES
+      LABELS "camera;audio;lifecycle" TIMEOUT 10)
+  endif()
 endif()
 
 if(NOT COAKKA_CAMERA_BUILD_HOST AND NOT COAKKA_CAMERA_BUILD_PI AND

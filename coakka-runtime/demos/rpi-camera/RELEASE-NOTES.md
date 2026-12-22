@@ -13,6 +13,10 @@ HTTP responses. The browser waits for a new segment from the gateway before
 opening the next response. Stopping Live or disconnecting the control
 channel cancels automatic continuation.
 
+The Pi now starts microphone capture on the first audio read. This prevents
+the device buffer from filling while the subscriber connects. The buffer
+duration, audio format and recording controls are unchanged.
+
 ## Camera 1.1.2
 
 The Pi publisher and macOS host install independently through the CMake `pi`

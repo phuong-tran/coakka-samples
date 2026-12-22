@@ -25,6 +25,7 @@ struct coakka_v2_alsa_pcm_source_t {
   uint64_t delivered_bytes;
   uint64_t recovered_overruns;
   uint64_t dropped_before;
+  bool capture_started;
 };
 
 static void set_detail(char *detail, size_t capacity, const char *format, ...) {
@@ -86,14 +87,6 @@ coakka_v2_alsa_pcm_source_open(const char *device, char *detail,
     free(source);
     return NULL;
   }
-  result = snd_pcm_start(source->pcm);
-  if (result < 0) {
-    set_detail(detail, detail_capacity, "cannot start %s: %s", device,
-               snd_strerror(result));
-    snd_pcm_close(source->pcm);
-    free(source);
-    return NULL;
-  }
   set_detail(detail, detail_capacity, "%s S16_LE mono 48000 Hz 20 ms", device);
   return source;
 }
@@ -103,7 +96,9 @@ void coakka_v2_alsa_pcm_source_close(coakka_v2_alsa_pcm_source_t *source) {
     return;
   }
   if (source->pcm != NULL) {
-    (void)snd_pcm_drop(source->pcm);
+    if (source->capture_started) {
+      (void)snd_pcm_drop(source->pcm);
+    }
     (void)snd_pcm_close(source->pcm);
   }
   free(source);
@@ -129,6 +124,15 @@ coakka_v2_alsa_pcm_source_next(void *context, uint8_t *destination,
   if (source == NULL || destination == NULL || out_frame == NULL ||
       capacity < COAKKA_V2_CAMERA_AUDIO_FRAME_BYTES) {
     return COAKKA_V2_ERR_INVALID_ARG;
+  }
+
+  /* The single reader owns capture after configuration. Starting during
+   * open would fill the device buffer while the subscriber connects. */
+  if (!source->capture_started) {
+    if (snd_pcm_start(source->pcm) < 0) {
+      return COAKKA_V2_ERR_IO;
+    }
+    source->capture_started = true;
   }
 
   while (source->pending_bytes < COAKKA_V2_CAMERA_AUDIO_FRAME_BYTES) {

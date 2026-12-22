@@ -166,6 +166,12 @@ export CAMERA_TOKEN="$(openssl rand -hex 32)"
   --width 1280 --height 720 --fps 30
 ```
 
+With audio enabled, the Pi opens and configures the microphone at startup.
+`AUDIO_READY` means the device is configured. Capture starts when the audio
+publisher first requests samples. The **Audio** checkbox controls whether
+the next recording includes that stream. To keep the microphone off for the
+entire session, use the command below.
+
 To run without a microphone or audio lane, pass `off` to `--audio-device`:
 
 ```sh
