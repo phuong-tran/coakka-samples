@@ -63,7 +63,7 @@ Read `2.0.1` as Core generation `2.0` and connector revision `1`. A connector fi
 Inspect can browse a service’s published routes, try requests and export
 OpenAPI. Its packages target macOS ARM64 and Linux ARM64. The service must
 enable inspection before the companion can connect.
-[Try Inspect 2.3.0 with a Node.js 2.3.2 service](inspect/README.md) · [Integration status](https://github.com/phuong-tran/coakka-publish/blob/main/docs/coakka-http-runtime/inspect/metadata-and-openapi.md#current-package-integration)
+[Try Inspect 2.5.0 with a Node.js 2.5.1 service](inspect/README.md) · [Integration status](https://github.com/phuong-tran/coakka-publish/blob/main/docs/coakka-http-runtime/inspect/metadata-and-openapi.md#current-package-integration)
 
 ## Languages
 
@@ -87,7 +87,7 @@ enable inspection before the companion can connect.
 
 For the current release, build and run the applicable
 [protocol sample](protocol-listeners/README.md).
-For package-level checks, run the [installed SDK 2.3.0 tests](coakka-http-runtime-test.md).
+For package-level checks, run the [installed SDK 2.5.0 tests](coakka-http-runtime-test.md).
 
 The command `bash coakka-http-runtime/run.sh verify` exercises the
 [historical 1.0.0 feature examples](#languages) against their original

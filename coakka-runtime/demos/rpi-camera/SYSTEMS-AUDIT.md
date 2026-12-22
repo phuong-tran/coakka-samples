@@ -1,5 +1,18 @@
 # Raspberry Pi Camera Systems Audit
 
+## Source build with HTTP Runtime 2.5.0
+
+The [source build](README.md#build-from-public-source) selects the exact
+HTTP SDK 2.5.0 through CMake. The Pi publisher and desktop gateway retain
+the same device, stream and shutdown responsibilities. Runtime 3.4 carries
+media. HTTP Runtime owns the web listener and request lifecycle.
+
+The source tests passed on a physical Raspberry Pi 5 (7/7) and an ARM64 Mac
+(6/6). They include gateway lifecycle, loopback HTTP and WebSocket controls,
+profile status and ownership checks. The installed programs loaded the
+matching HTTP libraries. These checks cover the software path. The live
+camera and recording results below belong to their original archives.
+
 ## Camera 1.1.2 archive verification
 
 Samples commit `eddff0c596de0f431daab94515b86b01fbfff5a4` installs the Pi

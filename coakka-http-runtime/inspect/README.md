@@ -1,7 +1,7 @@
 # Try CoAkka HTTP Runtime Inspect
 
 Run a local HTTP service with Node.js 22 or later and the HTTP Runtime
-connector 2.3.2. Use the standalone Inspect 2.3.0 on macOS ARM64 or
+connector 2.5.1. Use the standalone Inspect 2.5.0 on macOS ARM64 or
 Linux ARM64 to view its declared routes and export OpenAPI.
 [Download and verify Inspect](https://github.com/phuong-tran/coakka-publish/blob/main/coakka-http-runtime/inspect/README.md#install).
 
@@ -13,7 +13,7 @@ enables authenticated inspection only on loopback at port 9000.
 
 ```sh
 cd coakka-http-runtime/inspect
-npm install --no-save coakka-http-runtime-node@2.3.2
+npm install --no-save coakka-http-runtime-node@2.5.1
 token_file="$PWD/inspect.token"
 (umask 077; openssl rand -hex 32 | tr -d '\n' > "$token_file")
 node inspect-demo.mjs "$token_file"
@@ -38,7 +38,8 @@ In another terminal, from the directory where you extracted Inspect, run:
 2. Select **GET /hello** and click **Send request**. Expect **Target HTTP 200**
    and bytes `68656c6c6f`, the UTF-8 encoding of `hello`.
 3. Choose **OpenAPI JSON**. The document reports OpenAPI `3.0.3` and lists
-   `/hello` under `paths`.
+   `/hello` under `paths`. Inspect uses `route_1` as the OpenAPI operation ID
+   and preserves the application ID `hello.read` in `x-coakka-operation-id`.
 
 Stop both processes with Ctrl+C and remove `inspect.token` when finished.
 For the routing and schema contract, see

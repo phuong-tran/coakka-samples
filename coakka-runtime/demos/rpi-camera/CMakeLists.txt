@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.20)
-project(CoAkkaRpiCameraSample VERSION 1.1.2 LANGUAGES C CXX)
+project(CoAkkaRpiCameraSample VERSION 1.1.3 LANGUAGES C CXX)
 
 include(CTest)
 
@@ -102,7 +102,7 @@ if(COAKKA_HTTP_HOST_LIBRARY)
   unset(_coakka_http_stage_links_remaining)
   unset(_coakka_http_stage_real_file)
 else()
-  find_package(CoAkkaHttpHost 2.3.0 EXACT CONFIG REQUIRED)
+  find_package(CoAkkaHttpHost 2.5.0 EXACT CONFIG REQUIRED)
 endif()
 find_package(Threads REQUIRED)
 

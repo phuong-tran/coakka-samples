@@ -2,7 +2,10 @@
 
 [Read the source and run the tests in coakka-publish](https://github.com/phuong-tran/coakka-publish/tree/main/coakka-http-runtime/runtime-test).
 
-The suite defaults to CoAkka HTTP Runtime SDK 2.3.0 with C ABI 10.
+The suite defaults to [HTTP Runtime SDK 2.5.0](https://github.com/phuong-tran/coakka-http-runtime-go/releases/tag/v2.5.1) with C ABI 10.
+Download the native archive for your host and check its SHA-256 before
+configuring the tests. The [upload and ordering checks](https://github.com/phuong-tran/coakka-publish/blob/main/coakka-http-runtime/runtime-test/README.md#consecutive-uploads-and-event-ordering)
+cover cancellation, the next upload and stream progress on HTTP/2 and HTTP/3.
 
 The public C and C++ tests use the same HTTP Runtime SDK that applications
 install. They show what happens when a service tries to answer a request it does

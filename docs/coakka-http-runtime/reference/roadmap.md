@@ -52,8 +52,8 @@ Core already supports route API metadata, including parameters, request bodies,
 responses and schemas. Inspect already consumes that metadata and projects
 OpenAPI 3.0.3; its standalone application has its own qualified packages.
 
-The [Inspect 2.3.0 walkthrough](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-http-runtime/inspect/README.md)
-uses a Node.js 2.3.2 service to show route requests and OpenAPI export.
+The [Inspect 2.5.0 walkthrough](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-http-runtime/inspect/README.md)
+uses a Node.js 2.5.1 service to show route requests and OpenAPI export.
 See [metadata and OpenAPI](https://github.com/phuong-tran/coakka-publish/blob/main/docs/coakka-http-runtime/inspect/metadata-and-openapi.md)
 for package integration and the distinction between route snapshots and schema
 publication.

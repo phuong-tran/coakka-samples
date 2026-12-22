@@ -9,8 +9,8 @@ This sample has two native applications:
   audio.
 
 The demo exercises Stream Lane publication, subscription, backpressure,
-cancellation, and shutdown. The current source builds against CoAkka Runtime
-SDK 3.3 (ABI 1) for video and audio and CoAkka HTTP Runtime SDK 2.3.0 (ABI 10)
+cancellation, and shutdown. Source version 1.1.3 builds against CoAkka Runtime
+SDK 3.4 (ABI 1) for video and audio and CoAkka HTTP Runtime SDK 2.5.0 (ABI 10)
 for the UI, MJPEG, WebSocket control and profile requests.
 
 The versioned 1.1.2 binaries retain the Runtime and HTTP Runtime versions in
@@ -68,7 +68,7 @@ plus verified convenience binaries provides both properties.
 Verify the archive against [SHA256SUMS](https://raw.githubusercontent.com/phuong-tran/coakka-publish/main/coakka-runtime/demos/rpi-camera/releases/1.1.2/SHA256SUMS).
 The published 1.1.2 archives contain CoAkka Runtime 2.5.1 and CoAkka HTTP
 Runtime 2.0.1. [Build from public source](#build-from-public-source) to use
-CoAkka Runtime 3.3 and CoAkka HTTP Runtime 2.3.0.
+CoAkka Runtime 3.4 and CoAkka HTTP Runtime 2.5.0.
 See [the 1.1.2 release](https://github.com/phuong-tran/coakka-publish/tree/main/coakka-runtime/demos/rpi-camera/releases/1.1.2) for library requirements and
 [the v1.1.0 catalog](https://github.com/phuong-tran/coakka-publish/tree/main/samples/runtime/native/rpi-camera/releases/1.1.0)
 for the previous Linux x86-64 and Windows x86-64 host archives.
@@ -92,9 +92,9 @@ smoke. Verify `SHA256SUMS` before running the archive.
 ## Runtime Dependencies
 
 Current source builds require the published
-[CoAkka Runtime native SDK 3.3](https://github.com/phuong-tran/coakka-publish/tree/main/coakka-runtime/native)
+[CoAkka Runtime native SDK 3.4](https://github.com/phuong-tran/coakka-publish/tree/main/coakka-runtime/native/releases/3.4%2B2af7d7bbff82400ef7a4193ea74e764c67c8e5e8)
 and the
-[CoAkka HTTP Runtime native SDK 2.3.0](https://github.com/phuong-tran/coakka-publish/tree/main/coakka-http-runtime/native/releases/2.3.0)
+[CoAkka HTTP Runtime native SDK 2.5.0](https://github.com/phuong-tran/coakka-http-runtime-go/releases/tag/v2.5.1)
 for the build host. HTTP Runtime Core owns the listener, routing, framing,
 WebSocket sessions, response pressure, outbound requests, and drain.
 
@@ -299,16 +299,19 @@ duration and fallback-cadence contract.
 
 ## Build From Public Source
 
-Verify both archive checksums against their release `SHA256SUMS` files. Unpack
-the Runtime archive and the HTTP Runtime SDK for the machine doing the build.
+Verify both archive checksums against their release `SHA256SUMS` files.
+Extract the Runtime archive. For HTTP, choose the native archive for each
+machine from the Go v2.5.1 release. The camera application uses its C ABI
+directly. Extract that archive into an empty `HTTP_ROOT` so it contains
+`include/` and `lib/`. Use a fresh CMake build directory after changing SDKs.
 On Raspberry Pi OS, install `build-essential`, `cmake`, `ninja-build`, and
 `libasound2-dev` for a source build. Set both package roots after cloning.
 
 ```sh
 git clone https://github.com/phuong-tran/coakka-samples.git
 cd coakka-samples/coakka-runtime/demos/rpi-camera
-export RUNTIME_ROOT=/absolute/path/to/coakka-runtime-native-v2-3.3
-export HTTP_ROOT=/absolute/path/to/coakka-http-runtime-native-2.3.0
+export RUNTIME_ROOT=/absolute/path/to/coakka-runtime-native-v2-3.4
+export HTTP_ROOT=/absolute/path/to/coakka-http-runtime-native-2.5.0
 ```
 
 Build the publisher on the Raspberry Pi with the two Linux ARM64 SDK packages:

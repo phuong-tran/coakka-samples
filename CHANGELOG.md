@@ -5,6 +5,15 @@ surface. It is not a repository release ledger. Artifact versions, manifests,
 and checksums live in the versioned
 [`coakka-publish`](https://github.com/phuong-tran/coakka-publish) warehouse.
 
+## HTTP Runtime 2.5 companion examples — 2026-12-22
+
+- The [Inspect walkthrough](coakka-http-runtime/inspect/README.md) uses
+  Node.js 2.5.1 with Inspect 2.5.0. The [native tests](coakka-http-runtime/coakka-http-runtime-test.md)
+  use HTTP Runtime SDK 2.5.0.
+- The [Pi camera 1.1.3 source build](coakka-runtime/demos/rpi-camera/README.md#build-from-public-source)
+  uses HTTP Runtime SDK 2.5.0 for the web gateway. The guide pairs it with
+  Runtime 3.4 for media and keeps the older binary downloads separate.
+
 ## HTTP Runtime 2.5.1 — 2026-12-22
 
 - The [HTTP listener examples](coakka-http-runtime/protocol-listeners/README.md)

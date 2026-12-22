@@ -1,5 +1,13 @@
 # CoAkka Raspberry Pi Camera Sample Release Notes
 
+<a id="current-source"></a>
+
+## Camera 1.1.3 source
+
+The [source build](README.md#build-from-public-source) uses CoAkka Runtime SDK
+3.4 (ABI 1) and CoAkka HTTP Runtime SDK 2.5.0 (ABI 10). The 1.1.2 binaries
+described below retain their release dependencies.
+
 ## Camera 1.1.2
 
 The Pi publisher and macOS host install independently through the CMake `pi`
@@ -12,12 +20,6 @@ complete MJPEG frame and confirmed `1280×720 → 800×600 → 1280×720` throug
 WebSocket profile control. The host recorded an MJPEG-only file and an MJPEG
 file with AAC audio from the USB microphone. Both applications exited cleanly.
 The [1.1.2 download catalog](https://github.com/phuong-tran/coakka-publish/tree/main/samples/runtime/native/rpi-camera/releases/1.1.2) covers this two-machine pairing.
-
-## Current source
-
-The [source build](README.md#build-from-public-source) uses CoAkka Runtime SDK
-3.3 (ABI 1) and CoAkka HTTP Runtime SDK 2.3.0 (ABI 10). The 1.1.2 binaries
-described above retain their release dependencies.
 
 <a id="current-source-after-v110"></a>
 
