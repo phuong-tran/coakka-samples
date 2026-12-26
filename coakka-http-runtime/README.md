@@ -38,8 +38,8 @@ plus a shared TLS listener for Go, Node.js, Bun, Python, Java, Kotlin,
 C# and Swift.
 
 Find installed versions in the [download catalog](https://github.com/phuong-tran/coakka-publish/tree/main/coakka-http-runtime)
-and changes in the [release history](../docs/coakka-http-runtime/releases/README.md). The published Pi 5 benchmark
-records the connectors measured at 2.3.1.
+and changes in the [release history](../docs/coakka-http-runtime/releases/README.md). The Pi 5 benchmark
+uses the 2.5.1 connectors and native SDK 2.5.0.
 
 ## Historical examples for 2.0.1
 
