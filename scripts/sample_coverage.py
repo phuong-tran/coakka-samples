@@ -1,0 +1,364 @@
+"""Check the public, version-specific sample index without starting any service."""
+
+import argparse
+import ast
+import json
+import re
+import sys
+from pathlib import Path
+from xml.etree import ElementTree
+
+ROOT = Path(__file__).resolve().parents[1]
+HTTP = "coakka-http-runtime"
+RUNTIME = "coakka-runtime"
+HOSTS = ("C", "C++", "Go", "Java", "Kotlin", "Python", "Node.js", "Bun", "C#", "Swift")
+SCENARIOS = {
+    "H01": "HTTP/1.1, HTTP/2, HTTP/3 and MultiProtocol",
+    "H02": "Customer JSON API and validation",
+    "H03": "SQLite persistence across restart",
+    "H04": "Static frontend and API",
+    "H05": "Upload and download",
+    "H06": "SSE, WebSocket and disconnect",
+    "H07": "Outbound HTTP and upstream failure",
+    "H08": "TLS, client certificates and rotation",
+    "H09": "Health, monitoring and Inspect",
+    "H10": "Live route updates",
+    "H11": "Overload and graceful shutdown",
+    "R01": "Local request and reply",
+    "R02": "Two processes over TCP",
+    "R03": "Caller and worker in different languages",
+    "R04": "Publishing and receiving events",
+    "R05": "Route miss, stopped peer and deadline",
+    "R06": "Routing and replicas",
+    "R07": "Replacing a route snapshot",
+    "R08": "File transfer and integrity",
+    "R09": "Stream delivery and cancellation",
+    "R10": "Pressure and shutdown diagnostics",
+    "R11": "Multi-host deployment",
+}
+
+# A role in a larger example is useful, but cannot fill a whole scenario.
+LISTENERS = {
+    "C": "server.c",
+    "C++": "server.cpp",
+    "Go": "go/main.go",
+    "Java": "Server.java",
+    "Kotlin": "Server.kt",
+    "Python": "server.py",
+    "Node.js": "server.mjs",
+    "Bun": "server.mjs",
+    "C#": "csharp/Program.cs",
+    "Swift": "swift/Sources/Server/main.swift",
+}
+CUSTOMERS = {
+    "C": "native/server.c",
+    "C++": "native/server.cpp",
+    "Go": "go/main.go",
+    "Java": "java/src/main/java/CustomerApi.java",
+    "C#": "csharp/Program.cs",
+    "Swift": "swift/Sources/CustomerApi/main.swift",
+    "Bun": "node/server.mjs",
+    "Kotlin": "kotlin/src/main/kotlin/CustomerApi.kt",
+    "Node.js": "node/server.mjs",
+    "Python": "python/server.py",
+}
+STOCK = {
+    "C": "native/main.c",
+    "C++": "native/main.cpp",
+    "Go": "go/main.go",
+    "Java": "java/src/main/java/StockCheck.java",
+    "Kotlin": "kotlin/src/main/kotlin/StockCheck.kt",
+    "Python": "python/stock.py",
+    "Node.js": "javascript/stock.mjs",
+    "Bun": "javascript/stock.mjs",
+    "C#": "csharp/Program.cs",
+    "Swift": "swift/Sources/StockCheck/StockCheck.swift",
+}
+
+
+def catalog():
+    rows = {code: {} for code in SCENARIOS}
+
+    def include(codes, language, path, status="Source"):
+        for code in codes.split():
+            if language not in HOSTS or language in rows[code]:
+                raise ValueError(f"Invalid or repeated entry for {code} {language}")
+            rows[code][language] = status, path
+
+    for language, entry in LISTENERS.items():
+        path = f"{HTTP}/protocol-listeners/{entry}"
+        include("H01", language, path)
+        include("H08", language, path, "TLS")
+    for language, entry in CUSTOMERS.items():
+        path = f"{HTTP}/customer-crud/{entry}"
+        include("H02 H03", language, path)
+        include("H11", language, path, "Body limit")
+    include("H09", "Node.js", f"{HTTP}/inspect/inspect-demo.mjs", "Inspect")
+    camera = f"{RUNTIME}/demos/rpi-camera/src/stream_lane_camera_web_gateway.cc"
+    include("H04 H06", "C++", camera, "Camera")
+    include(
+        "R09",
+        "C++",
+        f"{RUNTIME}/demos/rpi-camera/src/stream_lane_camera_web_demo.cc",
+        "Camera",
+    )
+    for language, entry in STOCK.items():
+        include("R01 R02 R03 R05", language, f"{RUNTIME}/scenarios/stock-check/{entry}")
+    include("R10", "C", f"{RUNTIME}/native/pressure/main.c", "Pressure")
+    return rows
+
+
+def check_matrix(directory, name):
+    # Read the command table without executing a sample or loading any package.
+    matrix = directory / "matrix.py"
+    if not (directory / "smoke.py").is_file():
+        raise ValueError(f"{directory.name}: missing smoke.py")
+    for node in ast.parse(matrix.read_text(encoding="utf-8")).body:
+        if isinstance(node, ast.Assign) and any(
+            isinstance(item, ast.Name) and item.id == name for item in node.targets
+        ):
+            commands = ast.literal_eval(node.value)
+            if set(commands) != set(HOSTS) or len(node.value.keys) != len(HOSTS):
+                raise ValueError(f"{directory.name}: expected one command per host")
+            if (
+                any(not cmd for cmd in commands.values())
+                or commands["Node.js"] == commands["Bun"]
+            ):
+                raise ValueError(
+                    f"{directory.name}: missing or repeated launch command"
+                )
+            return
+    raise ValueError(f"{matrix}: missing {name}")
+
+
+def check_sources(root, rows):
+    for code, entries in rows.items():
+        for language, (_, path) in entries.items():
+            source = root / path
+            if not source.is_file() or not source.stat().st_size:
+                raise ValueError(f"{code} {language}: missing {path}")
+
+    http = root / HTTP
+    runtime = root / RUNTIME
+    stock = runtime / "scenarios/stock-check"
+    check_matrix(http / "customer-crud", "SERVERS")
+    check_matrix(stock, "HOSTS")
+    listener_guide = (http / "protocol-listeners/README.md").read_text(encoding="utf-8")
+    for pin in (
+        "coakka-http-runtime-node@2.5.1",
+        "coakka-http-runtime-bun@2.5.1",
+        "coakka-http-runtime-python==2.5.1",
+        "coakka-http-runtime-jvm:2.5.1",
+    ):
+        if not re.search(re.escape(pin) + r"(?![.\w+-])", listener_guide):
+            raise ValueError(f"H01: expected {pin}")
+    checks = {
+        stock / "native/CMakeLists.txt": "CoAkkaRuntimeNativeV2 3.4 EXACT",
+        stock
+        / "csharp/StockCheck.csproj": 'Include="CoAkka.Runtime" Version="[3.4.1]"',
+        stock / "swift/Package.swift": 'coakka-runtime-swift.git", exact: "3.4.1"',
+        stock / "python/requirements.txt": "coakka-runtime-python==3.4.1",
+        http / "protocol-listeners/CMakeLists.txt": "CoAkkaHttpHost 2.5.0 EXACT",
+        http / "customer-crud/native/CMakeLists.txt": "CoAkkaHttpHost 2.5.0 EXACT",
+        http
+        / "customer-crud/go/go.mod": "github.com/phuong-tran/coakka-http-runtime-go/v2 v2.5.1",
+        http
+        / "customer-crud/csharp/CustomerApi.csproj": 'Include="CoAkka.Http.Runtime" Version="[2.5.1]"',
+        http
+        / "customer-crud/swift/Package.swift": 'coakka-http-runtime-swift.git", exact: "2.5.1"',
+        http / "customer-crud/java/pom.xml": "<coakka.version>2.5.1</coakka.version>",
+        http
+        / "protocol-listeners/go/go.mod": "github.com/phuong-tran/coakka-http-runtime-go/v2 v2.5.1",
+        http
+        / "protocol-listeners/csharp/Server.csproj": 'Include="CoAkka.Http.Runtime" Version="[2.5.1]"',
+        http
+        / "protocol-listeners/swift/Package.swift": 'coakka-http-runtime-swift.git", exact: "2.5.1"',
+        http / "customer-crud/kotlin/pom.xml": "<coakka.version>2.5.1</coakka.version>",
+        http
+        / "customer-crud/python/requirements.txt": "coakka-http-runtime-python==2.5.1",
+        runtime
+        / "csharp/registry-basic/CoAkkaRuntimeFirstRun.csproj": 'Include="CoAkka.Runtime" Version="3.4.1"',
+        runtime
+        / "jvm/registry-basic/build.gradle.kts": 'io.github.phuong-tran.coakka:runtime:3.4.1"',
+        runtime
+        / "swift/registry-basic/Package.swift": 'coakka-runtime-swift.git", exact: "3.4.1"',
+        runtime / "scripts/sample-metadata.sh": 'COAKKA_RUNTIME_NATIVE_VERSION="3.4"',
+    }
+    for folder in (
+        "go/registry-basic",
+        "scenarios/python-inference/go-client",
+        "scenarios/stock-check/go",
+    ):
+        checks[runtime / folder / "go.mod"] = (
+            "github.com/phuong-tran/coakka-runtime-go/v3 v3.4.1"
+        )
+    for folder in (
+        "scenarios/order-quote-node-python",
+        "scenarios/python-inference/worker",
+    ):
+        checks[runtime / folder / "requirements.txt"] = "coakka-runtime-python==3.4.1"
+    for path, pin in checks.items():
+        if not re.search(
+            re.escape(pin) + r"(?![.\w+-])", path.read_text(encoding="utf-8")
+        ):
+            raise ValueError(f"{path.relative_to(root)}: expected {pin}")
+
+    packages = {
+        stock / "javascript": {
+            "coakka-runtime-node": "3.4.1",
+            "coakka-runtime-bun": "3.4.1",
+        },
+        http / "customer-crud/node": {
+            "coakka-http-runtime-node": "2.5.1",
+            "coakka-http-runtime-bun": "2.5.1",
+        },
+        runtime / "scenarios/order-quote-node-python": {
+            "coakka-http-runtime-node": "2.5.1",
+            "coakka-runtime-node": "3.4.1",
+        },
+    }
+    for name in ("node", "bun", "electron"):
+        packages[runtime / name / "registry-basic"] = {
+            f"coakka-runtime-{name}": "3.4.1"
+        }
+    for directory, pins in packages.items():
+        manifest = directory / "package.json"
+        deps = json.loads(manifest.read_text(encoding="utf-8"))["dependencies"]
+        lock = directory / "package-lock.json"
+        require_lock = directory in (stock / "javascript", http / "customer-crud/node")
+        locked = (
+            json.loads(lock.read_text(encoding="utf-8"))["packages"]
+            if require_lock
+            else {}
+        )
+        for package, version in pins.items():
+            if deps.get(package) != version:
+                raise ValueError(
+                    f"{manifest.relative_to(root)}: expected {package}@{version}"
+                )
+
+            if (
+                require_lock
+                and locked.get(f"node_modules/{package}", {}).get("version") != version
+            ):
+                raise ValueError(
+                    f"{lock.relative_to(root)}: expected {package}@{version}"
+                )
+
+    for project in (
+        stock / "java",
+        stock / "kotlin",
+        runtime / "scenarios/python-inference/jvm-client",
+    ):
+        pom = project / "pom.xml"
+        dependencies = ElementTree.parse(pom).findall("./{*}dependencies/{*}dependency")
+        if not any(
+            dep.findtext("{*}groupId") == "io.github.phuong-tran.coakka"
+            and dep.findtext("{*}artifactId") == "runtime"
+            and dep.findtext("{*}version") == "3.4.1"
+            for dep in dependencies
+        ):
+            raise ValueError(f"{pom.relative_to(root)}: expected Runtime 3.4.1")
+
+
+def render(rows):
+    lines = [
+        "# Sample coverage by language",
+        "",
+        "Start with [HTTP Runtime](coakka-http-runtime/README.md) or [Runtime](coakka-runtime/README.md).",
+        "Each row describes one exercise. **Source** opens its entry point. A named role",
+        "or feature covers only that part of the exercise. A dash means the catalog has",
+        "no current example for the full exercise. It says nothing about API support.",
+        "This is a source inventory. A link does not certify execution on any platform.",
+        "",
+    ]
+    for prefix, title in (
+        ("H", "HTTP Runtime 2.5.1 · SDK 2.5.0"),
+        ("R", "Runtime 3.4.1 · Core 3.4"),
+    ):
+        lines += [
+            f"## {title}",
+            "",
+            "| ID | Exercise | " + " | ".join(HOSTS) + " |",
+            "| --- | --- |" + " --- |" * len(HOSTS),
+        ]
+        for code, description in SCENARIOS.items():
+            if code.startswith(prefix):
+                cells = [code, description]
+                for host in HOSTS:
+                    entry = rows[code].get(host)
+                    cells.append(f"[{entry[0]}]({entry[1]})" if entry else "—")
+                lines.append("| " + " | ".join(cells) + " |")
+        lines.append("")
+    lines += [
+        "## Run a complete application",
+        "",
+        "- [Customer CRUD](coakka-http-runtime/customer-crud/README.md) uses the same HTTP checks in memory and after a SQLite restart.",
+        "- [Stock check](coakka-runtime/scenarios/stock-check/README.md) lets any host act as the caller or worker. Check both directions and failure outcomes.",
+        "- [Checkout](coakka-runtime/scenarios/order-quote-node-python/README.md) connects Node.js and Python. Choose the checkout API to add HTTP Runtime and Logger.",
+        "- [Classification](coakka-runtime/scenarios/python-inference/README.md) includes a Go or Kotlin caller, a Python worker and a deadline test.",
+        "- [Camera](coakka-runtime/demos/rpi-camera/README.md) combines native streaming with a browser UI and needs Raspberry Pi hardware.",
+        "",
+        "## Scope and checks",
+        "",
+        "Node.js and Bun are separate hosts even when they share JavaScript or TypeScript source.",
+        "The [desktop, framework and version-specific examples](coakka-runtime/README.md) have",
+        "their own requirements. Historical exercises and private package checks stay",
+        "outside these tables. Only the public API of each released package applies.",
+        "",
+        "With Python 3.11+, run `bash run.sh coverage --check` from the repository root to validate the index.",
+        "Use `bash run.sh coverage --require H01 H02 H03 R01 R02 R03 R05` to report every missing host in",
+        "those exercises. This stricter check also rejects partial entries.",
+        "Run `python3 matrix.py` inside customer-crud or stock-check after building all ten apps.",
+        "",
+    ]
+    return "\n".join(lines)
+
+
+def gaps(rows, codes):
+    return [
+        f"{code} {host}"
+        for code in codes
+        for host in HOSTS
+        if rows[code].get(host, ("Missing", ""))[0] != "Source"
+    ]
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    group = parser.add_mutually_exclusive_group()
+    group.add_argument("--check", action="store_true")
+    group.add_argument("--markdown", action="store_true")
+    group.add_argument("--require", nargs="+", choices=SCENARIOS)
+    args = parser.parse_args()
+    rows = catalog()
+    check_sources(ROOT, rows)
+    report = render(rows)
+    if args.markdown:
+        print(report, end="")
+        return 0
+    if report != (ROOT / "SCENARIOS.md").read_text(encoding="utf-8"):
+        raise ValueError("SCENARIOS.md is out of date")
+    if args.require:
+        missing = gaps(rows, args.require)
+        if missing:
+            print("Missing full examples: " + ", ".join(missing), file=sys.stderr)
+            return 1
+    if not args.check:
+        for code in args.require or SCENARIOS:
+            full = len(HOSTS) - len(gaps(rows, [code]))
+            partial = len(rows[code]) - full
+            print(
+                f"{code} {SCENARIOS[code]}: {full}/{len(HOSTS)} full examples, {partial} partial"
+            )
+    print(
+        f"Checked {len(rows)} scenarios across {len(HOSTS)} hosts. No services started."
+    )
+    return 0
+
+
+if __name__ == "__main__":
+    try:
+        sys.exit(main())
+    except (OSError, ValueError) as error:
+        sys.exit(str(error))

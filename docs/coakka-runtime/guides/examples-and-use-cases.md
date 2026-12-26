@@ -2,9 +2,9 @@
 
 **Choose what you want to build, then open its runnable code.**
 
-Runtime connects application-owned work. A small local example teaches the
-API; a business example shows how that work fits into an application. Read the
-version/status column before running a larger demonstration.
+Start with a local handler or [connect two processes](#work-across-processes-and-languages).
+The [shared scenario coverage](https://github.com/phuong-tran/coakka-samples/blob/main/SCENARIOS.md)
+shows which examples you can run across languages and products.
 
 ## Start in your language
 
@@ -17,9 +17,9 @@ prerequisites, run command, expected result and close behavior. See the
 
 | Build or learn | Language | Package path | Open |
 | --- | --- | --- | --- |
-| Create a customer through a named application handler | Node.js | Published npm 3.3.1; one process | [No-checkout customer walkthrough](https://github.com/phuong-tran/coakka-samples/blob/main/docs/coakka-runtime/guides/first-npm-smoke.md) |
-| Browser/API application with customer create, read, update and delete | Kotlin on Spring Boot or Quarkus | Published Maven 3.4.1; same-process handlers | [Framework first run](https://github.com/phuong-tran/coakka-samples/tree/main/coakka-runtime/scenarios/customer-crud/framework-registry) |
-| A desktop window submitting application work | Electron | Published npm 3.3.1; Runtime lives in the main process | [Desktop first run and source](https://github.com/phuong-tran/coakka-samples/tree/main/coakka-runtime/electron/registry-basic) |
+| Create a customer through a local handler | Node.js | Runtime 3.4.1 from npm | [Run without cloning Samples](https://github.com/phuong-tran/coakka-samples/blob/main/docs/coakka-runtime/guides/first-npm-smoke.md) |
+| Create, list, update and delete customers in a browser | Kotlin on Spring Boot or Quarkus | Runtime and framework adapter 3.4.1 from Maven Central | [Framework first run](https://github.com/phuong-tran/coakka-samples/tree/main/coakka-runtime/scenarios/customer-crud/framework-registry) |
+| Send work from a desktop window to the main process | Electron | Runtime 3.4.1 from npm | [Desktop first run and source](https://github.com/phuong-tran/coakka-samples/tree/main/coakka-runtime/electron/registry-basic) |
 
 The customer stores are in-memory teaching examples. The application owns its
 data, validation and HTTP response. Add your own persistence and business rules
@@ -27,23 +27,30 @@ when integrating the pattern.
 
 ## Work across processes and languages
 
-A local first reply does not demonstrate network delivery. These larger
-examples show that distinction:
+These examples use published Runtime 3.4.1 connectors over TCP loopback on
+one computer. Start the Python worker in one terminal and the caller in
+another. No containers or private packages are needed.
 
-| Example | What you see | Version/status |
+| Example | What to run | What to check |
 | --- | --- | --- |
-| [Node.js checkout to Python pricing](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-runtime/scenarios/order-quote-node-python/README.md) | Browser basket and live quote; Node asks a separate Python process for prices and shipping. Two terminals on one computer; CLI also available. | Published npm/PyPI 3.3.1; no container required. |
-| [Node.js web to Python store](https://github.com/phuong-tran/coakka-samples/tree/main/coakka-runtime/containers/node-python) | Two containers; a browser action reaches work owned by the Python process. | Historical published 1.x images; Docker/Podman required. Keep the image versions from its README. |
-| [Customer scenario catalog](https://github.com/phuong-tran/coakka-samples/tree/main/coakka-runtime/scenarios/customer-crud) | Local, desktop and cross-process application shapes. | Only the dedicated framework registry build is the published 3.3.1 launcher; other launchers retain their own pinned/local package requirements. |
-| [Two-machine Linux walkthrough](https://github.com/phuong-tran/coakka-samples/blob/main/docs/coakka-runtime/guides/two-machine-linux.md) | A web process and a store process on separate Linux machines. | Follow the walkthrough's pinned source/packages and network requirements. |
+| [Stock lookup across ten hosts](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-runtime/scenarios/stock-check/README.md) | Start locally, then choose a caller and worker. Swap languages without changing the request. | Check a known item and an unknown item. Compare a missing route, a stopped worker and a delayed reply. |
+| [Node.js checkout to Python pricing](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-runtime/scenarios/order-quote-node-python/README.md) | Start the pricing service and run `npm run web` for the browser or `npm run quote` for one CLI request. | Python returns a USD 48.00 quote for the sample basket. Change quantities to see when shipping becomes free. |
+| [Checkout API with HTTP Runtime, Runtime and Logger](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-runtime/scenarios/order-quote-node-python/README.md#checkout-api-with-all-three-coakka-products) | Keep Python running. Stop the browser server before starting `npm run checkout-api` on the same port. Send `POST /api/quote` through HTTP Runtime 2.5.1. | A quote returns HTTP 200, an unknown product returns 422 and a stopped worker results in 503. Match the response's `x-correlation-id` to the Node.js record from Logger 1.2.7 on shutdown. |
+| [Python inference from Go or Kotlin/JVM](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-runtime/scenarios/python-inference/README.md) | Start the classification worker and choose either caller. The worker uses a deterministic rule, so no model download is required. | The default request to `ai.classify` returns `billing`. Try a stopped worker and a short deadline to see how a request can fail while work is still in progress. |
 
 ![Node–Python web demo: edit the basket on the left and read Python's quote on the right.](../assets/node-python-order-quote-web.png)
 
-[Run the browser basket example](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-runtime/scenarios/order-quote-node-python/README.md).
-Node.js sends the basket; Python returns the item prices, shipping and total.
+## Explore other deployments and older packages
 
-Keep a demonstration's complete code and dependencies together. The historical
-container images have their own version and package pins.
+- The [customer scenario catalog](https://github.com/phuong-tran/coakka-samples/tree/main/coakka-runtime/scenarios/customer-crud)
+  separates the published 3.4.1 framework build from older desktop and
+  cross-process examples. The private `framework-candidate` build requires
+  local 3.0.0 artifacts.
+- [Node.js web to Python store](https://github.com/phuong-tran/coakka-samples/tree/main/coakka-runtime/containers/node-python)
+  uses historical 1.x images with Docker or Podman.
+- The [two-machine Linux walkthrough](https://github.com/phuong-tran/coakka-samples/blob/main/docs/coakka-runtime/guides/two-machine-linux.md)
+  describes a web process and store on separate hosts. Follow its package
+  and network requirements.
 
 ## Add a capability when you need it
 
@@ -51,7 +58,7 @@ container images have their own version and package pins.
 | --- | --- | --- |
 | Transfer a file | [File transfer](runtime-file-transfer.md) | Choose the exact package/example version named by the guide. |
 | Send a sequence of data | [Streaming](runtime-streaming.md) | Read the example's lifetime and close requirements. |
-| Deliver a file to several owners | [Go file fanout](https://github.com/phuong-tran/coakka-samples/tree/main/coakka-runtime/go/replica-file-fanout) | Advanced local-package evaluation, not a registry-first recipe. |
+| Deliver a file to several owners | [Go file fanout](https://github.com/phuong-tran/coakka-samples/tree/main/coakka-runtime/go/replica-file-fanout) | Private candidate. Requires the exact local Go module listed in the sample. |
 | Raspberry Pi camera or Android integration | [Edge and device examples](../previews/edge-iot-android.md) | Device-specific prerequisites; Android remains preview. |
 | Build an HTTP endpoint | [HTTP Runtime](../../coakka-http-runtime/getting-started.md) | Separate product and version; choose its language guide. |
 | Record application logs | [Logger](../../coakka-logger/README.md) | Separate product and version; choose its language guide. |

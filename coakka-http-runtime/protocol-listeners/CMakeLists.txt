@@ -1,10 +1,12 @@
 cmake_minimum_required(VERSION 3.24)
 project(coakka_http_protocol_samples LANGUAGES C CXX)
-find_package(CoAkkaHttpHost 2.3.0 EXACT CONFIG REQUIRED)
+find_package(CoAkkaHttpHost 2.5.0 EXACT CONFIG REQUIRED)
 add_executable(coakka-http-c server.c)
 add_executable(coakka-http-cpp server.cpp)
-target_compile_features(coakka-http-c PRIVATE c_std_11)
-target_compile_features(coakka-http-cpp PRIVATE cxx_std_17)
+set_target_properties(coakka-http-c PROPERTIES
+  C_STANDARD 11 C_STANDARD_REQUIRED YES C_EXTENSIONS NO)
+set_target_properties(coakka-http-cpp PROPERTIES
+  CXX_STANDARD 20 CXX_STANDARD_REQUIRED YES CXX_EXTENSIONS NO)
 target_link_libraries(coakka-http-c PRIVATE CoAkkaHttp::host)
 target_link_libraries(coakka-http-cpp PRIVATE CoAkkaHttp::host)
 if(WIN32)

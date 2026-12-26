@@ -1,0 +1,9 @@
+{
+  "name": "coakka-stock-check",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "coakka-runtime-bun": "3.4.1",
+    "coakka-runtime-node": "3.4.1"
+  }
+}

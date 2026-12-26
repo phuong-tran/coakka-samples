@@ -1,5 +1,8 @@
 # Spring Boot to Multiple Node.js Customer CRUD
 
+The web service uses JVM Runtime 2.5.2. For the current 3.4.1
+[Spring Boot example](../framework-registry/README.md#spring-boot), use the registry build.
+
 This scenario runs:
 
 | Service | Language | Role | HTTP | Runtime target | Runtime endpoint |
@@ -10,7 +13,7 @@ This scenario runs:
 
 The Spring Boot web service reuses the same customer UI/API from the
 Spring-to-Spring scenario. The Node.js services use
-`coakka-v2-connector-node@2.5.3` from npm; the store owns state and emits typed
+`coakka-v2-connector-node@2.5.2` from npm. The store owns state and emits typed
 audit events to a second Node.js service after create, update, and delete
 operations.
 
@@ -27,7 +30,13 @@ are visible through runtime replies and service logs, not through separate UIs.
 
 ## Run
 
-From this directory:
+Use Bash on a POSIX system with JDK 17, Node.js 20 or later and npm.
+Startup requires Python 3 (`python3` or the interpreter set in `COAKKA_PYTHON`).
+The `dev` command checks ports 8081, 19131, 19132 and 19134 before building. If a
+port is occupied, startup stops and names the port. Leave its owner running
+and retry when the port is free.
+
+To check the build, run this from the sample directory.
 
 ```sh
 bash run.sh
@@ -79,6 +88,7 @@ against the published connector package shape.
 
 ## Stop
 
-```sh
-bash run.sh stop
-```
+Press Ctrl+C in the terminal running `bash run.sh dev`. If you launched the
+services separately, press Ctrl+C in each terminal, starting with `web`,
+then `store` and finally `audit`. The standalone `stop` command only prints instructions.
+It never stops a process by port.

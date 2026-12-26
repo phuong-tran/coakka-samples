@@ -196,9 +196,8 @@ start with [CoAkka Runtime](../../common/new-to-coakka.md).
 ## Try It And Read Further
 
 Go, C#, Java and Kotlin, Node.js, Bun, Python and Swift use connector 2.5.1.
-For Go, install SDK 2.5.0 from the matching GitHub
-release. The C and C++ examples use native SDK 2.3.0.
-[Package catalog](https://github.com/phuong-tran/coakka-publish/blob/main/coakka-http-runtime/README.md) · [Native SDK](https://github.com/phuong-tran/coakka-publish/tree/main/coakka-http-runtime/native/releases/2.3.0)
+For Go, C and C++, install SDK 2.5.0 from the matching GitHub release.
+[Package catalog](https://github.com/phuong-tran/coakka-publish/blob/main/coakka-http-runtime/README.md) · [Native SDK](https://github.com/phuong-tran/coakka-http-runtime-go/releases/tag/v2.5.1)
 
 1. Choose a language and [run your first HTTP request](../getting-started.md).
 2. Try a [protocol exercise](https://github.com/phuong-tran/coakka-samples/tree/main/coakka-http-runtime/protocol-listeners) with the version listed for your language.

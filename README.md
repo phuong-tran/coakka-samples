@@ -8,6 +8,11 @@ the exact published connector from its normal registry or package manager.
 
 ## Choose what you want to build
 
+[Compare runnable examples by language](SCENARIOS.md) or run
+`bash run.sh coverage` to find a scenario before installing a package.
+For HTTP, try [customer CRUD with SQLite](coakka-http-runtime/customer-crud/README.md).
+For Runtime, [check stock in two languages](coakka-runtime/scenarios/stock-check/README.md).
+
 | I want to… | Product | Start here |
 | --- | --- | --- |
 | Call named application work across languages or processes | CoAkka Runtime | [Choose my language and run one example](docs/coakka-runtime/getting-started.md) |
@@ -68,11 +73,10 @@ Both packages can serve HTTP/1.1, HTTP/2 and HTTP/3 on a shared TLS port.
 
 ## Native examples and matching packages
 
-For a C/C++ app or direct C ABI integration, use a standalone SDK from
-`coakka-publish`. Each SDK guide links the host-specific download, SHA-256,
-and build instructions.
+Select the SDK for the product and host. Check the archive digest before
+building. The HTTP examples use the same SDK as Go 2.5.1.
 
-**[Runtime Core 3.4 SDK](https://github.com/phuong-tran/coakka-publish/blob/main/coakka-runtime/native/README.md)** · **[HTTP Runtime SDK 2.3.0](https://github.com/phuong-tran/coakka-publish/blob/main/coakka-http-runtime/native/README.md)**
+**[Runtime Core 3.4 SDK](https://github.com/phuong-tran/coakka-publish/blob/main/coakka-runtime/native/README.md)** · **[HTTP Runtime SDK 2.5.0](https://github.com/phuong-tran/coakka-http-runtime-go/releases/tag/v2.5.1)**
 
 - [CoAkka Runtime C/C++ examples](coakka-runtime/native/README.md)
 - [CoAkka HTTP Runtime protocol examples](coakka-http-runtime/protocol-listeners/README.md#c-and-c)

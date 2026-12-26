@@ -5,6 +5,19 @@ surface. It is not a repository release ledger. Artifact versions, manifests,
 and checksums live in the versioned
 [`coakka-publish`](https://github.com/phuong-tran/coakka-publish) warehouse.
 
+## Common exercises across ten hosts — 2026-12-26
+
+- Compare [examples by language](SCENARIOS.md) and check the source inventory
+  with `bash run.sh coverage --check`.
+- Use [HTTP Runtime 2.5.1](coakka-http-runtime/README.md) to serve the same
+  JSON API with in-memory or SQLite storage. The C and C++ listeners now
+  use SDK 2.5.0 and include MultiProtocol.
+- Run [Runtime 3.4.1 stock lookup](coakka-runtime/scenarios/stock-check/README.md)
+  locally or over loopback TCP. Switch the caller and worker languages, stop
+  the worker and try a deadline.
+- The Spring Boot customer launchers check port availability and stop only
+  services they started. Use Ctrl+C in the original terminal.
+
 ## HTTP Runtime 2.5 companion examples — 2026-12-22
 
 - The [Inspect walkthrough](coakka-http-runtime/inspect/README.md) uses

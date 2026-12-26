@@ -28,7 +28,7 @@ an unsupported-product claim. The current checks use exact offline candidates.
 | Observe live behavior | Pull health, routes and effective settings; reserve bounded monitoring at startup | [Monitoring and runtime information](#configuration-and-ownership) |
 
 The protocol exercises use 2.5.1 for Go, C#, Java, Kotlin, Node.js, Bun,
-Python and Swift, and SDK 2.3.0 for C/C++. The longer
+Python and Swift, and SDK 2.5.0 for C/C++. The longer
 feature applications and historical verification records below retain
 their own package pins. Use a standalone listener for features that
 need more than V1's buffered request/reply profile.
@@ -201,14 +201,14 @@ Those runs consume installed packages without rebuilding the runtime or connecto
 Earlier Mac/Pi protocol and named feature receipts above retain their original
 candidate identity; they are not relabeled as fresh r3 Pi sample executions.
 
-Connector 2.5.1 uses SDK 2.5.0 and C ABI 10. The standalone C and C++
-examples use SDK 2.3.0 with the same ABI. References to ABI12, runtime-info5
+Connector 2.5.1 and the C and C++ listener exercises use SDK 2.5.0
+and C ABI 10. References to ABI12, runtime-info5
 and ABI11 above identify historical sample checkpoints. Core owns
 configuration and reports effective runtime state.
 
 The [archived measurements](../../../coakka-http-runtime/benchmark-rpi5/README.md#http-runtime-112-on-raspberry-pi-5)
 cover HTTP Runtime 1.1.2. The [Pi 5 report](https://github.com/phuong-tran/coakka-publish/blob/main/coakka-http-runtime/benchmark/README.md)
-covers connector 2.3.1. Both retain the versions measured.
+covers HTTP Runtime 2.5.1. Each report identifies its own workload.
 
 ## Try The Existing Routes
 

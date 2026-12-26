@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "dependencies": {
+    "net8.0": {
+      "CoAkka.Runtime": {
+        "type": "Direct",
+        "requested": "[3.4.1, 3.4.1]",
+        "resolved": "3.4.1",
+        "contentHash": "ytzvuS4u1IaaDy8DFo+9bTCmsJ7yoCPbM7i8iRahICaC2nZRWtRJ4XJ6PEnJGlCp7gz2JJNh14z23NQSf0EeIg=="
+      }
+    }
+  }
+}

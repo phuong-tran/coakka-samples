@@ -1,6 +1,7 @@
 package main
 
 import (
+	"errors"
 	"fmt"
 	"log"
 	"os"
@@ -11,9 +12,9 @@ import (
 	coakkahttp "github.com/phuong-tran/coakka-http-runtime-go/v2"
 )
 
-func main() {
+func run() (err error) {
 	if len(os.Args) != 3 {
-		log.Fatal("usage: server http1|http2|http3|multi certificate-directory")
+		return errors.New("usage: server http1|http2|http3|multi certificate-directory")
 	}
 	builder := coakkahttp.NewBuilder()
 	certificate := filepath.Join(os.Args[2], "server.pem")
@@ -39,7 +40,7 @@ func main() {
 			CertificateChainFile: certificate, PrivateKeyFile: key,
 		})
 	default:
-		log.Fatal("choose http1, http2, http3 or multi")
+		return errors.New("choose http1, http2, http3 or multi")
 	}
 	stopped := make(chan os.Signal, 1)
 	signal.Notify(stopped, os.Interrupt, syscall.SIGTERM)
@@ -49,15 +50,20 @@ func main() {
 			return coakkahttp.Text(200, "hello")
 		}).Start()
 	if err != nil {
-		log.Fatal(err)
+		return err
 	}
+	defer func() { err = errors.Join(err, service.Close()) }()
 	port, err := service.Port()
 	if err != nil {
-		log.Fatal(err)
+		return err
 	}
 	fmt.Printf("listening on 127.0.0.1:%d\n", port)
 	<-stopped
-	if err := service.Close(); err != nil {
+	return nil
+}
+
+func main() {
+	if err := run(); err != nil {
 		log.Fatal(err)
 	}
 }

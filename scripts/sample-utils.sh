@@ -111,34 +111,13 @@ coakka_with_python_package_env() {
   return "${status}"
 }
 
-coakka_port_pids() {
-  if [[ "$#" -lt 1 ]]; then
-    coakka_die "usage: coakka_port_pids <port>"
-  fi
-
-  local port="$1"
-  if command -v lsof >/dev/null 2>&1; then
-    lsof -ti "tcp:${port}" 2>/dev/null || true
-    return 0
-  fi
-
-  if command -v fuser >/dev/null 2>&1; then
-    fuser "${port}/tcp" 2>/dev/null | tr ' ' '\n' | sed '/^$/d' || true
-    return 0
-  fi
+coakka_launch_customer() {
+  local python_bin
+  python_bin="$(coakka_python_bin)"
+  coakka_require_command "${python_bin}" "Install Python 3 to supervise the customer sample."
+  exec "${python_bin}" -I -B "$(dirname "${BASH_SOURCE[0]}")/customer-launcher.py" "$@"
 }
 
-coakka_stop_ports() {
-  if [[ "$#" -lt 1 ]]; then
-    coakka_die "usage: coakka_stop_ports <port>..."
-  fi
-
-  local port pids
-  for port in "$@"; do
-    pids="$(coakka_port_pids "${port}")"
-    if [[ -n "${pids}" ]]; then
-      coakka_note "stopping processes on port ${port}: ${pids}"
-      kill ${pids} 2>/dev/null || true
-    fi
-  done
+coakka_customer_stop_help() {
+  coakka_note "No background process is managed by this command. Press Ctrl+C in each launching terminal."
 }

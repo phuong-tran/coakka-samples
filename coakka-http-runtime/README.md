@@ -7,16 +7,36 @@ HTTP delivery, limits and shutdown.
 
 [CoAkka Portal](https://coakka.io) · [HTTP documentation](../docs/coakka-http-runtime/README.md) · [Pi 5 benchmark](https://github.com/phuong-tran/coakka-publish/blob/main/coakka-http-runtime/benchmark/README.md) · [Pi 5 replay guide](https://github.com/phuong-tran/coakka-publish/blob/main/docs/pi5-benchmark-quickstart.md) · [GitHub Sponsors](https://github.com/sponsors/phuong-tran) · [Ko-fi](https://ko-fi.com/phuongnamtran)
 
-**[coakka-http-runtime-test](coakka-http-runtime-test.md)** — read and run the public C and C++
-tests against the SDK you install. See how the tests check that requests
-stay with the right service, resources are released, and failures are handled.
+## Choose a runnable example
+
+| Goal | Example | What to check |
+| --- | --- | --- |
+| Serve your first request | [Protocol listeners](protocol-listeners/README.md) | `GET /hello` returns `200` and `hello`. Check the HTTP version with curl. |
+| Build a JSON API | [Customer CRUD](customer-crud/README.md) in ten languages and runtimes | Create, read, update and delete a customer. Switch from memory to SQLite and read a saved record after restart. |
+| Explore routes and export OpenAPI | [Inspect 2.5.0](inspect/README.md) with a Node.js 2.5.1 service | Send a request and find `/hello` in the exported document. |
+| Ask Python to price an order | [Order Quote](../coakka-runtime/scenarios/order-quote-node-python/README.md#checkout-api-with-all-three-coakka-products), optional `npm run checkout-api` | Node.js serves `POST /api/quote` through HTTP Runtime 2.5.1. Runtime 3.4.1 carries the pricing request and reply. Match `x-correlation-id` to `requestId` in the Node.js log. |
+| Serve a live camera preview | [Raspberry Pi camera 1.1.3 source build](../coakka-runtime/demos/rpi-camera/README.md#build-from-public-source) | The host uses HTTP SDK 2.5.0 for the local UI and WebSocket controls. Runtime SDK 3.4 carries media from the Pi. The 1.1.2 binaries use older SDKs. |
+
+See [shared scenario coverage](../SCENARIOS.md) to find the languages
+and versions available for each example.
 
 ## Run the HTTP version samples
 
-[Start with one HTTP request on 2.5.1](../docs/coakka-http-runtime/getting-started.md).
-Install the exact published connector for your language through its registry
-or package manager. Go 2.5.1 needs the [matching SDK 2.5.0](https://github.com/phuong-tran/coakka-http-runtime-go/releases/tag/v2.5.1). For C/C++, see
-[SDK 2.3.0 downloads, checksums and build instructions](https://github.com/phuong-tran/coakka-publish/blob/main/coakka-http-runtime/native/README.md).
+[Choose your language](../docs/coakka-http-runtime/getting-started.md) and
+[prepare the checkout](protocol-listeners/README.md#prepare-the-samples).
+Go, C#, Java, Kotlin, Node.js, Bun, Python and Swift use connector **2.5.1**
+on Core 2.5. Go requires the [matching SDK 2.5.0](https://github.com/phuong-tran/coakka-http-runtime-go/releases/tag/v2.5.1).
+
+The [C and C++ listener exercises](protocol-listeners/README.md#c-and-c)
+use the same SDK as Go. Compare [explicit cleanup in C](protocol-listeners/server.c)
+with [scope-based cleanup in C++](protocol-listeners/server.cpp). Have curl
+ready before starting either executable. Each waits up to 15 seconds for a request.
+
+Start with [HTTP/1.1](../docs/coakka-http-runtime/guides/http-versions/http1.md).
+For HTTPS, try [HTTP/2 over TCP](../docs/coakka-http-runtime/guides/http-versions/http2.md)
+or [HTTP/3 over QUIC and UDP](../docs/coakka-http-runtime/guides/http-versions/http3.md).
+All ten examples offer [MultiProtocol](../docs/coakka-http-runtime/guides/http-versions/multi.md)
+for buffered requests and replies over all three versions on one TLS port.
 
 <a id="new-c-and-swift-231"></a>
 
@@ -24,22 +44,22 @@ or package manager. Go 2.5.1 needs the [matching SDK 2.5.0](https://github.com/p
 
 | Language | Requirements and installation | Runnable sample |
 | --- | --- | --- |
-| C# | .NET 8 or later; [CoAkka.Http.Runtime on NuGet](https://github.com/phuong-tran/coakka-publish/blob/main/coakka-http-runtime/csharp/README.md) | [C# protocol project](protocol-listeners/README.md#c) |
-| Swift | Swift 6.0 or later; [SwiftPM installation](https://github.com/phuong-tran/coakka-publish/blob/main/coakka-http-runtime/swift/README.md) | [Swift protocol project](protocol-listeners/README.md#swift) |
+| C# | .NET 8 runtime and SDK with [CoAkka.Http.Runtime on NuGet](https://github.com/phuong-tran/coakka-publish/blob/main/coakka-http-runtime/csharp/README.md) | [C# protocol project](protocol-listeners/README.md#c) |
+| Swift | Swift 6.0 or later with [SwiftPM](https://github.com/phuong-tran/coakka-publish/blob/main/coakka-http-runtime/swift/README.md) | [Swift protocol project](protocol-listeners/README.md#swift) |
 
-Choose `http1`, `http2`, `http3` or `multi` in either project. The
-walkthrough shows the commands, certificate setup and expected responses.
-The `multi` example serves all 3 HTTP versions on one TLS port.
+Both projects drain the listener and exit after one request in `http1`,
+`http2` or `http3` mode, or three requests in `multi` mode.
 
-The [protocol samples](protocol-listeners/README.md) use 2.5.1 for
-Go, C#, Java, Kotlin, Node.js, Bun, Python and Swift.
-The C and C++ exercises use SDK 2.3.0. They cover standalone HTTP/1.1, HTTP/2 and HTTP/3,
-plus a shared TLS listener for Go, Node.js, Bun, Python, Java, Kotlin,
-C# and Swift.
+Find package versions in the [download catalog](https://github.com/phuong-tran/coakka-publish/tree/main/coakka-http-runtime)
+and changes in the [release history](../docs/coakka-http-runtime/releases/README.md).
 
-Find installed versions in the [download catalog](https://github.com/phuong-tran/coakka-publish/tree/main/coakka-http-runtime)
-and changes in the [release history](../docs/coakka-http-runtime/releases/README.md). The Pi 5 benchmark
-uses the 2.5.1 connectors and native SDK 2.5.0.
+## CoAkka HTTP Runtime Inspect
+
+<a name="http-runtime-inspect"></a>
+Inspect can browse a service’s published routes, try requests and export
+OpenAPI. Its packages target macOS ARM64 and Linux ARM64. The service must
+enable inspection before the companion can connect.
+[Try Inspect 2.5.0 with a Node.js 2.5.1 service](inspect/README.md) · [Integration status](https://github.com/phuong-tran/coakka-publish/blob/main/docs/coakka-http-runtime/inspect/metadata-and-openapi.md#current-package-integration)
 
 ## Historical examples for 2.0.1
 
@@ -57,15 +77,12 @@ The [archived 1.0.0 feature examples](#languages) use their matching download an
 
 Read `2.0.1` as Core generation `2.0` and connector revision `1`. A connector fix advances its own last number and keeps the same native SDK. A Core update changes the first two numbers, and each connector starts again at revision `1` when it adopts that Core. [Versions and SDK compatibility](https://github.com/phuong-tran/coakka-publish/blob/main/coakka-http-runtime/docs/versions.md).
 
-## CoAkka HTTP Runtime Inspect
-
-<a name="http-runtime-inspect"></a>
-Inspect can browse a service’s published routes, try requests and export
-OpenAPI. Its packages target macOS ARM64 and Linux ARM64. The service must
-enable inspection before the companion can connect.
-[Try Inspect 2.5.0 with a Node.js 2.5.1 service](inspect/README.md) · [Integration status](https://github.com/phuong-tran/coakka-publish/blob/main/docs/coakka-http-runtime/inspect/metadata-and-openapi.md#current-package-integration)
-
 ## Languages
+
+These archived feature applications use **1.0.0**. For a replay, set
+`COAKKA_PUBLISH_ROOT` to the [coakka-publish](https://github.com/phuong-tran/coakka-publish)
+checkout and `COAKKA_HTTP_SAMPLE_WORK_ROOT` to a writable build directory.
+For current packages, use the [first request guide](../docs/coakka-http-runtime/getting-started.md).
 
 | Language and host | Feature guide | Archived feature sample |
 | --- | --- | --- |
@@ -85,15 +102,21 @@ enable inspection before the companion can connect.
 
 ## Verify a change
 
-For the current release, build and run the applicable
-[protocol sample](protocol-listeners/README.md).
-For package-level checks, run the [installed SDK 2.5.0 tests](coakka-http-runtime-test.md).
+- For a listener, run the [protocol sample](protocol-listeners/README.md)
+  with the version listed for your language and check the negotiated protocol.
+- For Customer CRUD, [run the same checks](customer-crud/README.md#run-the-same-checks-against-each-sample)
+  on macOS or Linux. Look for `PASS memory` and `PASS SQLite`.
+- For native SDK 2.5.0, run [coakka-http-runtime-test](coakka-http-runtime-test.md).
+  The C and C++ tests check request ownership, resource release and failure handling.
 
 The command `bash coakka-http-runtime/run.sh verify` exercises the
 [historical 1.0.0 feature examples](#languages) against their original
 candidate archives. See [feature coverage](../docs/coakka-http-runtime/reference/FEATURES.md)
 for the versions and scope of each recorded run.
 
-[HTTP documentation](../docs/coakka-http-runtime/README.md) · [Other products](../README.md).
+The [Pi 5 benchmark](https://github.com/phuong-tran/coakka-publish/blob/main/coakka-http-runtime/benchmark/README.md)
+uses the 2.5.1 connectors and native SDK 2.5.0. A native client sends
+`GET /fixed` to the app host over 64 persistent HTTP/1.1 connections.
+Each response has a 32-byte body.
 
-[HTTP version exercises](../docs/coakka-http-runtime/guides/http-versions/README.md) cover HTTP/1.1, HTTP/2, HTTP/3 and listener V1.
+[HTTP documentation](../docs/coakka-http-runtime/README.md) · [HTTP version exercises](../docs/coakka-http-runtime/guides/http-versions/README.md) · [Other products](../README.md)

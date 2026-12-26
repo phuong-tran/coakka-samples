@@ -25,6 +25,8 @@ Usage:
   bash run.sh stop
 
 Default command is 'check'. Use 'dev' to build and run the single Spring Boot app.
+Start commands require Python 3. Use Ctrl+C in the launching terminal to stop.
+The separate 'stop' command prints instructions only.
 EOF
 }
 
@@ -39,10 +41,11 @@ build_jar() {
   coakka_note "check ok: built Spring Boot single-process customer app jar"
 }
 
-run_dev() {
+prepare_services() {
   build_jar
-  stop_ports
-  coakka_note "dev running: open http://localhost:8081"
+}
+
+run_service() {
   exec java -jar "${app_jar}"
 }
 
@@ -84,16 +87,17 @@ smoke() {
     -X POST http://127.0.0.1:8081/api/customers/route-miss
 }
 
-stop_ports() {
-  coakka_stop_ports 8081 19141 19142
-}
+# The foreground launcher sources these functions to prepare and exec each service.
+if [[ "${BASH_SOURCE[0]}" != "$0" ]]; then
+  return 0
+fi
 
 case "${1:-}" in
   ""|check)
     build_jar
     ;;
   app|dev)
-    run_dev
+    coakka_launch_customer "${script_dir}/run.sh" 8081 19141 19142 --services app
     ;;
   build)
     build_jar
@@ -105,7 +109,7 @@ case "${1:-}" in
     smoke
     ;;
   stop)
-    stop_ports
+    coakka_customer_stop_help
     ;;
   help|-h|--help)
     print_usage

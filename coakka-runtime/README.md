@@ -1,16 +1,15 @@
 # CoAkka Runtime Samples
 
-[Choose your language](#first-run-choose-your-language) · [Use cases](#choose-a-use-case) · [Addons](#runtime-addons) · [Documentation](../docs/coakka-runtime/README.md) · [Packages](https://github.com/phuong-tran/coakka-publish/blob/main/coakka-runtime/README.md) · [All products](../README.md)
+[Choose your language](#first-run-choose-your-language) · [Use cases](#choose-a-use-case) · [Shared scenario coverage](../SCENARIOS.md) · [Addons](#runtime-addons) · [Documentation](../docs/coakka-runtime/README.md) · [Packages](https://github.com/phuong-tran/coakka-publish/blob/main/coakka-runtime/README.md) · [All products](../README.md)
 
 **Application-owned work across languages and processes.**
 
-CoAkka Runtime is a **polyglot, cross-platform distributed runtime** backed by a
-**shared native core**. Its native-backed language packages connect named pieces
-of application work while your application keeps its business rules and data.
-
-For example, a Node.js checkout can ask a Python pricing function for a quote.
-Runtime carries the request and reply; Python calculates the price. Start with
-one local example in your language, then try a two-process application.
+CoAkka Runtime delivers requests and events to named targets and matches
+replies to their callers.
+In the [order quote example](scenarios/order-quote-node-python/README.md),
+Node.js sends a basket to `samples.order.quote`. Python calculates the price
+and Runtime returns the reply. Start with one local example in your language,
+then try a two-process application.
 
 Read [the CoAkka story](../docs/coakka-runtime/explanation/coakka-story.md) for
 why the work belongs to the application. The normal connector package includes
@@ -29,7 +28,7 @@ those guides rather than applying one package's support scope to another.
 
 ## First run: choose your language
 
-These apps use published connector packages on **Core 3.4**. Install the pinned
+These apps use published **Runtime 3.4.1** packages on **Core 3.4**. Install the pinned
 version through the language’s registry or package manager. Each README gives prerequisites,
 a command, expected output, the source file and how the app closes.
 
@@ -52,21 +51,24 @@ locally and does not require Docker, Kubernetes or a separate Core build.
 
 ## Choose a use case
 
-[Examples and use cases](../docs/coakka-runtime/guides/examples-and-use-cases.md)
-separates small local apps, business operations, process/language demonstrations,
-files, streams and device examples.
+These examples use the published Runtime 3.4.1 packages. For either pricing
+example, start Python first, then choose the Node.js command in a second
+terminal. The browser and API servers both default to port 8080.
 
-- [Node.js customer operation](../docs/coakka-runtime/guides/first-npm-smoke.md):
-  a published-package walkthrough without cloning this repository.
-- [Node.js checkout, Python pricing](scenarios/order-quote-node-python/README.md):
-  edit a browser basket and receive a quote across two processes using Node.js 3.4.1 and Python 3.4.1.
-- [Customer applications](scenarios/customer-crud/framework-registry/README.md):
-  Spring Boot or Quarkus with Runtime 3.4.1 from Maven Central.
-- [Electron application](electron/registry-basic/README.md): a window sends work
-  through its main process.
-- [Files](../docs/coakka-runtime/guides/runtime-file-transfer.md) and
-  [streams](../docs/coakka-runtime/guides/runtime-streaming.md): follow the named
-  example's package requirements.
+| Example | What to try |
+| --- | --- |
+| [Stock check in any two languages](scenarios/stock-check/README.md) | Check two items locally, switch to TCP, swap caller and worker, then try a route miss, a stopped worker and a delayed reply. |
+| [Order quote from Node.js to Python](scenarios/order-quote-node-python/README.md) | Edit a browser basket with `npm run web` or use `npm run quote` for one request. The sample cart totals USD 48.00. |
+| [Checkout API with all three products](scenarios/order-quote-node-python/README.md#checkout-api-with-all-three-coakka-products) | Run `npm run checkout-api`. HTTP Runtime 2.5.1 accepts `POST /api/quote`, Runtime calls Python and Logger 1.2.7 records the outcome. Match the response ID to the Node.js log on shutdown. |
+| [Python inference from Go or Kotlin/JVM](scenarios/python-inference/README.md) | Ask `ai.classify` about an invoice. A simple rule returns `billing` without a model download. Then try a stopped worker or a short deadline. |
+| [Spring Boot or Quarkus customer app](scenarios/customer-crud/framework-registry/README.md) | Create, update, list and delete customers through local handlers using Maven Central packages. |
+| [Node.js customer operation](../docs/coakka-runtime/guides/first-npm-smoke.md) | Create a customer in one process without cloning this repository. |
+| [Electron desktop app](electron/registry-basic/README.md) | Send work from a window through the main process. |
+
+See [examples and use cases](../docs/coakka-runtime/guides/examples-and-use-cases.md)
+for file transfers, streams, devices and older demonstrations. Launchers
+marked **private candidate** require specific local packages. You can run
+every example in the table using public packages.
 
 ## Other languages and evaluations
 
