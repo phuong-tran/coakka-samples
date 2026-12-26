@@ -12,6 +12,7 @@ HTTP delivery, limits and shutdown.
 | Goal | Example | What to check |
 | --- | --- | --- |
 | Serve your first request | [Protocol listeners](protocol-listeners/README.md) | `GET /hello` returns `200` and `hello`. Check the HTTP version with curl. |
+| Operate a file service | [Uploads and live controls](operations/README.md) | Serve a web page, handle binary uploads, stream events, call a local origin, rotate credentials and check recovery under load. |
 | Build a JSON API | [Customer CRUD](customer-crud/README.md) in ten languages and runtimes | Create, read, update and delete a customer. Switch from memory to SQLite and read a saved record after restart. |
 | Explore routes and export OpenAPI | [Inspect 2.5.0](inspect/README.md) with a Node.js 2.5.1 service | Send a request and find `/hello` in the exported document. |
 | Ask Python to price an order | [Order Quote](../coakka-runtime/scenarios/order-quote-node-python/README.md#checkout-api-with-all-three-coakka-products), optional `npm run checkout-api` | Node.js serves `POST /api/quote` through HTTP Runtime 2.5.1. Runtime 3.4.1 carries the pricing request and reply. Match `x-correlation-id` to `requestId` in the Node.js log. |

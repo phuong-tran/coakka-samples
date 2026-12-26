@@ -12,6 +12,9 @@ the exact published connector from its normal registry or package manager.
 `bash run.sh coverage` to find a scenario before installing a package.
 For HTTP, try [customer CRUD with SQLite](coakka-http-runtime/customer-crud/README.md).
 For Runtime, [check stock in two languages](coakka-runtime/scenarios/stock-check/README.md).
+Then run a [file service](coakka-http-runtime/operations/README.md) with live
+controls or [route warehouse requests](coakka-runtime/scenarios/operations/README.md)
+between two workers.
 
 | I want to… | Product | Start here |
 | --- | --- | --- |

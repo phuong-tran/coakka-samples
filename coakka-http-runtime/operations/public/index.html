@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Loopback file desk</title>
+  <style>
+    body {
+      margin: 10vh auto;
+      padding: 0 1.5rem;
+      max-width: 36rem;
+      font: 1.1rem/1.6 system-ui;
+      color: #153043;
+      background: #f5f8fa;
+    }
+    form {
+      display: grid;
+      gap: 1rem;
+      border-top: 2px solid #17786d;
+      padding-block: 1.5rem;
+    }
+    h1 {
+      margin-bottom: 0;
+    }
+    input,
+    button {
+      font: inherit;
+      max-width: 100%;
+    }
+    button {
+      padding: 0.6rem;
+      background: #145c52;
+      color: white;
+      cursor: pointer;
+      border: 0;
+    }
+    a {
+      color: #145c52;
+    }
+  </style>
+  <main>
+    <h1>Loopback file desk</h1>
+    <p>Service <strong id="status">connecting</strong></p>
+    <p>
+      Keep one file of up to 4,096 bytes in memory. A new upload replaces the
+      previous file. Stopping the service clears it.
+    </p>
+    <form>
+      <label for="file">Choose a small file</label>
+      <input id="file" type="file" required />
+      <button>Upload</button>
+      <output aria-live="polite"></output>
+    </form>
+    <a href="/download" download="saved.bin">Download the current file</a>
+  </main>
+  <script>
+    const statusLabel = document.querySelector("#status");
+    fetch("/api/status")
+      .then((response) => (response.ok ? response.text() : "unavailable"))
+      .then((text) => {
+        statusLabel.textContent = text;
+      })
+      .catch(() => {
+        statusLabel.textContent = "offline";
+      });
+
+    document.querySelector("form").addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const output = document.querySelector("output");
+      const file = document.querySelector("#file").files[0];
+      if (file.size > 4096) {
+        output.textContent = "Choose a file of 4,096 bytes or less.";
+        return;
+      }
+      try {
+        const reply = await fetch("/upload", { method: "PUT", body: file });
+        output.textContent = reply.ok
+          ? "Upload saved."
+          : "Upload refused (HTTP " + reply.status + ").";
+      } catch {
+        output.textContent = "Could not reach the service.";
+      }
+    });
+  </script>
+</html>

@@ -1,0 +1,15 @@
+{
+  "name": "coakka-http-operations",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "start": "node operations.mjs"
+  },
+  "dependencies": {
+    "coakka-http-runtime-bun": "2.5.1",
+    "coakka-http-runtime-node": "2.5.1"
+  }
+}

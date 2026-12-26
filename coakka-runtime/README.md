@@ -57,6 +57,7 @@ terminal. The browser and API servers both default to port 8080.
 
 | Example | What to try |
 | --- | --- |
+| [Warehouse operations](scenarios/operations/README.md) | Send a stock notification, route to two replicas, replace a route, verify a file and cancel a stream. The guide identifies which programs need a peer to change routes. |
 | [Stock check in any two languages](scenarios/stock-check/README.md) | Check two items locally, switch to TCP, swap caller and worker, then try a route miss, a stopped worker and a delayed reply. |
 | [Order quote from Node.js to Python](scenarios/order-quote-node-python/README.md) | Edit a browser basket with `npm run web` or use `npm run quote` for one request. The sample cart totals USD 48.00. |
 | [Checkout API with all three products](scenarios/order-quote-node-python/README.md#checkout-api-with-all-three-coakka-products) | Run `npm run checkout-api`. HTTP Runtime 2.5.1 accepts `POST /api/quote`, Runtime calls Python and Logger 1.2.7 records the outcome. Match the response ID to the Node.js log on shutdown. |

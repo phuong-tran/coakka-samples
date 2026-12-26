@@ -17,6 +17,33 @@ class CoverageTest(unittest.TestCase):
         rows["H02"]["Java"] = ("Preview", "example")
         self.assertEqual(inventory.gaps(rows, ("H02",)), ["H02 Java", "H02 Bun"])
 
+    def test_advanced_roles(self):
+        rows = inventory.catalog()
+        self.assertEqual(
+            inventory.gaps(rows, inventory.SCENARIOS),
+            ["R06 Swift", "R07 C#", "R07 Swift"],
+        )
+        for code, entries in rows.items():
+            self.assertEqual(set(entries), set(inventory.HOSTS), code)
+
+    def test_worker_role_drift(self):
+        read = Path.read_text
+
+        def drift(file, **kwargs):
+            contents = read(file, **kwargs)
+            if (
+                file
+                == inventory.ROOT / inventory.RUNTIME / "scenarios/operations/matrix.py"
+            ):
+                return contents.replace('{"Swift", "C#"}', '{"Swift"}')
+            return contents
+
+        with (
+            patch.object(Path, "read_text", drift),
+            self.assertRaisesRegex(ValueError, "R07"),
+        ):
+            inventory.check_sources(inventory.ROOT, inventory.catalog())
+
     def test_unknown_host(self):
         hosts = patch.dict(inventory.CUSTOMERS, {"Fake": "node/server.mjs"})
         with hosts, self.assertRaisesRegex(ValueError, "H02 Fake"):

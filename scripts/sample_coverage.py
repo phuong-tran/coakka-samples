@@ -27,7 +27,7 @@ SCENARIOS = {
     "R01": "Local request and reply",
     "R02": "Two processes over TCP",
     "R03": "Caller and worker in different languages",
-    "R04": "Publishing and receiving events",
+    "R04": "Application events with a receipt",
     "R05": "Route miss, stopped peer and deadline",
     "R06": "Routing and replicas",
     "R07": "Replacing a route snapshot",
@@ -75,6 +75,51 @@ STOCK = {
     "Swift": "swift/Sources/StockCheck/StockCheck.swift",
 }
 
+HTTP_OPERATIONS = {
+    "C": "native/main.c",
+    "C++": "native/main.cpp",
+    "Go": "go/main.go",
+    "Java": "java/src/main/java/Operations.java",
+    "Kotlin": "kotlin/src/main/kotlin/Operations.kt",
+    "Python": "python/operations.py",
+    "Node.js": "javascript/operations.mjs",
+    "Bun": "javascript/operations.mjs",
+    "C#": "csharp/Program.cs",
+    "Swift": "swift/Sources/Operations/main.swift",
+}
+WAREHOUSE = {
+    "C": "native/main.c",
+    "C++": "native/main.cpp",
+    "Go": "go/main.go",
+    "Java": "java/src/main/java/Warehouse.java",
+    "Kotlin": "kotlin/src/main/kotlin/Warehouse.kt",
+    "Python": "python/warehouse.py",
+    "Node.js": "javascript/warehouse.mjs",
+    "Bun": "javascript/warehouse.mjs",
+    "C#": "csharp/Program.cs",
+    "Swift": "swift/Sources/Operations/Operations.swift",
+}
+# File Lane and Stream Lane exercises, respectively.
+LANES = {
+    "C": ("native/files.c", "native/streams.c"),
+    "C++": ("native/files.c", "native/streams.c"),
+    "Go": ("go/files.go", "go/stream.go"),
+    "Java": ("java/src/main/java/Transfers.java", "java/src/main/java/Frames.java"),
+    "Kotlin": (
+        "kotlin/src/main/kotlin/Transfers.kt",
+        "kotlin/src/main/kotlin/Frames.kt",
+    ),
+    "Python": ("python/lanes.py", "python/lanes.py"),
+    "Node.js": ("javascript/lanes.mjs", "javascript/lanes.mjs"),
+    "Bun": ("javascript/lanes.mjs", "javascript/lanes.mjs"),
+    "C#": ("csharp/Files.cs", "csharp/Streams.cs"),
+    "Swift": (
+        "swift/Sources/Operations/Files.swift",
+        "swift/Sources/Operations/Streams.swift",
+    ),
+}
+WORKERS_ONLY = {"R06": {"Swift"}, "R07": {"Swift", "C#"}}
+
 
 def catalog():
     rows = {code: {} for code in SCENARIOS}
@@ -88,23 +133,23 @@ def catalog():
     for language, entry in LISTENERS.items():
         path = f"{HTTP}/protocol-listeners/{entry}"
         include("H01", language, path)
-        include("H08", language, path, "TLS")
     for language, entry in CUSTOMERS.items():
-        path = f"{HTTP}/customer-crud/{entry}"
-        include("H02 H03", language, path)
-        include("H11", language, path, "Body limit")
-    include("H09", "Node.js", f"{HTTP}/inspect/inspect-demo.mjs", "Inspect")
-    camera = f"{RUNTIME}/demos/rpi-camera/src/stream_lane_camera_web_gateway.cc"
-    include("H04 H06", "C++", camera, "Camera")
-    include(
-        "R09",
-        "C++",
-        f"{RUNTIME}/demos/rpi-camera/src/stream_lane_camera_web_demo.cc",
-        "Camera",
-    )
+        include("H02 H03", language, f"{HTTP}/customer-crud/{entry}")
+    for language, entry in HTTP_OPERATIONS.items():
+        include(
+            "H04 H05 H06 H07 H08 H09 H10 H11", language, f"{HTTP}/operations/{entry}"
+        )
     for language, entry in STOCK.items():
         include("R01 R02 R03 R05", language, f"{RUNTIME}/scenarios/stock-check/{entry}")
-    include("R10", "C", f"{RUNTIME}/native/pressure/main.c", "Pressure")
+    operations = f"{RUNTIME}/scenarios/operations"
+    for language, entry in WAREHOUSE.items():
+        path = f"{operations}/{entry}"
+        include("R04 R11", language, path)
+        for code, workers in WORKERS_ONLY.items():
+            include(code, language, path, "Worker" if language in workers else "Source")
+        files, streams = LANES[language]
+        include("R08 R10", language, f"{operations}/{files}")
+        include("R09", language, f"{operations}/{streams}")
     return rows
 
 
@@ -143,6 +188,29 @@ def check_sources(root, rows):
     stock = runtime / "scenarios/stock-check"
     check_matrix(http / "customer-crud", "SERVERS")
     check_matrix(stock, "HOSTS")
+    desk = http / "operations"
+    warehouse = runtime / "scenarios/operations"
+    check_matrix(desk, "SERVERS")
+    check_matrix(warehouse, "HOSTS")
+    for asset in (
+        desk / "public/index.html",
+        warehouse / "javascript/stream-worker.mjs",
+    ):
+        if not asset.is_file() or not asset.stat().st_size:
+            raise ValueError(f"Missing {asset.relative_to(root)}")
+    matrix = ast.parse((warehouse / "matrix.py").read_text(encoding="utf-8"))
+    for code, key in (("R06", "REPLICA_WORKERS_ONLY"), ("R07", "RELOAD_WORKERS_ONLY")):
+        roles = [
+            ast.literal_eval(node.value)
+            for node in matrix.body
+            if isinstance(node, ast.Assign)
+            and any(
+                isinstance(target, ast.Name) and target.id == key
+                for target in node.targets
+            )
+        ]
+        if roles != [WORKERS_ONLY[code]]:
+            raise ValueError(f"{code}: worker roles differ from matrix.py")
     listener_guide = (http / "protocol-listeners/README.md").read_text(encoding="utf-8")
     for pin in (
         "coakka-http-runtime-node@2.5.1",
@@ -153,6 +221,19 @@ def check_sources(root, rows):
         if not re.search(re.escape(pin) + r"(?![.\w+-])", listener_guide):
             raise ValueError(f"H01: expected {pin}")
     checks = {
+        desk / "native/CMakeLists.txt": "CoAkkaHttpHost 2.5.0 EXACT",
+        desk / "go/go.mod": "github.com/phuong-tran/coakka-http-runtime-go/v2 v2.5.1",
+        desk
+        / "csharp/Operations.csproj": 'Include="CoAkka.Http.Runtime" Version="[2.5.1]"',
+        desk / "swift/Package.swift": 'coakka-http-runtime-swift.git", exact: "2.5.1"',
+        desk / "python/requirements.txt": "coakka-http-runtime-python==2.5.1",
+        desk / "java/pom.xml": "<coakka.version>2.5.1</coakka.version>",
+        desk / "kotlin/pom.xml": "<coakka.version>2.5.1</coakka.version>",
+        warehouse / "native/CMakeLists.txt": "CoAkkaRuntimeNativeV2 3.4 EXACT",
+        warehouse
+        / "csharp/Operations.csproj": 'Include="CoAkka.Runtime" Version="[3.4.1]"',
+        warehouse / "swift/Package.swift": 'coakka-runtime-swift.git", exact: "3.4.1"',
+        warehouse / "python/requirements.txt": "coakka-runtime-python==3.4.1",
         stock / "native/CMakeLists.txt": "CoAkkaRuntimeNativeV2 3.4 EXACT",
         stock
         / "csharp/StockCheck.csproj": 'Include="CoAkka.Runtime" Version="[3.4.1]"',
@@ -188,6 +269,7 @@ def check_sources(root, rows):
         "go/registry-basic",
         "scenarios/python-inference/go-client",
         "scenarios/stock-check/go",
+        "scenarios/operations/go",
     ):
         checks[runtime / folder / "go.mod"] = (
             "github.com/phuong-tran/coakka-runtime-go/v3 v3.4.1"
@@ -204,6 +286,14 @@ def check_sources(root, rows):
             raise ValueError(f"{path.relative_to(root)}: expected {pin}")
 
     packages = {
+        desk / "javascript": {
+            "coakka-http-runtime-node": "2.5.1",
+            "coakka-http-runtime-bun": "2.5.1",
+        },
+        warehouse / "javascript": {
+            "coakka-runtime-node": "3.4.1",
+            "coakka-runtime-bun": "3.4.1",
+        },
         stock / "javascript": {
             "coakka-runtime-node": "3.4.1",
             "coakka-runtime-bun": "3.4.1",
@@ -225,7 +315,12 @@ def check_sources(root, rows):
         manifest = directory / "package.json"
         deps = json.loads(manifest.read_text(encoding="utf-8"))["dependencies"]
         lock = directory / "package-lock.json"
-        require_lock = directory in (stock / "javascript", http / "customer-crud/node")
+        require_lock = directory in (
+            stock / "javascript",
+            http / "customer-crud/node",
+            desk / "javascript",
+            warehouse / "javascript",
+        )
         locked = (
             json.loads(lock.read_text(encoding="utf-8"))["packages"]
             if require_lock
@@ -246,6 +341,8 @@ def check_sources(root, rows):
                 )
 
     for project in (
+        warehouse / "java",
+        warehouse / "kotlin",
         stock / "java",
         stock / "kotlin",
         runtime / "scenarios/python-inference/jvm-client",
@@ -291,9 +388,16 @@ def render(rows):
                 lines.append("| " + " | ".join(cells) + " |")
         lines.append("")
     lines += [
+        "**Worker** means that the host serves both bins and Go runs the routing commands.",
+        "Swift needs this for R06 and R07, C# for R07. R04 sends a stock change as an",
+        "application request with a receipt. The native one-way EVENT envelope is separate.",
+        "R11 accepts explicit host addresses. The automated check uses loopback.",
+        "",
         "## Run a complete application",
         "",
         "- [Customer CRUD](coakka-http-runtime/customer-crud/README.md) uses the same HTTP checks in memory and after a SQLite restart.",
+        "- [HTTP file desk](coakka-http-runtime/operations/README.md) serves a frontend and binary data. Try streaming, credential rotation, Inspect and recovery under load.",
+        "- [Warehouse](coakka-runtime/scenarios/operations/README.md) routes stock changes, switches replicas and moves files and frames.",
         "- [Stock check](coakka-runtime/scenarios/stock-check/README.md) lets any host act as the caller or worker. Check both directions and failure outcomes.",
         "- [Checkout](coakka-runtime/scenarios/order-quote-node-python/README.md) connects Node.js and Python. Choose the checkout API to add HTTP Runtime and Logger.",
         "- [Classification](coakka-runtime/scenarios/python-inference/README.md) includes a Go or Kotlin caller, a Python worker and a deadline test.",
@@ -309,7 +413,7 @@ def render(rows):
         "With Python 3.11+, run `bash run.sh coverage --check` from the repository root to validate the index.",
         "Use `bash run.sh coverage --require H01 H02 H03 R01 R02 R03 R05` to report every missing host in",
         "those exercises. This stricter check also rejects partial entries.",
-        "Run `python3 matrix.py` inside customer-crud or stock-check after building all ten apps.",
+        "Follow the build and matrix instructions in each application guide to exercise live services.",
         "",
     ]
     return "\n".join(lines)

@@ -7,6 +7,13 @@ and checksums live in the versioned
 
 ## Common exercises across ten hosts — 2026-12-26
 
+- Try eight [HTTP file service exercises](coakka-http-runtime/operations/README.md)
+  including binary transfers, WebSocket reconnect, live configuration,
+  mutual TLS and Inspect with the 2.5.1 packages.
+- Run seven [warehouse exercises](coakka-runtime/scenarios/operations/README.md)
+  with Runtime 3.4.1. Check caller and worker combinations on loopback.
+  Swift uses a peer for replica routing and snapshot replacement. C# uses
+  one for snapshot replacement.
 - Compare [examples by language](SCENARIOS.md) and check the source inventory
   with `bash run.sh coverage --check`.
 - Use [HTTP Runtime 2.5.1](coakka-http-runtime/README.md) to serve the same
