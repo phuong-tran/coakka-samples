@@ -1,11 +1,12 @@
 # Run the HTTP version samples
 
 Use connector 2.5.1 for Go, C#, Java, Kotlin, Node.js, Bun, Python and Swift.
-For C and C++ use the [Core SDK 2.3.0 for your platform](https://github.com/phuong-tran/coakka-publish/tree/main/coakka-http-runtime/native/releases/2.3.0) for these exercises.
+For C and C++ use the [SDK 2.5.0 for your platform](https://github.com/phuong-tran/coakka-http-runtime-go/releases/tag/v2.5.1) for these exercises.
 
 Each sample serves `GET /hello` and returns `hello`. Start one mode,
 run the matching curl command, then stop the sample before starting a
-different mode. After curl completes, press Enter to close the C or C++
+different mode. Prepare the commands first. C and C++ wait up to 15 seconds
+for each request. Send the three `multi` requests in sequence. After curl completes, press Enter to close the C or C++
 example.
 
 | Mode | Address | Listener |
@@ -47,9 +48,8 @@ bash ../scripts/generate-test-certificates.sh "$certs"
 ```
 
 Use the curl command in the mode's linked guide from the root of the Samples
-checkout to check the status and negotiated version. The Go, Node.js, Bun,
-Python, Java, Kotlin, C# and Swift examples support `multi`. The C and C++
-samples use standalone listeners.
+checkout to check the status and negotiated version. All ten examples support `multi`. For C and C++,
+send one request in standalone mode or all three in `multi` before pressing Enter.
 
 ## Node.js or Bun
 
@@ -133,8 +133,9 @@ set `$certs = Join-Path $PWD "http-test-tls"` before entering the sample directo
 
 Use CMake 3.24 or newer and [prepare the samples](#prepare-the-samples).
 Set `sdk` to the absolute directory of the verified and extracted
-[SDK 2.3.0](https://github.com/phuong-tran/coakka-publish/tree/main/coakka-http-runtime/native/releases/2.3.0).
-The C++ example compiles the same listener and route with the C++ compiler.
+[SDK 2.5.0](https://github.com/phuong-tran/coakka-http-runtime-go/releases/tag/v2.5.1).
+Use a C11 and a C++20 compiler. Both programs register the same route.
+The C++ example releases the service through a scope owner.
 [C source](server.c) · [C++ entry point](server.cpp)
 
 If CMake fails its compiler check on macOS, follow the
@@ -180,7 +181,7 @@ If CMake chooses the wrong Visual Studio installation, use the optional
 ## C#
 
 After you [prepare the samples](#prepare-the-samples), run the [C# project](csharp/) with
-.NET 8 or later. The project restores `CoAkka.Http.Runtime` 2.5.1
+the .NET 8 runtime and a .NET 8 or newer SDK. The project restores `CoAkka.Http.Runtime` 2.5.1
 from NuGet. Use one mode at a time.
 
 ```sh

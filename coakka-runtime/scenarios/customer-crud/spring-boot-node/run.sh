@@ -24,6 +24,8 @@ Usage:
 
 Default command is 'check'. Run 'store' first, then 'web' in another terminal.
 Use 'dev' to build and run both processes from one shell.
+Start commands require Python 3. Use Ctrl+C in the launching terminal to stop.
+The separate 'stop' command prints instructions only.
 EOF
 }
 
@@ -37,78 +39,40 @@ require_node_commands() {
   coakka_require_command npm "Install npm, then retry."
 }
 
-run_web() {
-  require_web_commands
-  bash "${repo_root}/gradlew" -p "${repo_root}" "${web_build_task}" --quiet
-  exec java -jar "${web_jar}" \
-    --sample.connector.system-name=customer-web-node-topology \
-    --sample.connector.node-id=customer-web-node-topology-node \
-    --sample.connector.local-port=19111 \
-    --sample.connector.peer-port=19112
-}
-
-run_store() {
-  require_node_commands
-
-  local tmp_dir
-  tmp_dir="$(mktemp -d)"
-  trap "rm -rf '${tmp_dir}'" EXIT
+prepare_node_workspace() {
+  local tmp_dir="$1"
   cp "${script_dir}/store.mjs" "${tmp_dir}/store.mjs"
-
-  (
-    cd "${tmp_dir}"
-    npm init -y >/dev/null
-    npm install --prefer-online coakka-v2-connector-node@2.5.2 >/dev/null
-    exec node store.mjs
-  )
-}
-
-run_dev() {
-  require_web_commands
-  require_node_commands
-
-  local tmp_dir store_pid web_pid
-  tmp_dir="$(mktemp -d)"
-  cp "${script_dir}/store.mjs" "${tmp_dir}/store.mjs"
-
   (
     cd "${tmp_dir}"
     npm init -y >/dev/null
     npm install --prefer-online coakka-v2-connector-node@2.5.2 >/dev/null
   )
-  bash "${repo_root}/gradlew" -p "${repo_root}" "${web_build_task}" --quiet
-  stop_ports
+}
 
-  (cd "${tmp_dir}" && node store.mjs) &
-  store_pid="$!"
-  sleep 2
-  java -jar "${web_jar}" \
-    --sample.connector.system-name=customer-web-node-topology \
-    --sample.connector.node-id=customer-web-node-topology-node \
-    --sample.connector.local-port=19111 \
-    --sample.connector.peer-port=19112 &
-  web_pid="$!"
+prepare_services() {
+  local tmp_dir="$1" mode="$2"
+  if [[ "${mode}" != web ]]; then
+    require_node_commands
+    prepare_node_workspace "${tmp_dir}"
+  fi
+  if [[ "${mode}" == dev || "${mode}" == web ]]; then
+    require_web_commands
+    bash "${repo_root}/gradlew" -p "${repo_root}" "${web_build_task}" --quiet
+  fi
+}
 
-  cleanup() {
-    if [[ -n "${web_pid:-}" ]]; then
-      kill "${web_pid}" 2>/dev/null || true
-    fi
-    if [[ -n "${store_pid:-}" ]]; then
-      kill "${store_pid}" 2>/dev/null || true
-    fi
-    if [[ -n "${tmp_dir:-}" ]]; then
-      rm -rf "${tmp_dir}"
-    fi
-  }
-  trap cleanup EXIT INT TERM
-
-  coakka_note "dev running: open http://localhost:8081"
-  while kill -0 "${web_pid}" 2>/dev/null && kill -0 "${store_pid}" 2>/dev/null; do
-    sleep 1
-  done
-  cleanup
-  trap - EXIT INT TERM
-  wait "${web_pid}" "${store_pid}" 2>/dev/null || true
+run_service() {
+  local tmp_dir="$1"
+  case "$2" in
+    store) exec node "${tmp_dir}/$2.mjs" ;;
+    web)
+      exec java -jar "${web_jar}" \
+        --sample.connector.system-name=customer-web-node-topology \
+        --sample.connector.node-id=customer-web-node-topology-node \
+        --sample.connector.local-port=19111 \
+        --sample.connector.peer-port=19112
+      ;;
+  esac
 }
 
 check_scenario() {
@@ -156,28 +120,29 @@ smoke() {
     -X DELETE http://127.0.0.1:8081/api/customers/cust-001
 }
 
-stop_ports() {
-  coakka_stop_ports 8081 19111 19112
-}
+# The foreground launcher sources these functions to prepare and exec each service.
+if [[ "${BASH_SOURCE[0]}" != "$0" ]]; then
+  return 0
+fi
 
 case "${1:-}" in
   ""|check)
     check_scenario
     ;;
-  store)
-    run_store
-    ;;
   dev)
-    run_dev
+    coakka_launch_customer "${script_dir}/run.sh" 8081 19111 19112 --services store web
     ;;
   web)
-    run_web
+    coakka_launch_customer "${script_dir}/run.sh" 8081 19111 --services web
+    ;;
+  store)
+    coakka_launch_customer "${script_dir}/run.sh" 19112 --services store
     ;;
   smoke)
     smoke
     ;;
   stop)
-    stop_ports
+    coakka_customer_stop_help
     ;;
   help|-h|--help)
     print_usage

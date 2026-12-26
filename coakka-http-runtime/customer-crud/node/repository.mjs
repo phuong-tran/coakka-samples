@@ -20,8 +20,9 @@ function memoryRepository() {
 export async function openRepository(path) {
   if (path === undefined) return memoryRepository();
 
-  const { DatabaseSync } = await import("node:sqlite");
-  const database = new DatabaseSync(path);
+  const database = process.versions.bun
+    ? new (await import("bun:sqlite")).Database(path, { create: true })
+    : new (await import("node:sqlite")).DatabaseSync(path);
   try {
     database.exec(
       "CREATE TABLE IF NOT EXISTS customers (id TEXT PRIMARY KEY NOT NULL, name TEXT NOT NULL)",

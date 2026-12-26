@@ -1,5 +1,8 @@
 # Spring Boot to Spring Boot Customer CRUD
 
+Both services use JVM Runtime 2.5.2. For the current 3.4.1
+[Spring Boot example](../framework-registry/README.md#spring-boot), use the registry build.
+
 This scenario runs two Spring Boot processes:
 
 | Service | Role | HTTP | Runtime target | Runtime endpoint |
@@ -90,7 +93,13 @@ names, schema metadata, and DTO shapes.
 
 ## Run
 
-From this directory:
+Use Bash on a POSIX system with JDK 17.
+Startup requires Python 3 (`python3` or the interpreter set in `COAKKA_PYTHON`).
+The `dev` command checks ports 8081, 19101 and 19102 before building. If a
+port is occupied, startup stops and names the port. Leave its owner running
+and retry when the port is free.
+
+To check the build, run this from the sample directory.
 
 ```sh
 bash run.sh
@@ -124,7 +133,17 @@ Open:
 
 ## Smoke
 
-With both services running:
+To build both services, wait for the web process, check the transport,
+run the smoke requests and stop the services in one terminal, use the
+following command. It also requires `curl` and `lsof`. Start with the
+three ports free.
+
+```sh
+bash run.sh dev --smoke
+```
+
+If you already started the two services yourself, run only the requests
+against that local sample:
 
 ```sh
 bash run.sh smoke
@@ -136,9 +155,10 @@ diagnostic and fails if customer traffic returns a runtime delivery failure.
 
 ## Stop
 
-```sh
-bash run.sh stop
-```
+Press Ctrl+C in the terminal running `bash run.sh dev`. If you launched the
+services separately, press Ctrl+C in each terminal, starting with `web`,
+then `store`. The standalone `stop` command only prints instructions.
+It never stops a process by port.
 
 ## Expected Browser Flow
 

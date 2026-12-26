@@ -8,9 +8,7 @@ from threading import Event
 from uuid import uuid4
 
 from coakka_http import BodyPolicy, Builder, Header, Headers, Response
-
 from repository import Customer, MemoryRepository, SqliteRepository
-
 
 JSON_HEADER = Header("content-type", "application/json")
 BODY_POLICY = BodyPolicy(
@@ -28,12 +26,21 @@ def json_response(status, value, extra_headers=()):
     )
 
 
+def reject_nonfinite(value):
+    # The standard decoder also accepts NaN and Infinity unless told otherwise.
+    raise ValueError(f"Invalid JSON number: {value}")
+
+
 def read_name(request):
     try:
-        body = json.loads(request.text())
+        body = json.loads(request.text(), parse_constant=reject_nonfinite)
         if isinstance(body, dict) and isinstance(body.get("name"), str):
             name = body["name"].strip()
-            if 0 < len(name.encode("utf-8")) <= 80:
+            if (
+                "\x00" not in name
+                and "\ufffd" not in name
+                and 0 < len(name.encode("utf-8")) <= 80
+            ):
                 return name
     except (UnicodeError, ValueError, RecursionError):
         return None

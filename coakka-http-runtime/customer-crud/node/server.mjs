@@ -1,7 +1,10 @@
 import { randomUUID } from "node:crypto";
 import { parseArgs } from "node:util";
-import { Builder, Header, Response } from "coakka-http-runtime-node";
 import { openRepository } from "./repository.mjs";
+
+const { Builder, Header, Response } = process.versions.bun
+  ? await import("coakka-http-runtime-bun")
+  : await import("coakka-http-runtime-node");
 
 const jsonHeaders = [new Header("content-type", "application/json")];
 const bodyOptions = {
@@ -29,7 +32,12 @@ function readName(request) {
     const input = JSON.parse(decoder.decode(request.bytes()));
     if (typeof input?.name === "string") {
       const name = input.name.trim();
-      if (name.length > 0 && encoder.encode(name).byteLength <= 80) {
+      if (
+        name.length > 0 &&
+        name.isWellFormed() &&
+        !/[\u0000\ufffd]/u.test(name) &&
+        encoder.encode(name).byteLength <= 80
+      ) {
         return name;
       }
     }

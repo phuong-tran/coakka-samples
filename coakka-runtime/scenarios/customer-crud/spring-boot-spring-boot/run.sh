@@ -19,7 +19,7 @@ Spring Boot to Spring Boot customer CRUD
 Usage:
   bash run.sh
   bash run.sh check
-  bash run.sh dev
+  bash run.sh dev [--smoke]
   bash run.sh store
   bash run.sh web
   bash run.sh build
@@ -29,6 +29,9 @@ Usage:
 
 Default command is 'check'. Run 'store' first, then 'web' in another terminal.
 Use 'dev' to build and run both processes from one shell.
+Use 'dev --smoke' to check those processes and stop them automatically.
+Start commands require Python 3. Use Ctrl+C in the launching terminal to stop.
+The separate 'stop' command prints instructions only.
 EOF
 }
 
@@ -43,42 +46,38 @@ build_jars() {
   coakka_note "check ok: built Spring Boot web and store jars"
 }
 
-run_dev() {
-  local store_pid="" web_pid=""
+prepare_services() {
+  require_runtime_commands
+  case "$2" in
+    dev) build_jars ;;
+    store) bash "${repo_root}/gradlew" -p "${repo_root}" "${store_build_task}" --quiet ;;
+    web) bash "${repo_root}/gradlew" -p "${repo_root}" "${web_build_task}" --quiet ;;
+  esac
+}
 
-  build_jars
-  stop_ports
+run_service() {
+  case "$2" in
+    store) exec java -jar "${store_jar}" ;;
+    web) exec java -jar "${web_jar}" ;;
+  esac
+}
 
-  java -jar "${store_jar}" &
-  store_pid="$!"
-  sleep 2
-  java -jar "${web_jar}" &
-  web_pid="$!"
-
-  cleanup() {
-    if [[ -n "${web_pid:-}" ]]; then
-      kill "${web_pid}" 2>/dev/null || true
-    fi
-    if [[ -n "${store_pid:-}" ]]; then
-      kill "${store_pid}" 2>/dev/null || true
-    fi
-  }
-  trap cleanup EXIT INT TERM
-
-  coakka_note "dev running: open http://localhost:8081"
-  while kill -0 "${web_pid}" 2>/dev/null && kill -0 "${store_pid}" 2>/dev/null; do
-    sleep 1
-  done
-  cleanup
-  trap - EXIT INT TERM
-  wait "${web_pid}" "${store_pid}" 2>/dev/null || true
+smoke_request() {
+  local label="$1"
+  shift
+  # In supervised mode, fail closed if the web child lost the listener.
+  if [[ -n "${COAKKA_SMOKE_WEB_PID:-}" ]]; then
+    lsof -nP -a -p "${COAKKA_SMOKE_WEB_PID}" -iTCP:8081 -sTCP:LISTEN >/dev/null ||
+      coakka_die "The supervised web service is no longer listening."
+  fi
+  coakka_customer_smoke_request "${label}" --noproxy '*' --connect-timeout 2 --max-time 8 --max-filesize 262144 "$@"
 }
 
 reload_routes() {
   coakka_require_command curl "Install curl, then retry."
   coakka_require_file "${routes_file}" "The route hot reload sample needs routes.yml."
 
-  coakka_customer_smoke_request "reload runtime routes from routes.yml" \
+  smoke_request "reload runtime routes from routes.yml" \
     -X POST http://127.0.0.1:8081/api/customers/runtime/reload-routes \
     -H 'Content-Type: application/x-yaml' \
     --data-binary @"${routes_file}"
@@ -87,51 +86,54 @@ reload_routes() {
 smoke() {
   coakka_require_command curl "Install curl, then retry."
 
-  coakka_customer_smoke_request "read runtime diagnostics" \
+  smoke_request "read runtime diagnostics" \
     http://127.0.0.1:8081/api/customers/runtime
 
   reload_routes
 
-  coakka_customer_smoke_request "trigger route-miss diagnostic" \
+  smoke_request "trigger route-miss diagnostic" \
     -X POST http://127.0.0.1:8081/api/customers/route-miss
 
-  coakka_customer_smoke_request "create customer through runtime message" \
+  smoke_request "create customer through runtime message" \
     -X POST http://127.0.0.1:8081/api/customers \
     -H 'Content-Type: application/json' \
     -d '{"id":"cust-001","name":"Ada Lovelace","email":"ada@example.com","tier":"silver","notes":"smoke"}'
 
-  coakka_customer_smoke_request "update customer through runtime message" \
+  smoke_request "update customer through runtime message" \
     -X PUT http://127.0.0.1:8081/api/customers/cust-001 \
     -H 'Content-Type: application/json' \
     -d '{"name":"Ada Lovelace","email":"ada@example.com","tier":"gold","notes":"updated"}'
 
-  coakka_customer_smoke_request "list customers through runtime message" \
+  smoke_request "list customers through runtime message" \
     http://127.0.0.1:8081/api/customers
 
-  coakka_customer_smoke_request "delete customer through runtime message" \
+  smoke_request "delete customer through runtime message" \
     -X DELETE http://127.0.0.1:8081/api/customers/cust-001
 }
 
-stop_ports() {
-  coakka_stop_ports 8081 19101 19102
-}
+# The foreground launcher sources these functions to prepare and exec each service.
+if [[ "${BASH_SOURCE[0]}" != "$0" ]]; then
+  return 0
+fi
 
 case "${1:-}" in
   ""|check)
     build_jars
     ;;
-  store)
-    require_runtime_commands
-    bash "${repo_root}/gradlew" -p "${repo_root}" "${store_build_task}" --quiet
-    exec java -jar "${store_jar}"
-    ;;
   dev)
-    run_dev
+    if [[ "$#" == 2 && "$2" == "--smoke" ]]; then
+      coakka_require_command lsof "Install lsof to verify the supervised web listener."
+      coakka_require_command curl "Install curl, then retry."
+      coakka_launch_customer "${script_dir}/run.sh" 8081 19101 19102 --services store web --smoke
+    fi
+    [[ "$#" == 1 ]] || coakka_die "Usage: bash run.sh dev [--smoke]"
+    coakka_launch_customer "${script_dir}/run.sh" 8081 19101 19102 --services store web
     ;;
   web)
-    require_runtime_commands
-    bash "${repo_root}/gradlew" -p "${repo_root}" "${web_build_task}" --quiet
-    exec java -jar "${web_jar}"
+    coakka_launch_customer "${script_dir}/run.sh" 8081 19101 --services web
+    ;;
+  store)
+    coakka_launch_customer "${script_dir}/run.sh" 19102 --services store
     ;;
   build)
     build_jars
@@ -143,7 +145,7 @@ case "${1:-}" in
     smoke
     ;;
   stop)
-    stop_ports
+    coakka_customer_stop_help
     ;;
   help|-h|--help)
     print_usage

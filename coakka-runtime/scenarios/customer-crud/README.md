@@ -1,31 +1,30 @@
 # Runtime Customer CRUD Scenarios
 
-This scenario track turns Runtime examples into a
-small web workflow that is easy to understand from any language background.
-
-The story is intentionally ordinary:
-
-- a user opens a web page
-- the user adds, edits, deletes, and lists customers
-- the web-facing service or desktop frontend sends typed runtime requests
-- the owner process or registered handler mutates or reads its in-memory customer table
-- one web page explains the message path and shows runtime diagnostics beside
-  the business state
-
-The goal is not to teach customer management. The goal is to make process,
-language, routing, request/reply, deadletter, and diagnostics visible through a
-workflow people already understand.
+Create, list, edit and delete customers in a browser. The framework handles
+HTTP, CoAkka Runtime routes each request to an application handler, and the
+handler updates an in-memory store. Closing the app clears the customer data.
 
 ## Start with a released package
 
-Use the [Spring Boot or Quarkus registry build](framework-registry/README.md)
-for a customer application on published Runtime 3.3.1. It gives exact commands,
-browser URLs, source files and how to stop the app.
+With JDK 17 and a [Samples checkout](../../../docs/coakka-runtime/getting-started.md#get-the-examples),
+choose a command in the [framework registry guide](framework-registry/README.md).
+The `framework-registry` build uses Runtime and framework adapters **3.4.1**
+from Maven Central. Run one app at a time.
 
-Other local, desktop and cross-process launchers below retain their own pinned
-or local-package requirements. Each launcher documents its own package requirements.
-For a smaller example in your own language, use the
-[first-run guide](../../../docs/coakka-runtime/getting-started.md).
+| Run | Open | Where the request goes |
+| --- | --- | --- |
+| [Spring Boot](framework-registry/README.md#spring-boot) | `http://localhost:8082` | A separate local handler for each operation |
+| [Quarkus](framework-registry/README.md#quarkus) | `http://localhost:8083` | One local handler for `samples.customer.store` |
+
+Create a customer and check the list. Stop the app with Ctrl+C in the
+terminal that launched it. If the HTTP port is occupied, leave the existing
+process running and try the other example or wait until the port is free.
+
+The registry build reuses the code in `spring-boot-starter-local` and
+`quarkus-local`. The `run.sh` files in those two folders invoke the
+**private 3.0.0 candidate** build in `framework-candidate`. They require
+local packages and are unnecessary for the registry examples. The older
+desktop and multi-process examples below retain their own versions.
 
 ## Contents
 
@@ -55,10 +54,10 @@ Runtime diagnostics stay visible but secondary.
 
 ## Shared Domain Contract
 
-All topologies should keep the same typed payload contract so the language swap
-is the only changing variable.
-
-Targets:
+The examples share customer fields and operations. The Spring Boot starter
+uses `samples.customer.create`, `samples.customer.update`,
+`samples.customer.delete` and `samples.customer.list` as separate targets.
+The following table describes the single-store examples.
 
 | Target | Owner |
 | --- | --- |
@@ -134,7 +133,9 @@ transport speed.
 
 ### Spring Boot Single Process
 
-This is scaffolded under `spring-boot-single-process/` as the same-process happy path.
+The [single-process example](spring-boot-single-process/README.md) uses JVM
+Runtime 2.5.2. For the current starter, use the
+[Spring Boot registry build](framework-registry/README.md#spring-boot).
 
 | Surface | Language | Role | HTTP | Runtime endpoint |
 | --- | --- | --- | --- | --- |
@@ -152,13 +153,13 @@ This scenario does not exercise remote cross-process transport.
 
 ### Spring Boot Starter Same-Process
 
-This is scaffolded under `spring-boot-starter-local/` as the same-process Spring
-Boot starter shape.
+The [Spring Boot registry build](framework-registry/README.md#spring-boot)
+uses the [starter application](spring-boot-starter-local/README.md).
 
 | Surface | Language | Role | HTTP | Runtime endpoint |
 | --- | --- | --- | --- | --- |
 | `customer-app` web/API | JVM / Spring Boot | web UI and HTTP API | `8082` | source-only |
-| `@CoAkkaHandler` methods | JVM / Spring Boot | same-process customer capabilities | none | `127.0.0.1:19172` |
+| `@CoAkkaHandler` methods | JVM / Spring Boot | same-process customer capabilities | none | local handlers, no TCP listener |
 
 Flow:
 
@@ -174,15 +175,14 @@ same-process starter API shape is stable.
 
 ### Quarkus Same-Process
 
-This is scaffolded under `quarkus-local/` as a Quarkus/Kotlin same-process proof
-for the `coakka.quarkus:coakka-quarkus-extension` adapter shape. The sample
-consumes the public Quarkus extension built against native runtime
-`1.4.1+9e02a51d` with adapter generation `1.4.1-g9e02a51d-4e7cda4`.
+The [Quarkus registry build](framework-registry/README.md#quarkus) uses the
+[Kotlin application](quarkus-local/README.md) and the Maven Central
+`io.github.phuong-tran.coakka:quarkus-extension:3.4.1` adapter.
 
 | Surface | Language | Role | HTTP | Runtime endpoint |
 | --- | --- | --- | --- | --- |
 | `customer-app` web/API | JVM / Quarkus Kotlin | web UI and HTTP API | `8083` | source-only |
-| `customer-app` store handler | JVM / Quarkus Kotlin | in-process customer table | none | `127.0.0.1:19182` |
+| `customer-app` store handler | JVM / Quarkus Kotlin | in-process customer table | none | local handler, no TCP listener |
 
 Flow:
 
@@ -244,8 +244,8 @@ payload vocabulary from Python without introducing a web layer.
 
 ### Spring Boot to Spring Boot
 
-This is now scaffolded under `spring-boot-spring-boot/` as the reference
-implementation.
+The [two-process Spring Boot example](spring-boot-spring-boot/README.md)
+uses JVM Runtime 2.5.2 in both processes.
 
 | Service | Language | Role | HTTP | Runtime endpoint |
 | --- | --- | --- | --- | --- |
@@ -264,34 +264,28 @@ Flow:
 
 ### Spring Boot to Node.js
 
-This is scaffolded under `spring-boot-node/`. It keeps the Spring Boot web/API
-service and replaces the state owner with Node.js.
+The [Node.js store example](spring-boot-node/README.md) keeps the Spring Boot
+web service and moves the customer table into Node.js.
 
 | Service | Language | Role | HTTP | Runtime endpoint |
 | --- | --- | --- | --- | --- |
 | `customer-web` | JVM / Spring Boot | web UI and HTTP API | `8081` | `127.0.0.1:19111` |
 | `customer-store-node` | Node.js | headless in-memory customer table | none | `127.0.0.1:19112` |
 
-This scenario proves the runtime contract survives replacing the store process
-process language while the web workflow stays unchanged.
-
 ### Spring Boot to Go
 
-This is scaffolded under `spring-boot-go/`. It keeps the Spring Boot web/API
-service and replaces the state owner with Go.
+The [Go store example](spring-boot-go/README.md) keeps the Spring Boot web
+service and moves the customer table into Go.
 
 | Service | Language | Role | HTTP | Runtime endpoint |
 | --- | --- | --- | --- | --- |
 | `customer-web` | JVM / Spring Boot | web UI and HTTP API | `8081` | `127.0.0.1:19121` |
 | `customer-store-go` | Go | headless in-memory customer table | none | `127.0.0.1:19122` |
 
-This scenario makes Go feel like a normal service participant, not a special
-synthetic sample sidecar.
-
 ### Spring Boot to C#
 
-This is scaffolded under `spring-boot-csharp/`. It keeps the Spring Boot
-web/API service and replaces the state owner with C#/.NET.
+The [C# store example](spring-boot-csharp/README.md) keeps the Spring Boot
+web service and moves the customer table into a .NET process.
 
 | Service | Language | Role | HTTP | Runtime endpoint |
 | --- | --- | --- | --- | --- |
@@ -304,9 +298,8 @@ Go, without adding a C# store REST API.
 
 ### Spring Boot to Multiple Node.js Services
 
-This is scaffolded under `spring-boot-nodes/`. It keeps the Spring Boot web/API
-service and adds two Node.js services: one authoritative store and one audit
-event receiver.
+The [Node.js store and audit example](spring-boot-nodes/README.md) connects
+the Spring Boot web service to a store that sends events to an audit receiver.
 
 | Service | Language | Role | HTTP | Runtime endpoint |
 | --- | --- | --- | --- | --- |
@@ -337,28 +330,29 @@ The browser story should be identical across topologies:
 
 ## Headless Smoke Shape
 
-Each topology should support a smoke flow like:
+Run these commands in a second terminal after starting the Spring Boot
+registry app. For Quarkus, change the port to 8083. The older Spring Boot
+launchers use 8081. Confirm the app you started is listening before sending
+customer data.
 
 ```sh
-curl -sS -X POST http://127.0.0.1:8081/api/customers \
+customers=http://127.0.0.1:8082/api/customers
+curl -sS -X POST "$customers" \
   -H 'Content-Type: application/json' \
   -d '{"id":"cust-001","name":"Ada Lovelace","email":"ada@example.com","tier":"silver","notes":"smoke"}'
 
-curl -sS -X PUT http://127.0.0.1:8081/api/customers/cust-001 \
+curl -sS -X PUT "$customers/cust-001" \
   -H 'Content-Type: application/json' \
   -d '{"name":"Ada Lovelace","email":"ada@example.com","tier":"gold","notes":"updated"}'
 
-curl -sS http://127.0.0.1:8081/api/customers
+curl -sS "$customers"
 
-curl -sS -X DELETE http://127.0.0.1:8081/api/customers/cust-001
+curl -sS -X DELETE "$customers/cust-001"
 ```
 
-Expected result:
-
-- mutation responses have `status` set to `ACCEPTED`
-- list response reflects the latest state
-- runtime panels show delivered requests increasing
-- route-miss test increments deadletters
+Each mutation returns `ACCEPTED`. The list shows the updated tier `gold`
+before deletion. Check the browser diagnostics separately for delivery
+counters and the intentional route miss.
 
 ## Implementation Order
 

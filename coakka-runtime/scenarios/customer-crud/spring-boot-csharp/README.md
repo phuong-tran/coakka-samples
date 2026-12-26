@@ -1,5 +1,8 @@
 # Spring Boot to C# Customer CRUD
 
+The web service uses JVM Runtime 2.5.2. For the current 3.4.1
+[Spring Boot example](../framework-registry/README.md#spring-boot), use the registry build.
+
 This scenario runs:
 
 | Service | Language | Role | HTTP | Runtime target | Runtime endpoint |
@@ -9,7 +12,7 @@ This scenario runs:
 
 The Spring Boot web service reuses the same customer UI/API from the
 Spring-to-Spring scenario. The C# store uses the published
-`CoAkka.Runtime==2.5.3` NuGet package targeting `net8.0` and runs as a headless
+`CoAkka.Runtime` 2.5.2 NuGet package targeting `net8.0` and runs as a headless
 message handler.
 
 ## Runtime Transport Note
@@ -24,7 +27,13 @@ only through the web service list action, which is also a runtime message.
 
 ## Run
 
-From this directory:
+Use Bash on a POSIX system with JDK 17 and the .NET 8 SDK.
+Startup requires Python 3 (`python3` or the interpreter set in `COAKKA_PYTHON`).
+The `dev` command checks ports 8081, 19141 and 19142 before building. If a
+port is occupied, startup stops and names the port. Leave its owner running
+and retry when the port is free.
+
+To check the build, run this from the sample directory.
 
 ```sh
 bash run.sh
@@ -74,6 +83,7 @@ published NuGet package inside a temporary workspace.
 
 ## Stop
 
-```sh
-bash run.sh stop
-```
+Press Ctrl+C in the terminal running `bash run.sh dev`. If you launched the
+services separately, press Ctrl+C in each terminal, starting with `web`,
+then `store`. The standalone `stop` command only prints instructions.
+It never stops a process by port.

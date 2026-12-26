@@ -9,6 +9,7 @@
     "start": "node server.mjs"
   },
   "dependencies": {
+    "coakka-http-runtime-bun": "2.5.1",
     "coakka-http-runtime-node": "2.5.1"
   }
 }

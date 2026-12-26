@@ -44,6 +44,7 @@ private class CustomerController(
     private val gson = GsonBuilder().setStrictness(Strictness.STRICT).create()
     private val jsonHeader = Header(name = "content-type", value = "application/json")
     private val idPattern = Regex("[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}")
+    private val namePadding = Regex("""\A\p{IsWhite_Space}+|\p{IsWhite_Space}+\z""")
     private val bodyPolicy =
         BodyPolicy(
             enabled = true,
@@ -109,8 +110,13 @@ private class CustomerController(
                 return null
             }
         val value = input?.takeIf { it.isJsonObject }?.asJsonObject?.get("name")
-        val name = value?.takeIf { it.isJsonPrimitive && it.asJsonPrimitive.isString }?.asString?.trim()
-        return name?.takeIf { it.isNotEmpty() && it.toByteArray(Charsets.UTF_8).size <= 80 }
+        if (value == null || !value.isJsonPrimitive || !value.asJsonPrimitive.isString) return null
+        // JSON escapes can introduce an unpaired surrogate after strict UTF-8 decoding.
+        // Exclude NUL and replacement characters so all sample stores round-trip the name.
+        val name = value.asString.replace(namePadding, "")
+        if (name.isEmpty() || '\u0000' in name || '\uFFFD' in name) return null
+        if (!Charsets.UTF_8.newEncoder().canEncode(name)) return null
+        return name.takeIf { it.toByteArray(Charsets.UTF_8).size <= 80 }
     }
 
     private fun missing() = json(status = 404, value = mapOf("error" to "customer_not_found"))

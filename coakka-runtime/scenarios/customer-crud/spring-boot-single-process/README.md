@@ -1,5 +1,8 @@
 # Spring Boot Single-Process Customer CRUD
 
+This example uses JVM Runtime 2.5.2. For the current 3.4.1
+[Spring Boot example](../framework-registry/README.md#spring-boot), use the registry build.
+
 This scenario runs one Spring Boot process with one browser UI/API and one
 same-process store handler target:
 
@@ -25,7 +28,13 @@ cross-process sample flows.
 
 ## Run
 
-From this directory:
+Use Bash on a POSIX system with JDK 17.
+Startup requires Python 3 (`python3` or the interpreter set in `COAKKA_PYTHON`).
+The `dev` command checks ports 8081, 19141 and 19142 before building. If a
+port is occupied, startup stops and names the port. Leave its owner running
+and retry when the port is free.
+
+To check the build, run this from the sample directory.
 
 ```sh
 bash run.sh
@@ -80,6 +89,6 @@ remote deployment.
 
 ## Stop
 
-```sh
-bash run.sh stop
-```
+Press Ctrl+C in the terminal running `bash run.sh dev`. The same applies to
+`bash run.sh app`. The standalone `stop` command only prints instructions.
+It never stops a process by port.

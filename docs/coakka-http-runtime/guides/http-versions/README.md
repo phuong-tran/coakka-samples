@@ -2,8 +2,7 @@
 
 The exercises use connector 2.5.1 for Go, C#, Node.js, Bun, Python,
 Java, Kotlin and Swift. The first two numbers identify Core 2.5. The final 1 is the
-first connector revision on that Core. C and C++ use
-SDK 2.3.0. Go needs the [SDK 2.5.0 archive for your host](https://github.com/phuong-tran/coakka-http-runtime-go/releases/tag/v2.5.1).
+first connector revision on that Core. C, C++ and Go need the [SDK 2.5.0 archive for your host](https://github.com/phuong-tran/coakka-http-runtime-go/releases/tag/v2.5.1).
 [Version and SDK compatibility](https://github.com/phuong-tran/coakka-publish/blob/main/coakka-http-runtime/docs/versions.md)
 
 All four exercises serve `GET /hello` from CoAkka HTTP Runtime and return
@@ -21,10 +20,8 @@ The [language samples](../../../../coakka-http-runtime/protocol-listeners/README
 show how to install or select the package and start the same listener
 from C, C++, Go, Node.js, Bun, Python, Java, Kotlin, C# and Swift.
 
-Go, Node.js, Bun, Python, Java, Kotlin, C# and Swift expose standalone selection
-and the shared listener. The C and C++ exercises show standalone selection.
-Native applications can also use the shared listener through the optional
-ABI 10 extension. See the
+Each sample supports the standalone modes and the shared listener.
+The C and C++ samples use the optional ABI 10 extension for the shared listener. See the
 [feature and profile map](../../reference/FEATURES.md#what-the-protocol-samples-cover)
 before combining protocol settings with advanced features.
 

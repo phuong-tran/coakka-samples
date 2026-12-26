@@ -1,0 +1,4 @@
+github.com/mattn/go-sqlite3 v1.14.32 h1:JD12Ag3oLy1zQA+BNn74xRgaBbdhbNIDYvQUEuuErjs=
+github.com/mattn/go-sqlite3 v1.14.32/go.mod h1:Uh1q+B4BYcTPb+yiD3kU8Ct7aC0hY9fxUwlHK0RXw+Y=
+github.com/phuong-tran/coakka-http-runtime-go/v2 v2.5.1 h1:cxURUwbIAqUemkzkNkR6BliLpsoQaJ0uNq4Iux7+BlU=
+github.com/phuong-tran/coakka-http-runtime-go/v2 v2.5.1/go.mod h1:2B9IEEQAK1NX0p5cVjjNvbcWv8EbxIAd6EojXeq1L3E=

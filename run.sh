@@ -14,7 +14,9 @@ quickstart() {
 }
 case "${1:-quickstart}" in
   quickstart|start|try) quickstart ;;
+  coverage) shift; exec "$(coakka_python_bin)" -B "${repo_root}/scripts/sample_coverage.py" "$@" ;;
   list)
+    coakka_note 'Scenario index: bash run.sh coverage (see SCENARIOS.md for sources and package requirements).'
     coakka_note "Current registry first run: bash run.sh quickstart (Runtime ${quickstart_version}; CPython 3.11+)."
     coakka_note 'Named examples below retain their own package versions and prerequisites.'
     coakka_print_samples ;;
@@ -38,12 +40,13 @@ case "${1:-quickstart}" in
   runtime-test|coakka-runtime-test|runtime-client|runtime-inspect|runtime-addons|containers|scenarios|scenario|runtime-addons/*|runtime-client/*|runtime-inspect/*|containers/*)
     exec bash "${repo_root}/coakka-runtime/run.sh" "$@" ;;
   help|-h|--help)
-    printf '%s\n' 'Usage: bash run.sh [list|doctor|quickstart|all]' \
+    printf '%s\n' 'Usage: bash run.sh [list|coverage|doctor|quickstart|all]' \
       "  quickstart (default): Runtime ${quickstart_version} Python request/reply; CPython 3.11+ with venv" \
+      '  coverage [--check | --require H02 H03]: compare HTTP and Runtime sources with Python 3.11+' \
       '  all: existing Logger and Runtime batches; each sample keeps its own prerequisites' \
       '  bash run.sh coakka-runtime <language> <sample>' \
       '  bash run.sh coakka-runtime [coakka-runtime-test|client|inspect|addons|containers|scenarios|scenario] ...' \
       '  bash run.sh coakka-logger <language> <sample>' \
-      '  bash run.sh coakka-http-runtime [verify|all|<language>] ...' ;;
+      '  bash run.sh coakka-http-runtime [verify|all|<language>] ... (version-specific examples)' ;;
   *) coakka_die "Unknown product or command: $1" ;;
 esac

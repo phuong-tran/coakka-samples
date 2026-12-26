@@ -1,0 +1,15 @@
+{
+  "originHash" : "4d8ee48bb26ae6858ede8fcb07a9dba488105ffa76f2cba6519ae1d6dd804d6b",
+  "pins" : [
+    {
+      "identity" : "coakka-http-runtime-swift",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/phuong-tran/coakka-http-runtime-swift.git",
+      "state" : {
+        "revision" : "2e839fb670fa2fff9218afbe0b7ce425fd24efb3",
+        "version" : "2.5.1"
+      }
+    }
+  ],
+  "version" : 3
+}
