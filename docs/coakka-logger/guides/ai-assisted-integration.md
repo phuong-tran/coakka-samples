@@ -66,8 +66,30 @@ Logger owns admission, storage bounds and counters. The application owns
 redaction, correlation IDs, the response to a refused write and any buffers
 it adds after reading. Bound these buffers and keep slow output off request
 handlers. See the [counter definitions](https://github.com/phuong-tran/coakka-publish/blob/main/coakka-logger/README.md#read-the-counters-precisely)
-and the [Checkout example](../../common/ai-assistants.md#combine-products-when-the-application-needs-both)
+and the [Checkout example](../../common/ai-assistants.md#nodejs-with-a-python-worker)
 for a request ID shared between an HTTP response and a log record.
+
+## Run a long-lived service
+
+The [Stock API](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-runtime/scenarios/stock-api-node/README.md)
+fills a two-record queue on purpose. [Checkout](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-runtime/scenarios/order-quote-node-python/README.md#checkout-api-with-all-three-coakka-products)
+waits until shutdown to read up to 128 records. Both examples make pressure
+easy to observe. A service that keeps running needs a plan for output.
+
+1. Choose one consumer. Start a reader with the service or use a managed
+   writer supported by the package. Keep slow output off request handlers.
+   Limit any extra buffering and define what happens when it fills.
+2. Decide what a refused write means for the application. Stock and
+   Checkout keep the business response and count the drop. If an operation
+   requires a durable audit trail, define how to confirm storage before
+   reporting success. Reading a record only proves it left the queue.
+3. Test a slow sink. Check the queue high-water mark, refused writes and
+   output errors separately. Resume consumption and match a fresh request ID
+   to its output. Keep a failed sink visible even if the queue drains.
+4. Stop new work and drain active handlers while their dependencies remain
+   available. Stop other producers, finish the reader or writer within the
+   shutdown budget and report outstanding records and output failures.
+   Close each resource only after its users have finished.
 
 ## Prompt for a Logger change
 

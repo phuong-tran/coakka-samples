@@ -195,6 +195,8 @@ def check_sources(root, rows):
     for asset in (
         desk / "public/index.html",
         warehouse / "javascript/stream-worker.mjs",
+        runtime / "scenarios/stock-api-node/stock.mjs",
+        runtime / "scenarios/stock-api-node/stock.test.mjs",
     ):
         if not asset.is_file() or not asset.stat().st_size:
             raise ValueError(f"Missing {asset.relative_to(root)}")
@@ -302,11 +304,17 @@ def check_sources(root, rows):
             "coakka-http-runtime-node": "2.5.1",
             "coakka-http-runtime-bun": "2.5.1",
         },
-        runtime / "scenarios/order-quote-node-python": {
-            "coakka-http-runtime-node": "2.5.1",
-            "coakka-runtime-node": "3.4.1",
-        },
     }
+    combined = (
+        runtime / "scenarios/order-quote-node-python",
+        runtime / "scenarios/stock-api-node",
+    )
+    for directory in combined:
+        packages[directory] = {
+            "coakka-http-runtime-node": "2.5.1",
+            "coakka-logger-node": "1.2.7",
+            "coakka-runtime-node": "3.4.1",
+        }
     for name in ("node", "bun", "electron"):
         packages[runtime / name / "registry-basic"] = {
             f"coakka-runtime-{name}": "3.4.1"
@@ -316,6 +324,7 @@ def check_sources(root, rows):
         deps = json.loads(manifest.read_text(encoding="utf-8"))["dependencies"]
         lock = directory / "package-lock.json"
         require_lock = directory in (
+            *combined,
             stock / "javascript",
             http / "customer-crud/node",
             desk / "javascript",
@@ -404,6 +413,7 @@ def render(rows):
         "- [HTTP file desk](coakka-http-runtime/operations/README.md) serves a frontend and binary data. Try streaming, credential rotation, Inspect and recovery under load.",
         "- [Warehouse](coakka-runtime/scenarios/operations/README.md) routes stock changes, switches replicas and moves files and frames.",
         "- [Stock check](coakka-runtime/scenarios/stock-check/README.md) lets any host act as the caller or worker. Check both directions and failure outcomes.",
+        "- [Stock API](coakka-runtime/scenarios/stock-api-node/README.md) combines HTTP Runtime, Runtime and Logger in one Node.js process. Observe a full log queue and recovery.",
         "- [Checkout](coakka-runtime/scenarios/order-quote-node-python/README.md) connects Node.js and Python. Choose the checkout API to add HTTP Runtime and Logger.",
         "- [Classification](coakka-runtime/scenarios/python-inference/README.md) includes a Go or Kotlin caller, a Python worker and a deadline test.",
         "- [Camera](coakka-runtime/demos/rpi-camera/README.md) combines native streaming with a browser UI and needs Raspberry Pi hardware.",

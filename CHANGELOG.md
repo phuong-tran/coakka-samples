@@ -5,6 +5,16 @@ surface. It is not a repository release ledger. Artifact versions, manifests,
 and checksums live in the versioned
 [`coakka-publish`](https://github.com/phuong-tran/coakka-publish) warehouse.
 
+## Node.js Stock API and Checkout shutdown — 2026-12-27
+
+The [Stock API](coakka-runtime/scenarios/stock-api-node/README.md)
+shows four HTTP requests, a local Runtime handler and a full Logger queue
+that accepts new records after a read. The
+[Checkout API](coakka-runtime/scenarios/order-quote-node-python/README.md#checkout-api-with-all-three-coakka-products)
+keeps handling stop signals while it drains and prints its report.
+The [integration guide](docs/common/ai-assistants.md#combine-products-when-the-application-needs-both)
+explains which records to expect and how to run a continuous reader.
+
 ## AI-assisted logging and native Runtime checks — 2026-12-27
 
 The [Logger guide](docs/coakka-logger/guides/ai-assisted-integration.md)

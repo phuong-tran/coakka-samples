@@ -65,6 +65,23 @@ class CoverageTest(unittest.TestCase):
                 inventory.ROOT / inventory.RUNTIME / "scenarios/stock-check", "HOSTS"
             )
 
+    def test_combined_examples_check_logger_in_the_lockfile(self):
+        read = Path.read_text
+        scenarios = inventory.ROOT / inventory.RUNTIME / "scenarios"
+        for name in ("stock-api-node", "order-quote-node-python"):
+            lock = scenarios / name / "package-lock.json"
+
+            def drift(file, **kwargs):
+                contents = read(file, **kwargs)
+                return contents.replace('"1.2.7"', '"1.2.8"') if file == lock else contents
+
+            with (
+                self.subTest(name=name),
+                patch.object(Path, "read_text", drift),
+                self.assertRaisesRegex(ValueError, "coakka-logger-node@1.2.7"),
+            ):
+                inventory.check_sources(inventory.ROOT, inventory.catalog())
+
     def test_pin_drift(self):
         read = Path.read_text
 

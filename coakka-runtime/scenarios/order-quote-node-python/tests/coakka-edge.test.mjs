@@ -1,8 +1,9 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
+import { setTimeout as delay } from "node:timers/promises";
 
 import { startCheckoutApi } from "../coakka-edge.mjs";
-import { line, service, stop } from "./process-fixture.mjs";
+import { child, line, service, stop } from "./process-fixture.mjs";
 
 const cart = {
   cartId: "checkout-api-1",
@@ -88,12 +89,70 @@ test("a timed-out pricing call returns unavailable without resubmitting", option
   await line(worker.child, "Handler entered.");
   const response = await pending;
   assert.equal(response.status, 503);
+  const requestId = response.headers.get("x-correlation-id");
+  assert.ok(requestId);
   assert.equal((await response.json()).status, "unavailable");
   await line(worker.child, "Handler returning.");
   const report = await app.close();
   await stop(worker.child);
   assert.equal(report.records.length, 1);
+  const failure = JSON.parse(report.records[0].message);
+  assert.equal(failure.requestId, requestId);
+  assert.equal(failure.outcome, "unavailable");
   assert.equal(worker.child.output.match(/Handler entered\./g)?.length, 1);
+});
+
+test("a full log queue drops the next record without changing the quote", options, async t => {
+  const worker = await service(t);
+  const app = await start(t, worker);
+  const ids = [];
+  for (let i = 0; i < 129; i++) {
+    const response = await post(app);
+    assert.equal(response.status, 200);
+    assert.equal((await response.json()).totalCents, 4800);
+    const id = response.headers.get("x-correlation-id");
+    assert.ok(id);
+    ids.push(id);
+  }
+  const report = await app.close();
+  assert.equal(new Set(ids).size, 129);
+  assert.deepEqual(report.records.map(record => JSON.parse(record.message).requestId), ids.slice(0, 128));
+  assert.equal(report.stats.deliveredCount, 128);
+  assert.equal(report.stats.droppedCount, 1);
+  assert.equal(report.logFailures, 0);
+});
+
+test("repeated SIGINT during a quote produces one final CLI report", {
+  ...options,
+  skip: process.platform === "win32" && "Requires POSIX signal delivery",
+}, async t => {
+  const worker = await service(t, "delayed");
+  const api = child(process.execPath, [
+    "coakka-edge.mjs", "--port", "0", "--pricing-port", String(worker.port),
+  ]);
+  t.after(() => stop(api, true));
+  await line(api, "Checkout API listening at ");
+  const [, url] = api.output.match(/listening at (http:\/\/127\.0\.0\.1:\d+)/);
+
+  const pending = post({ url }).then(response => ({ response }), error => ({ error }));
+  await line(worker.child, "Handler entered.");
+  api.proc.kill("SIGINT");
+  // Space out identical signals so the OS can deliver both during the delayed quote.
+  await delay(40);
+  api.proc.kill("SIGINT");
+
+  const { response, error } = await pending;
+  if (error) throw error;
+  assert.equal(response.status, 200);
+  assert.equal((await response.json()).totalCents, 4800);
+  const requestId = response.headers.get("x-correlation-id");
+  assert.ok(requestId);
+  assert.deepEqual(await api.exited, { code: 0, signal: null });
+  const lines = api.output.trim().split(/\r?\n/);
+  assert.deepEqual(lines.slice(1), [
+    JSON.stringify({ requestId, outcome: "quoted" }),
+    "Logger delivered=1 dropped=0 failed=0",
+  ]);
 });
 
 test("drain returns the active quote before closing the caller and reusing the port", options, async t => {

@@ -179,17 +179,23 @@ async function main() {
   const port = Number(values.port);
   const pricingPort = Number(values["pricing-port"]);
   const app = await startCheckoutApi({ port, pricingPort });
-  console.log(`Checkout API listening at ${app.url}`);
-  await new Promise(resolve => {
-    const stop = () => resolve();
-    process.once("SIGINT", stop);
-    process.once("SIGTERM", stop);
-  });
-  const report = await app.close();
-  for (const record of report.records) {
-    console.log(record.message);
+  // A terminal and a launcher can both signal the child. Keep the handlers
+  // installed until drain and reporting finish. The promise resolves once.
+  const { promise: stopped, resolve: stop } = Promise.withResolvers();
+  process.on("SIGINT", stop);
+  process.on("SIGTERM", stop);
+  try {
+    console.log(`Checkout API listening at ${app.url}`);
+    await stopped;
+    const report = await app.close();
+    for (const record of report.records) {
+      console.log(record.message);
+    }
+    console.log(`Logger delivered=${report.stats.deliveredCount} dropped=${report.stats.droppedCount} failed=${report.logFailures}`);
+  } finally {
+    process.off("SIGINT", stop);
+    process.off("SIGTERM", stop);
   }
-  console.log(`Logger delivered=${report.stats.deliveredCount} dropped=${report.stats.droppedCount} failed=${report.logFailures}`);
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

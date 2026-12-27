@@ -14,7 +14,9 @@ uses the same Runtime connector. Try the [HTTP server](coakka-http-runtime/rust/
 or [Tauri command](coakka-runtime/tauri/registry-basic/README.md).
 
 [Using an AI assistant?](docs/common/ai-assistants.md) Choose the right package,
-start from a runnable example and check the result.
+start from a runnable example and check the result. Try the
+[Stock API](coakka-runtime/scenarios/stock-api-node/README.md)
+to use HTTP Runtime, Runtime and Logger in one Node.js process.
 
 **Raspberry Pi 5 benchmarks** · **[CoAkka Runtime](https://github.com/phuong-tran/coakka-publish/blob/main/coakka-runtime/benchmark/README.md)** · **[CoAkka HTTP Runtime](https://github.com/phuong-tran/coakka-publish/blob/main/coakka-http-runtime/benchmark/README.md)** · **[Run your first benchmark](https://github.com/phuong-tran/coakka-publish/blob/main/docs/pi5-benchmark-quickstart.md)**
 
@@ -103,7 +105,7 @@ building. The HTTP examples use the same SDK as Go 2.5.1.
 Build a basket in your browser. Node.js sends it to a separate Python process,
 which returns item prices, shipping and the total through CoAkka Runtime.
 
-**[Run the demo and read the walkthrough](coakka-runtime/scenarios/order-quote-node-python/README.md)** · Node.js **3.4.1** and Python **3.4.1** · Two terminals, no Docker required.
+**[Run the demo and read the walkthrough](coakka-runtime/scenarios/order-quote-node-python/README.md)** · Runtime connectors for Node.js and Python **3.4.1** · Two terminals, no Docker required.
 
 [![Node–Python demo: change the basket and receive an updated quote from Python.](docs/coakka-runtime/assets/node-python-order-quote-demo.gif)](coakka-runtime/scenarios/order-quote-node-python/README.md)
 

@@ -11,7 +11,7 @@ The browser talks to the Node web app; Node asks Python through Runtime.
 [Try the HTTP API variant](#checkout-api-with-all-three-coakka-products) to use
 CoAkka HTTP Runtime, CoAkka Runtime and CoAkka Logger in one application.
 
-Both apps use published **Node.js 3.4.1** and **Python 3.4.1** packages from npm and PyPI. Run them in two
+Both apps use published **Runtime 3.4.1 connectors** for Node.js and Python from npm and PyPI. Run them in two
 terminals on one computer. Each app starts its own Runtime; no separate Runtime
 server, Docker installation or Core build is needed.
 
@@ -233,33 +233,49 @@ listener and Logger. [quote-client.mjs](quote-client.mjs) owns the Node.js
 Runtime caller, and [pricing_service.py](pricing_service.py) registers
 `samples.order.quote` in Python. Python still owns the pricing rules.
 
-Install as above, then run `npm run checkout-api` in the Node terminal while
-Python is running. This is a loopback HTTP/1.1 API exercise. The command
-prints its local address. Run this from the example directory in another
-terminal:
+Install as above and start Python pricing in Terminal A. Leave Python
+running. Stop the browser server if it is using port 8080. In Terminal B,
+from the example directory, run
 
 ~~~sh
-curl -i http://127.0.0.1:8080/api/quote \
-  -H 'Content-Type: application/json' --data-binary @cart.json
+node coakka-edge.mjs
 ~~~
 
-The response is HTTP 200 with `totalCents: 4800` and an
-`x-correlation-id` header for the Node-side request log. An unknown SKU
-returns HTTP 422 with `INVALID_CART`. An unavailable or slow worker returns
-HTTP 503. Each HTTP quote makes one Runtime call without an application retry.
-The 16 KiB request-body limit is configured on the HTTP listener.
+The npm shortcut `npm run checkout-api` starts the same file. Wait for
+`Checkout API listening at http://127.0.0.1:8080`. In a third terminal,
+from the same directory, send a loopback HTTP/1.1 request. On Windows
+PowerShell, use `curl.exe` for this command.
 
-Stop the Node application first while the worker is available. The HTTP
-listener drains active handlers before Checkout closes its Runtime caller.
-The sample reads the bounded log records and counters, closes Logger and
-prints the results. Compare the response correlation ID with a record's `requestId`.
-The ID correlates the HTTP response and the Node log. The Python worker
-continues to use the existing Runtime request/reply contract.
+~~~sh
+curl -i http://127.0.0.1:8080/api/quote -H "Content-Type: application/json" --data-binary "@cart.json"
+~~~
+
+Expect HTTP 200, `"totalCents":4800` and an `x-correlation-id` header.
+An unknown SKU returns HTTP 422 with `INVALID_CART`. An unavailable or
+slow worker returns HTTP 503. A cart sent to pricing makes one Runtime
+call without an application retry. Requests rejected by HTTP validation
+never reach pricing. The listener limits the body to 16 KiB.
+
+Press **Ctrl+C in Terminal B first**. Node drains HTTP handlers, reads
+the queued records and counters, closes the Runtime caller, closes Logger
+and prints the report. One successful request gives
+`Logger delivered=1 dropped=0 failed=0`. Match `x-correlation-id` to
+`requestId` in the printed record. This ID covers the HTTP response and
+the Node.js log. Python uses the existing Runtime request/reply contract.
+Press **Enter in Terminal A** to stop Python.
+
+The example reads Logger only at shutdown. After 128 accepted records,
+another quote can still return 200 while Logger refuses its record.
+For 129 successful quotes, expect 128 delivered and one dropped.
+`failed` counts other log-write errors. See
+[logging in a long-lived service](../../../docs/coakka-logger/guides/ai-assisted-integration.md#run-a-long-lived-service)
+before adapting this pattern.
 
 The lockfile pins HTTP Runtime Node `2.5.1`, Runtime Node `3.4.1` and Logger
 Node `1.2.7`. The pricing worker still uses Runtime Python `3.4.1`.
 Run `npm run test:checkout-api` to check HTTP validation, quoting, business
-rejection, worker loss, timeout, log correlation and port reuse after drain.
+rejection, worker loss, timeout correlation, a full log queue and port reuse
+after drain. On POSIX hosts the suite also sends two stop signals during a quote.
 Run `npm test` for the original Browser/CLI integration regression suite.
 
 To adapt this project with a coding assistant, specify the product,
@@ -286,6 +302,7 @@ Run suggested changes in an isolated copy of the sample.
 
 | File | Responsibility |
 | --- | --- |
+| [coakka-edge.mjs](coakka-edge.mjs) and [API tests](tests/coakka-edge.test.mjs) | Serve the HTTP Runtime variant, check the log IDs and drain the service. |
 | [web.mjs](web.mjs) and [web-server.mjs](web-server.mjs) | Serve the browser UI, forward carts through Runtime and own web-app shutdown. |
 | [web/](web/) | Browser form, responsive layout, request states and quote display. |
 | [client.mjs](client.mjs) | Read a cart, show the result and choose a CLI exit status. |

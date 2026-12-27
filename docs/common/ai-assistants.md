@@ -10,7 +10,7 @@ before choosing a package.
 | Serve an API or files, call a URL, stream an HTTP response or handle a WebSocket | [CoAkka HTTP Runtime](../coakka-http-runtime/guides/ai-assisted-integration.md) | Method, URL, negotiated protocol, status and body or frames at the client |
 | Call a named handler, publish an event or transfer data between Runtime peers | [CoAkka Runtime](../coakka-runtime/guides/ai-assisted-integration.md) | Target, handler, reply or delivery failure, and the selected lane's completion rules |
 | Record an application event and observe logging pressure | [CoAkka Logger](../coakka-logger/guides/ai-assisted-integration.md) | Accepted and refused writes, queue reads, sink results and close |
-| Expose an HTTP endpoint backed by a named worker | [Checkout example](#combine-products-when-the-application-needs-both) | HTTP response, worker outcome and the application's mapping between them |
+| Expose an HTTP endpoint backed by a named worker | [Stock API and Checkout](#combine-products-when-the-application-needs-both) | HTTP response, worker outcome and the application's mapping between them |
 
 Each product works independently. A web handler can call ordinary local
 application code. Add Runtime when the application actually needs a named
@@ -47,17 +47,40 @@ choose the command that matches the caller.
 
 ## Combine products when the application needs both
 
+### One process with Node.js
+
+Start with the [Stock API](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-runtime/scenarios/stock-api-node/README.md)
+for all three products in one terminal. From the Samples root with Node.js
+22 or later and npm, run
+
+```sh
+cd coakka-runtime/scenarios/stock-api-node
+npm ci
+npm start
+npm test
+```
+
+HTTP Runtime receives `POST /stock`. Runtime calls the local
+`inventory.lookup` worker. Logger accepts three of four records.
+Match the `LOG` IDs to replies 1, 2 and 4. The third request succeeds
+while the queue is full. The program exits on its own.
+
+### Node.js with a Python worker
+
 In [Checkout](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-runtime/scenarios/order-quote-node-python/README.md#checkout-api-with-all-three-coakka-products),
 Node.js accepts `POST /api/quote` through HTTP Runtime. Its handler makes one
 Runtime call to `samples.order.quote`. Python owns pricing. Node.js chooses
 the HTTP status and records the request ID through Logger.
 
-Follow the sample's setup, start Python pricing and run `npm run checkout-api`
-in the example directory. The supplied cart returns 200, an unknown SKU
-returns 422, and a missing or slow worker returns 503. These mappings belong
-to this application. Check them with `npm run test:checkout-api` after
-stopping the manual example. On shutdown, drain HTTP handlers before closing
-their Runtime caller, then finish reading log records and close Logger.
+Follow the sample's setup and start Python pricing. In a separate terminal
+in the Checkout directory, run `node coakka-edge.mjs`. The supplied cart
+returns 200, an unknown SKU returns 422, and a missing or slow worker
+returns 503. These mappings belong to this application.
+
+Press Ctrl+C in Node first. Checkout drains HTTP handlers, reads up to
+128 log records and the counters, closes its Runtime caller, closes Logger
+and prints the report. Stop Python, then run `npm run test:checkout-api`.
+For a service that stays up, [choose a continuous log consumer](../coakka-logger/guides/ai-assisted-integration.md#run-a-long-lived-service).
 
 ## Prompt for a code review
 

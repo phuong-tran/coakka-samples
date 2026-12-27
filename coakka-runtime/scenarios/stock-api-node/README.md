@@ -1,0 +1,62 @@
+# Check stock with three CoAkka products in one Node.js process
+
+Run a local HTTP/1.1 client and server, call a named inventory worker and
+match each accepted log record to an HTTP response. Four calls show what
+happens when the logger fills up and when a reader makes space again.
+
+## What you need
+
+Use Node.js 22 or later with npm on a [supported host](../../../docs/common/current-packages.md).
+The [manifest](package.json) and [lockfile](package-lock.json) select
+`coakka-http-runtime-node@2.5.1`, `coakka-runtime-node@3.4.1` and
+`coakka-logger-node@1.2.7`. All three packages include their native libraries.
+One terminal is enough.
+
+[stock.mjs](stock.mjs) registers `inventory.lookup` locally, opens a loopback
+listener on an available port and sends four `POST /stock` requests. The
+request body is a plain-text SKU with a 64-byte limit. The handler asks
+Runtime once with a 1,000 ms deadline. The worker returns a quantity or
+`unknown`. The handler chooses HTTP 200 or 404, or 503 on a Runtime
+deadletter. It uses the same ID for the response header `x-correlation-id`
+and the log field `requestId`.
+
+## Run and check the result
+
+From the root of [coakka-samples](../../../README.md), run
+
+```sh
+cd coakka-runtime/scenarios/stock-api-node
+npm ci
+npm start
+npm test
+```
+
+Look for four `HTTP` lines. Each has a different ID. The queue has two
+slots and the example controls exactly when its single reader runs.
+
+| Call | HTTP status and body | What happens to the record |
+| --- | --- | --- |
+| 1. tea | 200, `7` | Accepted into the first slot. |
+| 2. ink | 404, `unknown` | Accepted into the second slot. The worker answered. |
+| 3. tea | 200, `7` | The queue is full. Logger refuses this record. The reader then takes record 1. |
+| 4. tea | 200, `7` | Accepted into the freed slot. |
+
+The three `LOG` lines carry the IDs from calls 1, 2 and 4. Expect the final line
+
+```text
+Logger emitted=3 delivered=3 dropped=1
+```
+
+[stock.test.mjs](stock.test.mjs) runs the program as a child process and
+checks the four replies, the three matching IDs, the counters and a clean
+exit. If the third ID appears in the log, check whether a reader ran early.
+
+## Shutdown and next steps
+
+The program exits automatically. It drains HTTP handlers, reads the
+remaining records and counters, closes Runtime and closes Logger. To clean up, remove the
+example's `node_modules` directory. Run `npm ci` to reinstall.
+
+For a long-running service, [plan a log consumer and shutdown](../../../docs/coakka-logger/guides/ai-assisted-integration.md#run-a-long-lived-service).
+For a worker in another process, try the
+[Node.js and Python Checkout API](../order-quote-node-python/README.md#checkout-api-with-all-three-coakka-products).

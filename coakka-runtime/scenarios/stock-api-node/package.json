@@ -1,0 +1,18 @@
+{
+  "name": "coakka-stock-api-node",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node stock.mjs",
+    "test": "node --test stock.test.mjs"
+  },
+  "dependencies": {
+    "coakka-http-runtime-node": "2.5.1",
+    "coakka-logger-node": "1.2.7",
+    "coakka-runtime-node": "3.4.1"
+  }
+}
