@@ -47,6 +47,18 @@ choose the command that matches the caller.
 
 ## Combine products when the application needs both
 
+### Java Stock API
+
+The [Java Stock API](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-runtime/scenarios/stock-api-java/README.md)
+is in preparation. Try the [Java first run](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-runtime/jvm/registry-basic/README.md#java)
+for a local request and reply using Runtime from Maven Central.
+
+### Kotlin Stock API
+
+The [Kotlin Stock API](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-runtime/scenarios/stock-api-kotlin/README.md)
+is in preparation. Try the [Kotlin first run](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-runtime/jvm/registry-basic/README.md#kotlin)
+for a local request and reply using Runtime from Maven Central.
+
 ### CSharp Stock API
 
 Run the [C# Stock API](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-runtime/scenarios/stock-api-csharp/README.md)
