@@ -89,9 +89,13 @@ Each first run shows the prerequisites, command and expected result.
 
 <!-- /package-catalog -->
 
-For CoAkka HTTP Runtime in C or C++, download the
-[Native SDK 2.3.0 and its SHA-256 checksums](https://github.com/phuong-tran/coakka-publish/tree/main/coakka-http-runtime/native/releases/2.3.0)
-and [build a native sample](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-http-runtime/protocol-listeners/README.md#c-and-c).
+For the [Tauri command sample](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-runtime/tauri/registry-basic/Cargo.toml),
+use the full manifest if you copy the code into another project. The example
+also imports `coakka-runtime-rust` as `coakka_runtime` and uses `serde_json`.
+
+For the [C and C++ listeners](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-http-runtime/protocol-listeners/README.md#c-and-c),
+download [SDK 2.5.0 and SHA256SUMS](https://github.com/phuong-tran/coakka-http-runtime-go/releases/tag/v2.5.1).
+Choose the archive for your OS and CPU. CMake checks the exact SDK version.
 
 ## Runtime source archives and previews
 
@@ -136,12 +140,13 @@ lists verified downloads and SHA-256 values. The Docker demos use their own
 
 ## HTTP Runtime SDK
 
-Connector `2.5.1` is revision `1` on Core `2.5`. It uses SDK `2.5.0`
-and C ABI 10. See the [release notes and checksums](https://github.com/phuong-tran/coakka-publish/blob/main/coakka-http-runtime/docs/release-2.5.1.md)
-and [versioning guide](https://github.com/phuong-tran/coakka-publish/blob/main/coakka-http-runtime/docs/versions.md).
+The [2.5.1 connectors](https://github.com/phuong-tran/coakka-publish/blob/main/coakka-http-runtime/docs/release-2.5.1.md)
+and [Rust 2.5.2](../coakka-http-runtime/releases/2026-12-27-crates-io-coakka-http-runtime-rust-2.5.2.md)
+share Core 2.5, SDK 2.5.0 and C ABI 10. The [last digit](https://github.com/phuong-tran/coakka-publish/blob/main/coakka-http-runtime/docs/versions.md)
+identifies the connector revision. Cargo selects the native library for Rust.
 
-For Go, install the `/v2` module at `v2.5.1` and the [matching SDK 2.5.0](https://github.com/phuong-tran/coakka-http-runtime-go/releases/tag/v2.5.1).
-The standalone C and C++ examples use the [SDK 2.3.0 downloads and checksums](https://github.com/phuong-tran/coakka-publish/tree/main/coakka-http-runtime/native/releases/2.3.0).
+For Go, install the `/v2` module at `v2.5.1`. Go, C and C++ use the same
+[SDK 2.5.0 downloads](https://github.com/phuong-tran/coakka-http-runtime-go/releases/tag/v2.5.1).
 [Run a first request](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-http-runtime/protocol-listeners/README.md).
 
 ## Runtime Addons

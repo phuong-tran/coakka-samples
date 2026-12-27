@@ -5,8 +5,8 @@
 One shared native HTTP runtime, with idiomatic application APIs across languages.
 
 CoAkka HTTP Runtime is the HTTP server and client product in the CoAkka
-ecosystem. It gives C, C++, Go, Java, Kotlin, Python, Node.js, Bun, C# and
-Swift applications language-native APIs backed by the same HTTP transport,
+ecosystem. It gives C, C++, Go, Java, Kotlin, Python, Node.js, Bun, C#,
+Swift and Rust applications language-native APIs backed by the same HTTP transport,
 routing, bounded admission and lifecycle.
 
 It is independent of **CoAkka Runtime**, the distributed target/message runtime.
@@ -196,6 +196,7 @@ start with [CoAkka Runtime](../../common/new-to-coakka.md).
 ## Try It And Read Further
 
 Go, C#, Java and Kotlin, Node.js, Bun, Python and Swift use connector 2.5.1.
+[Rust 2.5.2](https://crates.io/crates/coakka-http-runtime-rust/2.5.2) uses Cargo to select the matching native library.
 For Go, C and C++, install SDK 2.5.0 from the matching GitHub release.
 [Package catalog](https://github.com/phuong-tran/coakka-publish/blob/main/coakka-http-runtime/README.md) · [Native SDK](https://github.com/phuong-tran/coakka-http-runtime-go/releases/tag/v2.5.1)
 

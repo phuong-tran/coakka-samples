@@ -143,6 +143,7 @@ and the matching native builds.
 | Go modules | `github.com/phuong-tran/coakka-runtime-go/v3@v3.4.1` | `3.4+2af7d7bbff82400ef7a4193ea74e764c67c8e5e8` |
 | SwiftPM | `github.com/phuong-tran/coakka-runtime-swift@v3.4.1` | `3.4+2af7d7bbff82400ef7a4193ea74e764c67c8e5e8` |
 | crates.io | `coakka-runtime-rust = "=3.4.2"` | `3.4+2af7d7bbff82400ef7a4193ea74e764c67c8e5e8` through the target-specific Cargo package |
+| crates.io (Tauri) | `coakka-runtime-tauri = "=3.4.2"` | `3.4+2af7d7bbff82400ef7a4193ea74e764c67c8e5e8` via `coakka-runtime-rust` 3.4.2 |
 
 Maven Runtime `2.5.3`, npm `2.5.3`, PyPI `2.5.3`, NuGet `2.5.3`, Go `v1.8.3`,
 and Swift `v2.5.3` expose typed replica-owner File and Stream Lane grants.
