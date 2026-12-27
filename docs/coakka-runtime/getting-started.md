@@ -4,7 +4,7 @@
 
 The registry first-run apps use published connectors for Runtime **3.4**. Install
 the pinned dependency through the language’s registry or package manager.
-For Rust, Cargo installs the connector and the matching Core 3.4 library.
+For Rust and Tauri, Cargo installs the connector and the matching Core 3.4 library.
 
 ## Get the examples
 
@@ -29,6 +29,7 @@ directory, return to the repository root before choosing another example.
 | Java | JDK 17 to run the sample build | [Java](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-runtime/jvm/registry-basic/README.md#java) |
 | Go | Go 1.22.12 and a C compiler; Windows ARM64: Go 1.25.5 | [Go](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-runtime/go/registry-basic/README.md) |
 | Rust | Rust 1.77.2 or newer and [Cargo with bundled Core 3.4](releases/2026-12-27-crates-io-coakka-runtime-rust-3.4.2.md) | [Rust from crates.io](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-runtime/rust/registry-basic/README.md) |
+| Tauri | Rust 1.77.2 or newer for the [3.4.2 adapter](releases/2026-12-27-crates-io-coakka-runtime-tauri-3.4.2.md) | [Run the command in a terminal](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-runtime/tauri/registry-basic/README.md) |
 | Swift | A supported Swift installation for your platform | [Swift](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-runtime/swift/registry-basic/README.md) |
 
 The language README contains the exact command, expected result, source file
@@ -49,6 +50,8 @@ Kotlin prints hello-runtime-jvm inside its response line; Java prints
 hello-runtime-java. Electron opens a window with a reply and then exits.
 For Rust, run `cargo run --locked` in `coakka-runtime/rust/registry-basic`.
 The example prints `{"message":"hello"}` and drops the host.
+For Tauri, run the same command in `coakka-runtime/tauri/registry-basic`.
+The command checks the JSON reply and prints `CoAkka installed intent ok`.
 
 The application starts one local Runtime, registers a handler, sends a request
 to that handler and closes cleanly. Read those steps in your language's source.
@@ -85,7 +88,7 @@ coordinates. [The changelog](CHANGELOG.md) explains migration from 2.x.
 | --- | --- |
 | C or C++ | [Core 3.4 SDK downloads, checksums and build instructions](https://github.com/phuong-tran/coakka-publish/blob/main/coakka-runtime/native/README.md) · [Native C/C++ samples](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-runtime/native/README.md) |
 | Rust (legacy) | [Rust 3.3.2 source archive](releases/2026-12-03-rust-runtime-3.3.2-source.md) · [Rust sample](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-runtime/rust/README.md) |
-| Tauri | [Tauri Intents 3.4.1 source and paired Rust dependency](https://github.com/phuong-tran/coakka-runtime-tauri) · [3.3.2 archive](releases/2026-12-04-tauri-runtime-3.3.2-source.md) and [matching sample](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-runtime/tauri/README.md) |
+| Tauri (legacy) | [3.3.2 archive](releases/2026-12-04-tauri-runtime-3.3.2-source.md) and [matching samples](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-runtime/tauri/README.md#legacy-archive-examples) |
 | Zig | [Zig 3.3.1 source archive](releases/2026-12-02-tauri-mojo-zig-runtime-3.3.1-source.md) · [Zig sample](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-runtime/zig/README.md) |
 | Mojo preview | [Mojo 3.3.1 source archive](releases/2026-12-02-tauri-mojo-zig-runtime-3.3.1-source.md) · [Mojo sample](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-runtime/mojo/README.md) |
 | Android preview | [Android 3.3.1 AAR](releases/2026-12-03-android-runtime-3.3.1-preview.md) · [Android integration](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-runtime/android/README.md) |

@@ -4,6 +4,7 @@ These records describe their named release, not the current installation.
 Use the [published package ledger](../../common/current-packages.md) for current coordinates.
 For changes and migration by version, read the [Runtime changelog](../CHANGELOG.md).
 
+- [Tauri 3.4.2 on crates.io](2026-12-27-crates-io-coakka-runtime-tauri-3.4.2.md)
 - [Rust Runtime 3.4.2 on crates.io](2026-12-27-crates-io-coakka-runtime-rust-3.4.2.md)
 - [Rust Runtime 3.4.1 on crates.io (yanked)](2026-12-27-crates-io-coakka-runtime-rust-3.4.1.md)
 - [Core 3.4 Native SDK](../CHANGELOG.md#core-34)

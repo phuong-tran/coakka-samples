@@ -1,6 +1,6 @@
 # Runtime Package And Platform Evidence
 
-Rust 3.4.2 and the registry and Git-backed Runtime 3.4.1 connectors use Core build
+Rust 3.4.2, Tauri 3.4.2 and the Runtime 3.4.1 connectors use Core build
 `2af7d7bbff82400ef7a4193ea74e764c67c8e5e8`, ABI 1. The
 [current package ledger](../../common/current-packages.md) lists the exact
 connector revisions. See the [changelog](../CHANGELOG.md) for release records.
@@ -12,7 +12,8 @@ connector revisions. See the [changelog](../CHANGELOG.md) for release records.
 - [Runtime Test](https://github.com/phuong-tran/coakka-publish/blob/main/coakka-runtime/coakka-runtime-test/README.md) gives the Core 3.4 source checks and the Core 3.3 prebuilt runners.
 - [Registry coordinates](#registry-coordinates) and the per-language sections
   list installed-package evidence. [Rust 3.4.2 on crates.io](../releases/2026-12-27-crates-io-coakka-runtime-rust-3.4.2.md)
-  brings its matching Core 3.4 library through Cargo. The [package ledger](../../common/current-packages.md)
+  brings its matching Core 3.4 library through Cargo. [Tauri 3.4.2](../releases/2026-12-27-crates-io-coakka-runtime-tauri-3.4.2.md)
+  uses the same package. The [package ledger](../../common/current-packages.md)
   also lists the legacy Rust 3.3.2 source archive and the separate Tauri
   Intents, Zig, Mojo and Android distributions.
 - [Client and Inspect 3.3.1](../releases/2026-12-03-runtime-tools-3.3.1.md)

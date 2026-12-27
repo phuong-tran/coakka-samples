@@ -5,6 +5,12 @@ surface. It is not a repository release ledger. Artifact versions, manifests,
 and checksums live in the versioned
 [`coakka-publish`](https://github.com/phuong-tran/coakka-publish) warehouse.
 
+## Tauri command on crates.io — 2026-12-27
+
+The [Tauri 3.4.2 command](coakka-runtime/tauri/registry-basic/README.md) uses the published adapter
+and Rust connector. Run it from the terminal with `cargo run --locked`.
+The previous source archive examples keep their original dependencies.
+
 ## First runs for Rust packages — 2026-12-27
 
 Run the checked-in [Rust HTTP server](coakka-http-runtime/rust/registry-basic/README.md)

@@ -18,16 +18,17 @@ its matching native Runtime; no separate Core installation is needed.
 ## Languages, frameworks and desktop apps
 
 Runtime integrations include **JavaScript and TypeScript (Node.js / Bun),
-Python, Java, Kotlin, C#, Go, Swift and Rust**, with **Spring Boot** and **Quarkus**
-framework adapters and **Electron** desktop support. The language table below
+Python, Java, Kotlin, C#, Go, Swift and Rust**. Framework adapters support
+**Spring Boot** and **Quarkus**. Desktop apps can use **Electron** or
+**Tauri**. The language table below
 leads to the current first runs.
 
-Cargo installs the Rust 3.4.2 connector and its matching Core 3.4 library. **Tauri**, C/C++ and Zig have version-specific source or SDK
-guides. Android and Mojo remain previews.
+Cargo installs Core 3.4 with the Rust connector and Tauri adapter.
+C/C++ and Zig have version-specific source or SDK guides. Android and Mojo remain previews.
 
 ## First run: choose your language
 
-These apps use **Core 3.4**. Rust uses connector **3.4.2** and the other
+These apps use **Core 3.4**. Rust and Tauri use **3.4.2** and the other
 first runs use **3.4.1**. Install the pinned
 version through the language’s registry or package manager. Each README gives prerequisites,
 a command, expected output, the source file and how the app closes.
@@ -44,6 +45,7 @@ a command, expected output, the source file and how the app closes.
 | Go | [Go](go/registry-basic/README.md) |
 | Swift | [Swift](swift/registry-basic/README.md) |
 | Rust | [Rust 3.4.2 on crates.io](rust/registry-basic/README.md) |
+| Tauri | [Tauri 3.4.2 command on crates.io](tauri/registry-basic/README.md) |
 | Spring Boot / Quarkus | [Framework customer application](scenarios/customer-crud/framework-registry/README.md) |
 
 [Get the Samples checkout](../docs/coakka-runtime/getting-started.md#get-the-examples).
@@ -82,7 +84,7 @@ or direct C ABI work. Verify the archive checksum before building.
 | --- | --- |
 | C or C++ | [Core 3.4 native SDK example](native/README.md) |
 | Rust (legacy) | [3.3.2 source archive example](rust/README.md) |
-| Tauri | [3.4.1 source checkout](https://github.com/phuong-tran/coakka-runtime-tauri) · [3.3.2 intents source archive example](tauri/README.md) |
+| Tauri (legacy) | [3.3.2 source archive examples](tauri/README.md#legacy-archive-examples) |
 | Zig | [3.3.1 source archive example](zig/README.md) |
 | Android preview | [3.3.1 AAR integration recipe](android/README.md) |
 | Mojo preview | [3.3.1 source archive example](mojo/README.md) |

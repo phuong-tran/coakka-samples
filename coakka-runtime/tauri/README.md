@@ -1,8 +1,12 @@
 # Tauri Runtime Samples
 
-The [Tauri 3.4.1 source checkout](https://github.com/phuong-tran/coakka-runtime-tauri)
-pairs `coakka-tauri-intents` with its Rust path dependency. It needs a
-separate Core 3.4 SDK. Follow the checkout's guide for that layout.
+Start with the [Tauri 3.4.2 command](registry-basic/README.md). Cargo
+installs the adapter, the Rust connector and its Core 3.4 library.
+The [desktop guide](https://github.com/phuong-tran/coakka-runtime-tauri/blob/v3.4.2/README.md#webview-commands)
+shows how to expose a command to an authorized Tauri 2 WebView.
+
+For the original [3.4.1 source checkout](https://github.com/phuong-tran/coakka-runtime-tauri/tree/781a10752734d51f318043ee39529c727a48009d),
+[migrate both path dependencies together](https://github.com/phuong-tran/coakka-runtime-tauri/blob/v3.4.2/README.md#upgrade-or-migrate).
 
 ## Legacy archive examples
 

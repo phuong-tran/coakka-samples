@@ -8,7 +8,8 @@ Runtime, and CoAkka Logger.
 
 Rust applications install [Runtime 3.4.2](../coakka-runtime/releases/2026-12-27-crates-io-coakka-runtime-rust-3.4.2.md)
 or [HTTP Runtime 2.5.2](../coakka-http-runtime/releases/2026-12-27-crates-io-coakka-http-runtime-rust-2.5.2.md)
-from crates.io. Cargo supplies the matching native library for both products.
+from crates.io. [Tauri 3.4.2](../coakka-runtime/releases/2026-12-27-crates-io-coakka-runtime-tauri-3.4.2.md)
+uses the same Rust Runtime package. Cargo supplies the matching native library.
 
 C# Runtime `3.4.1` bundles Core 3.4 for .NET 8 or later.
 [NuGet release record](../coakka-runtime/releases/2026-12-14-nuget-csharp-runtime-3.4.1.md).
@@ -21,7 +22,7 @@ Python Runtime `3.4.1` bundles Core 3.4. Both PyPI names resolve to
 the same platform wheel. [Python release record](../coakka-runtime/releases/2026-12-14-pypi-python-runtime-3.4.1.md).
 
 Runtime `3.4.1` is connector revision 1 on Core generation `3.4`, build
-`2af7d7bbff82400ef7a4193ea74e764c67c8e5e8`, with ABI 1. Rust `3.4.2` is revision 2 on the same Core.
+`2af7d7bbff82400ef7a4193ea74e764c67c8e5e8`, with ABI 1. Rust and Tauri `3.4.2` are revision 2 on the same Core.
 Registry connectors include Core directly or through an exact dependency. CoAkka HTTP Runtime and
 CoAkka Logger publish on their own version schedules.
 
@@ -58,6 +59,7 @@ Each first run shows the prerequisites, command and expected result.
 | Go | [`go get github.com/phuong-tran/coakka-runtime-go/v3@v3.4.1`](https://pkg.go.dev/github.com/phuong-tran/coakka-runtime-go/v3@v3.4.1) | [Run the sample](https://github.com/phuong-tran/coakka-samples/tree/main/coakka-runtime/go/registry-basic) |
 | Swift | [`.package(url: "https://github.com/phuong-tran/coakka-runtime-swift.git", exact: "3.4.1")`](https://github.com/phuong-tran/coakka-runtime-swift/releases/tag/v3.4.1) | [Run the sample](https://github.com/phuong-tran/coakka-samples/tree/main/coakka-runtime/swift/registry-basic) |
 | Rust | [`cargo add coakka-runtime-rust@=3.4.2`](https://crates.io/crates/coakka-runtime-rust/3.4.2) | [Run the sample](https://github.com/phuong-tran/coakka-samples/tree/main/coakka-runtime/rust/registry-basic) |
+| Tauri | [`cargo add coakka-runtime-tauri@=3.4.2`](https://crates.io/crates/coakka-runtime-tauri/3.4.2) | [Run the sample](https://github.com/phuong-tran/coakka-samples/tree/main/coakka-runtime/tauri/registry-basic) |
 
 ### CoAkka HTTP Runtime
 
@@ -96,12 +98,12 @@ and [build a native sample](https://github.com/phuong-tran/coakka-samples/blob/m
 | Channel | Runtime package | Logger package | Sample or guide |
 | --- | --- | --- | --- |
 | Rust source archive (legacy) | [`coakka-runtime-rs` 3.3.2](https://raw.githubusercontent.com/phuong-tran/coakka-publish/2698310797bc1b95e3820382ea17e446ed1f7310/coakka-runtime/rust/releases/3.3.2%2B16bdd692faf918d1a959c073ad20318392659f4b/coakka-runtime-rs-3.3.2.tar.gz) | Use the application's Rust logging policy | [Checksum and host scope](../coakka-runtime/releases/2026-12-03-rust-runtime-3.3.2-source.md) |
-| Tauri source archive | [`coakka-runtime-tauri-intents` 3.3.2](https://raw.githubusercontent.com/phuong-tran/coakka-publish/c4a5db753c3df2c3238bf33e3fcb0a2742d91818/coakka-runtime/tauri/releases/3.3.2%2B16bdd692faf918d1a959c073ad20318392659f4b/coakka-runtime-tauri-intents-3.3.2-source.tar.gz) | [`coakka-logger-tauri-intents` 1.2.2 source](https://github.com/phuong-tran/coakka-publish/tree/main/logger/tauri/releases/1.2.1+f50756ebff0d-7718ce6) | [Checksum and host scope](../coakka-runtime/releases/2026-12-04-tauri-runtime-3.3.2-source.md) |
+| Tauri source archive (legacy) | [`coakka-runtime-tauri-intents` 3.3.2](https://raw.githubusercontent.com/phuong-tran/coakka-publish/c4a5db753c3df2c3238bf33e3fcb0a2742d91818/coakka-runtime/tauri/releases/3.3.2%2B16bdd692faf918d1a959c073ad20318392659f4b/coakka-runtime-tauri-intents-3.3.2-source.tar.gz) | [`coakka-logger-tauri-intents` 1.2.2 source](https://github.com/phuong-tran/coakka-publish/tree/main/logger/tauri/releases/1.2.1+f50756ebff0d-7718ce6) | [Checksum and host scope](../coakka-runtime/releases/2026-12-04-tauri-runtime-3.3.2-source.md) |
 | Android preview | [coakka-runtime-android-3.3.1.aar](https://raw.githubusercontent.com/phuong-tran/coakka-publish/main/coakka-runtime/android/releases/3.3.1%2B16bdd692faf918d1a959c073ad20318392659f4b/coakka-runtime-android-3.3.1.aar) | Use the app's Android logging policy | [Install and verify](../coakka-runtime/releases/2026-12-03-android-runtime-3.3.1-preview.md) |
 | Zig source archive | [`coakka-runtime-zig` 3.3.1](https://raw.githubusercontent.com/phuong-tran/coakka-publish/3a675e2fffde08c5509f05b1524b77b6d4384583/coakka-runtime/zig/releases/3.3.1%2B16bdd692faf918d1a959c073ad20318392659f4b/coakka-runtime-zig-3.3.1-source.tar.gz) | Use the application's Zig logging policy | [Checksum and host scope](../coakka-runtime/releases/2026-12-02-tauri-mojo-zig-runtime-3.3.1-source.md) |
 | Mojo source archive | [`coakka-runtime-mojo` 3.3.1](https://raw.githubusercontent.com/phuong-tran/coakka-publish/22d885f240dd9c458249fe93854a8a7ec8ba0b4a/coakka-runtime/mojo/releases/3.3.1%2B16bdd692faf918d1a959c073ad20318392659f4b/coakka-runtime-mojo-3.3.1-source.tar.gz) | Use the application's Mojo logging policy | [Checksum and host scope](../coakka-runtime/releases/2026-12-02-tauri-mojo-zig-runtime-3.3.1-source.md) |
 
-The [Tauri 3.4.1 source checkout](https://github.com/phuong-tran/coakka-runtime-tauri)
+The earlier [Tauri 3.4.1 source checkout](https://github.com/phuong-tran/coakka-runtime-tauri/tree/781a10752734d51f318043ee39529c727a48009d)
 uses a paired Rust path dependency and a separate Core 3.4 SDK.
 
 The legacy Rust and Tauri Intents 3.3.2 source archives bundle Core 3.3

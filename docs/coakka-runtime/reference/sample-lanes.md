@@ -12,7 +12,7 @@ expected output details.
 | Run a browser-visible container path | `bash run.sh coakka-runtime containers node-python` | Starts a Node.js web surface and Python store through the runtime path. |
 | Run a same-process JVM runtime path | `bash run.sh coakka-runtime jvm basic` | Sends one typed request/reply through a JVM-owned runtime target. |
 | Run a Bun runtime path | `bash run.sh coakka-runtime bun basic` | Uses the public Bun runtime package with no separate native install. |
-| Run a desktop intent path | `bash run.sh coakka-runtime tauri intent-command` | Sends an intent-shaped request through the Rust-side command boundary. |
+| Run a desktop intent path | `cargo run --locked --manifest-path coakka-runtime/tauri/registry-basic/Cargo.toml` | Send JSON through the Rust command and check its reply. |
 | Run a logger smoke | `bash run.sh coakka-logger node basic` | Writes one bounded logger record through a public logger package. |
 
 ## Runtime Lanes
@@ -24,7 +24,7 @@ expected output details.
 | Node.js | public | `bash run.sh coakka-runtime node basic` | Includes basic and deadletter samples. |
 | Bun | public | `bash run.sh coakka-runtime bun basic` | Uses the published Bun package. |
 | Electron | public | `bash run.sh coakka-runtime electron basic` | Renderer sends intent through preload/IPC; Electron main owns runtime execution. |
-| Tauri | public source sample | `bash run.sh coakka-runtime tauri intent-command` | WebView JavaScript sends intent; Rust owns runtime execution. |
+| Tauri | crates.io | [Tauri 3.4.2 command](../../../coakka-runtime/tauri/registry-basic/README.md) | The Rust host owns the dispatcher and command permissions. |
 | Go | public | `bash run.sh coakka-runtime go basic` | Includes basic and deadletter samples. |
 | C# | public | `bash run.sh coakka-runtime csharp basic` | Uses the public .NET package. |
 | Rust | crates.io 3.4.2 | `cargo run --locked` in [`coakka-runtime/rust/registry-basic`](../../../coakka-runtime/rust/registry-basic/README.md) | Cargo selects the matching Core 3.4 library. |

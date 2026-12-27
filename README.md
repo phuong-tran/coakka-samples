@@ -4,6 +4,15 @@ Run a CoAkka Runtime, HTTP Runtime or Logger example in your language.
 Start with the guide for your product below. For an app-host sample, install
 the exact published connector from its normal registry or package manager.
 
+**Official Rust support** is available on crates.io for
+[CoAkka HTTP Runtime 2.5.2](https://crates.io/crates/coakka-http-runtime-rust/2.5.2)
+and [CoAkka Runtime 3.4.2](https://crates.io/crates/coakka-runtime-rust/3.4.2).
+Cargo installs the matching native library for your target.
+The [Tauri 3.4.2 adapter](https://crates.io/crates/coakka-runtime-tauri/3.4.2)
+uses the same Runtime connector. Try the [HTTP server](coakka-http-runtime/rust/registry-basic/README.md),
+[local request and reply](coakka-runtime/rust/registry-basic/README.md)
+or [Tauri command](coakka-runtime/tauri/registry-basic/README.md).
+
 **Raspberry Pi 5 benchmarks** · **[CoAkka Runtime](https://github.com/phuong-tran/coakka-publish/blob/main/coakka-runtime/benchmark/README.md)** · **[CoAkka HTTP Runtime](https://github.com/phuong-tran/coakka-publish/blob/main/coakka-http-runtime/benchmark/README.md)** · **[Run your first benchmark](https://github.com/phuong-tran/coakka-publish/blob/main/docs/pi5-benchmark-quickstart.md)**
 
 ## Choose what you want to build
@@ -117,12 +126,12 @@ Choose the integration that matches your code:
 | --- | --- |
 | JavaScript / TypeScript on Node.js and Bun; Python; Java and Kotlin; C#; Go; Swift | [Language-first Runtime examples](coakka-runtime/README.md#first-run-choose-your-language) |
 | Spring Boot and Quarkus | [Framework customer applications](coakka-runtime/scenarios/customer-crud/framework-registry/README.md) |
-| Electron and Tauri desktop apps | [Electron](coakka-runtime/electron/registry-basic/README.md) · [Tauri](coakka-runtime/tauri/README.md) |
+| Electron and Tauri desktop apps | [Electron](coakka-runtime/electron/registry-basic/README.md) · [Tauri](coakka-runtime/tauri/registry-basic/README.md) |
 | Rust | [Runtime 3.4.2 on crates.io](coakka-runtime/rust/registry-basic/README.md) |
 | C / C++, Zig, Android and Mojo | [Source/archive guides and previews](coakka-runtime/README.md#other-languages-and-evaluations) |
 
-Cargo installs the Rust connector and the matching Core 3.4 library. Tauri, C/C++ and Zig have versioned source or SDK
-guides. Android and Mojo are previews.
+Cargo installs the matching Core 3.4 library for Rust and Tauri.
+C/C++ and Zig have versioned source or SDK guides. Android and Mojo are previews.
 
 ### Core and connector versions
 

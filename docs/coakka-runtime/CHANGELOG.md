@@ -27,6 +27,13 @@ this Core generation.
 [Download the SDK and verify its checksum](https://github.com/phuong-tran/coakka-publish/tree/main/coakka-runtime/native/releases/3.4%2B2af7d7bbff82400ef7a4193ea74e764c67c8e5e8) ·
 [Build and run the Core 3.4 regressions](https://github.com/phuong-tran/coakka-publish/blob/main/coakka-runtime/coakka-runtime-test/README.md#core-34-installed-regression-tests)
 
+## Tauri 3.4.2
+
+The [Tauri adapter](releases/2026-12-27-crates-io-coakka-runtime-tauri-3.4.2.md) now installs from crates.io.
+It pins the Rust connector to `3.4.2`, so a new application gets the
+matching Core 3.4 library when it builds. Replace both path dependencies
+together when upgrading from the source checkout.
+
 ## Rust 3.4.2
 
 [Revision 2](releases/2026-12-27-crates-io-coakka-runtime-rust-3.4.2.md)
