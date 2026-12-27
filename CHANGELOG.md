@@ -5,6 +5,21 @@ surface. It is not a repository release ledger. Artifact versions, manifests,
 and checksums live in the versioned
 [`coakka-publish`](https://github.com/phuong-tran/coakka-publish) warehouse.
 
+## Stock API and Logger across hosts — 2026-12-27
+
+- Added [Swift](coakka-runtime/scenarios/stock-api-swift/README.md),
+  [Bun](coakka-runtime/scenarios/stock-api-bun/README.md),
+  [Rust](coakka-runtime/scenarios/stock-api-rust/README.md)
+  and [C and C++](coakka-runtime/scenarios/stock-api-native/README.md)
+  to the shared HTTP, worker and Logger examples. The
+  [comparison](coakka-runtime/scenarios/stock-api-python/README.md#compare-all-eleven-hosts)
+  runs eleven hosts with `--compare-eleven`. Use `--compare-six` for the previous set.
+- Updated [assistant guidance](docs/common/ai-assistants.md) and
+  [archive choices](docs/common/current-packages.md#logger-source-and-native-archives).
+  The public launchers distinguish first runs from historical releases.
+  Pressure examples separate size refusals and level filtering from a full queue.
+  Published connector and Core artifacts are unchanged.
+
 ## Go Stock API and deployment — 2026-12-27
 
 The [Go Stock API](coakka-runtime/scenarios/stock-api-go/README.md)

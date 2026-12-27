@@ -10,6 +10,146 @@ import sample_coverage as inventory
 CSHARP_STOCK = inventory.ROOT / inventory.RUNTIME / "scenarios/stock-api-csharp"
 GO_STOCK = inventory.ROOT / inventory.RUNTIME / "scenarios/stock-api-go"
 JVM_PARENT = inventory.ROOT / inventory.HTTP / "jvm/pom.xml"
+SCENARIOS = inventory.ROOT / inventory.RUNTIME / "scenarios"
+
+
+class StockApiTest(unittest.TestCase):
+    def test_eleven_stock_hosts_are_separate_from_the_exercise_tables(self):
+        self.assertEqual(set(inventory.STOCK_API), {*inventory.HOSTS, "Rust"})
+        report = inventory.render(inventory.catalog())
+        self.assertIn("#compare-all-eleven-hosts", report)
+        self.assertIn("`--compare-eleven`", report)
+        self.assertNotIn("#compare-all-six-languages", report)
+        for host, (directory, *_) in inventory.STOCK_API.items():
+            self.assertIn(
+                f"[{host}](coakka-runtime/scenarios/stock-api-{directory}/README.md)",
+                report,
+            )
+
+    def test_missing_host_or_shared_source(self):
+        is_file = Path.is_file
+        for name in (
+            "native/main.c",
+            "native/main.cpp",
+            "native/stock.c",
+            "native/stock.h",
+            "native/run.py",
+            "go/main.go",
+            "java/src/main/java/Stock.java",
+            "kotlin/src/main/kotlin/Stock.kt",
+            "python/stock.py",
+            "node/stock.mjs",
+            "node/application.mjs",
+            "node/stock.test.mjs",
+            "bun/stock.mjs",
+            "csharp/Program.cs",
+            "swift/Sources/Stock/Stock.swift",
+            "swift/Sources/Stock/Checks.swift",
+            "rust/src/main.rs",
+            "rust/src/checks.rs",
+        ):
+            missing = SCENARIOS / f"stock-api-{name}"
+
+            def present(file, missing=missing):
+                return file != missing and is_file(file)
+
+            with (
+                self.subTest(name=name),
+                patch.object(Path, "is_file", present),
+                self.assertRaisesRegex(ValueError, f"stock-api-{name}"),
+            ):
+                inventory.check_stock_api(inventory.ROOT)
+
+    def reject_change(self, path, old, new):
+        read = Path.read_text
+        original = read(path, encoding="utf-8")
+        self.assertIn(old, original)
+
+        def drift(file, **kwargs):
+            if file == path:
+                return original.replace(old, new, 1)
+            return read(file, **kwargs)
+
+        with (
+            self.subTest(path=path, old=old),
+            patch.object(Path, "read_text", drift),
+            self.assertRaisesRegex(ValueError, path.name),
+        ):
+            inventory.check_stock_api(inventory.ROOT)
+
+    def test_comparison_requires_each_host_and_the_eleven_host_option(self):
+        runner = SCENARIOS / "stock-api-python/test_stock.py"
+        self.reject_change(runner, "--compare-eleven", "--compare-ten")
+        self.reject_change(runner, 'driver, "cpp"', 'driver, "c"')
+        for host in inventory.STOCK_API:
+            key = f'programs["{host}"]' if host != "Python" else 'programs = {"Python":'
+            self.reject_change(runner, key, key.replace(host, "Unknown"))
+
+    def test_node_and_bun_use_distinct_packages_and_the_same_application_and_tests(
+        self,
+    ):
+        node = SCENARIOS / "stock-api-node"
+        bun = SCENARIOS / "stock-api-bun"
+        for folder, host, lock in (
+            (node, "node", "package-lock.json"),
+            (bun, "bun", "bun.lock"),
+        ):
+            for pin in ("2.5.1", "3.4.1", "1.2.7"):
+                self.reject_change(folder / "package.json", pin, pin + "0")
+                self.reject_change(folder / lock, pin, pin + "0")
+            self.reject_change(
+                folder / "stock.mjs", f"coakka-logger-{host}", "wrong-package"
+            )
+            self.reject_change(folder / "stock.mjs", "application.mjs", "other.mjs")
+            self.reject_change(
+                folder / "package.json", "stock.test.mjs", "other.test.mjs"
+            )
+        self.reject_change(
+            node / "stock.test.mjs", "../stock-api-bun/stock.mjs", "stock.mjs"
+        )
+        self.reject_change(
+            node / "package-lock.json", '"version": "1.2.7"', '"version": "1.2.8"'
+        )
+        self.reject_change(
+            bun / "bun.lock", "coakka-logger-bun@1.2.7", "coakka-logger-node@1.2.7"
+        )
+
+    def test_swift_requires_exact_tags_and_revisions(self):
+        directory = SCENARIOS / "stock-api-swift"
+        for pin in ("2.5.1", "3.4.1", "1.2.2"):
+            self.reject_change(directory / "Package.swift", pin, pin + "0")
+            self.reject_change(directory / "Package.resolved", pin, pin + "0")
+        self.reject_change(directory / "Package.swift", ".package(", "// .package(")
+        self.reject_change(directory / "Package.resolved", "2e839fb6", "00000000")
+
+    def test_rust_requires_exact_crates_and_verified_logger_archive(self):
+        directory = SCENARIOS / "stock-api-rust"
+        for pin in ("2.5.2", "3.4.2", "1.2.1"):
+            self.reject_change(directory / "Cargo.toml", "=" + pin, pin)
+            self.reject_change(directory / "Cargo.lock", pin, pin + "0")
+        self.reject_change(
+            directory / "Cargo.toml", "build/coakka-logger-rs", "../other"
+        )
+        self.reject_change(directory / "prepare.sh", "f50756ebff0d", "000000000000")
+        self.reject_change(directory / "prepare.sh", "142857bb", "00000000")
+
+    def test_native_requires_both_executables_and_the_pinned_public_sdks(self):
+        directory = SCENARIOS / "stock-api-native"
+        for pin in (
+            "2.5.0 EXACT",
+            "3.4 EXACT",
+            "CoAkkaLoggerNative",
+            "main.c",
+            "main.cpp",
+        ):
+            self.reject_change(directory / "CMakeLists.txt", pin, "other")
+        for pin in ("v2.5.1", "native-2.5.0", "1.2.1+f50756ebff0d", "6411abdc"):
+            self.reject_change(directory / "build.sh", pin, "other")
+        metadata = SCENARIOS.parent / "scripts/sample-metadata.sh"
+        self.reject_change(metadata, "3.4+2af7d7bb", "3.4+00000000")
+        self.reject_change(metadata, "79e06520", "00000000")
+        sdk = inventory.ROOT / "scripts/go-http-sdk.sha256"
+        self.reject_change(sdk, "321efe7f", "00000000")
 
 
 class CoverageTest(unittest.TestCase):

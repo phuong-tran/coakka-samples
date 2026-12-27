@@ -3,16 +3,15 @@
 Use the [3.4.1 first run](registry-basic/README.md) and see the
 [package ledger](../../docs/common/current-packages.md) for registry availability.
 
+From the Samples root, run
+
 ```sh
-cd coakka-runtime/node/registry-basic
-npm install
-node main.mjs
+bash run.sh coakka-runtime node
 ```
 
-Expected output: `accepted-hello`. The package carries its matching Core and
-host adapters. The basic/deadletter wrappers instead perform
-[exact local-archive qualification](../../docs/coakka-runtime/previews/3.0.0/runtime-js-candidate.md).
-Use the [package ledger](../../docs/common/current-packages.md) for versions.
+Expect `accepted-hello`. The package carries its matching Core and host
+adapters. The `node basic` and `node deadletter` commands require
+[private candidate archives](../../docs/coakka-runtime/previews/3.0.0/runtime-js-candidate.md).
 
 Next, try [Node.js checkout with Python pricing](../scenarios/order-quote-node-python/README.md):
 a cart and quote across two processes using the published 3.4.1 packages.
@@ -34,6 +33,10 @@ installation instructions or release evidence.
 - [Continue Integrating](#continue-integrating)
 
 ## Run
+
+For the current release use `bash run.sh coakka-runtime node`.
+Only run the following commands after preparing the
+[private 3.0.0 archives](../../docs/coakka-runtime/previews/3.0.0/runtime-js-candidate.md).
 
 ```sh
 bash run.sh coakka-runtime node basic

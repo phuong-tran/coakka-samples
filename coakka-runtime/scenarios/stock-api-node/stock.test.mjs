@@ -4,7 +4,9 @@ import { test } from "node:test";
 import { fileURLToPath } from "node:url";
 import { promisify } from "node:util";
 
-const script = fileURLToPath(new URL("stock.mjs", import.meta.url));
+// Use the test runner's executable and the matching host's own dependencies.
+const entryPoint = process.versions.bun ? "../stock-api-bun/stock.mjs" : "stock.mjs";
+const script = fileURLToPath(new URL(entryPoint, import.meta.url));
 const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
 
 async function transcript(...args) {

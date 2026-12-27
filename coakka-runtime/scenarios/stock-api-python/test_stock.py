@@ -97,6 +97,11 @@ def check_stock(
     compare_java: bool = False,
     compare_kotlin: bool = False,
     compare_go: Path | None = None,
+    *,
+    compare_swift: bool = False,
+    compare_bun: bool = False,
+    compare_rust: bool = False,
+    compare_native: bool = False,
 ) -> None:
     programs = {"Python": [sys.executable, str(HERE / "stock.py")]}
     if compare_node:
@@ -118,6 +123,20 @@ def check_stock(
                 f"Missing {compare_go}. Run bash package.sh in stock-api-go first."
             )
         programs["Go"] = [str(compare_go.resolve(strict=True))]
+
+    if compare_swift:
+        swift = HERE.parent / "stock-api-swift/.build/release/Stock"
+        if not swift.is_file():
+            raise FileNotFoundError("Build the Swift example in release mode first")
+        programs["Swift"] = [str(swift)]
+    if compare_bun:
+        programs["Bun"] = ["bun", str(HERE.parent / "stock-api-bun/stock.mjs")]
+    if compare_rust:
+        programs["Rust"] = ["bash", str(HERE.parent / "stock-api-rust/run.sh")]
+    if compare_native:
+        driver = str(HERE.parent / "stock-api-native/run.py")
+        programs["C"] = [sys.executable, driver, "c"]
+        programs["C++"] = [sys.executable, driver, "cpp"]
 
     for scenario, args, expected in [
         ("stock, log pressure and recovery", [], PRESSURE),
@@ -158,13 +177,28 @@ if __name__ == "__main__":
         const=GO_EXECUTABLE,
         help="run the packaged Go example, optionally from another location",
     )
-    parser.add_argument(
+    for name, help_text in (
+        ("swift", "run the Swift release executable on Apple silicon"),
+        ("bun", "run the Bun sample with its own dependencies"),
+        ("rust", "run the Rust sample after prepare.sh"),
+        ("native", "run the C and C++ samples after build.sh"),
+    ):
+        parser.add_argument(f"--compare-{name}", action="store_true", help=help_text)
+
+    groups = parser.add_mutually_exclusive_group()
+    groups.add_argument(
+        "--compare-six",
         "--compare-all",
         action="store_true",
-        help="run all six samples after building them",
+        help="compare Python, Node.js, C#, Java, Kotlin and Go",
+    )
+    groups.add_argument(
+        "--compare-eleven",
+        action="store_true",
+        help="run all eleven hosts after setup on macOS ARM64",
     )
     options = parser.parse_args()
-    if options.compare_all:
+    if options.compare_eleven or options.compare_six:
         options.compare_node = options.compare_java = options.compare_kotlin = True
         if options.compare_go is None:
             options.compare_go = GO_EXECUTABLE
@@ -178,4 +212,8 @@ if __name__ == "__main__":
         options.compare_java,
         options.compare_kotlin,
         options.compare_go,
+        compare_swift=options.compare_eleven or options.compare_swift,
+        compare_bun=options.compare_eleven or options.compare_bun,
+        compare_rust=options.compare_eleven or options.compare_rust,
+        compare_native=options.compare_eleven or options.compare_native,
     )

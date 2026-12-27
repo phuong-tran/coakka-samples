@@ -29,6 +29,9 @@ try {
   );
 
   const stats = logger.stats();
+  if (stats.queueDepth !== 0 || stats.emittedCount !== 1 || stats.deliveredCount !== 1 || stats.droppedCount !== 0) {
+    throw new Error("Unexpected counters after reading one record");
+  }
   console.log(
     `coakka_logger_stats emitted=${stats.emittedCount} ` +
       `delivered=${stats.deliveredCount} dropped=${stats.droppedCount}`,

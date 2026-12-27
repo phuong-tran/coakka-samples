@@ -1,0 +1,30 @@
+cmake_minimum_required(VERSION 3.24)
+project(stock_api LANGUAGES C CXX)
+
+set(CMAKE_RUNTIME_OUTPUT_DIRECTORY_RELEASE "${CMAKE_BINARY_DIR}")
+set(CMAKE_C_STANDARD 11)
+set(CMAKE_C_STANDARD_REQUIRED YES)
+set(CMAKE_C_EXTENSIONS NO)
+set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_STANDARD_REQUIRED YES)
+set(CMAKE_CXX_EXTENSIONS NO)
+
+find_package(CoAkkaHttpHost 2.5.0 EXACT CONFIG REQUIRED NO_DEFAULT_PATH)
+find_package(CoAkkaRuntimeNativeV2 3.4 EXACT CONFIG REQUIRED NO_DEFAULT_PATH)
+find_package(CoAkkaLoggerNative CONFIG REQUIRED NO_DEFAULT_PATH)
+
+add_library(stock STATIC stock.c)
+target_link_libraries(stock PUBLIC CoAkkaHttp::host CoAkkaRuntimeNativeV2::runtime_v2)
+if(CMAKE_SYSTEM_NAME STREQUAL "Linux")
+  find_library(UUID_LIBRARY uuid REQUIRED)
+  target_link_libraries(stock PRIVATE "${UUID_LIBRARY}")
+endif()
+
+add_executable(stock-c main.c)
+target_link_libraries(stock-c PRIVATE stock CoAkkaLoggerNative::core)
+add_executable(stock-cpp main.cpp)
+target_link_libraries(stock-cpp PRIVATE stock CoAkkaLoggerNative::native_cpp_connector)
+
+foreach(target IN ITEMS stock stock-c stock-cpp)
+  target_compile_options(${target} PRIVATE -Wall -Wextra -Wpedantic -Werror)
+endforeach()

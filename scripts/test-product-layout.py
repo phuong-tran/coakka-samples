@@ -25,6 +25,9 @@ class ProductLayoutControls(unittest.TestCase):
             "scripts/sample-utils.sh",
             "scripts/sample-metadata.sh",
             "coakka-http-runtime/run.sh",
+            "coakka-http-runtime/protocol-listeners/swift/run.sh",
+            "coakka-http-runtime/protocol-listeners/swift/Package.swift",
+            "coakka-http-runtime/protocol-listeners/swift/Sources/Server/main.swift",
             "scripts/run-jvm-http.sh",
             "scripts/run-go-http.sh",
             "scripts/install-go-http-sdk.sh",
@@ -34,6 +37,7 @@ class ProductLayoutControls(unittest.TestCase):
             "coakka-runtime/scripts/sample-metadata.sh",
             "coakka-runtime/jvm/registry-basic/run.sh",
             "coakka-runtime/go/registry-basic/run.sh",
+            "coakka-runtime/swift/registry-basic/run.sh",
             "coakka-runtime/csharp/registry-basic/run.sh",
             "coakka-logger/run.sh",
             "coakka-logger/scripts/sample-metadata.sh",
@@ -47,6 +51,11 @@ class ProductLayoutControls(unittest.TestCase):
             "coakka-runtime/csharp/basic",
             "coakka-http-runtime/kotlin",
             "coakka-http-runtime/go",
+            "coakka-http-runtime/c",
+            "coakka-http-runtime/cpp",
+            "coakka-http-runtime/python",
+            "coakka-http-runtime/typescript",
+            "coakka-http-runtime/protocol-listeners",
             "coakka-runtime/go/basic",
             "coakka-runtime/go/deadletter",
             "coakka-runtime/go/replica-file-fanout",
@@ -64,6 +73,13 @@ class ProductLayoutControls(unittest.TestCase):
             "coakka-runtime/rust/basic",
             "coakka-runtime/tauri/intent-command",
             "coakka-runtime/node/basic",
+            "coakka-runtime/swift/basic",
+            "coakka-runtime/bun/basic",
+            "coakka-runtime/electron/basic",
+            "coakka-runtime/node/registry-basic",
+            "coakka-runtime/bun/registry-basic",
+            "coakka-runtime/python/registry-basic",
+            "coakka-runtime/electron/registry-basic",
             "coakka-logger/node/basic",
             "coakka-runtime/tools/coakka-client",
             "coakka-runtime/tools/coakka-runtime-inspect",
@@ -106,6 +122,7 @@ class ProductLayoutControls(unittest.TestCase):
         # A caller's real checkout must never replace this test's stub runner.
         env = os.environ.copy()
         env.pop("COAKKA_PUBLISH_ROOT", None)
+        env.pop("COAKKA_HTTP_SWIFT_PACKAGE", None)
         env.pop("SDKROOT", None)
         env["COAKKA_HTTP_SDK"] = self.sdk.name
         env["JAVA_HOME"] = str(self.java_home.resolve())
@@ -133,6 +150,206 @@ class ProductLayoutControls(unittest.TestCase):
                         self.assertEqual(
                             result.stdout.splitlines(), [product + "/node/basic"]
                         )
+
+    def test_swift_runtime_and_http_use_their_own_swiftpm_projects(self) -> None:
+        self.stub_command("uname", "echo Darwin")
+        self.stub_command("swift", 'pwd -P\nprintf "%s\\n" "$@"')
+        runtime = self.repo.resolve() / "coakka-runtime/swift/registry-basic"
+        for command in (
+            ("coakka-runtime", "swift"),
+            ("coakka-runtime", "swift", "registry-basic"),
+            ("coakka-runtime/swift/registry-basic",),
+        ):
+            with self.subTest(command=command):
+                result = self.run_entry(*command)
+                self.assertEqual(result.returncode, 0, result.stderr)
+                self.assertEqual(
+                    result.stdout.splitlines(),
+                    [
+                        str(runtime),
+                        "run",
+                        "--scratch-path",
+                        "build",
+                        "--force-resolved-versions",
+                        "-c",
+                        "release",
+                        "CoAkkaFirstRun",
+                    ],
+                )
+        project = self.repo.resolve() / "coakka-http-runtime/protocol-listeners/swift"
+        result = self.run_entry("coakka-http-runtime", "swift")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(
+            result.stdout.splitlines(),
+            [str(project / "build"), "run", "Server", "http1"],
+        )
+        self.assertEqual(
+            (project / "Package.swift").read_bytes(),
+            (project / "build/Package.swift").read_bytes(),
+        )
+
+    def test_runtime_public_defaults_and_explicit_candidates(self) -> None:
+        for language in ("bun", "node", "python", "electron"):
+            path = f"coakka-runtime/{language}/registry-basic"
+            for command in (
+                ("coakka-runtime", language),
+                ("runtime", language, "registry-basic"),
+                (path,),
+            ):
+                with self.subTest(command=command):
+                    result = self.run_entry(*command)
+                    self.assertEqual(result.returncode, 0, result.stderr)
+                    self.assertEqual(result.stdout.splitlines(), [path])
+        quickstart = self.run_entry("quickstart")
+        self.assertEqual(quickstart.returncode, 0, quickstart.stderr)
+        self.assertEqual(
+            quickstart.stdout.splitlines(), ["coakka-runtime/python/registry-basic"]
+        )
+        for language in ("swift", "node", "bun", "electron"):
+            explicit = self.run_entry("coakka-runtime", language, "basic")
+            self.assertEqual(explicit.returncode, 0, explicit.stderr)
+            self.assertEqual(
+                explicit.stdout.splitlines(), [f"coakka-runtime/{language}/basic"]
+            )
+
+    def test_logger_default_and_pressure_selection(self) -> None:
+        paired = ("swift", "node", "bun", "python", "rust", "native", "csharp")
+        for language in (*paired, "electron", "tauri", "zig", "mojo"):
+            for sample in ("basic", "pressure"):
+                if sample == "pressure" and language not in paired:
+                    continue
+                path = f"coakka-logger/{language}/{sample}"
+                entry = self.repo / path / "run.sh"
+                entry.parent.mkdir(parents=True, exist_ok=True)
+                entry.write_text(
+                    f'echo {path}\nfor arg in "$@"; do echo "$arg"; done\n'
+                )
+                selectors = (
+                    [language, "c", "cpp"] if language == "native" else [language]
+                )
+                for selector in selectors:
+                    args = ["coakka-logger", selector]
+                    if sample == "pressure":
+                        args.append(sample)
+                    with self.subTest(args=args):
+                        result = self.run_entry(*args)
+                        self.assertEqual(result.returncode, 0, result.stderr)
+                        expected = [path] if selector == language else [path, selector]
+                        self.assertEqual(result.stdout.splitlines(), expected)
+
+    def test_runtime_archive_defaults_and_native_aliases(self) -> None:
+        for language in ("native", "zig", "mojo"):
+            path = f"coakka-runtime/{language}/basic"
+            entry = self.repo / path / "run.sh"
+            entry.parent.mkdir(parents=True)
+            entry.write_text(f"echo {path}\n")
+            selectors = [language, "c", "cpp"] if language == "native" else [language]
+            for selector in selectors:
+                with self.subTest(selector=selector):
+                    result = self.run_entry("coakka-runtime", selector)
+                    self.assertEqual(result.returncode, 0, result.stderr)
+                    self.assertEqual(result.stdout.splitlines(), [path])
+
+    def test_public_http_listeners_and_relative_certificates(self) -> None:
+        self.stub_command("uname", "echo Darwin")
+        self.stub_command("swift", 'printf "%s\\n" "$@"')
+        self.stub_command("dotnet", 'printf "%s\\n" "$@"')
+        certs = self.cwd / "test certificates"
+        certs.mkdir()
+        for language in ("node", "bun", "python", "csharp", "swift", "c", "cpp"):
+            for mode in ("", "multi"):
+                args = ["coakka-http-runtime", language]
+                if mode:
+                    args += [mode, certs.name]
+                with self.subTest(args=args):
+                    result = self.run_entry(*args)
+                    self.assertEqual(result.returncode, 0, result.stderr)
+                    expected = [mode, str(certs.resolve())] if mode else ["http1"]
+                    if language == "swift":
+                        expected = ["run", "Server", *expected]
+                    elif language == "csharp":
+                        expected = ["run", "--project", "csharp", "--", *expected]
+                    else:
+                        if not mode:
+                            expected.append(".")
+                        expected = [
+                            "coakka-http-runtime/protocol-listeners",
+                            language,
+                            *expected,
+                        ]
+                    self.assertEqual(result.stdout.splitlines(), expected)
+
+    def test_explicit_http_archive_commands_keep_their_own_launchers(self) -> None:
+        for language, command in (
+            ("c", "smoke"),
+            ("c", "host-server"),
+            ("cpp", "outbound"),
+            ("python", "check"),
+            ("python", "adverse-smoke"),
+            ("typescript", "smoke"),
+            ("typescript", "http2-bun"),
+        ):
+            with self.subTest(language=language, command=command):
+                result = self.run_entry("coakka-http-runtime", language, command)
+                self.assertEqual(result.returncode, 0, result.stderr)
+                self.assertEqual(
+                    result.stdout.splitlines(),
+                    [f"coakka-http-runtime/{language}", command],
+                )
+
+    def test_invalid_language_options_do_not_start_a_runner(self) -> None:
+        for command in (
+            ("coakka-runtime", "node", "basic", "extra"),
+            ("coakka-runtime", "cpp", "pressure"),
+            ("coakka-logger", "swift", "pressure", "extra"),
+            ("coakka-logger", "electron", "pressure"),
+            ("coakka-http-runtime", "swift", "http3"),
+            ("coakka-http-runtime", "node", "smoke"),
+            ("coakka-http-runtime", "c", "smoke", "extra"),
+            ("coakka-http-runtime", "typescript"),
+        ):
+            with self.subTest(command=command):
+                result = self.run_entry(*command)
+                self.assertNotEqual(result.returncode, 0)
+                self.assertEqual(result.stdout, "")
+
+    def test_javascript_first_runs_stop_on_install_failure(self) -> None:
+        self.stub_command("npm", '[[ "$1" == ci ]] && exit 39\necho "unexpected start"')
+        self.stub_command("node", 'echo "unexpected start"')
+        self.stub_command(
+            "bun",
+            '[[ "$1" == install && "$2" == --frozen-lockfile ]] && exit 39\necho "unexpected start"',
+        )
+        for host in ("node", "bun", "electron"):
+            project = Path("coakka-runtime") / host / "registry-basic"
+            for source in (REPO / project).iterdir():
+                if source.is_file() and source.suffix != ".md":
+                    shutil.copyfile(source, self.repo / project / source.name)
+            with self.subTest(host=host):
+                result = self.run_entry("coakka-runtime", host)
+                self.assertEqual(result.returncode, 39, result.stderr)
+                self.assertEqual(result.stdout, "")
+
+    def test_python_setup_failure_cleans_the_selected_temporary_root(self) -> None:
+        scratch = self.work / "reader's scratch"
+        scratch.mkdir()
+        self.stub_command(
+            "python", '[[ "$3" == --help ]] && exit 0\necho "$3"\nexit 41'
+        )
+        result = subprocess.run(
+            ["bash", str(REPO / "run.sh"), "coakka-runtime", "python"],
+            cwd=self.cwd,
+            env=dict(
+                os.environ, TMPDIR=str(scratch), COAKKA_PYTHON=str(self.work / "python")
+            ),
+            capture_output=True,
+            text=True,
+            timeout=10,
+            check=False,
+        )
+        self.assertEqual(result.returncode, 41, result.stderr)
+        self.assertEqual(Path(result.stdout.strip()).parent.parent, scratch.resolve())
+        self.assertEqual(list(scratch.iterdir()), [])
 
     def test_registry_first_rust_examples(self) -> None:
         for product, language in (
@@ -271,6 +488,8 @@ class ProductLayoutControls(unittest.TestCase):
         )
         result = self.run_entry("coakka-runtime", "all")
         self.assertEqual(result.returncode, 42, result.stderr)
+        self.assertIn("coakka-runtime/node/registry-basic", result.stdout)
+        self.assertNotIn("coakka-runtime/node/basic", result.stdout)
         self.assertIn(
             str(self.repo.resolve() / "coakka-runtime/go/registry-basic"), result.stdout
         )
@@ -622,6 +841,11 @@ chmod +x build/local-go-sample.exe""",
         self.assertIn("coakka-runtime/csharp/basic", result.stdout)
         self.assertIn("coakka-runtime/jvm/registry-basic", result.stdout)
         self.assertIn("coakka-runtime/go/registry-basic", result.stdout)
+        self.assertIn("coakka-logger/swift/pressure", result.stdout)
+        for language in ("swift", "bun", "node", "python", "electron"):
+            self.assertIn(f"coakka-runtime/{language}/registry-basic", result.stdout)
+        for language in ("swift", "bun", "node", "python", "csharp", "c", "cpp"):
+            self.assertIn(f"coakka-http-runtime/{language} ", result.stdout)
         self.assertIn("coakka-http-runtime/go", result.stdout)
         self.assertIn("coakka-logger/go/pressure", result.stdout)
         self.assertRegex(result.stdout, r"coakka-runtime/go/basic\s+Private Go candidate")

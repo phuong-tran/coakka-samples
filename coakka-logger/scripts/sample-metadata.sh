@@ -21,11 +21,12 @@ COAKKA_LOGGER_SAMPLE_ROWS=(
   "logger|csharp|pressure|Show bounded queue pressure and dropped counters from C#"
   "logger|rust|basic|Run one bounded logger record from Rust"
   "logger|rust|pressure|Show bounded queue pressure and dropped counters from Rust"
-  "logger|swift|basic|Run one bounded logger record from Swift"
+  "logger|swift|basic|Read one record with CoAkka Logger 1.2.2 from SwiftPM"
+  "logger|swift|pressure|Check filtering, queue pressure and oversized records in Swift"
   "logger|zig|basic|Run one bounded logger record from Zig"
   "logger|mojo|basic|Run one bounded logger record from Mojo"
   "logger|native|basic|Run one bounded logger record from C and C++"
-  "logger|native|pressure|Show bounded queue pressure and dropped counters from C"
+  "logger|native|pressure|Check queue pressure and dropped records in C and C++"
 )
 
 COAKKA_LOGGER_ARTIFACT_ROWS=(

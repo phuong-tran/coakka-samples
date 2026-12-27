@@ -8,7 +8,7 @@ source "${repo_root}/scripts/sample-utils.sh"
 
 coakka_prepare_go
 
-tmp_dir="$(mktemp -d)"
+tmp_dir="$(coakka_sample_temp_dir)"
 trap 'rm -rf "${tmp_dir}"' EXIT
 cp "${script_dir}/main.go" "${tmp_dir}/main.go"
 

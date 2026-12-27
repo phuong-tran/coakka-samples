@@ -6,6 +6,7 @@ import json
 import re
 import shlex
 import sys
+import tomllib
 from pathlib import Path
 from xml.etree import ElementTree
 
@@ -122,6 +123,50 @@ LANES = {
     ),
 }
 WORKERS_ONLY = {"R06": {"Swift"}, "R07": {"Swift", "C#"}}
+
+# Stock API is a separate application. Rust participates here, independently
+# of the HTTP and Runtime exercises. C and C++ share a build and HTTP driver.
+NATIVE_STOCK_FILES = ("stock.c", "stock.h", "run.py", "build.sh", "CMakeLists.txt")
+STOCK_API = {
+    "C": ("native", "main.c", *NATIVE_STOCK_FILES),
+    "C++": ("native", "main.cpp", *NATIVE_STOCK_FILES),
+    "Go": ("go", "main.go", "checks.go", "run.sh", "package.sh", "go.mod", "go.sum"),
+    "Java": ("java", "src/main/java/Stock.java", "run.sh", "pom.xml"),
+    "Kotlin": ("kotlin", "src/main/kotlin/Stock.kt", "run.sh", "pom.xml"),
+    "Python": ("python", "stock.py", "test_stock.py", "requirements.txt"),
+    "Node.js": (
+        "node",
+        "stock.mjs",
+        "application.mjs",
+        "stock.test.mjs",
+        "package.json",
+        "package-lock.json",
+    ),
+    "Bun": ("bun", "stock.mjs", "package.json", "bun.lock"),
+    "C#": (
+        "csharp",
+        "Program.cs",
+        "StockApi.cs",
+        "StockApi.csproj",
+        "packages.lock.json",
+    ),
+    "Swift": (
+        "swift",
+        "Sources/Stock/Stock.swift",
+        "Sources/Stock/Checks.swift",
+        "Package.swift",
+        "Package.resolved",
+    ),
+    "Rust": (
+        "rust",
+        "src/main.rs",
+        "src/checks.rs",
+        "prepare.sh",
+        "run.sh",
+        "Cargo.toml",
+        "Cargo.lock",
+    ),
+}
 
 
 def catalog():
@@ -424,6 +469,245 @@ def check_jvm_examples(root):
             check_stock_launcher(directory, "run-jvm-http.sh", main)
 
 
+def check_javascript_stock(scenarios):
+    check_stock_lines(
+        scenarios / "stock-api-node/stock.test.mjs",
+        (
+            'const entryPoint = process.versions.bun ? "../stock-api-bun/stock.mjs" : "stock.mjs";',
+        ),
+    )
+
+    for host in ("node", "bun"):
+        directory = scenarios / f"stock-api-{host}"
+        manifest = directory / "package.json"
+        package = json.loads(manifest.read_text(encoding="utf-8"))
+        pins = {
+            f"coakka-http-runtime-{host}": "2.5.1",
+            f"coakka-runtime-{host}": "3.4.1",
+            f"coakka-logger-{host}": "1.2.7",
+        }
+        if host == "bun":
+            lock = directory / "bun.lock"
+            # This Bun lock uses JSON with trailing commas.
+            text = re.sub(r",(?=\s*[}\]])", "", lock.read_text(encoding="utf-8"))
+            data = json.loads(text)
+            direct = data.get("workspaces", {}).get("", {}).get("dependencies", {})
+            resolved = {
+                key: item[0] for key, item in data.get("packages", {}).items() if item
+            }
+            shared = "../stock-api-node/"
+            command = ["bun", "test"]
+        else:
+            lock = directory / "package-lock.json"
+            data = json.loads(lock.read_text(encoding="utf-8")).get("packages", {})
+            direct = data.get("", {}).get("dependencies", {})
+            resolved = {
+                name: f"{name}@{entry.get('version')}"
+                for name in pins
+                if (entry := data.get(f"node_modules/{name}"))
+            }
+            shared = "./"
+            command = ["node", "--test"]
+
+        entry = directory / "stock.mjs"
+        imports = set(
+            re.findall(
+                r'^import .* from "([^"]+)";',
+                entry.read_text(encoding="utf-8"),
+                re.MULTILINE,
+            )
+        )
+        if imports != {*pins, f"{shared}application.mjs"}:
+            raise ValueError(
+                f"{entry}: expected the shared application and {host} packages"
+            )
+        test = shlex.split(package.get("scripts", {}).get("test", ""))
+        test_file = f"{shared}stock.test.mjs".removeprefix("./")
+        if test[:2] != command or test[-1].removeprefix("./") != test_file:
+            raise ValueError(
+                f"{manifest}: expected the shared stock.test.mjs under {host}"
+            )
+        for name, version in pins.items():
+            pin = f"{name}@{version}"
+            if package.get("dependencies", {}).get(name) != version:
+                raise ValueError(f"{manifest}: expected {pin}")
+            if direct.get(name) != version or resolved.get(name) != pin:
+                raise ValueError(f"{lock}: expected {pin}")
+
+
+def check_swift_stock(directory):
+    manifest = directory / "Package.swift"
+    lock = directory / "Package.resolved"
+    pins = {
+        "coakka-http-runtime-swift": (
+            "2.5.1",
+            "2e839fb670fa2fff9218afbe0b7ce425fd24efb3",
+        ),
+        "coakka-runtime-swift": ("3.4.1", "90a5d591a959d9d4fcdbff8e4f7887a181d52043"),
+        "coakka-logger-swift": ("1.2.2", "8dd590874af61a1d08de55e86d340fb35d1caffb"),
+    }
+    declarations = [
+        line.strip()
+        for line in manifest.read_text(encoding="utf-8").splitlines()
+        if line.strip().startswith(".package(")
+    ]
+    resolved = json.loads(lock.read_text(encoding="utf-8")).get("pins", [])
+    for name, (version, revision) in pins.items():
+        url = f"https://github.com/phuong-tran/{name}.git"
+        if (
+            len(declarations) != len(pins)
+            or f'.package(url: "{url}", exact: "{version}"),' not in declarations
+        ):
+            raise ValueError(f"{manifest}: expected {url} at exactly {version}")
+        expected = {
+            "identity": name,
+            "kind": "remoteSourceControl",
+            "location": url,
+            "state": {"revision": revision, "version": version},
+        }
+        if len(resolved) != len(pins) or expected not in resolved:
+            raise ValueError(f"{lock}: expected {name} {version} at {revision}")
+
+
+def check_rust_stock(directory):
+    manifest = directory / "Cargo.toml"
+    lock = directory / "Cargo.lock"
+    project = tomllib.loads(manifest.read_text(encoding="utf-8"))
+    deps = project.get("dependencies", {})
+    packages = tomllib.loads(lock.read_text(encoding="utf-8")).get("package", [])
+    for name, version in (
+        ("coakka-http-runtime-rust", "2.5.2"),
+        ("coakka-runtime-rust", "3.4.2"),
+        ("coakka-logger-rs", "1.2.1"),
+    ):
+        # Logger is unpacked from a verified archive. Only HTTP and Runtime
+        # resolve through crates.io, along with their platform packages.
+        local = name == "coakka-logger-rs"
+        pin = (
+            {"path": "build/coakka-logger-rs", "version": f"={version}"}
+            if local
+            else f"={version}"
+        )
+        if deps.get(name) != pin or "patch" in project or "replace" in project:
+            raise ValueError(f"{manifest}: expected {name} {pin}")
+        matches = [p for p in packages if p["name"] == name]
+        native = [p for p in packages if p["name"].startswith(f"{name}-native-")]
+        source = (
+            None if local else "registry+https://github.com/rust-lang/crates.io-index"
+        )
+        if len(matches) != 1 or any(
+            p["version"] != version or p.get("source") != source
+            for p in matches + native
+        ):
+            raise ValueError(f"{lock}: expected {name} {version}")
+    check_stock_lines(
+        directory / "prepare.sh",
+        (
+            'release="logger/rust/releases/1.2.1+f50756ebff0d/coakka-logger-rs-1.2.1.tar.gz"',
+            'sha256="142857bb805eab08da5d9243b6ddb2de2043329eb57a59572c8360b422463a14"',
+        ),
+    )
+
+
+def check_stock_lines(path, expected):
+    lines = {line.strip() for line in path.read_text(encoding="utf-8").splitlines()}
+    for line in expected:
+        if line not in lines:
+            raise ValueError(f"{path}: expected {line}")
+
+
+def check_native_stock(root):
+    directory = root / RUNTIME / "scenarios/stock-api-native"
+    # The native build downloads from the same release as Go on these hosts.
+    check_stock_lines(
+        root / "scripts/go-http-sdk.sha256",
+        (
+            "e2b992714a187404498126fc42d0d6d0132925a28deb07c8b76c5b43045d7f48  coakka-http-runtime-native-2.5.0-linux-aarch64.tar.gz",
+            "5ec2ae9c9dfd8e9950cb453294342ebd1d1a2ab59b680fd50747435365f42cb1  coakka-http-runtime-native-2.5.0-linux-x86_64.tar.gz",
+            "321efe7f5930785ffbfb41dd33c8df3b1c8d8a42b21d486b09a34e12eb92f1b2  coakka-http-runtime-native-2.5.0-macos-aarch64.tar.gz",
+        ),
+    )
+    check_stock_lines(
+        directory / "CMakeLists.txt",
+        (
+            "find_package(CoAkkaHttpHost 2.5.0 EXACT CONFIG REQUIRED NO_DEFAULT_PATH)",
+            "find_package(CoAkkaRuntimeNativeV2 3.4 EXACT CONFIG REQUIRED NO_DEFAULT_PATH)",
+            "find_package(CoAkkaLoggerNative CONFIG REQUIRED NO_DEFAULT_PATH)",
+            "add_executable(stock-c main.c)",
+            "add_executable(stock-cpp main.cpp)",
+        ),
+    )
+    check_stock_lines(
+        directory / "build.sh",
+        (
+            'source "$root/coakka-runtime/scripts/sample-metadata.sh"',
+            'artifact="coakka-http-runtime-native-2.5.0-$platform.tar.gz"',
+            'url="https://github.com/phuong-tran/coakka-http-runtime-go/releases/download/v2.5.1"',
+            "logger_rel='logger/native/releases/1.2.1+f50756ebff0d/coakka-logger-native-1.2.1.tar.gz'",
+            '6411abdc74749e48efbe3385f3be6cb280625c42659ec739a1f35e5d48bdf9f3)"',
+        ),
+    )
+    check_stock_lines(
+        root / RUNTIME / "scripts/sample-metadata.sh",
+        (
+            'COAKKA_RUNTIME_NATIVE_VERSION="3.4"',
+            'COAKKA_RUNTIME_NATIVE_RELEASE="3.4+2af7d7bbff82400ef7a4193ea74e764c67c8e5e8"',
+            'COAKKA_RUNTIME_NATIVE_SHA256="79e06520d250fb234ee3d8dc6413b65d10649dddf54840b55e13045a15395d0a"',
+        ),
+    )
+
+
+def check_stock_comparison(runner):
+    # Inspect the comparison commands without running applications or requiring
+    # their build outputs. Python initializes the table, then each sibling adds
+    # its own command.
+    tree = ast.parse(runner.read_text(encoding="utf-8"))
+    commands = []
+    compare_eleven = False
+    for node in ast.walk(tree):
+        match node:
+            case ast.Assign(
+                targets=[ast.Name(id="programs")],
+                value=ast.Dict(keys=keys, values=values),
+            ):
+                commands.extend(zip(keys, values))
+            case ast.Assign(
+                targets=[ast.Subscript(value=ast.Name(id="programs"), slice=key)],
+                value=value,
+            ):
+                commands.append((key, value))
+            case ast.Call(
+                func=ast.Attribute(attr="add_argument"),
+                args=[ast.Constant(value="--compare-eleven")],
+            ):
+                compare_eleven = True
+    hosts = [ast.literal_eval(key) for key, _ in commands]
+    distinct = {ast.dump(value) for _, value in commands}
+    if (
+        sorted(hosts) != sorted(STOCK_API)
+        or len(distinct) != len(hosts)
+        or not compare_eleven
+    ):
+        raise ValueError(
+            f"{runner}: expected --compare-eleven and one command per Stock API host"
+        )
+
+
+def check_stock_api(root):
+    scenarios = root / RUNTIME / "scenarios"
+    for directory, *files in STOCK_API.values():
+        for name in files:
+            asset = scenarios / f"stock-api-{directory}" / name
+            if not asset.is_file() or not asset.stat().st_size:
+                raise ValueError(f"Missing {asset.relative_to(root)}")
+
+    check_stock_comparison(scenarios / "stock-api-python/test_stock.py")
+    check_javascript_stock(scenarios)
+    check_swift_stock(scenarios / "stock-api-swift")
+    check_rust_stock(scenarios / "stock-api-rust")
+    check_native_stock(root)
+
+
 def check_sources(root, rows):
     for code, entries in rows.items():
         for language, (_, path) in entries.items():
@@ -433,6 +717,7 @@ def check_sources(root, rows):
 
     http = root / HTTP
     runtime = root / RUNTIME
+    check_stock_api(root)
     check_python_examples(root)
     check_go_stock(root)
     check_csharp_stock(root)
@@ -447,18 +732,6 @@ def check_sources(root, rows):
     for asset in (
         desk / "public/index.html",
         warehouse / "javascript/stream-worker.mjs",
-        runtime / "scenarios/stock-api-node/stock.mjs",
-        runtime / "scenarios/stock-api-node/stock.test.mjs",
-        runtime / "scenarios/stock-api-python/stock.py",
-        runtime / "scenarios/stock-api-python/test_stock.py",
-        runtime / "scenarios/stock-api-go/main.go",
-        runtime / "scenarios/stock-api-go/checks.go",
-        runtime / "scenarios/stock-api-go/run.sh",
-        runtime / "scenarios/stock-api-go/package.sh",
-        runtime / "scenarios/stock-api-csharp/Program.cs",
-        runtime / "scenarios/stock-api-csharp/StockApi.cs",
-        runtime / "scenarios/stock-api-java/src/main/java/Stock.java",
-        runtime / "scenarios/stock-api-kotlin/src/main/kotlin/Stock.kt",
         root / "scripts/run-go-http.sh",
         root / "scripts/run-jvm-http.sh",
         root / "coakka-logger/python/pressure/test_pressure.py",
@@ -570,16 +843,12 @@ def check_sources(root, rows):
             "coakka-http-runtime-bun": "2.5.1",
         },
     }
-    combined = (
-        runtime / "scenarios/order-quote-node-python",
-        runtime / "scenarios/stock-api-node",
-    )
-    for directory in combined:
-        packages[directory] = {
-            "coakka-http-runtime-node": "2.5.1",
-            "coakka-logger-node": "1.2.7",
-            "coakka-runtime-node": "3.4.1",
-        }
+    checkout = runtime / "scenarios/order-quote-node-python"
+    packages[checkout] = {
+        "coakka-http-runtime-node": "2.5.1",
+        "coakka-logger-node": "1.2.7",
+        "coakka-runtime-node": "3.4.1",
+    }
     for name in ("node", "bun", "electron"):
         packages[runtime / name / "registry-basic"] = {
             f"coakka-runtime-{name}": "3.4.1"
@@ -589,7 +858,7 @@ def check_sources(root, rows):
         deps = json.loads(manifest.read_text(encoding="utf-8"))["dependencies"]
         lock = directory / "package-lock.json"
         require_lock = directory in (
-            *combined,
+            checkout,
             stock / "javascript",
             http / "customer-crud/node",
             desk / "javascript",
@@ -628,6 +897,10 @@ def check_sources(root, rows):
 
 
 def render(rows):
+    stock_guides = [
+        f"[{host}]({RUNTIME}/scenarios/stock-api-{directory}/README.md)"
+        for host, (directory, *_) in STOCK_API.items()
+    ]
     lines = [
         "# Sample coverage by language",
         "",
@@ -673,7 +946,14 @@ def render(rows):
         "- [HTTP file desk](coakka-http-runtime/operations/README.md) serves a frontend and binary data. Try streaming, credential rotation, Inspect and recovery under load.",
         "- [Warehouse](coakka-runtime/scenarios/operations/README.md) routes stock changes, switches replicas and moves files and frames.",
         "- [Stock check](coakka-runtime/scenarios/stock-check/README.md) lets any host act as the caller or worker. Check both directions and failure outcomes.",
-        "- Stock API combines HTTP Runtime, Runtime and Logger in one process. Run [Java](coakka-runtime/scenarios/stock-api-java/README.md), [Kotlin](coakka-runtime/scenarios/stock-api-kotlin/README.md), [Python](coakka-runtime/scenarios/stock-api-python/README.md), [Node.js](coakka-runtime/scenarios/stock-api-node/README.md), [C#](coakka-runtime/scenarios/stock-api-csharp/README.md) or [Go](coakka-runtime/scenarios/stock-api-go/README.md). [Compare all six languages](coakka-runtime/scenarios/stock-api-python/README.md#compare-all-six-languages) to check four replies, three log records, body rejection and recovery after a missing route.",
+        "- Stock API combines HTTP Runtime, Runtime and Logger in one process. Run "
+        + ", ".join(stock_guides[:-1])
+        + " or "
+        + stock_guides[-1]
+        + ".",
+        "  [Compare all eleven hosts](coakka-runtime/scenarios/stock-api-python/README.md#compare-all-eleven-hosts)",
+        "  with `--compare-eleven` after setup on macOS ARM64. Check four replies, three log records,",
+        "  body rejection and recovery after a missing route.",
         "- [Checkout](coakka-runtime/scenarios/order-quote-node-python/README.md) connects Node.js and Python. Choose the checkout API to add HTTP Runtime and Logger.",
         "- [Classification](coakka-runtime/scenarios/python-inference/README.md) includes a Go or Kotlin caller, a Python worker and a deadline test.",
         "- [Camera](coakka-runtime/demos/rpi-camera/README.md) combines native streaming with a browser UI and needs Raspberry Pi hardware.",
@@ -731,7 +1011,8 @@ def main():
                 f"{code} {SCENARIOS[code]}: {full}/{len(HOSTS)} full examples, {partial} partial"
             )
     print(
-        f"Checked {len(rows)} scenarios across {len(HOSTS)} hosts. No services started."
+        f"Checked {len(rows)} scenarios across {len(HOSTS)} hosts "
+        f"and Stock API across {len(STOCK_API)} hosts. No services started."
     )
     return 0
 

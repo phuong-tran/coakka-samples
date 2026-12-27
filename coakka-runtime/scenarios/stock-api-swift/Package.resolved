@@ -1,0 +1,33 @@
+{
+  "originHash" : "0ee84c209b96e94ffe32484c908219071d4294402aeeb4e8488e25636db397b6",
+  "pins" : [
+    {
+      "identity" : "coakka-http-runtime-swift",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/phuong-tran/coakka-http-runtime-swift.git",
+      "state" : {
+        "revision" : "2e839fb670fa2fff9218afbe0b7ce425fd24efb3",
+        "version" : "2.5.1"
+      }
+    },
+    {
+      "identity" : "coakka-logger-swift",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/phuong-tran/coakka-logger-swift.git",
+      "state" : {
+        "revision" : "8dd590874af61a1d08de55e86d340fb35d1caffb",
+        "version" : "1.2.2"
+      }
+    },
+    {
+      "identity" : "coakka-runtime-swift",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/phuong-tran/coakka-runtime-swift.git",
+      "state" : {
+        "revision" : "90a5d591a959d9d4fcdbff8e4f7887a181d52043",
+        "version" : "3.4.1"
+      }
+    }
+  ],
+  "version" : 3
+}

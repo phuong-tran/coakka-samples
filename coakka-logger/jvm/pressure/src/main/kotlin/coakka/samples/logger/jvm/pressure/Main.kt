@@ -32,24 +32,32 @@ fun main() {
         )
     JvmLogger.start(spec = spec).use { logger ->
         checkOversizedRecord(logger)
-        var accepted = 0
+        check(logger.debug(CATEGORY, "filtered") == null)
+        val initial = logger.stats()
+        check(initial.emittedCount == 0L && initial.droppedCount == 0L && initial.queueDepth == 0)
+        val pending = mutableListOf<Pair<Long, String>>()
         var rejected = 0
 
         repeat(ATTEMPTS) { index ->
             try {
-                val sequence = logger.info(CATEGORY, """{"event":"pressure","index":$index}""")
+                val message = """{"event":"pressure","index":$index}"""
+                val sequence = logger.info(CATEGORY, message)
                 checkNotNull(sequence) { "Unexpectedly filtered INFO record $index" }
-                accepted += 1
+                pending.add(sequence to message)
             } catch (failure: LoggerStatusException) {
                 if (failure.status != CoakkaLoggerStatus.QUEUE_FULL) throw failure
                 rejected += 1
             }
         }
 
+        val accepted = pending.size
         val beforeDrain = logger.stats()
         check(accepted == spec.queueCapacity && rejected == ATTEMPTS - accepted)
         check(beforeDrain.queueHighWatermark == accepted && beforeDrain.queueDepth == accepted)
-        repeat(accepted) { checkNotNull(logger.poll()) { "Missing accepted log record" } }
+        for ((sequence, message) in pending) {
+            val record = checkNotNull(logger.poll()) { "Missing accepted log record" }
+            check(record.sequence == sequence && record.category == CATEGORY && record.message == message)
+        }
         val afterDrain = logger.stats()
         check(afterDrain.queueDepth == 0 && afterDrain.emittedCount == accepted.toLong())
         check(afterDrain.deliveredCount == accepted.toLong())

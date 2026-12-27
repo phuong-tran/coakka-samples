@@ -16,7 +16,7 @@ HTTP delivery, limits and shutdown.
 | Operate a file service | [Uploads and live controls](operations/README.md) | Serve a web page, handle binary uploads, stream events, call a local origin, rotate credentials and check recovery under load. |
 | Build a JSON API | [Customer CRUD](customer-crud/README.md) in ten languages and runtimes | Create, read, update and delete a customer. Switch from memory to SQLite and read a saved record after restart. |
 | Explore routes and export OpenAPI | [Inspect 2.5.0](inspect/README.md) with a Node.js 2.5.1 service | Send a request and find `/hello` in the exported document. |
-| Check stock in one process | Stock API in [Go](../coakka-runtime/scenarios/stock-api-go/README.md), [Java](../coakka-runtime/scenarios/stock-api-java/README.md), [Kotlin](../coakka-runtime/scenarios/stock-api-kotlin/README.md), [C#](../coakka-runtime/scenarios/stock-api-csharp/README.md), [Python](../coakka-runtime/scenarios/stock-api-python/README.md) or [Node.js](../coakka-runtime/scenarios/stock-api-node/README.md) | A local worker answers four HTTP requests. The third response succeeds while the log queue is full. |
+| Check stock in one process | Stock API in [Swift](../coakka-runtime/scenarios/stock-api-swift/README.md), [Bun](../coakka-runtime/scenarios/stock-api-bun/README.md), [Rust](../coakka-runtime/scenarios/stock-api-rust/README.md), [C and C++](../coakka-runtime/scenarios/stock-api-native/README.md), [Go](../coakka-runtime/scenarios/stock-api-go/README.md), [Java](../coakka-runtime/scenarios/stock-api-java/README.md), [Kotlin](../coakka-runtime/scenarios/stock-api-kotlin/README.md), [C#](../coakka-runtime/scenarios/stock-api-csharp/README.md), [Python](../coakka-runtime/scenarios/stock-api-python/README.md) or [Node.js](../coakka-runtime/scenarios/stock-api-node/README.md) | A local worker answers four HTTP requests. The third response succeeds while the log queue is full. |
 | Ask Python to price an order | [Order Quote](../coakka-runtime/scenarios/order-quote-node-python/README.md#checkout-api-with-all-three-coakka-products), run `node coakka-edge.mjs` with Python pricing running | Node.js serves `POST /api/quote` through HTTP Runtime 2.5.1. Runtime 3.4.1 carries the pricing request and reply. Match `x-correlation-id` to `requestId` in the Node.js log. |
 | Serve a live camera preview | [Raspberry Pi camera 1.1.3 source build](../coakka-runtime/demos/rpi-camera/README.md#build-from-public-source) | The host uses HTTP SDK 2.5.0 for the local UI and WebSocket controls. Runtime SDK 3.4 carries media from the Pi. The 1.1.2 binaries use older SDKs. |
 
@@ -27,6 +27,25 @@ and versions available for each example.
 
 [Choose your language](../docs/coakka-http-runtime/getting-started.md) and
 [prepare the checkout](protocol-listeners/README.md#prepare-the-samples).
+From the Samples root, start one listener. For example, with Swift 6 or
+newer on Apple silicon running macOS 14 or later, run
+
+```sh
+bash run.sh coakka-http-runtime swift
+```
+
+Once the listener is ready, send a request from a second terminal.
+
+```sh
+curl --noproxy '*' --http1.1 --fail --max-time 5 http://127.0.0.1:8080/hello
+```
+
+Expect `hello` and a clean exit. To change languages, replace `swift` with
+`node`, `bun`, `python`, `csharp`, `go`, `java`, `kotlin`, `c` or `cpp`.
+See the [listener commands and shutdown steps](protocol-listeners/README.md#run-from-the-samples-root)
+for each host. Use `bash run.sh coakka-http-runtime rust` for the separate
+[Rust HTTP/1.1 example](rust/registry-basic/README.md).
+
 Go, C#, Java, Kotlin, Node.js, Bun, Python and Swift use connector **2.5.1**
 on Core 2.5. Go requires the [matching SDK 2.5.0](https://github.com/phuong-tran/coakka-http-runtime-go/releases/tag/v2.5.1).
 
@@ -85,7 +104,11 @@ Read `2.0.1` as Core generation `2.0` and connector revision `1`. A connector fi
 These archived feature applications use **1.0.0**. For a replay, set
 `COAKKA_PUBLISH_ROOT` to the [coakka-publish](https://github.com/phuong-tran/coakka-publish)
 checkout and `COAKKA_HTTP_SAMPLE_WORK_ROOT` to a writable build directory.
-For current packages, use the [first request guide](../docs/coakka-http-runtime/getting-started.md).
+Select an archive command explicitly, for example
+`bash run.sh coakka-http-runtime python smoke`. The `typescript` launcher
+requires an archive command such as `check` or `smoke`. For current
+JavaScript listeners, use `node` or `bun` in the
+[first request guide](protocol-listeners/README.md#run-from-the-samples-root).
 
 | Language and host | Feature guide | Archived feature sample |
 | --- | --- | --- |

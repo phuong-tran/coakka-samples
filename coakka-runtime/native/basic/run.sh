@@ -9,6 +9,7 @@ source "${repo_root}/scripts/sample-utils.sh"
 source "${repo_root}/scripts/sample-metadata.sh"
 
 coakka_require_command cmake "Install CMake, then retry."
+coakka_select_macos_sdk
 coakka_require_command cc "Install a C compiler, then retry."
 coakka_require_command c++ "Install a C++ compiler, then retry."
 coakka_require_command tar "Install tar, then retry."
@@ -25,7 +26,7 @@ coakka_native_platform() {
   esac
 }
 
-tmp_dir="$(mktemp -d)"
+tmp_dir="$(coakka_sample_temp_dir)"
 trap 'rm -rf "${tmp_dir}"' EXIT
 platform="$(coakka_native_platform)"
 IFS='|' read -r runtime_version artifact_rel expected_sha <<<"$(

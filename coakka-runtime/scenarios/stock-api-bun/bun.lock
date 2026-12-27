@@ -1,0 +1,21 @@
+{
+  "lockfileVersion": 1,
+  "configVersion": 1,
+  "workspaces": {
+    "": {
+      "name": "coakka-stock-api-bun",
+      "dependencies": {
+        "coakka-http-runtime-bun": "2.5.1",
+        "coakka-logger-bun": "1.2.7",
+        "coakka-runtime-bun": "3.4.1",
+      },
+    },
+  },
+  "packages": {
+    "coakka-http-runtime-bun": ["coakka-http-runtime-bun@2.5.1", "", {}, "sha512-EgQMcH1tWYrNRMJx2yMdKYcmcM9BA43Y2rxqfB5hrK0cvt+qXWCogk01Fo730C0nlh0jP39/XOe+M3R1t049dw=="],
+
+    "coakka-logger-bun": ["coakka-logger-bun@1.2.7", "", {}, "sha512-VIB47TULveaA3WnFFfK9GpFQUX87/MUbWT10wP94cyYa7iTBbfREL1O9a7jgZcG8z7hb7sMTnxr/LT7RVp3Z5g=="],
+
+    "coakka-runtime-bun": ["coakka-runtime-bun@3.4.1", "", {}, "sha512-WeiVLXUTwttpRTKudYXx7cSszJa824eBaBGLpxwapm3QenCBe+asO9jLOnIM/Hy5UPUgi1l8ITp44kwXig47ew=="],
+  }
+}

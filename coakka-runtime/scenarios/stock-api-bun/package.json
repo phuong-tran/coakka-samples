@@ -1,0 +1,18 @@
+{
+  "name": "coakka-stock-api-bun",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "bun": ">=1.3.14"
+  },
+  "scripts": {
+    "start": "bun stock.mjs",
+    "test": "bun test --timeout 16000 ../stock-api-node/stock.test.mjs"
+  },
+  "dependencies": {
+    "coakka-http-runtime-bun": "2.5.1",
+    "coakka-logger-bun": "1.2.7",
+    "coakka-runtime-bun": "3.4.1"
+  }
+}

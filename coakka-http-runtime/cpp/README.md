@@ -1,12 +1,14 @@
 # C++20 Sample
 
-The [2.0.1 server and streaming samples](../native/host-server/README.md) use the installed focused C ABI.
+For SDK 2.5.0, follow the [listener setup](../protocol-listeners/README.md#c-and-c)
+and run `bash run.sh coakka-http-runtime cpp` from the Samples root.
+Request `/hello` within 15 seconds and press Enter after the response.
+For SDK checks, run [coakka-http-runtime-test](../coakka-http-runtime-test.md).
 
-**Start here:** [Installation and integration guide](../../docs/coakka-http-runtime/cpp/integration.md) — prerequisites,
-package setup, first HTTP request, feature walkthroughs and checked shutdown.
-This README records verification for the pinned 1.0.0
-callback SDK. For the focused 2.0.1 SDK, use the
-[coakka-http-runtime-test](../coakka-http-runtime-test.md).
+The [2.0.1 server and streaming samples](../native/host-server/README.md)
+have their own SDK requirements. The [integration guide](../../docs/coakka-http-runtime/cpp/integration.md)
+and examples below cover the pinned 1.0.0 callback SDK. Run
+`bash run.sh coakka-http-runtime cpp smoke` to replay that archive.
 
 This sample uses installed `coakka/http/http.h` and
 `CoAkkaHttp::runtime`, with a non-copyable RAII server, explicit checked close, and exception containment at callbacks.

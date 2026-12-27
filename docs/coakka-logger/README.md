@@ -25,6 +25,11 @@ basic example; you do not need to begin with Node.js.
 | C# | [C# Logger](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-logger/csharp/README.md) |
 | Go | [Go Logger](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-logger/go/README.md) |
 | Swift | [Swift Logger](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-logger/swift/basic/README.md) |
+| C and C++ | [C and C++ Logger](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-logger/native/README.md) |
+| Rust | [Rust Logger](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-logger/rust/README.md) |
+| Tauri | [Tauri Logger](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-logger/tauri/README.md) |
+| Zig | [Zig Logger](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-logger/zig/basic/README.md) |
+| Mojo | [Mojo Logger](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-logger/mojo/basic/README.md) |
 | Other hosts | [All Logger language guides](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-logger/README.md#language-guides) |
 
 The basic example starts one logger, submits one record, reads it, checks

@@ -1,8 +1,13 @@
 # TypeScript Sample For Node.js And Bun
 
-**Start here:** [Installation and integration guide](../../docs/coakka-http-runtime/typescript/integration.md) — prerequisites,
-package setup, first HTTP request, feature walkthroughs and checked shutdown.
-This README records sample details and verification scope.
+For the current [JavaScript listener](../protocol-listeners/README.md#nodejs-or-bun),
+run `bash run.sh coakka-http-runtime node` or
+`bash run.sh coakka-http-runtime bun` from the Samples root.
+
+The `typescript` launcher requires an explicit archive command such as
+`bash run.sh coakka-http-runtime typescript smoke`. See the
+[installation and integration guide](../../docs/coakka-http-runtime/typescript/integration.md)
+for the historical 1.0.0 setup and feature walkthroughs.
 
 One strict TypeScript source set runs unchanged on Node.js and Bun. Handlers
 use normal functions, Web APIs, async stream writers, `bigint` identities, and

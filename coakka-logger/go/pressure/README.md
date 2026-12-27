@@ -39,3 +39,6 @@ change the result. The deferred `Close` runs even after a failed check.
 A close error also causes a nonzero exit.
 
 [Read one record](../basic/README.md) · [Go Logger samples](../README.md)
+
+The DEBUG check runs below the INFO threshold before the burst.
+No filtered record should appear in the queue.

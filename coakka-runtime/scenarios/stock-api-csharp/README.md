@@ -100,3 +100,6 @@ for continuous consumption in a long-running service.
 Remove the sample's `bin` and `obj` directories to clean up. If you ran
 the comparison, remove the generated [Python](../stock-api-python/README.md)
 `.venv` and [Node.js](../stock-api-node/README.md) `node_modules` directories.
+
+[Compare all eleven hosts](../stock-api-python/README.md#compare-all-eleven-hosts)
+to check the same HTTP responses, UUIDs, log order and recovery.

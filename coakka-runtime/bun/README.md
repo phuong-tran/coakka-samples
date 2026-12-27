@@ -3,16 +3,15 @@
 Use the [3.4.1 first run](registry-basic/README.md) and see the
 [package ledger](../../docs/common/current-packages.md) for registry availability.
 
+From the Samples root, run
+
 ```sh
-cd coakka-runtime/bun/registry-basic
-bun install --frozen-lockfile
-bun main.mjs
+bash run.sh coakka-runtime bun
 ```
 
-Expected output: `accepted-hello`. The package carries its matching Core and
-host adapters. The basic/deadletter wrappers instead perform
-[exact local-archive qualification](../../docs/coakka-runtime/previews/3.0.0/runtime-js-candidate.md).
-Use the [package ledger](../../docs/common/current-packages.md) for versions.
+Expect `accepted-hello`. The package carries its matching Core and host
+adapters. The `bun basic` command requires
+[private candidate archives](../../docs/coakka-runtime/previews/3.0.0/runtime-js-candidate.md).
 
 ## Historical 2.x walkthrough
 

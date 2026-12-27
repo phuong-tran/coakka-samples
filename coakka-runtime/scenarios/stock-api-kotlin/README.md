@@ -88,3 +88,6 @@ before closing Logger. Both runs exit on their own.
 
 Remove `target` to clean up. For a long-running service, use a
 [continuous log reader](../../../docs/coakka-logger/guides/ai-assisted-integration.md#run-a-long-lived-service).
+
+[Compare all eleven hosts](../stock-api-python/README.md#compare-all-eleven-hosts)
+to check the same HTTP responses, UUIDs, log order and recovery.

@@ -45,6 +45,21 @@ the worker and logger alive through `Service.close()`. Check
 `drainOutcome()` for `COMPLETE` and `OK` and surface any `pollError()`
 before claiming success.
 
+The [Swift](../../common/ai-assistants.md#swift-stock-api),
+[Bun](../../common/ai-assistants.md#bun-stock-api),
+[Rust](../../common/ai-assistants.md#rust-stock-api) and
+[C and C++](../../common/ai-assistants.md#native-stock-api) Stock examples
+apply the same 64-byte limit. A missing SKU produces a worker reply and
+HTTP 404. A missing worker produces a deadletter that the handler maps to
+503. Check the next request still succeeds. A full Logger queue must leave
+the business reply intact.
+
+For an independent first run, use `bash run.sh coakka-http-runtime swift`
+from Samples. Substitute `node`, `bun`, `python`, `csharp`, `rust`, `go`,
+`java`, `kotlin`, `c` or `cpp` for your host. For C and C++, point
+`COAKKA_HTTP_SDK` at the extracted SDK. For [desktop and framework applications](../../common/host-integrations.md),
+check which component already owns the HTTP listener.
+
 ## Choose the package and example
 
 Use the [HTTP package list](../../common/current-packages.md#coakka-http-runtime)

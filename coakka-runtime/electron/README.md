@@ -3,15 +3,16 @@
 Use the [3.4.1 first run](registry-basic/README.md) and see the
 [package ledger](../../docs/common/current-packages.md) for registry availability.
 
+From the Samples root, run
+
 ```sh
-cd coakka-runtime/electron/registry-basic
-npm install
-npm start
+bash run.sh coakka-runtime electron
 ```
 
 Main owns the native Runtime; the isolated sandboxed renderer sends only
 application intents through preload. The app verifies a reply and awaits close.
-For controlled archive evaluation, continue with the qualification path below.
+The explicit `electron basic` and `electron desktop-intent` commands below
+require private candidate packages.
 
 ## Local-archive qualification
 

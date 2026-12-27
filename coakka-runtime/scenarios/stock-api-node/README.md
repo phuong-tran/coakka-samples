@@ -12,7 +12,8 @@ The [manifest](package.json) and [lockfile](package-lock.json) select
 `coakka-logger-node@1.2.7`. All three packages include their native libraries.
 One terminal is enough.
 
-[stock.mjs](stock.mjs) registers `inventory.lookup` locally, opens a loopback
+[stock.mjs](stock.mjs) passes the Node modules to the [application](application.mjs)
+shared with [Bun](../stock-api-bun/README.md). It registers `inventory.lookup` locally, opens a loopback
 listener on an available port and sends four `POST /stock` requests. The
 request body is a plain-text SKU with a 64-byte limit. The handler asks
 Runtime once with a 1,000 ms deadline. The worker returns a quantity or
@@ -87,3 +88,15 @@ example's `node_modules` directory. Run `npm ci` to reinstall.
 For a long-running service, [plan a log consumer and shutdown](../../../docs/coakka-logger/guides/ai-assisted-integration.md#run-a-long-lived-service).
 For a worker in another process, try the
 [Node.js and Python Checkout API](../order-quote-node-python/README.md#checkout-api-with-all-three-coakka-products).
+
+[Compare all eleven hosts](../stock-api-python/README.md#compare-all-eleven-hosts)
+to check the same HTTP responses, UUIDs, log order and recovery.
+
+When HTTP explicitly retains ownership after startup or close fails,
+the application retries cleanup once and reports the original error.
+Keep Runtime and Logger available if the retry still leaves HTTP open.
+
+For a timeout, run `node stock.mjs --trace-ready` separately. The
+diagnostic on stderr shows the process uptime and bound port immediately
+after HTTP starts, before the first request. Compare it with the first
+response and the process exit. A timeout alone does not identify the cause.

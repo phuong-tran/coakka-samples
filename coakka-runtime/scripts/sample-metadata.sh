@@ -2,6 +2,7 @@
 # Variables are the sourced manifest API consumed by repository/product callers.
 # shellcheck disable=SC2034
 
+COAKKA_RUNTIME_PYTHON_VERSION="3.4.1"
 COAKKA_RUNTIME_NATIVE_VERSION="3.4"
 COAKKA_RUNTIME_NATIVE_RELEASE="3.4+2af7d7bbff82400ef7a4193ea74e764c67c8e5e8"
 COAKKA_RUNTIME_NATIVE_ARTIFACT="coakka-runtime/native/releases/${COAKKA_RUNTIME_NATIVE_RELEASE}/coakka-runtime-native-v2-${COAKKA_RUNTIME_NATIVE_VERSION}.tar.gz"
@@ -9,6 +10,11 @@ COAKKA_RUNTIME_NATIVE_SHA256="79e06520d250fb234ee3d8dc6413b65d10649dddf54840b55e
 COAKKA_RUNTIME_ADDON_NATIVE_ARTIFACT="runtime/native/releases/2.5.1+26f7944de4a4e0598845a54e4775f9463a9e33be/coakka-runtime-native-v2-2.5.1.tar.gz"
 
 COAKKA_RUNTIME_SAMPLE_ROWS=(
+  "runtime|swift|registry-basic|Use CoAkka Runtime 3.4.1 from SwiftPM for a request and reply"
+  "runtime|bun|registry-basic|Run a local request and reply in Bun using bun.lock"
+  "runtime|node|registry-basic|Run a local request and reply in Node.js using package-lock.json"
+  "runtime|python|registry-basic|Use coakka-runtime-python ${COAKKA_RUNTIME_PYTHON_VERSION} from PyPI in a temporary environment"
+  "runtime|electron|registry-basic|Desktop session. Send a request from the window through the main process"
   "runtime|csharp|registry-basic|Use CoAkka.Runtime 3.4.1 from NuGet for a C# request and reply"
   "runtime|go|registry-basic|Use the public Go module v3.4.1 for a request and reply"
   "runtime|rust|registry-basic|Use crates.io for a Rust request and reply"
@@ -21,18 +27,18 @@ COAKKA_RUNTIME_SAMPLE_ROWS=(
   "runtime|python|basic|Run one local request/reply echo from Python"
   "runtime|python|deadletter|Verify a missing Python route returns a matched deadletter"
   "runtime|python|hot-reload|Apply route snapshots and reject stale/invalid generations from Python"
-  "runtime|node|basic|Run one local request/reply echo from Node.js"
-  "runtime|node|deadletter|Verify a missing Node.js route returns a matched deadletter"
-  "runtime|bun|basic|Run one local request/reply echo from Bun"
+  "runtime|node|basic|Private Node.js candidate. Run one local request and reply"
+  "runtime|node|deadletter|Private Node.js candidate. Check a missing route and matched deadletter"
+  "runtime|bun|basic|Private Bun candidate. Run one local request and reply"
   "runtime|tauri|intent-command|Legacy 3.3.2 archive. Run one intent through the Tauri-shaped Rust command bridge"
   "runtime|tauri|desktop-intent|Legacy 3.3.2 archive. Run the Tauri desktop intent app host smoke"
-  "runtime|electron|basic|Run one renderer intent through the Electron main-process runtime bridge"
+  "runtime|electron|basic|Private Electron candidate. Run a renderer intent through the main process"
   "runtime|go|basic|Private Go candidate. Run one local request and reply"
   "runtime|go|deadletter|Private Go candidate. Check a missing route and matched deadletter"
   "runtime|go|replica-file-fanout|Private Go candidate. Send a file to replicas"
   "runtime|csharp|basic|Verify a private C# candidate from a local feed"
   "runtime|rust|basic|Legacy 3.3.2 archive. Run one local request/reply echo from Rust"
-  "runtime|swift|basic|Run one local request/reply echo from Swift"
+  "runtime|swift|basic|Private Swift candidate. Run one local request and reply"
   "runtime|zig|basic|Run one native runtime lifecycle, raw request/reply, and route-miss check from Zig"
   "runtime|mojo|basic|Run one native runtime lifecycle, raw request/reply, and route-miss check from Mojo"
   "runtime|native|basic|Run one route snapshot and route-miss diagnostic from C and C++"

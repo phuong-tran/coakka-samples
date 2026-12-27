@@ -9,8 +9,11 @@ missing_count=0
 
 print_version() {
   case "$1" in
-    cargo|rustc)
+    cargo|rustc|bun)
       "$1" --version
+      ;;
+    swift)
+      swift --version 2>&1 | sed -n '1p'
       ;;
     java)
       java -version 2>&1 | head -n 1
@@ -207,7 +210,7 @@ cat <<'EOF'
 coakka-samples doctor
 
 The default `bash run.sh` quickstart uses CPython 3.11+ with venv and installs
-the Python connector pinned in run.sh from PyPI. It needs no Docker, Node.js,
+the published Python connector from PyPI. It needs no Docker, Node.js,
 separate Core installation or private candidate package. Run `bash run.sh help`
 for explicit product commands; container examples run only when selected.
 
@@ -222,10 +225,12 @@ check_command rustc "Rust and Tauri registry samples" "Install Rust 1.77.2 or ne
 check_command java "JVM samples" "Install JDK 17 or newer."
 check_command mvn "JVM protocol listeners" "Use Maven for automatic setup or follow the manual classpath instructions."
 check_command python3 "Python samples" "Install Python 3.11 or newer."
-check_command node "Node.js samples" "Install Node.js 20 or newer."
+check_command swift "Swift samples" "Use SwiftPM 6 or newer and the platform tools for your target."
+check_command bun "Bun samples" "Use Bun 1.3.14+ for Runtime, 1.4.0+ on Windows ARM64."
+check_command node "Node.js samples" "Use Node.js 22+ for Runtime and HTTP, 22.12+ for Electron."
 check_command npm "Node.js samples" "Install npm."
 check_command go "Go samples" "Use Go 1.18+ for Logger, 1.22.12+ for Runtime and 1.23+ for HTTP and Stock API. Runtime on Windows ARM64 needs 1.25.5+."
-check_command dotnet "C# Runtime and Logger samples" "Install .NET SDK 8 or newer."
+check_command dotnet "C# samples" "Install .NET 8 runtime and SDK 8 or newer."
 check_command zig "Zig logger and runtime samples" "Install Zig 0.16 or newer."
 check_command mojo "Mojo logger and runtime samples" "Install Mojo 1.0 beta or newer."
 check_command cmake "native C/C++ samples" "Install CMake."
@@ -236,7 +241,7 @@ check_command curl "artifact download fallback" "Install curl or provide COAKKA_
 
 check_minimum_version java "JVM samples" 17 0
 check_minimum_version python3 "Python samples" 3 11
-check_minimum_version node "Node.js samples" 20 0
+check_minimum_version node "Node.js Runtime and HTTP samples" 22 0
 check_minimum_version go "Go logger samples" 1 18
 check_minimum_version go "HTTP protocol listeners and Stock API" 1 23
 if command -v go >/dev/null && [[ "$(go version)" == *windows/arm64 ]]; then
@@ -244,7 +249,7 @@ if command -v go >/dev/null && [[ "$(go version)" == *windows/arm64 ]]; then
 else
   check_minimum_version go "Runtime v3 samples" 1 22 12
 fi
-check_minimum_version dotnet "C# runtime samples" 10 0
+check_minimum_version dotnet "C# registry samples" 8 0
 check_minimum_version zig "Zig logger and runtime samples" 0 16
 check_minimum_version mojo "Mojo logger and runtime samples" 1 0
 
@@ -254,6 +259,9 @@ cat <<'EOF'
 
 Runtime samples:
   The root quickstart runs the current published Python registry example.
+  Runtime swift, node, bun, electron and python default to registry-basic.
+  For a desktop example, run Electron in a graphical session.
+  For C or C++ HTTP listeners, point COAKKA_HTTP_SDK at SDK 2.5.0.
   Go samples need a C11 compiler. Runtime v3.4.1 and Logger v1.2.6 include
   their native libraries. Runtime go basic, deadletter and replica-file-fanout
   are private candidates. Choose coakka-runtime go for the public module.
@@ -273,6 +281,9 @@ EOF
 printf '\nTry:\n'
 printf '  bash run.sh\n'
 printf '  bash run.sh list\n'
+printf '  bash run.sh coakka-runtime swift\n'
+printf '  bash run.sh coakka-logger swift pressure\n'
+printf '  bash run.sh coakka-http-runtime swift\n'
 printf '  bash run.sh coakka-runtime go\n'
 printf '  bash run.sh coakka-logger go\n'
 printf '  bash run.sh coakka-logger go pressure\n'

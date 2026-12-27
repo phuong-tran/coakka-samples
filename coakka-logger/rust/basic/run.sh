@@ -10,7 +10,7 @@ source "${repo_root}/scripts/sample-utils.sh"
 coakka_require_command cargo "Install Rust/Cargo, then retry."
 coakka_require_command tar "Install tar, then retry."
 
-tmp_dir="$(mktemp -d)"
+tmp_dir="$(coakka_sample_temp_dir)"
 trap 'rm -rf "${tmp_dir}"' EXIT
 artifact_rel="logger/rust/releases/1.2.1+f50756ebff0d/coakka-logger-rs-1.2.1.tar.gz"
 package_path="$(coakka_resolve_artifact "${publish_root}" "${artifact_rel}" "${tmp_dir}/artifacts/coakka-logger-rs-1.2.1.tar.gz")"
@@ -28,4 +28,5 @@ edition = "2021"
 coakka-logger-rs = { path = "../package" }
 EOF
 
-(cd "${tmp_dir}/consumer" && cargo run --quiet)
+# Do not reuse a build that refers to a previous archive's extraction path.
+(cd "${tmp_dir}/consumer" && cargo run --quiet --target-dir "${tmp_dir}/target")

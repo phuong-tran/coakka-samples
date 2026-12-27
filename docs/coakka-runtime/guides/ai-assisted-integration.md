@@ -167,16 +167,22 @@ terminal outcomes.
 | Kotlin | [Maven Central first run](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-runtime/jvm/registry-basic/README.md#kotlin) and [Stock API](../../common/ai-assistants.md#kotlin-stock-api) | Run `bash run.sh coakka-runtime kotlin`. In Stock, use the orchestrator's suspending `kotlin.shutdown()` after HTTP stops. |
 | Python | [Runtime first run](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-runtime/python/registry-basic/README.md) and [Stock API](../../common/ai-assistants.md#one-process-with-python) | Import `coakka_v2_connector` from the PyPI installation. Close subscriptions before the host. Keep the host available until HTTP drains. |
 | Node.js | `coakka-runtime/node/registry-basic` | The Node process owns runtime lifecycle; do not move blocking control work onto request callbacks. |
-| Bun | `coakka-runtime/bun/registry-basic` | Use the Bun package and its exported surface; do not substitute Node-only loader assumptions. |
+| Bun | [Bun first run](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-runtime/bun/registry-basic/README.md) and [Stock API](../../common/ai-assistants.md#bun-stock-api) | Use the Bun package and its exported surface; do not substitute Node-only loader assumptions. |
 | Go | [Public first run](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-runtime/go/registry-basic/README.md) and [Stock API](../../common/ai-assistants.md#go-stock-api) | Use `bash run.sh coakka-runtime go` for `/v3@v3.4.1`. Register `inventory.lookup` with `RegisterPayloadHandler`. Check `AskPayload`, `ClientStats` and `Stats` before closing the host. |
 | C# | [NuGet first run](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-runtime/csharp/registry-basic/README.md) and [Stock API](../../common/ai-assistants.md#csharp-stock-api) | Run `bash run.sh coakka-runtime csharp`. In the Stock API, `AskPayload` sends bytes to the named handler. Check `Stats()` and `ClientStats()` for a route miss and its matched deadletter. Dispose the host after HTTP drains. |
-| Rust | [`coakka-runtime/rust/registry-basic`](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-runtime/rust/registry-basic/README.md) | Use `coakka-runtime-rust` 3.4.2, the `coakka_runtime` import and the bundled Core 3.4 library. Handle the reply or error before dropping the host. |
-| Swift | `coakka-runtime/swift/registry-basic` | Use the exact SwiftPM tag and check the platform evidence separately. |
+| Rust | [`coakka-runtime/rust/registry-basic`](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-runtime/rust/registry-basic/README.md) and [Stock API](../../common/ai-assistants.md#rust-stock-api) | Use `coakka-runtime-rust` 3.4.2, the `coakka_runtime` import and the bundled Core 3.4 library. Handle the reply or error before dropping the host. |
+| Swift | [Swift first run](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-runtime/swift/registry-basic/README.md) and [Stock API](../../common/ai-assistants.md#swift-stock-api) | Use the exact SwiftPM tag and check the platform evidence separately. |
 | Zig | `coakka-runtime/zig/basic` | Follow the source package smoke and explicit lifecycle. |
 | Mojo | `coakka-runtime/mojo/basic` | Follow the source package smoke; do not invent a higher-level wrapper surface. |
-| Native C/C++ | [C and C++ sample](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-runtime/native/basic/README.md) and [Core 3.4 installed regression tests](https://github.com/phuong-tran/coakka-publish/blob/main/coakka-runtime/coakka-runtime-test/README.md#core-34-installed-regression-tests) | Follow the public C contract and explicit create/start/stop/destroy ordering. |
+| Native C/C++ | [C and C++ sample](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-runtime/native/basic/README.md) and [Core 3.4 installed regression tests](https://github.com/phuong-tran/coakka-publish/blob/main/coakka-runtime/coakka-runtime-test/README.md#core-34-installed-regression-tests) | In the [Stock API](../../common/ai-assistants.md#native-stock-api), inspect each completed ticket before releasing it. Stop HTTP before closing Runtime. |
+| Android | [Android preview](../../common/host-integrations.md#android-preview) | Use the preview AAR with its own Core pin. Keep blocking operations off the UI thread. |
 | Electron | `coakka-runtime/electron/registry-basic` | Renderer sends intent; Electron main owns the runtime and native resources. |
 | Tauri | [Tauri 3.4.2 command example](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-runtime/tauri/registry-basic/README.md) | Use the paired `3.4.2` crates. The Rust host authorizes and dispatches WebView requests. |
+
+For [desktop, mobile and framework projects](../../common/host-integrations.md),
+check which component owns the event loop and which process may call Runtime.
+The [Stock API comparison](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-runtime/scenarios/stock-api-python/README.md#compare-all-eleven-hosts)
+checks the same HTTP results and correlated records across eleven hosts.
 
 The `coakka-runtime/rust/basic` and `coakka-runtime/tauri/intent-command`
 runners still use their 3.3.2 archives. Keep those examples with their

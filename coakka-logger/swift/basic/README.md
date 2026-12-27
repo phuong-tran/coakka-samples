@@ -13,7 +13,12 @@ This sample covers:
 - manual drain for the record
 - emitted/delivered/dropped counters
 
-Run from this directory:
+Use Swift 5.9+ on Apple silicon with macOS 13+. The two examples share
+[Package.swift](../Package.swift) and [Package.resolved](../Package.resolved).
+The [session](../shared/Session.swift) checks the close result even if the
+read fails. Continue with [filtering and queue pressure](../pressure/README.md).
+
+From this directory, run
 
 ```sh
 bash run.sh
@@ -28,7 +33,7 @@ bash run.sh coakka-logger swift basic
 Expected output shape:
 
 ```text
-coakka_logger_info abi=10 version=1.2.1 git=f50756ebff0d
+coakka_logger_info abi=10 version=1.2.1 git=f50756ebff0d2635243093baf533993c4d9fe9dc
 coakka_logger_record sequence=1 level=info category=samples.logger.swift.basic message={"event":"hello","language":"swift"}
 coakka_logger_stats emitted=1 delivered=1 dropped=0
 ```

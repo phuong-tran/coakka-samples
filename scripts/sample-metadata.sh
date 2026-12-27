@@ -41,6 +41,13 @@ coakka_print_containers() {
 
 coakka_print_samples() {
   echo 'Products: coakka-runtime, coakka-http-runtime, coakka-logger'
+  printf '  %-55s %s\n' coakka-http-runtime/swift 'Serve GET /hello with CoAkka HTTP Runtime 2.5.1 from SwiftPM'
+  printf '  %-55s %s\n' coakka-http-runtime/bun 'Serve GET /hello with coakka-http-runtime-bun 2.5.1'
+  printf '  %-55s %s\n' coakka-http-runtime/node 'Serve GET /hello with coakka-http-runtime-node 2.5.1'
+  printf '  %-55s %s\n' coakka-http-runtime/python 'Serve GET /hello with coakka-http-runtime-python 2.5.1'
+  printf '  %-55s %s\n' coakka-http-runtime/csharp 'Serve GET /hello with CoAkka.Http.Runtime 2.5.1 from NuGet'
+  printf '  %-55s %s\n' coakka-http-runtime/c 'Serve GET /hello using C11 and HTTP SDK 2.5.0'
+  printf '  %-55s %s\n' coakka-http-runtime/cpp 'Serve GET /hello using C++20 and HTTP SDK 2.5.0'
   printf '  %-55s %s\n' coakka-http-runtime/go 'Serve GET /hello with the public Go module v2.5.1 and SDK 2.5.0'
   printf '  %-55s %s\n' coakka-http-runtime/java 'Serve GET /hello in Java with Maven Central'
   printf '  %-55s %s\n' coakka-http-runtime/kotlin 'Serve GET /hello in Kotlin with Maven Central'

@@ -1,0 +1,14 @@
+{
+  "pins" : [
+    {
+      "identity" : "coakka-logger-swift",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/phuong-tran/coakka-logger-swift.git",
+      "state" : {
+        "revision" : "8dd590874af61a1d08de55e86d340fb35d1caffb",
+        "version" : "1.2.2"
+      }
+    }
+  ],
+  "version" : 2
+}

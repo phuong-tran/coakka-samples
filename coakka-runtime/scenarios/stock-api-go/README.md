@@ -114,3 +114,6 @@ the record. A long-running service should [plan its output separately](../../../
 
 Both runs exit automatically. Remove your generated bundle when finished.
 Keep the SDK if other examples still use it.
+
+[Compare all eleven hosts](../stock-api-python/README.md#compare-all-eleven-hosts)
+to check the same HTTP responses, UUIDs, log order and recovery.

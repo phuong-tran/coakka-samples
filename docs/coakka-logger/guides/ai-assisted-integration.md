@@ -35,9 +35,13 @@ resolve [`io.github.phuong-tran.coakka:logger:1.2.2`](https://github.com/phuong-
 | [C#](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-logger/csharp/README.md) · `CoAkka.Logger` 1.2.3 | `bash run.sh coakka-logger csharp basic` | `bash run.sh coakka-logger csharp pressure` |
 | [Node.js](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-logger/node/README.md) · `coakka-logger-node@1.2.7` | `bash run.sh coakka-logger node basic` | `bash run.sh coakka-logger node pressure` |
 | [Python](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-logger/python/README.md) · `coakka-logger==1.2.2` | `bash run.sh coakka-logger python basic` | `bash run.sh coakka-logger python pressure` |
+| [Swift](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-logger/swift/basic/README.md) | `bash run.sh coakka-logger swift basic` | `bash run.sh coakka-logger swift pressure` |
+| [Bun](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-logger/bun/basic/README.md) | `bash run.sh coakka-logger bun basic` | `bash run.sh coakka-logger bun pressure` |
+| [Rust](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-logger/rust/basic/README.md) | `bash run.sh coakka-logger rust basic` | `bash run.sh coakka-logger rust pressure` |
+| [C](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-logger/native/basic/README.md) | `bash run.sh coakka-logger c basic` | `bash run.sh coakka-logger c pressure` |
+| [C++](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-logger/native/basic/README.md) | `bash run.sh coakka-logger cpp basic` | `bash run.sh coakka-logger cpp pressure` |
 
-The basic examples submit one enabled INFO record, wait up to 1,000 ms
-and match the sequence, category and message. Expect
+The basic examples submit one enabled INFO record and match the sequence, category and message. Expect
 `emitted=1 delivered=1 dropped=0`. Compare the
 [Node.js implementation](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-logger/node/basic/main.mjs)
 with the [Python context manager](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-logger/python/basic/main.py)
@@ -56,6 +60,25 @@ coakka_logger_stats emitted=2 delivered=2 dropped=6
 This result depends on the order of writes and reads. A concurrent reader
 can free space during the burst. Check the actual write results and counters
 before interpreting a different split.
+
+Before the eight writes, test a 257-byte message against a 256-byte
+limit and DEBUG below INFO. Neither should enqueue a record. Match the
+sequence, category and message on each read. Count only full-queue
+refusals in the burst. Check the [archive and platform requirements](../../common/current-packages.md#logger-source-and-native-archives)
+for the native and Rust examples.
+
+| Host | Filtered DEBUG | Full queue during enabled writes |
+| --- | --- | --- |
+| [Swift](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-logger/swift/pressure/README.md) | `nil` with unchanged counters | `nil` with a new drop |
+| [Node.js](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-logger/node/pressure/README.md) and [Bun](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-logger/bun/pressure/README.md) | `null` | `LoggerStatusError` with `QUEUE_FULL` |
+| [Python](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-logger/python/pressure/README.md) | `None` | `LoggerStatusError` with `QUEUE_FULL` |
+| [Rust](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-logger/rust/pressure/README.md) | `Ok(Some(0))` | `Ok(None)` |
+| [C and C++](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-logger/native/pressure/README.md) | Success with sequence zero | Queue-full status in C or status exception in C++ |
+| [C#](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-logger/csharp/pressure/README.md) | `TryLog` returns true with sequence zero | `TryInfo` returns false |
+
+In C, C++, C# and Rust the filter check adds a drop. Start a fresh
+Logger for the burst to measure the six refusals separately. For desktop
+applications, check [when an intent can read a record](../../common/host-integrations.md#reading-desktop-logs).
 
 In [Go](../../common/ai-assistants.md#go-stock-api), `Info` returns the
 sequence, an acceptance flag and an error. Check `errors.As` for
@@ -104,7 +127,11 @@ for a request ID shared between an HTTP response and a log record.
 
 ## Run a long-lived service
 
-The Stock API in [Go](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-runtime/scenarios/stock-api-go/README.md),
+The Stock API in [Swift](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-runtime/scenarios/stock-api-swift/README.md),
+[Bun](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-runtime/scenarios/stock-api-bun/README.md),
+[Rust](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-runtime/scenarios/stock-api-rust/README.md),
+[C and C++](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-runtime/scenarios/stock-api-native/README.md),
+[Go](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-runtime/scenarios/stock-api-go/README.md),
 [Java](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-runtime/scenarios/stock-api-java/README.md),
 [Kotlin](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-runtime/scenarios/stock-api-kotlin/README.md),
 [C#](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-runtime/scenarios/stock-api-csharp/README.md),

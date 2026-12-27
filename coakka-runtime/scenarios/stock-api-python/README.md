@@ -125,13 +125,13 @@ npm ci --prefix stock-api-node
 cd stock-api-python
 python3 -m venv .venv
 .venv/bin/python -m pip install --only-binary=:all: -r requirements.txt
-.venv/bin/python test_stock.py --compare-all
+.venv/bin/python test_stock.py --compare-six
 ```
 
 On Windows, use `py -3.11` to create the environment and
 `.venv\Scripts\python.exe` in place of `.venv/bin/python`.
 Use `--compare-java`, `--compare-kotlin` or `--compare-go` instead of
-`--compare-all` to compare just that example with Python. Build only
+`--compare-six` to compare just that example with Python. Build only
 the selected projects. For a relocated bundle, pass the executable path
 after `--compare-go`.
 
@@ -139,6 +139,35 @@ Expect two `PASS` lines. [The check](test_stock.py) runs each program
 twice, allowing 15 seconds per process. It maps each unique UUID to a
 request number, then checks status codes, bodies, log order and IDs,
 counters, empty standard error and a clean exit against the same expectations.
+
+## Compare all eleven hosts
+
+Start with the [six-host setup](#compare-all-six-languages). The full set
+also needs [Swift](../stock-api-swift/README.md), [Bun](../stock-api-bun/README.md),
+[Rust](../stock-api-rust/README.md) and [C and C++](../stock-api-native/README.md).
+The common target is Apple silicon with macOS 26+ because of the native
+Logger archive. Use Swift 6, Bun 1.3.14+, Cargo with Rust 1.77.2+,
+CMake 3.24+, C11 and C++20. See each guide for tools and package sources.
+
+From `coakka-runtime/scenarios` with the same Python environment, run the
+additional setup once. Keep the verified HTTP SDK exported for the native
+build, or let its build script download it.
+
+```sh
+swift build --package-path stock-api-swift --force-resolved-versions -c release
+(cd stock-api-bun && bun install --frozen-lockfile)
+bash stock-api-rust/prepare.sh
+bash stock-api-native/build.sh
+stock-api-python/.venv/bin/python stock-api-python/test_stock.py --compare-eleven
+```
+
+Expect one PASS for pressure and one for rejection and recovery. Each
+child must exit within 15 seconds without writing to stderr. Resolve and
+build dependencies before running the comparison. For a focused check,
+use `--compare-swift`, `--compare-bun`, `--compare-rust` or
+`--compare-native` (both C and C++). These options also work alongside
+`--compare-six` on hosts where the selected examples are supported.
+The original `--compare-all` remains an alias for `--compare-six`.
 
 ## Compare all five languages
 

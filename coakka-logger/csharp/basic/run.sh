@@ -7,7 +7,7 @@ source "${repo_root}/scripts/sample-utils.sh"
 
 coakka_require_command dotnet "Install the .NET 8 runtime and SDK 8 or newer, then retry."
 
-tmp_dir="$(mktemp -d)"
+tmp_dir="$(coakka_sample_temp_dir)"
 trap 'rm -rf "${tmp_dir}"' EXIT
 export NUGET_PACKAGES="${tmp_dir}/nuget-packages"
 export NUGET_HTTP_CACHE_PATH="${tmp_dir}/http-cache"

@@ -15,6 +15,10 @@ or [Tauri command](coakka-runtime/tauri/registry-basic/README.md).
 
 [Using an AI assistant?](docs/common/ai-assistants.md) Choose the right package,
 start from a runnable example and check the result. Try the Stock API in
+[Swift](coakka-runtime/scenarios/stock-api-swift/README.md),
+[Bun](coakka-runtime/scenarios/stock-api-bun/README.md),
+[Rust](coakka-runtime/scenarios/stock-api-rust/README.md),
+[C and C++](coakka-runtime/scenarios/stock-api-native/README.md),
 [Go](coakka-runtime/scenarios/stock-api-go/README.md),
 [Java](coakka-runtime/scenarios/stock-api-java/README.md),
 [Kotlin](coakka-runtime/scenarios/stock-api-kotlin/README.md),
@@ -22,6 +26,8 @@ start from a runnable example and check the result. Try the Stock API in
 [Python](coakka-runtime/scenarios/stock-api-python/README.md) or
 [Node.js](coakka-runtime/scenarios/stock-api-node/README.md)
 to use HTTP Runtime, Runtime and Logger in one process.
+[Compare all eleven hosts](coakka-runtime/scenarios/stock-api-python/README.md#compare-all-eleven-hosts)
+or [choose a desktop, Android or framework integration](docs/common/host-integrations.md).
 
 **Raspberry Pi 5 benchmarks** · **[CoAkka Runtime](https://github.com/phuong-tran/coakka-publish/blob/main/coakka-runtime/benchmark/README.md)** · **[CoAkka HTTP Runtime](https://github.com/phuong-tran/coakka-publish/blob/main/coakka-http-runtime/benchmark/README.md)** · **[Run your first benchmark](https://github.com/phuong-tran/coakka-publish/blob/main/docs/pi5-benchmark-quickstart.md)**
 

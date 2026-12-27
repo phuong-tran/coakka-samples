@@ -22,7 +22,7 @@ coakka_native_platform() {
   esac
 }
 
-tmp_dir="$(mktemp -d)"
+tmp_dir="$(coakka_sample_temp_dir)"
 trap 'rm -rf "${tmp_dir}"' EXIT
 artifact_rel="logger/native/releases/1.2.1+f50756ebff0d/coakka-logger-native-1.2.1.tar.gz"
 package_path="$(coakka_resolve_artifact "${publish_root}" "${artifact_rel}" "${tmp_dir}/artifacts/coakka-logger-native-1.2.1.tar.gz")"

@@ -60,6 +60,9 @@ func run() (err error) {
 		}
 	}()
 
+	if _, accepted, err := log.Debug(category, "filtered"); err != nil || accepted {
+		return fmt.Errorf("expected DEBUG to be filtered, got accepted=%t error=%v", accepted, err)
+	}
 	if err := checkOversizedRecord(log); err != nil {
 		return err
 	}

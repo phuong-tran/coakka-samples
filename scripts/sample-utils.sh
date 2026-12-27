@@ -9,6 +9,13 @@ coakka_note() {
   echo "[coakka-samples] $*" >&2
 }
 
+coakka_sample_temp_dir() {
+  # macOS mktemp without a template can ignore the caller's TMPDIR.
+  local parent
+  parent="$(CDPATH='' cd -P -- "${TMPDIR:-/tmp}" && pwd)" || return 1
+  mktemp -d "${parent}/coakka-sample.XXXXXX"
+}
+
 coakka_require_command() {
   if [[ "$#" -lt 2 ]]; then
     coakka_die "usage: coakka_require_command <command> <install-hint>"
@@ -58,14 +65,19 @@ coakka_go_target() {
   esac
 }
 
-coakka_prepare_go() {
-  coakka_require_command go "Install Go and a C compiler for your platform, then retry."
-  # Use the sample's module even when the checkout sits inside another Go workspace.
-  export GOWORK=off CGO_ENABLED=1
+coakka_select_macos_sdk() {
+  # A separately installed Command Line Tools SDK can be newer than the active linker.
   if [[ "$(uname -s)" == Darwin && -z "${SDKROOT:-}" ]] && command -v xcrun >/dev/null; then
     SDKROOT="$(xcrun --sdk macosx --show-sdk-path)"
     export SDKROOT
   fi
+}
+
+coakka_prepare_go() {
+  coakka_require_command go "Install Go and a C compiler for your platform, then retry."
+  # Use the sample's module even when the checkout sits inside another Go workspace.
+  export GOWORK=off CGO_ENABLED=1
+  coakka_select_macos_sdk
 }
 
 coakka_python_bin() {
@@ -89,10 +101,12 @@ coakka_with_python_wheel_env() {
   shift
 
   coakka_require_python_venv
-  local python_bin tmp_dir venv_python status
+  local python_bin tmp_dir venv_python status cleanup
   python_bin="$(coakka_python_bin)"
-  tmp_dir="$(mktemp -d)"
-  trap "rm -rf '${tmp_dir}'" EXIT INT TERM
+  tmp_dir="$(coakka_sample_temp_dir)"
+  printf -v cleanup 'rm -rf -- %q' "${tmp_dir}"
+  # Capture the shell-quoted path before Bash releases the function locals.
+  trap -- "${cleanup}" EXIT INT TERM
   "${python_bin}" -m venv "${tmp_dir}/venv"
   venv_python="${tmp_dir}/venv/bin/python"
   PIP_DISABLE_PIP_VERSION_CHECK=1 "${venv_python}" -m pip install "${wheel_path}" >/dev/null
@@ -116,10 +130,12 @@ coakka_with_python_package_env() {
   shift
 
   coakka_require_python_venv
-  local python_bin tmp_dir venv_python status
+  local python_bin tmp_dir venv_python status cleanup
   python_bin="$(coakka_python_bin)"
-  tmp_dir="$(mktemp -d)"
-  trap "rm -rf '${tmp_dir}'" EXIT INT TERM
+  tmp_dir="$(coakka_sample_temp_dir)"
+  printf -v cleanup 'rm -rf -- %q' "${tmp_dir}"
+  # Capture the shell-quoted path before Bash releases the function locals.
+  trap -- "${cleanup}" EXIT INT TERM
   "${python_bin}" -m venv "${tmp_dir}/venv"
   venv_python="${tmp_dir}/venv/bin/python"
   PIP_DISABLE_PIP_VERSION_CHECK=1 "${venv_python}" -m pip install --no-cache-dir "${package_spec}" >/dev/null

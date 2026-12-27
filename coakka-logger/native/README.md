@@ -1,26 +1,40 @@
-# Native C/C++ Logger Samples
+# Record and read application logs in C and C++
 
-These samples consume the published native C/C++ logger archive from
-`coakka-publish`.
+Use a bounded Logger queue to accept one INFO record, then see what
+happens when the application writes faster than it reads. Both examples
+use manual reads. The application prints the records it takes.
 
-The native package is not a Maven artifact. The sample runner resolves:
+## What you need
 
-```text
-logger/native/releases/1.2.1+f50756ebff0d/coakka-logger-native-1.2.1.tar.gz
-```
+Use a [Samples checkout](../../README.md), CMake 3.20 or newer, C11 and
+C++20 compilers, Bash, tar, curl and `shasum` or `sha256sum`. The launchers
+select macOS 26+ on Apple silicon, Linux ARM64 or Linux x86-64. They use the
+[published Logger SDK 1.2.1](https://github.com/phuong-tran/coakka-publish/tree/main/logger/native/releases/1.2.1%2Bf50756ebff0d)
+with C ABI 10. A sibling `coakka-publish` checkout or `COAKKA_PUBLISH_ROOT`
+can supply the same archive locally.
 
-It then builds against the archive with CMake:
+The C programs link `CoAkkaLoggerNative::core`. C++ uses
+`CoAkkaLoggerNative::native_cpp_connector` and its `LoggerOrchestrator`
+owner. The SDK contains both interfaces.
 
-- `CoAkkaLoggerNative::core` for the public C ABI
-- `CoAkkaLoggerNative::native_cpp_connector` for the small C++ wrapper
+## Run from the Samples root
 
-Run both native logger samples:
+| Example | C | C++ |
+| --- | --- | --- |
+| [One INFO record](basic/README.md) | `bash run.sh coakka-logger c basic` | `bash run.sh coakka-logger cpp basic` |
+| [Size, filtering and queue pressure](pressure/README.md) | `bash run.sh coakka-logger c pressure` | `bash run.sh coakka-logger cpp pressure` |
+
+To run C and C++ together, use
 
 ```sh
 bash run.sh coakka-logger native basic
 bash run.sh coakka-logger native pressure
 ```
 
-The host application owns configuration and lifecycle. The native logger core
-only receives explicit C ABI calls from the host process; the C++ wrapper is a
-thin owner/convenience layer over that ABI.
+The first pair reports one accepted and one read record with no drops.
+The pressure pair reports two accepted, two read and six rejected writes
+for the eight INFO attempts. Each program stops its Logger and exits.
+The launcher removes its temporary build and extracted SDK.
+
+For an example that also serves HTTP and calls a named worker, see the
+[Stock API in C and C++](../../coakka-runtime/scenarios/stock-api-native/README.md).

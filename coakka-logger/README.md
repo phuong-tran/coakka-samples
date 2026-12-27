@@ -21,7 +21,7 @@ examples show how to submit, read and count records, then test what happens
 when producers get ahead of the consumer. Logger can be used independently
 of CoAkka Runtime and CoAkka HTTP Runtime.
 
-Try the Stock API in [Go](../coakka-runtime/scenarios/stock-api-go/README.md), [Java](../coakka-runtime/scenarios/stock-api-java/README.md), [Kotlin](../coakka-runtime/scenarios/stock-api-kotlin/README.md), [C#](../coakka-runtime/scenarios/stock-api-csharp/README.md), [Python](../coakka-runtime/scenarios/stock-api-python/README.md)
+Try the Stock API in [Swift](../coakka-runtime/scenarios/stock-api-swift/README.md), [Bun](../coakka-runtime/scenarios/stock-api-bun/README.md), [Rust](../coakka-runtime/scenarios/stock-api-rust/README.md), [C and C++](../coakka-runtime/scenarios/stock-api-native/README.md), [Go](../coakka-runtime/scenarios/stock-api-go/README.md), [Java](../coakka-runtime/scenarios/stock-api-java/README.md), [Kotlin](../coakka-runtime/scenarios/stock-api-kotlin/README.md), [C#](../coakka-runtime/scenarios/stock-api-csharp/README.md), [Python](../coakka-runtime/scenarios/stock-api-python/README.md)
 or [Node.js](../coakka-runtime/scenarios/stock-api-node/README.md)
 to see how queue pressure affects logging during real HTTP requests.
 
@@ -32,11 +32,11 @@ prerequisites and basic example. The Node.js commands below are one illustration
 
 ## Start With One Consumer
 
-From the repository root:
+Run the following commands from the Samples root.
 
 ```sh
 bash run.sh coakka-logger list
-bash run.sh coakka-logger node basic
+bash run.sh coakka-logger node
 bash run.sh coakka-logger node pressure
 ```
 
@@ -45,6 +45,12 @@ examples install the exact published `coakka-logger-node@1.2.7` package. Choose
 another host from the language table below and follow that guide's package and
 platform requirements. [Current Packages](../docs/common/current-packages.md) lists
 independently versioned coordinates.
+
+The language alone selects `basic`. For example, run
+`bash run.sh coakka-logger swift` to read one record or
+`bash run.sh coakka-logger swift pressure` to fill the queue.
+Use `c` or `cpp` to run only that language, or `native` for both.
+`bash run.sh coakka-logger help` lists the available commands.
 
 The basic example starts one logger, emits one record, reads it and inspects
 counters, then closes the logger. This is **manual drain**: the sample owns
@@ -91,10 +97,10 @@ coakka_logger_pressure attempts=8 accepted=2 rejected=6 capacity=2 highWatermark
 coakka_logger_stats emitted=2 delivered=2 dropped=6
 ```
 
-This is a deterministic admission check, not a throughput benchmark. The six
-queue-full writes are refused and counted; the two admitted records are read
-before the logger is closed. [Native C pressure](native/pressure/README.md)
-exercises the same boundary through the public native API.
+This check measures queue admission. It counts six queue-full refusals
+and reads the two admitted records before closing the logger. The [Swift](swift/pressure/README.md)
+and [C and C++](native/pressure/README.md) pressure examples also check
+filtering and an oversized record separately from the eight writes.
 
 Use these Node.js snapshot fields when monitoring a similar integration:
 
@@ -144,21 +150,24 @@ also adds integration and lifecycle work that should earn its place.
 
 ## Language Guides
 
-| Host | Examples |
-| --- | --- |
-| [JVM and Java](jvm/README.md) | `jvm/basic`, `jvm/java-basic`, `jvm/pressure`, `jvm/java-pressure` |
-| [Python](python/README.md) | `python/basic`, `python/pressure` |
-| [Node.js](node/README.md) | `node/basic`, `node/pressure` |
-| [Bun](bun/README.md) | `bun/basic`, `bun/pressure` |
-| [Electron](electron/README.md) | `electron/basic`; the main process owns Logger. |
-| [Tauri](tauri/README.md) | `tauri/basic`; the Rust app host owns Logger. |
-| [Go](go/README.md) | `go/basic`, `go/pressure` |
-| [C#](csharp/README.md) | `csharp/basic`, `csharp/pressure` |
-| [Rust](rust/README.md) | `rust/basic`, `rust/pressure` |
-| [Swift](swift/basic/README.md) | `swift/basic` |
-| [Native C/C++](native/README.md) | `native/basic`, `native/pressure` |
-| [Zig](zig/README.md) | `zig/basic` |
-| [Mojo](mojo/README.md) | `mojo/basic` |
+Use the language name after `bash run.sh coakka-logger`. Where a pressure
+example is listed, append `pressure` to the same command.
+
+| Host and guide | Language | Pressure example |
+| --- | --- | --- |
+| [Swift](swift/basic/README.md) | `swift` | [Swift](swift/pressure/README.md) |
+| [Java and Kotlin](jvm/README.md) | `java` or `kotlin` | Both |
+| [Python](python/README.md) | `python` | Yes |
+| [Node.js](node/README.md) | `node` | Yes |
+| [Bun](bun/README.md) | `bun` | Yes |
+| [Electron](electron/README.md) | `electron` | Basic only, owned by the main process |
+| [Tauri](tauri/README.md) | `tauri` | Basic only, owned by the Rust app host |
+| [Go](go/README.md) | `go` | Yes |
+| [C#](csharp/README.md) | `csharp` | Yes |
+| [Rust](rust/README.md) | `rust` | Yes |
+| [Native C and C++](native/README.md) | `c`, `cpp` or `native` | [Both](native/pressure/README.md) |
+| [Zig](zig/README.md) | `zig` | Basic only |
+| [Mojo](mojo/README.md) | `mojo` | Basic only |
 
 These examples demonstrate their named paths; the table does not expand their
 OS/CPU or production-support evidence. See [Product Layout](../docs/common/product-layout.md)

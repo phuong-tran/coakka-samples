@@ -38,3 +38,6 @@ The six drops correspond to the six full-queue refusals.
 Kotlin’s `use` block closes Logger even if a check fails.
 
 [Read one record](../basic/README.md) · [Compare the JVM samples](../README.md)
+
+The DEBUG check runs below the INFO threshold before the burst.
+No filtered record should appear in the queue.

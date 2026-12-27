@@ -17,46 +17,61 @@ def main() -> None:
         spec=LoggerSpec(
             system_name="python-pressure-logger",
             queue_capacity=2,
+            message_capacity=256,
             min_level=CoakkaLoggerLevel.INFO,
         )
     ) as logger:
-        accepted = 0
-        rejected = 0
+        # Check the size limit before any record can fill the queue.
+        try:
+            logger.info(category, "x" * 257)
+            raise RuntimeError("expected RECORD_TOO_LARGE")
+        except LoggerStatusError as error:
+            if error.status != CoakkaLoggerStatus.RECORD_TOO_LARGE:
+                raise
+        filtered = logger.debug(category, "filtered")
+        initial = logger.stats()
+        if filtered is not None or initial.emitted_count or initial.dropped_count:
+            raise RuntimeError("unexpected Logger state before pressure")
 
+        pending = []
+        rejected = 0
         for index in range(attempts):
+            message = f'{{"event":"pressure","index":{index}}}'
             try:
-                sequence = logger.info(
-                    category, f'{{"event":"pressure","index":{index}}}'
-                )
-                if sequence is not None:
-                    accepted += 1
+                sequence = logger.info(category, message)
+                if sequence is None:
+                    raise RuntimeError("unexpected INFO filter")
+                pending.append((sequence, message))
             except LoggerStatusError as error:
                 if error.status != CoakkaLoggerStatus.QUEUE_FULL:
                     raise
                 rejected += 1
 
-        before_drain = logger.stats()
-        drained = 0
-        while logger.poll() is not None:
-            drained += 1
+        accepted = len(pending)
+        full = logger.stats()
+        if (accepted, rejected, full.queue_depth, full.queue_high_watermark) != (
+            2,
+            6,
+            2,
+            2,
+        ):
+            raise RuntimeError("expected two admissions and six queue refusals")
+        for sequence, message in pending:
+            record = logger.poll()
+            if record is None or (record.sequence, record.category, record.message) != (
+                sequence,
+                category,
+                message,
+            ):
+                raise RuntimeError("unexpected record or read order")
         after_drain = logger.stats()
-
-        if accepted != 2:
-            raise RuntimeError(f"expected accepted=2, got {accepted}")
-        if rejected != attempts - accepted:
-            raise RuntimeError(
-                f"expected rejected={attempts - accepted}, got {rejected}"
-            )
-        if drained != accepted:
-            raise RuntimeError(f"expected drained={accepted}, got {drained}")
-        if before_drain.queue_high_watermark != 2:
-            raise RuntimeError(
-                f"expected queue_high_watermark=2, got {before_drain.queue_high_watermark}"
-            )
-        if after_drain.dropped_count != rejected:
-            raise RuntimeError(
-                f"expected dropped={rejected}, got {after_drain.dropped_count}"
-            )
+        if (
+            after_drain.queue_depth,
+            after_drain.emitted_count,
+            after_drain.delivered_count,
+            after_drain.dropped_count,
+        ) != (0, 2, 2, 6):
+            raise RuntimeError("unexpected counters after drain")
 
         print(
             f"coakka_logger_pressure attempts={attempts} accepted={accepted} rejected={rejected} "

@@ -1,0 +1,14 @@
+[package]
+name = "stock-api-rust"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.77.2"
+publish = false
+
+[dependencies]
+coakka-http-runtime-rust = "=2.5.2"
+coakka-runtime-rust = "=3.4.2"
+coakka-logger-rs = { path = "build/coakka-logger-rs", version = "=1.2.1" }
+serde_json = "=1.0.151"
+uuid = { version = "=1.18.1", features = ["v4"] }
+httparse = "=1.10.1"

@@ -17,6 +17,10 @@ if (record.Sequence != sequence || record.Category != category || record.Message
 }
 
 var stats = logger.Stats();
+if (stats.QueueDepth != 0 || stats.EmittedCount != 1 || stats.DeliveredCount != 1 || stats.DroppedCount != 0)
+{
+    throw new InvalidOperationException("unexpected counters after reading one record");
+}
 Console.WriteLine($"coakka_logger_info abi={info.AbiVersion} version={info.RuntimeVersion} git={info.GitCommit}");
 Console.WriteLine($"coakka_logger_record sequence={record.Sequence} level=info category={record.Category} message={record.Message}");
 Console.WriteLine($"coakka_logger_stats emitted={stats.EmittedCount} delivered={stats.DeliveredCount} dropped={stats.DroppedCount}");

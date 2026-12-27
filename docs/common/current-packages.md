@@ -11,6 +11,13 @@ or [HTTP Runtime 2.5.2](../coakka-http-runtime/releases/2026-12-27-crates-io-coa
 from crates.io. [Tauri 3.4.2](../coakka-runtime/releases/2026-12-27-crates-io-coakka-runtime-tauri-3.4.2.md)
 uses the same Rust Runtime package. Cargo supplies the matching native library.
 
+Choose the [Swift](ai-assistants.md#swift-stock-api),
+[Bun](ai-assistants.md#bun-stock-api), [Rust](ai-assistants.md#rust-stock-api)
+or [native Stock API](ai-assistants.md#native-stock-api) to run all three
+products in one process. Check the minimum OS of all three packages.
+For Rust, Cargo supplies both runtimes. Use the separate
+[Logger archive](#logger-source-and-native-archives).
+
 For the [Go Stock API](ai-assistants.md#go-stock-api), use Go 1.23+
 and a C11 compiler. Install HTTP SDK 2.5.0 alongside the `/v2` module.
 Runtime `/v3` embeds its library. Logger ships a separate library in the
@@ -113,15 +120,34 @@ For the [C and C++ listeners](https://github.com/phuong-tran/coakka-samples/blob
 download [SDK 2.5.0 and SHA256SUMS](https://github.com/phuong-tran/coakka-http-runtime-go/releases/tag/v2.5.1).
 Choose the archive for your OS and CPU. CMake checks the exact SDK version.
 
+## Logger source and native archives
+
+Choose these downloads independently of the Runtime package above.
+Use the sample instructions to verify the archive and match its native
+library to your host. The name of a release directory may identify the
+embedded Logger instead of the adapter.
+
+| Application | Download from Publish | First run |
+| --- | --- | --- |
+| C and C++ | [`coakka-logger-native 1.2.1`](https://github.com/phuong-tran/coakka-publish/tree/main/logger/native/releases/1.2.1%2Bf50756ebff0d) | [Run the sample](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-logger/native/README.md) |
+| Rust | [`coakka-logger-rs 1.2.1`](https://github.com/phuong-tran/coakka-publish/tree/main/logger/rust/releases/1.2.1%2Bf50756ebff0d) | [Run the sample](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-logger/rust/README.md) |
+| Tauri | [`coakka-logger-tauri-intents 1.2.2`](https://github.com/phuong-tran/coakka-publish/tree/main/logger/tauri/releases/1.2.1%2Bf50756ebff0d-7718ce6) | [Run the sample](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-logger/tauri/README.md) |
+| Zig | [`coakka-logger-zig 1.2.1`](https://github.com/phuong-tran/coakka-publish/tree/main/logger/zig/releases/1.2.1%2Bf50756ebff0d-8264bba) | [Run the sample](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-logger/zig/basic/README.md) |
+| Mojo | [`coakka-logger-mojo 1.2.1`](https://github.com/phuong-tran/coakka-publish/tree/main/logger/mojo/releases/1.2.1%2Bf50756ebff0d-8264bba) | [Run the sample](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-logger/mojo/basic/README.md) |
+
+The Zig and Mojo examples in Samples call the native Logger C API directly.
+For Tauri, run `cargo run --locked --manifest-path examples/log-command/Cargo.toml`
+from the extracted source root. See [desktop and preview examples](host-integrations.md).
+
 ## Runtime source archives and previews
 
 | Channel | Runtime package | Logger package | Sample or guide |
 | --- | --- | --- | --- |
-| Rust source archive (legacy) | [`coakka-runtime-rs` 3.3.2](https://raw.githubusercontent.com/phuong-tran/coakka-publish/2698310797bc1b95e3820382ea17e446ed1f7310/coakka-runtime/rust/releases/3.3.2%2B16bdd692faf918d1a959c073ad20318392659f4b/coakka-runtime-rs-3.3.2.tar.gz) | Use the application's Rust logging policy | [Checksum and host scope](../coakka-runtime/releases/2026-12-03-rust-runtime-3.3.2-source.md) |
+| Rust source archive (legacy) | [`coakka-runtime-rs` 3.3.2](https://raw.githubusercontent.com/phuong-tran/coakka-publish/2698310797bc1b95e3820382ea17e446ed1f7310/coakka-runtime/rust/releases/3.3.2%2B16bdd692faf918d1a959c073ad20318392659f4b/coakka-runtime-rs-3.3.2.tar.gz) | [Logger for Rust](#logger-source-and-native-archives) | [Checksum and host scope](../coakka-runtime/releases/2026-12-03-rust-runtime-3.3.2-source.md) |
 | Tauri source archive (legacy) | [`coakka-runtime-tauri-intents` 3.3.2](https://raw.githubusercontent.com/phuong-tran/coakka-publish/c4a5db753c3df2c3238bf33e3fcb0a2742d91818/coakka-runtime/tauri/releases/3.3.2%2B16bdd692faf918d1a959c073ad20318392659f4b/coakka-runtime-tauri-intents-3.3.2-source.tar.gz) | [`coakka-logger-tauri-intents` 1.2.2 source](https://github.com/phuong-tran/coakka-publish/tree/main/logger/tauri/releases/1.2.1+f50756ebff0d-7718ce6) | [Checksum and host scope](../coakka-runtime/releases/2026-12-04-tauri-runtime-3.3.2-source.md) |
 | Android preview | [coakka-runtime-android-3.3.1.aar](https://raw.githubusercontent.com/phuong-tran/coakka-publish/main/coakka-runtime/android/releases/3.3.1%2B16bdd692faf918d1a959c073ad20318392659f4b/coakka-runtime-android-3.3.1.aar) | Use the app's Android logging policy | [Install and verify](../coakka-runtime/releases/2026-12-03-android-runtime-3.3.1-preview.md) |
-| Zig source archive | [`coakka-runtime-zig` 3.3.1](https://raw.githubusercontent.com/phuong-tran/coakka-publish/3a675e2fffde08c5509f05b1524b77b6d4384583/coakka-runtime/zig/releases/3.3.1%2B16bdd692faf918d1a959c073ad20318392659f4b/coakka-runtime-zig-3.3.1-source.tar.gz) | Use the application's Zig logging policy | [Checksum and host scope](../coakka-runtime/releases/2026-12-02-tauri-mojo-zig-runtime-3.3.1-source.md) |
-| Mojo source archive | [`coakka-runtime-mojo` 3.3.1](https://raw.githubusercontent.com/phuong-tran/coakka-publish/22d885f240dd9c458249fe93854a8a7ec8ba0b4a/coakka-runtime/mojo/releases/3.3.1%2B16bdd692faf918d1a959c073ad20318392659f4b/coakka-runtime-mojo-3.3.1-source.tar.gz) | Use the application's Mojo logging policy | [Checksum and host scope](../coakka-runtime/releases/2026-12-02-tauri-mojo-zig-runtime-3.3.1-source.md) |
+| Zig source archive | [`coakka-runtime-zig` 3.3.1](https://raw.githubusercontent.com/phuong-tran/coakka-publish/3a675e2fffde08c5509f05b1524b77b6d4384583/coakka-runtime/zig/releases/3.3.1%2B16bdd692faf918d1a959c073ad20318392659f4b/coakka-runtime-zig-3.3.1-source.tar.gz) | [Logger for Zig](#logger-source-and-native-archives) | [Checksum and host scope](../coakka-runtime/releases/2026-12-02-tauri-mojo-zig-runtime-3.3.1-source.md) |
+| Mojo source archive | [`coakka-runtime-mojo` 3.3.1](https://raw.githubusercontent.com/phuong-tran/coakka-publish/22d885f240dd9c458249fe93854a8a7ec8ba0b4a/coakka-runtime/mojo/releases/3.3.1%2B16bdd692faf918d1a959c073ad20318392659f4b/coakka-runtime-mojo-3.3.1-source.tar.gz) | [Logger for Mojo](#logger-source-and-native-archives) | [Checksum and host scope](../coakka-runtime/releases/2026-12-02-tauri-mojo-zig-runtime-3.3.1-source.md) |
 
 The earlier [Tauri 3.4.1 source checkout](https://github.com/phuong-tran/coakka-runtime-tauri/tree/781a10752734d51f318043ee39529c727a48009d)
 uses a paired Rust path dependency and a separate Core 3.4 SDK.

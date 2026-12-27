@@ -22,3 +22,8 @@ Expected output shape:
 coakka_logger_pressure attempts=8 accepted=2 rejected=6 capacity=2 highWatermark=2
 coakka_logger_stats emitted=2 delivered=2 dropped=6
 ```
+
+Before the burst, check that a 257-byte message exceeds the 256-byte
+limit and that DEBUG below INFO leaves the queue empty. Count only full
+queue refusals during the eight writes. Read both admitted messages in
+order and match their sequences and contents before closing.

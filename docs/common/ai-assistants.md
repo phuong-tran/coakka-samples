@@ -10,11 +10,15 @@ before choosing a package.
 | Serve an API or files, call a URL, stream an HTTP response or handle a WebSocket | [CoAkka HTTP Runtime](../coakka-http-runtime/guides/ai-assisted-integration.md) | Method, URL, negotiated protocol, status and body or frames at the client |
 | Call a named handler, publish an event or transfer data between Runtime peers | [CoAkka Runtime](../coakka-runtime/guides/ai-assisted-integration.md) | Target, handler, reply or delivery failure, and the selected lane's completion rules |
 | Record an application event and observe logging pressure | [CoAkka Logger](../coakka-logger/guides/ai-assisted-integration.md) | Accepted and refused writes, queue reads, sink results and close |
-| Expose an HTTP endpoint backed by a named worker | [Go](#go-stock-api), [Java](#java-stock-api), [Kotlin](#kotlin-stock-api), [C#](#csharp-stock-api), [Python](#one-process-with-python), [Node.js](#one-process-with-nodejs) or [Checkout](#nodejs-with-a-python-worker) | HTTP response, worker outcome and the application's mapping between them |
+| Expose an HTTP endpoint backed by a named worker | [Swift](#swift-stock-api), [Bun](#bun-stock-api), [Rust](#rust-stock-api), [C and C++](#native-stock-api), [Go](#go-stock-api), [Java](#java-stock-api), [Kotlin](#kotlin-stock-api), [C#](#csharp-stock-api), [Python](#one-process-with-python), [Node.js](#one-process-with-nodejs) or [Checkout](#nodejs-with-a-python-worker) | HTTP response, worker outcome and the application's mapping between them |
 
 Each product works independently. A web handler can call ordinary local
 application code. Add Runtime when the application actually needs a named
 worker or another Runtime capability.
+
+For Electron, Tauri, Android, Spring Boot, Quarkus, Zig, Mojo or TypeScript,
+[check the host boundary](host-integrations.md) first. The framework or a
+separate process may already own HTTP. Check which component can drain logs.
 
 ## Before generating code
 
@@ -46,6 +50,91 @@ choose the command that matches the caller.
 | The program calls its local `greeting` handler | `bash run.sh coakka-runtime rust` | The [Runtime example](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-runtime/rust/registry-basic/README.md) prints `{"message":"hello"}` and exits. |
 
 ## Combine products when the application needs both
+
+### Swift Stock API
+
+[Swift Stock](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-runtime/scenarios/stock-api-swift/README.md)
+uses Apple silicon, macOS 14+ and Swift 6. Use `CoAkkaHttp` 2.5.1,
+`CoAkkaRuntime` 3.4.1 and `CoAkkaLogger` 1.2.2 from the exact SwiftPM
+[manifest](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-runtime/scenarios/stock-api-swift/Package.swift).
+From the Samples root, run each block in a fresh shell.
+
+```sh
+cd coakka-runtime/scenarios/stock-api-swift
+swift build --force-resolved-versions -c release
+.build/release/Stock
+.build/release/Stock --failures
+```
+
+[Stock.swift](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-runtime/scenarios/stock-api-swift/Sources/Stock/Stock.swift)
+handles a buffered request with `HttpService.take` and calls `RuntimeHost.askPayload`.
+Let the worker reply with `unknown` for an absent SKU. Map the matching
+`route_miss` deadletter to 503. Check Logger counters when `info` returns nil.
+Keep the worker and log reader alive while HTTP drains. Wait for complete,
+stop, close, then release dependencies. Propagate close errors.
+
+### Bun Stock API
+
+The [Bun entry point](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-runtime/scenarios/stock-api-bun/stock.mjs)
+imports `coakka-http-runtime-bun` 2.5.1, `coakka-runtime-bun` 3.4.1
+and `coakka-logger-bun` 1.2.7. With Bun 1.3.14+ (1.4.0+ on Windows ARM64),
+use the [Bun lockfile](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-runtime/scenarios/stock-api-bun/bun.lock).
+
+```sh
+cd coakka-runtime/scenarios/stock-api-bun
+bun install --frozen-lockfile
+bun stock.mjs
+bun stock.mjs --failures
+bun run test
+```
+
+The [application](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-runtime/scenarios/stock-api-node/application.mjs)
+uses the modules passed by each host. Preserve `LoggerStatusError` values
+other than `QUEUE_FULL`. A retained service after a failed HTTP close still
+needs the worker and Logger.
+
+### Rust Stock API
+
+[Prepare the Rust example](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-runtime/scenarios/stock-api-rust/README.md)
+with Rust 1.77.2+ and a linker. The two Cargo dependencies are
+`coakka-http-runtime-rust` 2.5.2 and `coakka-runtime-rust` 3.4.2.
+The setup script verifies the separate `coakka-logger-rs` 1.2.1 archive.
+That Logger binary requires macOS 26 on Apple silicon.
+
+```sh
+cd coakka-runtime/scenarios/stock-api-rust
+bash prepare.sh
+bash run.sh
+bash run.sh --failures
+```
+
+Follow [main.rs](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-runtime/scenarios/stock-api-rust/src/main.rs)
+for the 64-byte body limit, terminal exchange checks and drain. Keep the
+prepared Logger directory in place. Use a separate Cargo target for a
+different extraction.
+
+### Native Stock API
+
+[C11 and C++20](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-runtime/scenarios/stock-api-native/README.md)
+use the public HTTP 2.5.0, Runtime 3.4 and Logger 1.2.1 SDKs.
+Use Linux ARM64 or x86-64, or macOS 26+ on Apple silicon for the native
+Logger library. Install CMake 3.24+, Bash and Python 3.10+ for the driver.
+The Python driver sends requests to each executable. The application
+owns the handler and maps the result of each Runtime ticket to HTTP.
+
+```sh
+cd coakka-runtime/scenarios/stock-api-native
+bash build.sh
+python3 run.py c
+python3 run.py c --failures
+python3 run.py cpp
+python3 run.py cpp --failures
+```
+
+Check the original request ID and target on a route miss. Release each
+ticket after consuming its result. Use the installed headers for ownership
+and the [driver](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-runtime/scenarios/stock-api-native/run.py)
+for the expected response and log order.
 
 ### Go Stock API
 
@@ -224,17 +313,20 @@ while the queue is full. The program exits on its own.
 
 ### Check rejection and recovery
 
-In Go, Java, Kotlin, C#, Python and Node.js the first run returns 200, 404,
+For all eleven Stock API hosts the first run returns 200, 404,
 200 and 200. Match the `x-correlation-id` header to `requestId` in records
 for calls 1, 2 and 4. Expect `Logger emitted=3 delivered=3 dropped=1`.
-[Compare all six languages](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-runtime/scenarios/stock-api-python/README.md#compare-all-six-languages)
-with `test_stock.py --compare-all` after building the examples.
+[Compare all eleven hosts](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-runtime/scenarios/stock-api-python/README.md#compare-all-eleven-hosts)
+with `test_stock.py --compare-eleven` after building the examples.
 
 Run `--failures` in the same sample. A 65-byte request exceeds the
 64-byte limit and gets 413 without an application ID. The test endpoint
 `/stock/missing` asks for an absent target. Check the 503, one route miss
-and one matched deadletter, then a 200 from `/stock` and zero pending
-requests. Expect `Logger emitted=2 delivered=2 dropped=0`. The normal 404
+and one matched deadletter, then a 200 from `/stock`. Check for zero
+pending requests where the API reports them. For Swift, check the matched
+reply and deadletter counters. For C and C++, check each completed ticket.
+An empty ingress queue alone cannot prove that no reply is pending.
+Expect `Logger emitted=2 delivered=2 dropped=0`. The normal 404
 for an unknown SKU is a successful worker reply.
 
 ### Node.js with a Python worker

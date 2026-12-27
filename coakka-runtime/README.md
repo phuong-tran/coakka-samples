@@ -28,30 +28,34 @@ C/C++ and Zig have version-specific source or SDK guides. Android and Mojo remai
 
 ## First run: choose your language
 
-These apps use **Core 3.4**. Rust and Tauri use **3.4.2** and the other
-first runs use **3.4.1**. Install the pinned
-version through the language’s registry or package manager. Each README gives prerequisites,
-a command, expected output, the source file and how the app closes.
+[Get the Samples checkout](../docs/coakka-runtime/getting-started.md#get-the-examples)
+and run one command from its root. The example sends a request to a local
+handler, checks its reply and closes Runtime. The linked guides give
+prerequisites, source and expected output. Rust and Tauri use **3.4.2** and
+the other first runs use **3.4.1**. Each includes **Core 3.4**.
 
-| Your application | First run |
+| Application and guide | Command from the Samples root |
 | --- | --- |
-| Node.js | [Node.js](node/registry-basic/README.md) |
-| Bun | [Bun](bun/registry-basic/README.md) |
-| Electron | [Electron desktop app](electron/registry-basic/README.md) |
-| Python | [Python](python/registry-basic/README.md) |
-| C# | [C#](csharp/registry-basic/README.md) |
-| Kotlin | [Kotlin](jvm/registry-basic/README.md#kotlin) |
-| Java | [Java](jvm/registry-basic/README.md#java) |
-| Go | [Go](go/registry-basic/README.md) |
-| Swift | [Swift](swift/registry-basic/README.md) |
-| Rust | [Rust 3.4.2 on crates.io](rust/registry-basic/README.md) |
-| Tauri | [Tauri 3.4.2 command on crates.io](tauri/registry-basic/README.md) |
-| Spring Boot / Quarkus | [Framework customer application](scenarios/customer-crud/framework-registry/README.md) |
+| [Swift](swift/registry-basic/README.md) | `bash run.sh coakka-runtime swift` |
+| [Node.js](node/registry-basic/README.md) | `bash run.sh coakka-runtime node` |
+| [Bun](bun/registry-basic/README.md) | `bash run.sh coakka-runtime bun` |
+| [Electron desktop app](electron/registry-basic/README.md) | `bash run.sh coakka-runtime electron` |
+| [Python](python/registry-basic/README.md) | `bash run.sh coakka-runtime python` |
+| [C#](csharp/registry-basic/README.md) | `bash run.sh coakka-runtime csharp` |
+| [Kotlin](jvm/registry-basic/README.md#kotlin) | `bash run.sh coakka-runtime kotlin` |
+| [Java](jvm/registry-basic/README.md#java) | `bash run.sh coakka-runtime java` |
+| [Go](go/registry-basic/README.md) | `bash run.sh coakka-runtime go` |
+| [Rust](rust/registry-basic/README.md) | `bash run.sh coakka-runtime rust` |
+| [Tauri command without a window](tauri/registry-basic/README.md) | `bash run.sh coakka-runtime tauri` |
 
-[Get the Samples checkout](../docs/coakka-runtime/getting-started.md#get-the-examples).
-For Rust, run `cargo run --locked` in the linked project.
-The first request/reply app runs
-locally and does not require Docker, Kubernetes or a separate Core build.
+These commands select `registry-basic`. For example, the Swift project
+prints `accepted-hello`. Only add `basic` for a separate example.
+For Swift, Node.js, Bun, Electron, Go and C# it selects a **private
+candidate**. For Rust, `rust basic` selects the older source archive. Run
+`bash run.sh coakka-runtime help` to see the explicit commands.
+
+For Spring Boot or Quarkus, start with the
+[framework customer application](scenarios/customer-crud/framework-registry/README.md).
 
 ## Choose a use case
 
@@ -64,7 +68,7 @@ terminal. The browser and API servers both default to port 8080.
 | [Warehouse operations](scenarios/operations/README.md) | Send a stock notification, route to two replicas, replace a route, verify a file and cancel a stream. The guide identifies which programs need a peer to change routes. |
 | [Stock check in any two languages](scenarios/stock-check/README.md) | Check two items locally, switch to TCP, swap caller and worker, then try a route miss, a stopped worker and a delayed reply. |
 | [Order quote from Node.js to Python](scenarios/order-quote-node-python/README.md) | Edit a browser basket with `npm run web` or use `npm run quote` for one request. The sample cart totals USD 48.00. |
-| Stock API in [Go](scenarios/stock-api-go/README.md), [Java](scenarios/stock-api-java/README.md), [Kotlin](scenarios/stock-api-kotlin/README.md), [C#](scenarios/stock-api-csharp/README.md), [Python](scenarios/stock-api-python/README.md) or [Node.js](scenarios/stock-api-node/README.md) | Send four HTTP requests to a local inventory worker. Match the three accepted records to responses and check which log write the full queue refused. |
+| Stock API in [Swift](scenarios/stock-api-swift/README.md), [Bun](scenarios/stock-api-bun/README.md), [Rust](scenarios/stock-api-rust/README.md), [C and C++](scenarios/stock-api-native/README.md), [Go](scenarios/stock-api-go/README.md), [Java](scenarios/stock-api-java/README.md), [Kotlin](scenarios/stock-api-kotlin/README.md), [C#](scenarios/stock-api-csharp/README.md), [Python](scenarios/stock-api-python/README.md) or [Node.js](scenarios/stock-api-node/README.md) | Send four HTTP requests to a local inventory worker. Match the three accepted records to responses and check which log write the full queue refused. |
 | [Checkout API with all three products](scenarios/order-quote-node-python/README.md#checkout-api-with-all-three-coakka-products) | Start Python pricing and run `node coakka-edge.mjs`. HTTP Runtime 2.5.1 accepts `POST /api/quote`, Runtime calls Python and Logger 1.2.7 records the outcome. Match the response ID to the Node.js log on shutdown. |
 | [Python inference from Go or Kotlin/JVM](scenarios/python-inference/README.md) | Ask `ai.classify` about an invoice. A simple rule returns `billing` without a model download. Then try a stopped worker or a short deadline. |
 | [Spring Boot or Quarkus customer app](scenarios/customer-crud/framework-registry/README.md) | Create, update, list and delete customers through local handlers using Maven Central packages. |
@@ -80,6 +84,9 @@ every example in the table using public packages.
 
 Use the [standalone Core 3.4 SDK](https://github.com/phuong-tran/coakka-publish/blob/main/coakka-runtime/native/README.md) from `coakka-publish` for C/C++
 or direct C ABI work. Verify the archive checksum before building.
+`bash run.sh coakka-runtime native` runs both the C and C++ examples.
+For Zig or Mojo, follow the source archive setup in the guide before running
+`bash run.sh coakka-runtime zig` or `bash run.sh coakka-runtime mojo`.
 
 | Application | Current first run |
 | --- | --- |

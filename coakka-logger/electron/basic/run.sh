@@ -9,7 +9,7 @@ electron_version="${COAKKA_ELECTRON_VERSION:-^42.0.0}"
 coakka_require_command node "Install Node.js 22 or newer, then retry."
 coakka_require_command npm "Install npm, then retry."
 
-tmp_dir="$(mktemp -d)"
+tmp_dir="$(coakka_sample_temp_dir)"
 trap 'rm -rf "${tmp_dir}"' EXIT
 
 resolve_electron_logger_package() {

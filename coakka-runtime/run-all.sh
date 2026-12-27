@@ -18,11 +18,8 @@ bash "${script_dir}/python/deadletter/run.sh"
 echo "[runtime/run-all] Python hot reload"
 bash "${script_dir}/python/hot-reload/run.sh"
 
-echo "[runtime/run-all] Node basic"
-bash "${script_dir}/node/basic/run.sh"
-
-echo "[runtime/run-all] Node deadletter"
-bash "${script_dir}/node/deadletter/run.sh"
+echo "[runtime/run-all] Node registry-basic"
+bash "${script_dir}/node/registry-basic/run.sh"
 
 echo "[runtime/run-all] Go registry-basic"
 bash "${script_dir}/go/registry-basic/run.sh"
@@ -30,8 +27,8 @@ bash "${script_dir}/go/registry-basic/run.sh"
 echo "[runtime/run-all] C# registry-basic"
 bash "${script_dir}/csharp/registry-basic/run.sh"
 
-echo "[runtime/run-all] Rust basic"
-bash "${script_dir}/rust/basic/run.sh"
+echo "[runtime/run-all] Rust registry-basic"
+bash "${script_dir}/rust/registry-basic/run.sh"
 
 echo "[runtime/run-all] Zig basic"
 bash "${script_dir}/zig/basic/run.sh"
