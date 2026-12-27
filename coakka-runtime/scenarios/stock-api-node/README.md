@@ -51,6 +51,13 @@ Logger emitted=3 delivered=3 dropped=1
 checks the four replies, the three matching IDs, the counters and a clean
 exit. If the third ID appears in the log, check whether a reader ran early.
 
+## Compare with Python
+
+The [Python Stock API](../stock-api-python/README.md#compare-with-nodejs)
+runs the same four requests. After installing both examples, use
+`test_stock.py --compare-node` with the Python example's interpreter to
+check the event order and the response associated with each log record.
+
 ## Shutdown and next steps
 
 The program exits automatically. It drains HTTP handlers, reads the

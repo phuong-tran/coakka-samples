@@ -1,0 +1,3 @@
+coakka-http-runtime-python==2.5.1
+coakka-runtime-python==3.4.1
+coakka-logger==1.2.2

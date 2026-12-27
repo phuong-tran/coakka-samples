@@ -52,6 +52,10 @@ This result depends on the order of writes and reads. A concurrent reader
 can free space during the burst. Check the actual write results and counters
 before interpreting a different split.
 
+In Python, compare `LoggerStatusError.status` with `CoakkaLoggerStatus.QUEUE_FULL`
+and propagate other errors. The [pressure test](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-logger/python/pressure/test_pressure.py)
+checks that an oversized record retains its own error.
+
 ## Review a Logger integration
 
 | Question | Evidence to look for |
@@ -71,7 +75,8 @@ for a request ID shared between an HTTP response and a log record.
 
 ## Run a long-lived service
 
-The [Stock API](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-runtime/scenarios/stock-api-node/README.md)
+The Stock API in [Python](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-runtime/scenarios/stock-api-python/README.md)
+and [Node.js](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-runtime/scenarios/stock-api-node/README.md)
 fills a two-record queue on purpose. [Checkout](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-runtime/scenarios/order-quote-node-python/README.md#checkout-api-with-all-three-coakka-products)
 waits until shutdown to read up to 128 records. Both examples make pressure
 easy to observe. A service that keeps running needs a plan for output.

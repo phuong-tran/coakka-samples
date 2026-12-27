@@ -1,32 +1,31 @@
-# Python Runtime Basic
+# Run a typed echo in Python
 
-One same-process typed echo through the
-[exact private platform wheel](../../../docs/coakka-runtime/previews/3.0.0/runtime-python-candidate.md),
-not the historical public2.5.2 wheel. Select the exact wheel/work directory
-as that guide describes, then from the repository root:
+Register a local handler and ask for a JSON reply with a 2,000 ms deadline.
+
+Use standard CPython 3.11 or later. From the Samples root on macOS or
+Linux, this command installs `coakka-runtime-python==3.4.1` from PyPI
+in a temporary environment and runs [main.py](main.py).
 
 ```sh
-bash coakka-runtime/python/basic/run.sh
+bash run.sh coakka-runtime python basic
 ```
 
-The shared runner admits/installs offline, then uses the package's normal
-installed Core image with isolated imports. Native Windows uses the Python
-entrypoint in the guide, not WSL. No extra native library/source override.
+On Windows or in an existing virtual environment, follow the
+[Python installation steps](../registry-basic/README.md#run) and run
+`python coakka-runtime/python/basic/main.py` with that interpreter.
 
-Only app identity/route is chosen. Core-issued startup facts and inspection
-errors are projected as returned; the sample does not infer defaults from
-input. It checks the JSON response, one delivered/matched request and pending0.
-The2s ask remains unchanged; host close executes before failure escapes and
-original worker diagnostics remain visible after close.
-
-Output includes:
+Expect output like this from the Core 3.4 wheel.
 
 ```text
-coakka_runtime_info abi=1 version=3.0.0 git=1522b4a9f30da1039ef8c7d198bbecfc749a2456
+coakka_runtime_info abi=1 version=3.4 git=2af7d7bbff82400ef7a4193ea74e764c67c8e5e8
 coakka_runtime_startup cpuPolicy=0 connectionMode=3 monitorEnabled=false requestMode=2 responseMode=2
 coakka_runtime_response payload={"echo":"hello-runtime-python"}
 coakka_runtime_stats generation=1 routes=1 delivered=1 matchedResponses=1
 ```
 
-The disposable stage is removed only after its direct child is reaped; caller
-roots/tools are retained. Forced termination is not graceful Core shutdown.
+Check that the reply echoes the input. One request should reach the handler,
+one response should match and no request should remain pending. The startup
+line reports the settings accepted by Core. The context manager closes
+the host before any background failure propagates.
+
+[More Python examples and older versions](../README.md)

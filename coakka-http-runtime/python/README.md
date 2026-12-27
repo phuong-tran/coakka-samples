@@ -1,9 +1,14 @@
 # Python Sample
 
-**Start here:** [Installation and integration guide](../../docs/coakka-http-runtime/python/integration.md) — prerequisites,
-package setup, first HTTP request, feature walkthroughs and checked shutdown.
-For a new application, start with the [2.5.1 listener example](../protocol-listeners/README.md#python).
-The full feature sample below uses the historical, checksum-pinned 1.0.0 archive.
+Use `coakka-http-runtime-python==2.5.1` from PyPI and import `coakka_http`.
+Start with the [HTTP listener](../protocol-listeners/README.md#python)
+or run the [Python Stock API](../../coakka-runtime/scenarios/stock-api-python/README.md)
+to use HTTP Runtime, Runtime and Logger together.
+
+## Earlier feature walkthrough
+
+The [integration recipes](../../docs/coakka-http-runtime/python/integration.md)
+and the full feature sample below use the historical 1.0.0 archive.
 
 The Python lane uses typed callables, immutable value objects, context-managed
 network responses, `threading.Event`, and normal exceptions. Static checks run

@@ -4,6 +4,7 @@ import argparse
 import ast
 import json
 import re
+import shlex
 import sys
 from pathlib import Path
 from xml.etree import ElementTree
@@ -176,6 +177,55 @@ def check_matrix(directory, name):
     raise ValueError(f"{matrix}: missing {name}")
 
 
+def check_python_examples(root):
+    runtime = root / RUNTIME
+    logger = root / "coakka-logger"
+    requirements = runtime / "scenarios/stock-api-python/requirements.txt"
+    runtime_pin = "coakka-runtime-python==3.4.1"
+    logger_pin = "coakka-logger==1.2.2"
+    imports = {
+        runtime_pin: "coakka_v2_connector",
+        "coakka-http-runtime-python==2.5.1": "coakka_http",
+        logger_pin: "coakka_logger",
+    }
+    installed = [
+        line.strip()
+        for line in requirements.read_text(encoding="utf-8").splitlines()
+        if line.strip() and not line.lstrip().startswith("#")
+    ]
+    if sorted(installed) != sorted(imports):
+        raise ValueError(f"{requirements.relative_to(root)}: expected {list(imports)}")
+    for page in (
+        requirements.with_name("README.md"),
+        root / "docs/common/ai-assistants.md",
+    ):
+        guide = page.read_text(encoding="utf-8")
+        for pin, module in imports.items():
+            if f"`{pin}` | `{module}`" not in guide:
+                raise ValueError(
+                    f"{page.relative_to(root)}: expected {pin} with {module}"
+                )
+
+    # Read the install command without executing it. A pin in a comment
+    # cannot qualify a launcher that still selects a local wheel.
+    for product, lanes, pin in (
+        (runtime, ("basic", "deadletter", "hot-reload"), runtime_pin),
+        (logger, ("basic", "pressure"), logger_pin),
+    ):
+        for lane in lanes:
+            path = product / "python" / lane / "run.sh"
+            script = path.read_text(encoding="utf-8").replace("\\\n", " ")
+            calls = []
+            for line in script.splitlines():
+                words = shlex.split(line, comments=True)
+                if "coakka_with_python_package_env" in words:
+                    calls.append(
+                        words[words.index("coakka_with_python_package_env") + 1 :]
+                    )
+            if len(calls) != 1 or calls[0][:1] != [pin]:
+                raise ValueError(f"{path.relative_to(root)}: expected {pin}")
+
+
 def check_sources(root, rows):
     for code, entries in rows.items():
         for language, (_, path) in entries.items():
@@ -185,6 +235,7 @@ def check_sources(root, rows):
 
     http = root / HTTP
     runtime = root / RUNTIME
+    check_python_examples(root)
     stock = runtime / "scenarios/stock-check"
     check_matrix(http / "customer-crud", "SERVERS")
     check_matrix(stock, "HOSTS")
@@ -197,6 +248,9 @@ def check_sources(root, rows):
         warehouse / "javascript/stream-worker.mjs",
         runtime / "scenarios/stock-api-node/stock.mjs",
         runtime / "scenarios/stock-api-node/stock.test.mjs",
+        runtime / "scenarios/stock-api-python/stock.py",
+        runtime / "scenarios/stock-api-python/test_stock.py",
+        root / "coakka-logger/python/pressure/test_pressure.py",
     ):
         if not asset.is_file() or not asset.stat().st_size:
             raise ValueError(f"Missing {asset.relative_to(root)}")
@@ -413,7 +467,7 @@ def render(rows):
         "- [HTTP file desk](coakka-http-runtime/operations/README.md) serves a frontend and binary data. Try streaming, credential rotation, Inspect and recovery under load.",
         "- [Warehouse](coakka-runtime/scenarios/operations/README.md) routes stock changes, switches replicas and moves files and frames.",
         "- [Stock check](coakka-runtime/scenarios/stock-check/README.md) lets any host act as the caller or worker. Check both directions and failure outcomes.",
-        "- [Stock API](coakka-runtime/scenarios/stock-api-node/README.md) combines HTTP Runtime, Runtime and Logger in one Node.js process. Observe a full log queue and recovery.",
+        "- Stock API combines HTTP Runtime, Runtime and Logger in one process. Run [Python](coakka-runtime/scenarios/stock-api-python/README.md) or [Node.js](coakka-runtime/scenarios/stock-api-node/README.md) and compare the four replies and three log records.",
         "- [Checkout](coakka-runtime/scenarios/order-quote-node-python/README.md) connects Node.js and Python. Choose the checkout API to add HTTP Runtime and Logger.",
         "- [Classification](coakka-runtime/scenarios/python-inference/README.md) includes a Go or Kotlin caller, a Python worker and a deadline test.",
         "- [Camera](coakka-runtime/demos/rpi-camera/README.md) combines native streaming with a browser UI and needs Raspberry Pi hardware.",

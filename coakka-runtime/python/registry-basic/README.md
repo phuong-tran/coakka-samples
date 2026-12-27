@@ -49,3 +49,6 @@ or [move the same steps into an application](../../../docs/coakka-runtime/guides
 
 [Runtime examples](../../README.md) ·
 [Local-package evaluation](../../../docs/coakka-runtime/previews/README.md).
+
+Next, [check a missing route](../deadletter/README.md) or combine all
+three products in the [Python Stock API](../../scenarios/stock-api-python/README.md).

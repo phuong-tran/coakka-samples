@@ -1,9 +1,12 @@
 # Python: installation and integration
 
-Start here to run your first CoAkka HTTP Runtime application, then add only
-the features you need. The full sample remains the executable reference;
-this guide explains its reading order. Handlers stay host-inlined in your
-application language while Core owns HTTP transport and runtime policy.
+For a new application, install `coakka-http-runtime-python==2.5.1`
+from PyPI. Use the [listener example](../../../coakka-http-runtime/protocol-listeners/README.md#python)
+for a first request, or the [Python Stock API](../../../coakka-runtime/scenarios/stock-api-python/README.md)
+for a named handler and bounded logging. Both examples use `coakka_http`.
+
+The full feature walkthrough below keeps the earlier 1.0.0 archive and
+its setup commands together. Use the package and examples for the same release.
 
 For monitor startup, policy changes, event retention and exporter ownership,
 see [Monitoring an HTTP service](../operations/monitoring.md), including this language's

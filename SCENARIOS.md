@@ -54,7 +54,7 @@ R11 accepts explicit host addresses. The automated check uses loopback.
 - [HTTP file desk](coakka-http-runtime/operations/README.md) serves a frontend and binary data. Try streaming, credential rotation, Inspect and recovery under load.
 - [Warehouse](coakka-runtime/scenarios/operations/README.md) routes stock changes, switches replicas and moves files and frames.
 - [Stock check](coakka-runtime/scenarios/stock-check/README.md) lets any host act as the caller or worker. Check both directions and failure outcomes.
-- [Stock API](coakka-runtime/scenarios/stock-api-node/README.md) combines HTTP Runtime, Runtime and Logger in one Node.js process. Observe a full log queue and recovery.
+- Stock API combines HTTP Runtime, Runtime and Logger in one process. Run [Python](coakka-runtime/scenarios/stock-api-python/README.md) or [Node.js](coakka-runtime/scenarios/stock-api-node/README.md) and compare the four replies and three log records.
 - [Checkout](coakka-runtime/scenarios/order-quote-node-python/README.md) connects Node.js and Python. Choose the checkout API to add HTTP Runtime and Logger.
 - [Classification](coakka-runtime/scenarios/python-inference/README.md) includes a Go or Kotlin caller, a Python worker and a deadline test.
 - [Camera](coakka-runtime/demos/rpi-camera/README.md) combines native streaming with a browser UI and needs Raspberry Pi hardware.

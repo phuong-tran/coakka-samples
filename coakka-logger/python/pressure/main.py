@@ -1,6 +1,12 @@
 from __future__ import annotations
 
-from coakka_logger import CoakkaLoggerLevel, Logger, LoggerSpec, LoggerStatusError
+from coakka_logger import (
+    CoakkaLoggerLevel,
+    CoakkaLoggerStatus,
+    Logger,
+    LoggerSpec,
+    LoggerStatusError,
+)
 
 
 def main() -> None:
@@ -19,10 +25,14 @@ def main() -> None:
 
         for index in range(attempts):
             try:
-                sequence = logger.info(category, f'{{"event":"pressure","index":{index}}}')
+                sequence = logger.info(
+                    category, f'{{"event":"pressure","index":{index}}}'
+                )
                 if sequence is not None:
                     accepted += 1
-            except LoggerStatusError:
+            except LoggerStatusError as error:
+                if error.status != CoakkaLoggerStatus.QUEUE_FULL:
+                    raise
                 rejected += 1
 
         before_drain = logger.stats()
@@ -34,13 +44,19 @@ def main() -> None:
         if accepted != 2:
             raise RuntimeError(f"expected accepted=2, got {accepted}")
         if rejected != attempts - accepted:
-            raise RuntimeError(f"expected rejected={attempts - accepted}, got {rejected}")
+            raise RuntimeError(
+                f"expected rejected={attempts - accepted}, got {rejected}"
+            )
         if drained != accepted:
             raise RuntimeError(f"expected drained={accepted}, got {drained}")
         if before_drain.queue_high_watermark != 2:
-            raise RuntimeError(f"expected queue_high_watermark=2, got {before_drain.queue_high_watermark}")
+            raise RuntimeError(
+                f"expected queue_high_watermark=2, got {before_drain.queue_high_watermark}"
+            )
         if after_drain.dropped_count != rejected:
-            raise RuntimeError(f"expected dropped={rejected}, got {after_drain.dropped_count}")
+            raise RuntimeError(
+                f"expected dropped={rejected}, got {after_drain.dropped_count}"
+            )
 
         print(
             f"coakka_logger_pressure attempts={attempts} accepted={accepted} rejected={rejected} "

@@ -5,6 +5,16 @@ surface. It is not a repository release ledger. Artifact versions, manifests,
 and checksums live in the versioned
 [`coakka-publish`](https://github.com/phuong-tran/coakka-publish) warehouse.
 
+## Python Stock API and PyPI examples — 2026-12-27
+
+The [Python Stock API](coakka-runtime/scenarios/stock-api-python/README.md)
+matches the [Node.js example](coakka-runtime/scenarios/stock-api-node/README.md)
+on four replies and three accepted records. An optional comparison checks
+the response IDs, event order and counters. The
+[Python Runtime examples](coakka-runtime/python/README.md)
+use PyPI 3.4.1 by default. The [Logger pressure check](coakka-logger/python/pressure/README.md)
+counts only `QUEUE_FULL` as a queue refusal.
+
 ## Node.js Stock API and Checkout shutdown — 2026-12-27
 
 The [Stock API](coakka-runtime/scenarios/stock-api-node/README.md)

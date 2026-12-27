@@ -6,6 +6,10 @@ The basic and pressure launchers both install the pinned PyPI distribution
 has its own release identifiers. Use the PyPI version in Python dependency
 files.
 
+Import `coakka_logger` in Python. For HTTP requests that call a named
+worker, try the [Python Stock API](../../coakka-runtime/scenarios/stock-api-python/README.md).
+It matches accepted records to response IDs and checks recovery after a read.
+
 Current samples:
 
 - `basic`: install the PyPI package into a temporary environment, load the

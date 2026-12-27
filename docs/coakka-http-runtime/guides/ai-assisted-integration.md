@@ -4,6 +4,10 @@ Use HTTP Runtime for a listener, an HTTP client call, or both. A request
 to a URL can stay entirely in HTTP Runtime. To invoke a named Runtime
 handler from an HTTP route, see [how the products fit together](../../common/ai-assistants.md#combine-products-when-the-application-needs-both).
 
+In Python, the [Stock API](../../common/ai-assistants.md#one-process-with-python)
+uses a buffered `POST` handler. Read `request.body`, ask the named worker
+and map the outcome to a status before returning `Response.text`.
+
 ## Choose the package and example
 
 Use the [HTTP package list](../../common/current-packages.md#coakka-http-runtime)

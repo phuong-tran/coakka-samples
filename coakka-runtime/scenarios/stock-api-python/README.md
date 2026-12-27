@@ -1,0 +1,91 @@
+# Check stock with three CoAkka products in one Python process
+
+Send four local HTTP/1.1 requests, ask a named inventory worker for stock
+and match the log records to their HTTP responses. Watch the third request
+succeed while the logger is full, then see logging resume after one read.
+
+## What you need
+
+Use standard CPython 3.11 or later with `venv` and pip on a
+[supported platform](../../../docs/common/current-packages.md). The
+[requirements](requirements.txt) select three PyPI packages. Their wheels
+supply the native libraries. The Python run needs one terminal.
+
+| PyPI distribution | Module to import | Role |
+| --- | --- | --- |
+| `coakka-http-runtime-python==2.5.1` | `coakka_http` | Serve `POST /stock` on a loopback port chosen at startup. |
+| `coakka-runtime-python==3.4.1` | `coakka_v2_connector` | Deliver a request to the local `inventory.lookup` handler and match its reply. |
+| `coakka-logger==1.2.2` | `coakka_logger` | Accept or refuse a record and let the application read it. |
+
+[stock.py](stock.py) starts all three products. Its client sends a SKU as
+plain text with a 64-byte body limit. The HTTP handler makes one Runtime
+call with a 1,000 ms deadline. The worker returns a quantity or `unknown`.
+The handler maps these replies to HTTP 200 or 404 and maps a deadletter
+or timeout to 503. Each log entry uses the response's `x-correlation-id`
+as its `requestId`.
+
+## Run and check the result
+
+Start at the root of [coakka-samples](../../../README.md). On macOS or Linux, run
+
+```sh
+cd coakka-runtime/scenarios/stock-api-python
+python3 -m venv .venv
+.venv/bin/python -m pip install --only-binary=:all: -r requirements.txt
+.venv/bin/python stock.py
+.venv/bin/python test_stock.py
+```
+
+In Windows PowerShell, run
+
+```powershell
+cd coakka-runtime/scenarios/stock-api-python
+py -3.11 -m venv .venv
+.venv\Scripts\python.exe -m pip install --only-binary=:all: -r requirements.txt
+.venv\Scripts\python.exe stock.py
+.venv\Scripts\python.exe test_stock.py
+```
+
+The queue holds two records. The example controls when the reader runs.
+
+| Call | HTTP status and body | What happens to the record |
+| --- | --- | --- |
+| 1. tea | 200, `7` | Logger accepts the first record. |
+| 2. ink | 404, `unknown` | The worker answered. The second record fills the queue. |
+| 3. tea | 200, `7` | Logger reports `QUEUE_FULL`. The reader then takes record 1. |
+| 4. tea | 200, `7` | Logger accepts the fourth record in the freed slot. |
+
+The three `LOG` lines must match calls 1, 2 and 4. The program prints
+
+```text
+Logger emitted=3 delivered=3 dropped=1
+```
+
+A different Logger error propagates. [test_stock.py](test_stock.py) checks
+the response bodies and status codes, unique IDs, log order, final counts
+and a clean process exit.
+
+## Compare with Node.js
+
+This optional check also requires Node.js 22 or later and npm. From the
+Python example directory, install the [Node.js example](../stock-api-node/README.md)
+and run both programs.
+
+```sh
+npm ci --prefix ../stock-api-node
+.venv/bin/python test_stock.py --compare-node
+```
+
+On Windows, use `.venv\Scripts\python.exe` for the second command.
+The check replaces each UUID with its request number before comparing
+events. A record associated with the wrong response fails the check.
+
+## Shutdown and next steps
+
+The HTTP context drains handlers first. The program reads the remaining
+records and counters, closes Runtime, then closes Logger. Remove `.venv`
+and the optional `../stock-api-node/node_modules` to clean up.
+
+For a long-running service, [plan a continuous log consumer](../../../docs/coakka-logger/guides/ai-assisted-integration.md#run-a-long-lived-service).
+To see a missing route, run the [Python deadletter example](../../python/deadletter/README.md).
+To move work to another process, try [Checkout](../order-quote-node-python/README.md#checkout-api-with-all-three-coakka-products).

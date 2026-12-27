@@ -14,9 +14,10 @@ uses the same Runtime connector. Try the [HTTP server](coakka-http-runtime/rust/
 or [Tauri command](coakka-runtime/tauri/registry-basic/README.md).
 
 [Using an AI assistant?](docs/common/ai-assistants.md) Choose the right package,
-start from a runnable example and check the result. Try the
-[Stock API](coakka-runtime/scenarios/stock-api-node/README.md)
-to use HTTP Runtime, Runtime and Logger in one Node.js process.
+start from a runnable example and check the result. Try the Stock API in
+[Python](coakka-runtime/scenarios/stock-api-python/README.md) or
+[Node.js](coakka-runtime/scenarios/stock-api-node/README.md)
+to use HTTP Runtime, Runtime and Logger in one process.
 
 **Raspberry Pi 5 benchmarks** · **[CoAkka Runtime](https://github.com/phuong-tran/coakka-publish/blob/main/coakka-runtime/benchmark/README.md)** · **[CoAkka HTTP Runtime](https://github.com/phuong-tran/coakka-publish/blob/main/coakka-http-runtime/benchmark/README.md)** · **[Run your first benchmark](https://github.com/phuong-tran/coakka-publish/blob/main/docs/pi5-benchmark-quickstart.md)**
 

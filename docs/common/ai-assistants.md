@@ -10,7 +10,7 @@ before choosing a package.
 | Serve an API or files, call a URL, stream an HTTP response or handle a WebSocket | [CoAkka HTTP Runtime](../coakka-http-runtime/guides/ai-assisted-integration.md) | Method, URL, negotiated protocol, status and body or frames at the client |
 | Call a named handler, publish an event or transfer data between Runtime peers | [CoAkka Runtime](../coakka-runtime/guides/ai-assisted-integration.md) | Target, handler, reply or delivery failure, and the selected lane's completion rules |
 | Record an application event and observe logging pressure | [CoAkka Logger](../coakka-logger/guides/ai-assisted-integration.md) | Accepted and refused writes, queue reads, sink results and close |
-| Expose an HTTP endpoint backed by a named worker | [Stock API and Checkout](#combine-products-when-the-application-needs-both) | HTTP response, worker outcome and the application's mapping between them |
+| Expose an HTTP endpoint backed by a named worker | [Python](#one-process-with-python), [Node.js](#one-process-with-nodejs) or [Checkout](#nodejs-with-a-python-worker) | HTTP response, worker outcome and the application's mapping between them |
 
 Each product works independently. A web handler can call ordinary local
 application code. Add Runtime when the application actually needs a named
@@ -46,6 +46,41 @@ choose the command that matches the caller.
 | The program calls its local `greeting` handler | `bash run.sh coakka-runtime rust` | The [Runtime example](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-runtime/rust/registry-basic/README.md) prints `{"message":"hello"}` and exits. |
 
 ## Combine products when the application needs both
+
+### One process with Python
+
+Use the [Python Stock API](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-runtime/scenarios/stock-api-python/README.md)
+to run all three products without Node.js. Choose standard CPython 3.11
+or later. The distribution names differ from the Python imports.
+
+| Install from PyPI | Import from | Calls used here |
+| --- | --- | --- |
+| `coakka-http-runtime-python==2.5.1` | `coakka_http` | `Builder.post`, `Response.text` |
+| `coakka-runtime-python==3.4.1` | `coakka_v2_connector` | `RuntimeHost.start`, `register_payload_handler`, `ask_payload` |
+| `coakka-logger==1.2.2` | `coakka_logger` | `Logger.start`, `info`, `poll`, `stats` |
+
+From the Samples root on macOS or Linux, run
+
+```sh
+cd coakka-runtime/scenarios/stock-api-python
+python3 -m venv .venv
+.venv/bin/python -m pip install --only-binary=:all: -r requirements.txt
+.venv/bin/python stock.py
+.venv/bin/python test_stock.py
+```
+
+See the [PowerShell commands](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-runtime/scenarios/stock-api-python/README.md#run-and-check-the-result)
+for Windows. The Python and Node.js examples both return 200, 404, 200
+and 200. Match the records to requests 1, 2 and 4. Only
+`CoakkaLoggerStatus.QUEUE_FULL` counts as a full queue. After HTTP
+drains, read the remaining records and counters, close Runtime, then close
+Logger. The [optional comparison](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-runtime/scenarios/stock-api-python/README.md#compare-with-nodejs)
+checks both programs in order, including correlation IDs.
+
+For a [missing route](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-runtime/python/deadletter/README.md),
+use `bash run.sh coakka-runtime python deadletter` from the Samples root.
+Look for `ROUTE_MISS` and one matched deadletter. An unknown SKU in the
+Stock API gets a normal worker reply.
 
 ### One process with Node.js
 

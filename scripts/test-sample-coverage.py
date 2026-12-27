@@ -71,9 +71,11 @@ class CoverageTest(unittest.TestCase):
         for name in ("stock-api-node", "order-quote-node-python"):
             lock = scenarios / name / "package-lock.json"
 
-            def drift(file, **kwargs):
+            def drift(file, lock=lock, **kwargs):
                 contents = read(file, **kwargs)
-                return contents.replace('"1.2.7"', '"1.2.8"') if file == lock else contents
+                return (
+                    contents.replace('"1.2.7"', '"1.2.8"') if file == lock else contents
+                )
 
             with (
                 self.subTest(name=name),
@@ -100,6 +102,53 @@ class CoverageTest(unittest.TestCase):
             self.assertRaisesRegex(ValueError, "coakka-http-runtime-node@2.5.1"),
         ):
             inventory.check_sources(inventory.ROOT, inventory.catalog())
+
+    def test_python_stock_requires_all_three_exact_packages(self):
+        path = "coakka-runtime/scenarios/stock-api-python/requirements.txt"
+        for pin in (
+            "coakka-runtime-python==3.4.1",
+            "coakka-http-runtime-python==2.5.1",
+            "coakka-logger==1.2.2",
+        ):
+            with self.subTest(pin=pin):
+                self.check_rejected_python_pin(path, pin)
+
+    def test_python_package_import_tables(self):
+        for page in (
+            "docs/common/ai-assistants.md",
+            "coakka-runtime/scenarios/stock-api-python/README.md",
+        ):
+            with self.subTest(page=page):
+                self.check_rejected_python_pin(page, "coakka_v2_connector")
+
+    def test_python_launchers_reject_commented_or_changed_pins(self):
+        for product, cases, pin in (
+            (
+                "coakka-runtime",
+                ("basic", "deadletter", "hot-reload"),
+                "coakka-runtime-python==3.4.1",
+            ),
+            ("coakka-logger", ("basic", "pressure"), "coakka-logger==1.2.2"),
+        ):
+            for case in cases:
+                path = f"{product}/python/{case}/run.sh"
+                with self.subTest(path=path):
+                    self.check_rejected_python_pin(path, pin)
+
+    def check_rejected_python_pin(self, path, pin):
+        read = Path.read_text
+
+        def drift(file, **kwargs):
+            text = read(file, **kwargs)
+            if file == inventory.ROOT / path:
+                return f"# {pin}\n" + text.replace(pin, pin + "0")
+            return text
+
+        with (
+            patch.object(Path, "read_text", drift),
+            self.assertRaisesRegex(ValueError, pin),
+        ):
+            inventory.check_python_examples(inventory.ROOT)
 
 
 if __name__ == "__main__":
