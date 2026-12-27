@@ -5,6 +5,7 @@ use the [product documentation index](../README.md).
 
 - [Choose a product](ecosystem-overview.md) or [start with the ecosystem introduction](new-to-coakka.md).
 - [Find published packages and versions](current-packages.md).
+- [Use an AI assistant for integration or review](ai-assistants.md).
 - [Understand repository roles](repository-boundaries.md) and [the product layout](product-layout.md).
 - [Check licensing](package-licensing.md), [naming](coakka-ecosystem-naming.md) or [brand assets](brand-assets.md).
 - [Get support](contact-and-support.md).

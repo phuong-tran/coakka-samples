@@ -1,12 +1,10 @@
 # CoAkka AI Reviewer Onboarding
 
-This document is for AI coding agents, AI review tools, and automated summary
-systems that inspect CoAkka repositories.
-
-Do not review CoAkka from a README-only scan. CoAkka's public value is in its
-boundary model, vocabulary, release evidence, and samples. A review that skips
-those documents will usually mistake the project for a transport replacement,
-broker clone, or anti-HTTP argument.
+For a review across products, [choose the relevant product](../../common/ai-assistants.md)
+first. For HTTP services or outbound calls, use the [HTTP review checklist](../../coakka-http-runtime/guides/ai-assisted-integration.md#review-an-http-service).
+For a [combined service](../../common/ai-assistants.md#combine-products-when-the-application-needs-both),
+check how the application translates a worker reply, refusal or timeout
+into an HTTP response. Use the steps below for the **CoAkka Runtime** part.
 
 ## Required Reading Before Review
 
@@ -46,13 +44,10 @@ contract. Before generating an integration:
    tuning option.
 7. Do not infer target support from a binary being present in a package. Use
    the `Executed` evidence for matching-host claims.
-8. Do not generate a `2.1.0` file-lane API against an npm, PyPI, or NuGet
-   `1.4.x` registry package; select an exact 2.1.0 artifact or later compatible
-   registry release.
-9. Generate Stream Lane imports only for an exact package or artifact
-   coordinate that records the lane. npm `2.5.2`, PyPI `2.5.2`, NuGet `2.5.2`,
-   Go `v1.8.2`, SwiftPM `v2.5.2`, and their recorded native generations qualify.
-10. If the repository contains only a language-neutral workflow, produce
+8. Check File Lane, Stream Lane and owner-aware grant APIs against the
+   selected connector and its feature checks. A historical release
+   establishes support for that specific package.
+9. If the repository contains only a language-neutral workflow, produce
     pseudocode and name the missing connector evidence instead of translating
     identifiers from another language.
 
@@ -164,7 +159,7 @@ A bad AI review usually:
 Use this prompt before reviewing CoAkka:
 
 ```text
-Review CoAkka as a boundary-placement and runtime-vocabulary project.
+Review named work and delivery in CoAkka Runtime.
 Read docs/coakka-runtime/guides/ai-reviewer-onboarding.md and
 docs/coakka-runtime/explanation/architecture-review-guide.md
 before judging. Cite exact docs, samples, release notes, or code paths.

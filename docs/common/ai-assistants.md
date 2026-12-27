@@ -1,0 +1,74 @@
+# Using an AI assistant with CoAkka
+
+Start with what crosses the boundary. “Send a request in Python” could
+mean calling a URL or asking a named worker to do something. If the
+destination is unclear, ask for an example request and its intended reply
+before choosing a package.
+
+| What the application needs | Where to start | What to verify |
+| --- | --- | --- |
+| Serve an API or files, call a URL, stream an HTTP response or handle a WebSocket | [CoAkka HTTP Runtime](../coakka-http-runtime/guides/ai-assisted-integration.md) | Method, URL, negotiated protocol, status and body or frames at the client |
+| Call a named handler, publish an event or transfer data between Runtime peers | [CoAkka Runtime](../coakka-runtime/guides/ai-assisted-integration.md) | Target, handler, reply or delivery failure, and the selected lane's completion rules |
+| Record an application event and observe logging pressure | [CoAkka Logger](../coakka-logger/first-node-record.md) | Submit result, recorded output, counters and close |
+| Expose an HTTP endpoint backed by a named worker | [Checkout example](#combine-products-when-the-application-needs-both) | HTTP response, worker outcome and the application's mapping between them |
+
+Each product works independently. A web handler can call ordinary local
+application code. Add Runtime when the application actually needs a named
+worker or another Runtime capability.
+
+## Before generating code
+
+1. Pick the product, language, OS and CPU. Find the exact install command in
+   [current packages](current-packages.md). Use the package's own release
+   notes for its Core version and platform evidence.
+2. Open the linked sample in [coakka-samples](https://github.com/phuong-tran/coakka-samples).
+   Check its manifest, lockfile where present, imports and shutdown path.
+   [coakka-publish](https://github.com/phuong-tran/coakka-publish) owns the
+   published packages, SDK downloads and checksums. Keep archived examples
+   with the versions they actually use.
+3. Match the requested feature to the selected language and version. Use
+   a runnable example or a documented API in that exact package. If only a
+   design or another language's implementation is available, give pseudocode
+   and identify the missing evidence.
+4. Show the working directory, prerequisites, command, expected result,
+   one failure case and cleanup. State which steps you ran. A package
+   containing a native library establishes packaging, while a platform
+   execution claim needs a run on that platform.
+
+## Two different requests in Rust
+
+From the root of a [Samples checkout](https://github.com/phuong-tran/coakka-samples),
+choose the command that matches the caller.
+
+| Caller | Command | Observable result |
+| --- | --- | --- |
+| A browser or curl calls `GET /hello` | `bash run.sh coakka-http-runtime rust` | [Send an HTTP request](../coakka-http-runtime/guides/ai-assisted-integration.md#verify-one-request) and check for HTTP 200 and `hello`. |
+| The program calls its local `greeting` handler | `bash run.sh coakka-runtime rust` | The [Runtime example](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-runtime/rust/registry-basic/README.md) prints `{"message":"hello"}` and exits. |
+
+## Combine products when the application needs both
+
+In [Checkout](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-runtime/scenarios/order-quote-node-python/README.md#checkout-api-with-all-three-coakka-products),
+Node.js accepts `POST /api/quote` through HTTP Runtime. Its handler makes one
+Runtime call to `samples.order.quote`. Python owns pricing. Node.js chooses
+the HTTP status and records the request ID through Logger.
+
+Follow the sample's setup, start Python pricing and run `npm run checkout-api`
+in the example directory. The supplied cart returns 200, an unknown SKU
+returns 422, and a missing or slow worker returns 503. These mappings belong
+to this application. Check them with `npm run test:checkout-api` after
+stopping the manual example. On shutdown, drain HTTP handlers before closing
+their Runtime caller, then finish reading log records and close Logger.
+
+## Prompt for a code review
+
+```text
+Review <operation> on <language, OS and CPU>. Start at docs/common/ai-assistants.md.
+Name the products and exact packages in use. Trace one successful request
+and one failure from the caller to the observed result and cleanup.
+Show where the application owns the decision. Cite the relevant sample,
+release record and API. Separate what you ran from what you inferred.
+```
+
+For a Runtime architecture review, follow the
+[Runtime review guide](../coakka-runtime/guides/ai-reviewer-onboarding.md).
+For HTTP, use the [HTTP review checklist](../coakka-http-runtime/guides/ai-assisted-integration.md#review-an-http-service).

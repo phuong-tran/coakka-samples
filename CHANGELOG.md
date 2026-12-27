@@ -5,6 +5,13 @@ surface. It is not a repository release ledger. Artifact versions, manifests,
 and checksums live in the versioned
 [`coakka-publish`](https://github.com/phuong-tran/coakka-publish) warehouse.
 
+## AI assistants and HTTP services — 2026-12-27
+
+The [assistant guide](docs/common/ai-assistants.md) distinguishes HTTP calls,
+named Runtime work and logging. The [HTTP walkthrough](docs/coakka-http-runtime/guides/ai-assisted-integration.md)
+covers a first request, a failed outbound call and recovery after connection
+pressure. Repository instructions now point to the guide for each product.
+
 ## Rust sample and benchmark versions — 2026-12-27
 
 The [HTTP guide](coakka-http-runtime/README.md) now identifies Rust 2.5.2

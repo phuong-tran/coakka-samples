@@ -17,6 +17,8 @@ records published coordinates, native SDK versions and verified consumers.
 
 ## Use and operate
 
+- [AI-assisted HTTP integration and review](guides/ai-assisted-integration.md).
+
 - [Task guides](guides/README.md): files, uploads and other application features.
 - [Operations](operations/README.md): observe, secure and run a service.
 - [Reference](reference/README.md): capabilities, vocabulary and exact contracts.

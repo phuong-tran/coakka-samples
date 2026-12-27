@@ -12,8 +12,9 @@ Runtime connects their named work and reports replies or delivery failures.
 2. [Choose a business use case](guides/examples-and-use-cases.md).
 3. [Put the same steps in your application](guides/runtime-integration-guide.md).
 
-Start with one local request. The first-run guides use published 3.3.1 packages
-and point to real source for each language, including separate Java/Kotlin commands.
+Start with one local request. The [current package list](../common/current-packages.md#coakka-runtime)
+identifies the connector for each language on Core 3.4. The first-run guides
+include separate Java and Kotlin commands.
 
 ## Add a capability
 

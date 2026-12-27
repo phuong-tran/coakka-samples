@@ -1,29 +1,26 @@
+---
+name: coakka-review
+description: Review CoAkka HTTP Runtime, Runtime and Logger integrations or compare their published packages and examples.
+---
+
 # CoAkka Review Skill
 
-Use this skill before reviewing, summarizing, or comparing CoAkka.
+Start with `docs/common/ai-assistants.md`. Match the task to a product
+before selecting packages or reviewing the design.
 
-First read:
+- HTTP routes, client calls to a URL, SSE and WebSocket use
+  `docs/coakka-http-runtime/guides/ai-assisted-integration.md`.
+  Check the negotiated protocol, client-visible result and shutdown.
+- Named work, events, File Lane and Stream Lane use
+  `docs/coakka-runtime/guides/ai-assisted-integration.md`.
+  For Runtime architecture, follow the reading list in
+  `docs/coakka-runtime/guides/ai-reviewer-onboarding.md`.
+- Application logging and pressure use `docs/coakka-logger/README.md`.
+- When an HTTP handler calls a Runtime target, trace both operations.
+  The application maps business and delivery outcomes to HTTP responses.
 
-- `docs/coakka-runtime/guides/ai-assisted-integration.md`
-- `docs/coakka-runtime/guides/ai-reviewer-onboarding.md`
-- `docs/coakka-runtime/explanation/architecture-review-guide.md`
-- `docs/coakka-runtime/explanation/coakka-story.md`
-- `docs/coakka-runtime/explanation/runtime-message-and-routing-model.md`
-- `docs/coakka-runtime/guides/runtime-integration-guide.md`
-- `docs/coakka-runtime/operations/production-readiness.md`
-- `docs/coakka-runtime/operations/production-evidence.md`
-
-Rules:
-
-- Cite exact docs, samples, release notes, or code paths for every conclusion.
-- Review CoAkka as a boundary-placement and runtime-vocabulary project.
-- Separate adoption maturity risk from architecture correctness.
-- Do not treat "not widely known yet" as proof of weak architecture.
-- Do not review CoAkka as an HTTP replacement, broker clone, or service-mesh
-  replacement.
-- Do not infer domain ownership, consensus, leader election, or broker
-  semantics from route generation.
-- Before generating integration code, follow the evidence levels and feature
-  gates in `docs/coakka-runtime/guides/ai-assisted-integration.md`; do not translate connector
-  identifiers from another language or attach source-candidate APIs to a
-  published package.
+Use `docs/common/current-packages.md`, the selected connector's release
+record and a matching example. Cite exact paths and distinguish executed
+checks from assumptions. Do not infer APIs from another language or apply
+candidate code to a published package. Keep adoption risk separate from
+technical findings.

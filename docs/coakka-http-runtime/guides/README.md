@@ -1,5 +1,7 @@
 # CoAkka HTTP Runtime guides
 
+[AI-assisted HTTP integration and review](ai-assisted-integration.md)
+
 [Choose your language and send a first request](../getting-started.md).
 The [protocol exercises](http-versions/README.md) show HTTP/1.1, HTTP/2
 and HTTP/3. The connector examples use **2.5.1** and include

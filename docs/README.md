@@ -14,6 +14,8 @@ used independently and has its own packages and version.
 
 ## New here?
 
+[Using an AI assistant](common/ai-assistants.md) covers product selection, runnable examples and review prompts.
+
 [New to CoAkka](common/new-to-coakka.md) explains the products with one ordinary
 application example. For Runtime, follow this path:
 

@@ -5,11 +5,11 @@ integrate CoAkka from the public repositories. It defines how to select source
 material before generating code. It does not replace the connector README or
 the runnable sample for a language.
 
-The contracts below describe **CoAkka Runtime**. For the separate CoAkka HTTP
-Runtime HTTP server/client, start with its
-[sample guide](https://github.com/phuong-tran/coakka-samples/tree/main/coakka-http-runtime)
-and exact archive-backed language guide. Do not use Runtime's npm/PyPI/Maven/Go
-coordinates to install HTTP Runtime, or map Runtime targets to HTTP routes.
+This guide covers **CoAkka Runtime** for named handlers, messages, File
+Lane and Stream Lane. For a listener, an outbound HTTP call, SSE or
+WebSocket, follow [AI-assisted HTTP integration](../../coakka-http-runtime/guides/ai-assisted-integration.md).
+If an HTTP handler calls a named worker, use the [Checkout walkthrough](../../common/ai-assistants.md#combine-products-when-the-application-needs-both)
+to keep the two packages, lifecycles and failure outcomes separate.
 
 ## Contents
 
@@ -134,17 +134,13 @@ For replica File Lane code, an agent must preserve all of these rules:
 
 ### Stream Lane
 
-Stream Lane is an official runtime contract beginning with the 2.2 source
-line. Released native generation `2.5.0+4b65d0b2` adds owner-aware grant
-projection without removing the Simple API. Select an exact package carrying
-that generation through [Current Packages](../../common/current-packages.md).
+For a new integration, select the exact Runtime package from
+[Current Packages](../../common/current-packages.md#coakka-runtime). Verify
+the available API and grant support against that package and the
+[Stream Lane guide](runtime-streaming.md).
 
-A coding agent must select one exact current coordinate from
-[Current Packages](../../common/current-packages.md), preserve its recorded native and
-connector generation, and use the API names from that connector package. It
-must not generate Stream Lane imports against a historical package coordinate
-that still carries a 2.1 generation. Coordinates whose recorded native
-generation is `2.5.0+4b65d0b2` expose the Simple lane API. Typed owner-aware
+For historical packages, Stream Lane starts with the 2.2 source line.
+Native generation `2.5.0+4b65d0b2` retains the Simple API. Typed owner-aware
 methods require a connector from the corrective `2.5.2` train or later plus
 feature detection. For `ALL`, generate one fresh publisher grant and one
 bounded source cursor, journal, or tee branch per exact owner. Never reuse a
@@ -198,7 +194,7 @@ Before presenting code, verify that the answer:
 Use a request shaped like this when asking a coding agent for integration code:
 
 ```text
-Integrate CoAkka into a <language/framework> service running on <OS/CPU>.
+Integrate CoAkka Runtime into a <language/framework> service on <OS/CPU>.
 Use the exact public package listed in docs/common/current-packages.md.
 Read docs/coakka-runtime/guides/ai-assisted-integration.md, the selected language README,
 and the feature guide before generating code. Preserve the demonstrated full

@@ -13,6 +13,9 @@ uses the same Runtime connector. Try the [HTTP server](coakka-http-runtime/rust/
 [local request and reply](coakka-runtime/rust/registry-basic/README.md)
 or [Tauri command](coakka-runtime/tauri/registry-basic/README.md).
 
+[Using an AI assistant?](docs/common/ai-assistants.md) Choose the right package,
+start from a runnable example and check the result.
+
 **Raspberry Pi 5 benchmarks** · **[CoAkka Runtime](https://github.com/phuong-tran/coakka-publish/blob/main/coakka-runtime/benchmark/README.md)** · **[CoAkka HTTP Runtime](https://github.com/phuong-tran/coakka-publish/blob/main/coakka-http-runtime/benchmark/README.md)** · **[Run your first benchmark](https://github.com/phuong-tran/coakka-publish/blob/main/docs/pi5-benchmark-quickstart.md)**
 
 ## Choose what you want to build
