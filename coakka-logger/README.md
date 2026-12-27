@@ -2,6 +2,7 @@
 
 [Choose a Logger package](../docs/common/current-packages.md#coakka-logger)
  · [Run a first example](../docs/coakka-logger/README.md#start-with-one-consumer)
+ · [AI-assisted integration](../docs/coakka-logger/guides/ai-assisted-integration.md)
  · [All products](../README.md)
 
 **Native-backed logging across languages.**

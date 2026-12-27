@@ -161,7 +161,7 @@ terminal outcomes.
 | Swift | `coakka-runtime/swift/registry-basic` | Use the exact SwiftPM tag and check the platform evidence separately. |
 | Zig | `coakka-runtime/zig/basic` | Follow the source package smoke and explicit lifecycle. |
 | Mojo | `coakka-runtime/mojo/basic` | Follow the source package smoke; do not invent a higher-level wrapper surface. |
-| Native C/C++ | `coakka-runtime/native/basic` and `runtime-test` | Follow the public C contract and explicit create/start/stop/destroy ordering. |
+| Native C/C++ | [C and C++ sample](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-runtime/native/basic/README.md) and [Core 3.4 installed regression tests](https://github.com/phuong-tran/coakka-publish/blob/main/coakka-runtime/coakka-runtime-test/README.md#core-34-installed-regression-tests) | Follow the public C contract and explicit create/start/stop/destroy ordering. |
 | Electron | `coakka-runtime/electron/registry-basic` | Renderer sends intent; Electron main owns the runtime and native resources. |
 | Tauri | [Tauri 3.4.2 command example](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-runtime/tauri/registry-basic/README.md) | Use the paired `3.4.2` crates. The Rust host authorizes and dispatches WebView requests. |
 

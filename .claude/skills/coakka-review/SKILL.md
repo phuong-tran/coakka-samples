@@ -15,7 +15,9 @@ before selecting packages or reviewing the design.
   `docs/coakka-runtime/guides/ai-assisted-integration.md`.
   For Runtime architecture, follow the reading list in
   `docs/coakka-runtime/guides/ai-reviewer-onboarding.md`.
-- Application logging and pressure use `docs/coakka-logger/README.md`.
+- Application logging and pressure use
+  `docs/coakka-logger/guides/ai-assisted-integration.md`.
+  Distinguish admission, queue reads, output success and durability.
 - When an HTTP handler calls a Runtime target, trace both operations.
   The application maps business and delivery outcomes to HTTP responses.
 

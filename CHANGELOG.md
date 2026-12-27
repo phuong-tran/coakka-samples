@@ -5,6 +5,14 @@ surface. It is not a repository release ledger. Artifact versions, manifests,
 and checksums live in the versioned
 [`coakka-publish`](https://github.com/phuong-tran/coakka-publish) warehouse.
 
+## AI-assisted logging and native Runtime checks — 2026-12-27
+
+The [Logger guide](docs/coakka-logger/guides/ai-assisted-integration.md)
+shows how to verify a record, reproduce queue pressure and check shutdown
+with Node.js or Python. The [native C and C++ example](coakka-runtime/native/basic/README.md)
+and [C pressure example](coakka-runtime/native/pressure/README.md)
+now show the Core 3.4 identity reported by the pinned SDK.
+
 ## AI assistants and HTTP services — 2026-12-27
 
 The [assistant guide](docs/common/ai-assistants.md) distinguishes HTTP calls,

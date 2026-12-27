@@ -117,10 +117,9 @@ The complete Raspberry Pi camera workflow now lives in the top-level
 [`coakka-runtime/demos/rpi-camera/`](../demos/rpi-camera/README.md)
 lane. `coakka-runtime/native/` remains focused on small Native C/C++ package examples.
 
-The pressure sample uses the public C ABI from C with `queueCapacity=2` and
-`strictNoDrop=true`. It submits a burst through the runtime request pipe and
-verifies that bounded queue pressure becomes queue-rejected deadletters and
-counters instead of silent drops or unbounded growth.
+The [C pressure sample](pressure/README.md) sets `queue_capacity` to 2 and
+`strict_no_drop` to 1. It submits 64 requests through the request pipe and
+checks the rejection counters, deadletters and queue high-water mark.
 
 This is the current source of runtime intake-pressure evidence in the public
 sample set. Language connector samples should not copy this result by wrapping

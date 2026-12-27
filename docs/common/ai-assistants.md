@@ -9,7 +9,7 @@ before choosing a package.
 | --- | --- | --- |
 | Serve an API or files, call a URL, stream an HTTP response or handle a WebSocket | [CoAkka HTTP Runtime](../coakka-http-runtime/guides/ai-assisted-integration.md) | Method, URL, negotiated protocol, status and body or frames at the client |
 | Call a named handler, publish an event or transfer data between Runtime peers | [CoAkka Runtime](../coakka-runtime/guides/ai-assisted-integration.md) | Target, handler, reply or delivery failure, and the selected lane's completion rules |
-| Record an application event and observe logging pressure | [CoAkka Logger](../coakka-logger/first-node-record.md) | Submit result, recorded output, counters and close |
+| Record an application event and observe logging pressure | [CoAkka Logger](../coakka-logger/guides/ai-assisted-integration.md) | Accepted and refused writes, queue reads, sink results and close |
 | Expose an HTTP endpoint backed by a named worker | [Checkout example](#combine-products-when-the-application-needs-both) | HTTP response, worker outcome and the application's mapping between them |
 
 Each product works independently. A web handler can call ordinary local
@@ -69,6 +69,8 @@ Show where the application owns the decision. Cite the relevant sample,
 release record and API. Separate what you ran from what you inferred.
 ```
 
-For a Runtime architecture review, follow the
-[Runtime review guide](../coakka-runtime/guides/ai-reviewer-onboarding.md).
-For HTTP, use the [HTTP review checklist](../coakka-http-runtime/guides/ai-assisted-integration.md#review-an-http-service).
+Choose the checklist for each part of the application.
+
+- [Runtime architecture and delivery](../coakka-runtime/guides/ai-reviewer-onboarding.md)
+- [HTTP services and outbound requests](../coakka-http-runtime/guides/ai-assisted-integration.md#review-an-http-service)
+- [Logger admission, output and shutdown](../coakka-logger/guides/ai-assisted-integration.md#review-a-logger-integration)

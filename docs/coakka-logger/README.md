@@ -7,6 +7,9 @@ acceptance or refusal. Its language connectors share a native logging core.
 Logger can be used independently of CoAkka Runtime and HTTP Runtime, and has
 its own packages and version.
 
+[Using an AI assistant?](guides/ai-assisted-integration.md) Choose your
+language, check one accepted record and reproduce a full queue.
+
 ## Start with one consumer
 
 Choose the language you use. Each guide gives its package, prerequisites and

@@ -1,0 +1,84 @@
+# AI-assisted integration with CoAkka Logger
+
+Use Logger to record application events and observe what happens when a
+consumer falls behind. Logger works on its own. When an HTTP handler or
+a Runtime worker writes a record, track the outcome of the application
+request separately from the outcome of the log write.
+
+## Choose a host and an output
+
+1. Start with the [language guides](../README.md#start-with-one-consumer)
+   and [Logger packages](../../common/current-packages.md#coakka-logger).
+   Match the language, OS, CPU and exact package. For an archive-based
+   example such as [Rust](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-logger/rust/README.md),
+   use the archive in that example. Logger has its own release schedule.
+2. Identify the consumer. In the basic examples the application reads
+   the records itself. For a managed file or console writer, verify that
+   the selected package exposes that mode and its failure reporting.
+3. Use the [sample list](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-logger/README.md#language-guides)
+   to find the matching entry point. If a feature has no sample, check
+   the exact package API before writing code. Use pseudocode if you can
+   only verify the workflow.
+
+## Run one record and a full queue
+
+Run `bash run.sh coakka-logger list` from the root of
+[coakka-samples](https://github.com/phuong-tran/coakka-samples). Choose a
+pair below. Each launcher installs its pinned package in a temporary project.
+
+| Host | Read one record | Exercise pressure |
+| --- | --- | --- |
+| [Node.js](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-logger/node/README.md) · `coakka-logger-node@1.2.7` | `bash run.sh coakka-logger node basic` | `bash run.sh coakka-logger node pressure` |
+| [Python](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-logger/python/README.md) · `coakka-logger==1.2.2` | `bash run.sh coakka-logger python basic` | `bash run.sh coakka-logger python pressure` |
+
+The basic examples submit one enabled INFO record, wait up to 1,000 ms
+and match the sequence, category and message. Expect
+`emitted=1 delivered=1 dropped=0`. Compare the
+[Node.js implementation](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-logger/node/basic/main.mjs)
+with the [Python context manager](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-logger/python/basic/main.py)
+for the exact read and close calls.
+
+The [Node.js](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-logger/node/pressure/main.mjs)
+and [Python](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-logger/python/pressure/main.py)
+pressure examples attempt eight enabled writes before reading any records.
+Only two fit. The consumer then reads both accepted records.
+
+```text
+coakka_logger_pressure attempts=8 accepted=2 rejected=6 capacity=2 highWatermark=2
+coakka_logger_stats emitted=2 delivered=2 dropped=6
+```
+
+This result depends on the order of writes and reads. A concurrent reader
+can free space during the burst. Check the actual write results and counters
+before interpreting a different split.
+
+## Review a Logger integration
+
+| Question | Evidence to look for |
+| --- | --- |
+| Was the call enabled? | Use the host's level or category check before expensive formatting where available. An enabled check reserves no queue space. A disabled call can return before it reaches Core. |
+| Did Logger accept the record? | Inspect the write result or status. Check queue depth and high-water mark. A drop counter alone cannot distinguish filtering from a full queue. |
+| Who consumed the record? | Choose one owner for reading. A delivery counter records removal from the queue. A managed writer may still be writing the record. |
+| Did output succeed? | Check the sink result or failure counters. A durability claim needs evidence from the storage system or collector. |
+| How does shutdown finish? | Stop producers first. With manual reads, consume the required records before close. With a managed sink, account for the writer finishing and report output failures. Close on error paths too. |
+
+Logger owns admission, storage bounds and counters. The application owns
+redaction, correlation IDs, the response to a refused write and any buffers
+it adds after reading. Bound these buffers and keep slow output off request
+handlers. See the [counter definitions](https://github.com/phuong-tran/coakka-publish/blob/main/coakka-logger/README.md#read-the-counters-precisely)
+and the [Checkout example](../../common/ai-assistants.md#combine-products-when-the-application-needs-both)
+for a request ID shared between an HTTP response and a log record.
+
+## Prompt for a Logger change
+
+```text
+Use CoAkka Logger in <language> on <OS and CPU> for <application event>.
+Read docs/coakka-logger/guides/ai-assisted-integration.md and find the
+matching package and sample. Identify the consumer and redact sensitive
+fields. Show one accepted record, one refused write and a clean shutdown.
+Explain which counters prove admission and reading, what proves output,
+and how the application handles pressure. Cite the commands and separate
+observed results from expected behavior.
+```
+
+[Choose another product](../../common/ai-assistants.md) · [Logger documentation](../README.md)
