@@ -24,7 +24,7 @@ directory, return to the repository root before choosing another example.
 | Bun | Bun 1.3.14; Windows ARM64: 1.4.0 | [Bun](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-runtime/bun/registry-basic/README.md) |
 | Electron | Node.js/npm; the sample installs Electron 42 | [Electron](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-runtime/electron/registry-basic/README.md) |
 | Python | Standard CPython 3.11 or later | [Python](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-runtime/python/registry-basic/README.md) |
-| C# | .NET SDK 8 or later | [C#](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-runtime/csharp/registry-basic/README.md) |
+| C# | .NET 8 runtime and SDK 8 or later | [C#](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-runtime/csharp/registry-basic/README.md) |
 | Kotlin | JDK 17 to run the sample build | [Kotlin](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-runtime/jvm/registry-basic/README.md#kotlin) |
 | Java | JDK 17 to run the sample build | [Java](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-runtime/jvm/registry-basic/README.md#java) |
 | Go | Go 1.22.12 and a C compiler; Windows ARM64: Go 1.25.5 | [Go](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-runtime/go/registry-basic/README.md) |

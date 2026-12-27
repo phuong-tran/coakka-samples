@@ -1,6 +1,17 @@
 using CoAkka.Logger;
 
-using var logger = LoggerHost.Start(new LoggerStartSpec("csharp-logger-pressure", QueueCapacity: 2));
+using var logger = LoggerHost.Start(new LoggerStartSpec("csharp-logger-pressure", QueueCapacity: 2, MessageCapacity: 256));
+// A bad record has its own error. Counting it as queue pressure would hide the cause.
+try
+{
+    logger.TryInfo("samples.logger.csharp.pressure", new string('x', 257), out _);
+    throw new InvalidOperationException("expected RecordTooLarge");
+}
+catch (LoggerException error) when (error.Status == LoggerStatus.RecordTooLarge)
+{
+    Console.WriteLine("coakka_logger_oversized status=RecordTooLarge");
+}
+
 var attempts = 8;
 var accepted = 0;
 var rejected = 0;
@@ -23,7 +34,7 @@ for (var i = 0; i < accepted; i++)
 }
 
 var stats = logger.Stats();
-if (accepted != 2 || rejected != 6 || stats.DroppedCount != 6)
+if (accepted != 2 || rejected != 6 || stats.EmittedCount != 2 || stats.DeliveredCount != 2 || stats.DroppedCount != 6)
 {
     throw new InvalidOperationException($"unexpected pressure result accepted={accepted} rejected={rejected} dropped={stats.DroppedCount}");
 }

@@ -13,6 +13,9 @@ uses the same Rust Runtime package. Cargo supplies the matching native library.
 
 C# Runtime `3.4.1` bundles Core 3.4 for .NET 8 or later.
 [NuGet release record](../coakka-runtime/releases/2026-12-14-nuget-csharp-runtime-3.4.1.md).
+For the [C# Stock API](ai-assistants.md#csharp-stock-api) install the
+.NET 8 runtime alongside SDK 8 or later. The [Logger NuGet record](../coakka-runtime/releases/2026-08-17-dotnet-nuget-app-host-baseline.md)
+includes the Logger 1.2.3 registry checksum and test results.
 
 Node.js, Bun and Electron Runtime `3.4.1` use Core 3.4. The table lists
 both install names for each host. First-run samples pin the recommended names.

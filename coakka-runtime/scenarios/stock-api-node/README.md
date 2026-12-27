@@ -51,6 +51,24 @@ Logger emitted=3 delivered=3 dropped=1
 checks the four replies, the three matching IDs, the counters and a clean
 exit. If the third ID appears in the log, check whether a reader ran early.
 
+## Rejection and recovery
+
+Run the second scenario from the same example directory.
+
+```sh
+node stock.mjs --failures
+```
+
+A 65-byte body exceeds the 64-byte limit. Expect 413 before the handler
+assigns an ID. The test route `/stock/missing` sends `tea` to an absent
+Runtime target and returns 503 with `unavailable`. A final `/stock` call
+returns 200 with `7`. The program checks one matched deadletter, one
+matched reply and no pending requests. The final counters should read
+`Logger emitted=2 delivered=2 dropped=0`.
+
+[Compare C#, Python and Node.js](../stock-api-csharp/README.md#compare-all-three-languages)
+to verify both scenarios and the IDs of the accepted records.
+
 ## Compare with Python
 
 The [Python Stock API](../stock-api-python/README.md#compare-with-nodejs)

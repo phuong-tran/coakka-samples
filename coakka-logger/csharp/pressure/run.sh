@@ -5,7 +5,7 @@ script_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 repo_root="$(cd "${script_dir}/../../.." && pwd)"
 source "${repo_root}/scripts/sample-utils.sh"
 
-coakka_require_command dotnet "Install .NET SDK 8 or newer, then retry."
+coakka_require_command dotnet "Install the .NET 8 runtime and SDK 8 or newer, then retry."
 
 tmp_dir="$(mktemp -d)"
 trap 'rm -rf "${tmp_dir}"' EXIT

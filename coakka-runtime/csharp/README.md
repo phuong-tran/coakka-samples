@@ -3,7 +3,10 @@
 Use the [3.4.1 first run](registry-basic/README.md) and see the
 [package ledger](../../docs/common/current-packages.md) for registry availability.
 
-Run the .NET 8 first run from the Samples checkout.
+From the Samples root, run `bash run.sh coakka-runtime csharp` for
+`accepted-hello` or use the .NET CLI below. Install the .NET 8 runtime
+and SDK 8 or later. To add HTTP and Logger, run the
+[Stock API](../scenarios/stock-api-csharp/README.md).
 
 ```sh
 dotnet run --project coakka-runtime/csharp/registry-basic/CoAkkaRuntimeFirstRun.csproj

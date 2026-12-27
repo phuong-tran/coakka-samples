@@ -36,8 +36,8 @@ bash "${script_dir}/go/basic/run.sh"
 echo "[runtime/run-all] Go deadletter"
 bash "${script_dir}/go/deadletter/run.sh"
 
-echo "[runtime/run-all] C# basic"
-bash "${script_dir}/csharp/basic/run.sh"
+echo "[runtime/run-all] C# registry-basic"
+bash "${script_dir}/csharp/registry-basic/run.sh"
 
 echo "[runtime/run-all] Rust basic"
 bash "${script_dir}/rust/basic/run.sh"

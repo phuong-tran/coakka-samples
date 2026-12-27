@@ -28,7 +28,7 @@ expected output details.
 | Electron | public | `bash run.sh coakka-runtime electron basic` | Renderer sends intent through preload/IPC; Electron main owns runtime execution. |
 | Tauri | crates.io | [Tauri 3.4.2 command](../../../coakka-runtime/tauri/registry-basic/README.md) | The Rust host owns the dispatcher and command permissions. |
 | Go | public | `bash run.sh coakka-runtime go basic` | Includes basic and deadletter samples. |
-| C# | public | `bash run.sh coakka-runtime csharp basic` | Uses the public .NET package. |
+| C# | NuGet 3.4.1 | `bash run.sh coakka-runtime csharp` | [Run the public project](../../../coakka-runtime/csharp/registry-basic/README.md) with the .NET 8 runtime and SDK 8 or later. The separate `csharp basic` command requires a private feed. |
 | Rust | crates.io 3.4.2 | `cargo run --locked` in [`coakka-runtime/rust/registry-basic`](../../../coakka-runtime/rust/registry-basic/README.md) | Cargo selects the matching Core 3.4 library. |
 | Rust (legacy) | source archive 3.3.2 | `bash run.sh coakka-runtime rust basic` | This example uses the Core 3.3 library in its pinned archive. |
 | Swift | public | `bash run.sh coakka-runtime swift basic` | The SwiftPM tag contains all five native payloads; Swift execution is verified on macOS ARM64. |

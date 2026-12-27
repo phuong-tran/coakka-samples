@@ -1,10 +1,13 @@
 """Check the inventory without installing packages or modifying the checkout."""
 
+import json
 import unittest
 from pathlib import Path
 from unittest.mock import patch
 
 import sample_coverage as inventory
+
+CSHARP_STOCK = inventory.ROOT / inventory.RUNTIME / "scenarios/stock-api-csharp"
 
 
 class CoverageTest(unittest.TestCase):
@@ -149,6 +152,59 @@ class CoverageTest(unittest.TestCase):
             self.assertRaisesRegex(ValueError, pin),
         ):
             inventory.check_python_examples(inventory.ROOT)
+
+    def test_csharp_stock_documents_the_http_namespace(self):
+        for path in (
+            CSHARP_STOCK / "README.md",
+            inventory.ROOT / "docs/common/ai-assistants.md",
+        ):
+            with self.subTest(page=path):
+                guide = path.read_text(encoding="utf-8")
+                self.check_rejected_csharp_stock(
+                    path, guide.replace("`CoAkka.Http`", "`CoAkka.Http.Runtime`")
+                )
+
+    def test_csharp_stock_requires_net8_and_exact_nuget_versions(self):
+        project = CSHARP_STOCK / "StockApi.csproj"
+        text = project.read_text(encoding="utf-8")
+        for old, new in (
+            ("net8.0", "net9.0"),
+            (
+                "true</RestorePackagesWithLockFile>",
+                "false</RestorePackagesWithLockFile>",
+            ),
+            ("[2.5.1]", "2.5.1"),
+            ("[3.4.1]", "[3.4.10]"),
+            ("[1.2.3]", "[1.2.3,)"),
+        ):
+            with self.subTest(pin=old):
+                self.check_rejected_csharp_stock(project, text.replace(old, new))
+
+    def test_csharp_stock_rejects_lock_drift(self):
+        path = CSHARP_STOCK / "packages.lock.json"
+        text = path.read_text(encoding="utf-8")
+        for name, field, value in (
+            ("CoAkka.Http.Runtime", "type", "Transitive"),
+            ("CoAkka.Runtime", "requested", "[3.4.1, )"),
+            ("CoAkka.Logger", "resolved", "1.2.4"),
+            ("CoAkka.Logger", "contentHash", ""),
+        ):
+            with self.subTest(package=name, field=field):
+                lock = json.loads(text)
+                lock["dependencies"]["net8.0"][name][field] = value
+                self.check_rejected_csharp_stock(path, json.dumps(lock))
+
+    def check_rejected_csharp_stock(self, path, replacement):
+        read = Path.read_text
+
+        def drift(file, **kwargs):
+            return replacement if file == path else read(file, **kwargs)
+
+        with (
+            patch.object(Path, "read_text", drift),
+            self.assertRaisesRegex(ValueError, path.name),
+        ):
+            inventory.check_csharp_stock(inventory.ROOT)
 
 
 if __name__ == "__main__":

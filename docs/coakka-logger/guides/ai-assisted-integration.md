@@ -28,6 +28,7 @@ pair below. Each launcher installs its pinned package in a temporary project.
 
 | Host | Read one record | Exercise pressure |
 | --- | --- | --- |
+| [C#](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-logger/csharp/README.md) · `CoAkka.Logger` 1.2.3 | `bash run.sh coakka-logger csharp basic` | `bash run.sh coakka-logger csharp pressure` |
 | [Node.js](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-logger/node/README.md) · `coakka-logger-node@1.2.7` | `bash run.sh coakka-logger node basic` | `bash run.sh coakka-logger node pressure` |
 | [Python](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-logger/python/README.md) · `coakka-logger==1.2.2` | `bash run.sh coakka-logger python basic` | `bash run.sh coakka-logger python pressure` |
 
@@ -52,6 +53,12 @@ This result depends on the order of writes and reads. A concurrent reader
 can free space during the burst. Check the actual write results and counters
 before interpreting a different split.
 
+In [C#](../../common/ai-assistants.md#csharp-stock-api), use `TryInfo` for
+admission. A full queue returns `false`. The [pressure example](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-logger/csharp/pressure/Program.cs)
+also checks that an oversized message raises `LoggerException` with
+`Status == LoggerStatus.RecordTooLarge`. Read accepted records with
+`AwaitNext` and inspect `Stats()` before disposal.
+
 In Python, compare `LoggerStatusError.status` with `CoakkaLoggerStatus.QUEUE_FULL`
 and propagate other errors. The [pressure test](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-logger/python/pressure/test_pressure.py)
 checks that an oversized record retains its own error.
@@ -75,7 +82,8 @@ for a request ID shared between an HTTP response and a log record.
 
 ## Run a long-lived service
 
-The Stock API in [Python](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-runtime/scenarios/stock-api-python/README.md)
+The Stock API in [C#](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-runtime/scenarios/stock-api-csharp/README.md),
+[Python](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-runtime/scenarios/stock-api-python/README.md)
 and [Node.js](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-runtime/scenarios/stock-api-node/README.md)
 fills a two-record queue on purpose. [Checkout](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-runtime/scenarios/order-quote-node-python/README.md#checkout-api-with-all-three-coakka-products)
 waits until shutdown to read up to 128 records. Both examples make pressure

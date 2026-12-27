@@ -15,6 +15,7 @@ or [Tauri command](coakka-runtime/tauri/registry-basic/README.md).
 
 [Using an AI assistant?](docs/common/ai-assistants.md) Choose the right package,
 start from a runnable example and check the result. Try the Stock API in
+[C#](coakka-runtime/scenarios/stock-api-csharp/README.md),
 [Python](coakka-runtime/scenarios/stock-api-python/README.md) or
 [Node.js](coakka-runtime/scenarios/stock-api-node/README.md)
 to use HTTP Runtime, Runtime and Logger in one process.

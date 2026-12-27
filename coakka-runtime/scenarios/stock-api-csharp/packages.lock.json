@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "dependencies": {
+    "net8.0": {
+      "CoAkka.Http.Runtime": {
+        "type": "Direct",
+        "requested": "[2.5.1, 2.5.1]",
+        "resolved": "2.5.1",
+        "contentHash": "e1BqBV/eFUVRBMXE2Z9fGCz+34j2AUpLymi3IoVOMezQ4A8cmztdoLDdMuEjaiWrS7pGBpe00FV/RLZJyKIp8g=="
+      },
+      "CoAkka.Logger": {
+        "type": "Direct",
+        "requested": "[1.2.3, 1.2.3]",
+        "resolved": "1.2.3",
+        "contentHash": "0VzKEAIlei3Pe6t7ob/d3qWv5nvlrt05ki7ubCR9xhkrM1ihjq3AhcGs2U6nYiuZi6Oy+AAlJlDBZOIYYQDpNA=="
+      },
+      "CoAkka.Runtime": {
+        "type": "Direct",
+        "requested": "[3.4.1, 3.4.1]",
+        "resolved": "3.4.1",
+        "contentHash": "ytzvuS4u1IaaDy8DFo+9bTCmsJ7yoCPbM7i8iRahICaC2nZRWtRJ4XJ6PEnJGlCp7gz2JJNh14z23NQSf0EeIg=="
+      }
+    }
+  }
+}

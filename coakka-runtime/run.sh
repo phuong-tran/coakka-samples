@@ -80,10 +80,12 @@ case "${command}" in
     run_path "scenarios/${track}/${topology}" "$@" ;;
   help|-h|--help)
     printf '%s\n' 'Usage: bash run.sh coakka-runtime <language> <sample>' \
+      '  coakka-runtime csharp [registry-basic]     (NuGet request and reply)' \
+      '  coakka-runtime csharp basic                (private candidate with local feed)' \
       '  coakka-runtime [list|all|coakka-runtime-test|client|inspect|addons|containers|scenarios|scenario] ...' ;;
-  rust|tauri)
+  csharp|rust|tauri)
     if [[ "$#" -gt 1 ]]; then
-      coakka_die 'Choose one sample name or omit it for the crates.io example.'
+      coakka_die 'Choose one sample name or omit it for the registry example.'
     fi
     run_path "${command}/${1:-registry-basic}" ;;
   */*) run_path "${command}" "$@" ;;

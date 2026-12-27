@@ -156,7 +156,7 @@ terminal outcomes.
 | Node.js | `coakka-runtime/node/registry-basic` | The Node process owns runtime lifecycle; do not move blocking control work onto request callbacks. |
 | Bun | `coakka-runtime/bun/registry-basic` | Use the Bun package and its exported surface; do not substitute Node-only loader assumptions. |
 | Go | `coakka-runtime/go/registry-basic` | Start one runtime host per process and defer close. |
-| C# | `coakka-runtime/csharp/registry-basic` | Dispose the runtime owner and keep asynchronous waits off synchronous request paths. |
+| C# | [NuGet first run](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-runtime/csharp/registry-basic/README.md) and [Stock API](../../common/ai-assistants.md#csharp-stock-api) | Run `bash run.sh coakka-runtime csharp`. In the Stock API, `AskPayload` sends bytes to the named handler. Check `Stats()` and `ClientStats()` for a route miss and its matched deadletter. Dispose the host after HTTP drains. |
 | Rust | [`coakka-runtime/rust/registry-basic`](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-runtime/rust/registry-basic/README.md) | Use `coakka-runtime-rust` 3.4.2, the `coakka_runtime` import and the bundled Core 3.4 library. Handle the reply or error before dropping the host. |
 | Swift | `coakka-runtime/swift/registry-basic` | Use the exact SwiftPM tag and check the platform evidence separately. |
 | Zig | `coakka-runtime/zig/basic` | Follow the source package smoke and explicit lifecycle. |

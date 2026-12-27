@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="CoAkka.Http.Runtime" Version="[2.5.1]" />
+    <PackageReference Include="CoAkka.Runtime" Version="[3.4.1]" />
+    <PackageReference Include="CoAkka.Logger" Version="[1.2.3]" />
+  </ItemGroup>
+</Project>

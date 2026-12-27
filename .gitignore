@@ -21,6 +21,11 @@ out/
 !**/src/main/**/out/
 !**/src/test/**/out/
 
+### .NET sample builds ###
+coakka-runtime/csharp/registry-basic/obj/
+coakka-runtime/scenarios/stock-api-csharp/obj/
+coakka-http-runtime/protocol-listeners/csharp/obj/
+
 ### Kotlin ###
 .kotlin
 

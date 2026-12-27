@@ -9,6 +9,7 @@ COAKKA_RUNTIME_NATIVE_SHA256="79e06520d250fb234ee3d8dc6413b65d10649dddf54840b55e
 COAKKA_RUNTIME_ADDON_NATIVE_ARTIFACT="runtime/native/releases/2.5.1+26f7944de4a4e0598845a54e4775f9463a9e33be/coakka-runtime-native-v2-2.5.1.tar.gz"
 
 COAKKA_RUNTIME_SAMPLE_ROWS=(
+  "runtime|csharp|registry-basic|Use CoAkka.Runtime 3.4.1 from NuGet for a C# request and reply"
   "runtime|rust|registry-basic|Use crates.io for a Rust request and reply"
   "runtime|tauri|registry-basic|Use crates.io for a Tauri command without a window"
   "runtime|jvm|basic|Run one local request/reply echo on JVM"
@@ -26,7 +27,7 @@ COAKKA_RUNTIME_SAMPLE_ROWS=(
   "runtime|electron|basic|Run one renderer intent through the Electron main-process runtime bridge"
   "runtime|go|basic|Run one local request/reply echo from Go"
   "runtime|go|deadletter|Verify a missing Go route returns a matched deadletter"
-  "runtime|csharp|basic|Run one local request/reply echo from C#"
+  "runtime|csharp|basic|Verify a private C# candidate from a local feed"
   "runtime|rust|basic|Legacy 3.3.2 archive. Run one local request/reply echo from Rust"
   "runtime|swift|basic|Run one local request/reply echo from Swift"
   "runtime|zig|basic|Run one native runtime lifecycle, raw request/reply, and route-miss check from Zig"

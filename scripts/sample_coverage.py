@@ -226,6 +226,58 @@ def check_python_examples(root):
                 raise ValueError(f"{path.relative_to(root)}: expected {pin}")
 
 
+def check_csharp_stock(root):
+    directory = root / RUNTIME / "scenarios/stock-api-csharp"
+    project = directory / "StockApi.csproj"
+    pins = {
+        "CoAkka.Http.Runtime": "2.5.1",
+        "CoAkka.Runtime": "3.4.1",
+        "CoAkka.Logger": "1.2.3",
+    }
+    for page in (directory / "README.md", root / "docs/common/ai-assistants.md"):
+        guide = page.read_text(encoding="utf-8")
+        for name, version in pins.items():
+            namespace = "CoAkka.Http" if name == "CoAkka.Http.Runtime" else name
+            if f"| `{name}` {version} | `{namespace}` |" not in guide:
+                raise ValueError(
+                    f"{page.relative_to(root)}: expected {name} {version} with {namespace}"
+                )
+
+    try:
+        manifest = ElementTree.fromstring(project.read_text(encoding="utf-8"))
+    except ElementTree.ParseError as error:
+        raise ValueError(f"{project.relative_to(root)}: {error}") from error
+    if manifest.findtext("./PropertyGroup/TargetFramework") != "net8.0":
+        raise ValueError(f"{project.relative_to(root)}: expected net8.0")
+    if manifest.findtext("./PropertyGroup/RestorePackagesWithLockFile") != "true":
+        raise ValueError(f"{project.relative_to(root)}: enable the NuGet lockfile")
+    # NuGet treats a bare version as a minimum. The sample pins [version].
+    references = [
+        (ref.get("Include"), ref.get("Version"))
+        for ref in manifest.findall("./ItemGroup/PackageReference")
+    ]
+    expected = {name: f"[{version}]" for name, version in pins.items()}
+    if len(references) != len(pins) or dict(references) != expected:
+        raise ValueError(f"{project.relative_to(root)}: expected {expected}")
+
+    lock = directory / "packages.lock.json"
+    deps = json.loads(lock.read_text(encoding="utf-8")).get("dependencies", {})
+    locked = deps.get("net8.0", {})
+    if set(locked) != set(pins):
+        raise ValueError(f"{lock.relative_to(root)}: expected {list(pins)} for net8.0")
+    for name, version in pins.items():
+        entry = locked.get(name, {})
+        if (
+            entry.get("type") != "Direct"
+            or entry.get("requested") != f"[{version}, {version}]"
+            or entry.get("resolved") != version
+            or not entry.get("contentHash")
+        ):
+            raise ValueError(
+                f"{lock.relative_to(root)}: expected {name} [{version}] with a hash"
+            )
+
+
 def check_sources(root, rows):
     for code, entries in rows.items():
         for language, (_, path) in entries.items():
@@ -236,6 +288,7 @@ def check_sources(root, rows):
     http = root / HTTP
     runtime = root / RUNTIME
     check_python_examples(root)
+    check_csharp_stock(root)
     stock = runtime / "scenarios/stock-check"
     check_matrix(http / "customer-crud", "SERVERS")
     check_matrix(stock, "HOSTS")
@@ -250,6 +303,8 @@ def check_sources(root, rows):
         runtime / "scenarios/stock-api-node/stock.test.mjs",
         runtime / "scenarios/stock-api-python/stock.py",
         runtime / "scenarios/stock-api-python/test_stock.py",
+        runtime / "scenarios/stock-api-csharp/Program.cs",
+        runtime / "scenarios/stock-api-csharp/StockApi.cs",
         root / "coakka-logger/python/pressure/test_pressure.py",
     ):
         if not asset.is_file() or not asset.stat().st_size:
@@ -467,7 +522,7 @@ def render(rows):
         "- [HTTP file desk](coakka-http-runtime/operations/README.md) serves a frontend and binary data. Try streaming, credential rotation, Inspect and recovery under load.",
         "- [Warehouse](coakka-runtime/scenarios/operations/README.md) routes stock changes, switches replicas and moves files and frames.",
         "- [Stock check](coakka-runtime/scenarios/stock-check/README.md) lets any host act as the caller or worker. Check both directions and failure outcomes.",
-        "- Stock API combines HTTP Runtime, Runtime and Logger in one process. Run [Python](coakka-runtime/scenarios/stock-api-python/README.md) or [Node.js](coakka-runtime/scenarios/stock-api-node/README.md) and compare the four replies and three log records.",
+        "- Stock API combines HTTP Runtime, Runtime and Logger in one process. Run [Python](coakka-runtime/scenarios/stock-api-python/README.md), [Node.js](coakka-runtime/scenarios/stock-api-node/README.md) or [C#](coakka-runtime/scenarios/stock-api-csharp/README.md) to compare four replies and three log records. Check body rejection and recovery after a missing route.",
         "- [Checkout](coakka-runtime/scenarios/order-quote-node-python/README.md) connects Node.js and Python. Choose the checkout API to add HTTP Runtime and Logger.",
         "- [Classification](coakka-runtime/scenarios/python-inference/README.md) includes a Go or Kotlin caller, a Python worker and a deadline test.",
         "- [Camera](coakka-runtime/demos/rpi-camera/README.md) combines native streaming with a browser UI and needs Raspberry Pi hardware.",

@@ -8,6 +8,14 @@ In Python, the [Stock API](../../common/ai-assistants.md#one-process-with-python
 uses a buffered `POST` handler. Read `request.body`, ask the named worker
 and map the outcome to a status before returning `Response.text`.
 
+In the [C# Stock API](../../common/ai-assistants.md#csharp-stock-api),
+install `CoAkka.Http.Runtime` and import `CoAkka.Http`. Match the request
+event from `HttpService.Take` to its binding, then respond once on that
+exchange. A 65-byte body exceeds this route's 64-byte `BufferedBodyPolicy`.
+Verify 413 without a handler ID. The application maps a valid worker
+reply to 200 or 404 and a delivery failure to 503. Check `BeginDrain`,
+`WaitDrained` and `Stop` before disposing the worker and logger.
+
 ## Choose the package and example
 
 Use the [HTTP package list](../../common/current-packages.md#coakka-http-runtime)

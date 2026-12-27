@@ -65,6 +65,26 @@ A different Logger error propagates. [test_stock.py](test_stock.py) checks
 the response bodies and status codes, unique IDs, log order, final counts
 and a clean process exit.
 
+## Rejection and recovery
+
+Run the second scenario from the same example directory.
+
+```sh
+.venv/bin/python stock.py --failures
+```
+
+On Windows use `.venv\Scripts\python.exe stock.py --failures`.
+
+A 65-byte body exceeds the 64-byte limit. Expect 413 before the handler
+assigns an ID. The test route `/stock/missing` sends `tea` to an absent
+Runtime target and returns 503 with `unavailable`. A final `/stock` call
+returns 200 with `7`. The program checks one matched deadletter, one
+matched reply and no pending requests. The final counters should read
+`Logger emitted=2 delivered=2 dropped=0`.
+
+[Compare C#, Python and Node.js](../stock-api-csharp/README.md#compare-all-three-languages)
+to verify both scenarios and the IDs of the accepted records.
+
 ## Compare with Node.js
 
 This optional check also requires Node.js 22 or later and npm. From the

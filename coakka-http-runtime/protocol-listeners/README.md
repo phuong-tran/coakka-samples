@@ -229,6 +229,9 @@ dotnet run --project csharp -- multi "$certs"
 Use `http2 "$certs"` or `http3 "$certs"` for the corresponding standalone
 listener. The example exits after serving one request in a standalone
 mode or three requests in `multi` mode, then drains the listener.
+Send each `GET /hello` within 15 seconds. On timeout the example reports
+the missing request, drains, stops and exits with an error. For a buffered
+`POST` that calls a worker, run the [C# Stock API](../../coakka-runtime/scenarios/stock-api-csharp/README.md).
 
 ## Swift
 

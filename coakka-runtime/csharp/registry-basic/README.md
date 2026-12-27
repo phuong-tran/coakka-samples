@@ -2,26 +2,31 @@
 
 Send one request to a C# handler and print its reply.
 
-**You need:** .NET SDK 8 or later and a
+Install the .NET 8 runtime and SDK 8 or later. Use a
 [Samples checkout](../../../docs/coakka-runtime/getting-started.md#get-the-examples).
 The project uses CoAkka.Runtime 3.4.1 from NuGet.
 
 ## Run
 
-From the Samples repository root:
+Check `dotnet --list-runtimes` for `Microsoft.NETCore.App 8.0.x`.
+The project targets `net8.0` even when a newer SDK builds it.
+From the Samples root, run `bash run.sh coakka-runtime csharp` or
+use the .NET CLI in a shell or PowerShell.
 
 ~~~sh
 dotnet run --project coakka-runtime/csharp/registry-basic/CoAkkaRuntimeFirstRun.csproj
 ~~~
 
-Expected output:
+Expect this reply.
 
 ~~~text
 accepted-hello
 ~~~
 
 The app exits after closing Runtime. No separate service or Core build is
-needed for this local example.
+needed for this local example. Continue with the
+[Stock API](../../scenarios/stock-api-csharp/README.md) to call the worker
+from an HTTP route and read the log records.
 
 ## Read the code
 

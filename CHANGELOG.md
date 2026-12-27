@@ -5,6 +5,15 @@ surface. It is not a repository release ledger. Artifact versions, manifests,
 and checksums live in the versioned
 [`coakka-publish`](https://github.com/phuong-tran/coakka-publish) warehouse.
 
+## C# Stock API and NuGet first run — 2026-12-27
+
+The [C# Stock API](coakka-runtime/scenarios/stock-api-csharp/README.md)
+uses the three NuGet packages in one process. [Compare all three languages](coakka-runtime/scenarios/stock-api-csharp/README.md#compare-all-three-languages)
+to check log pressure, body rejection, a missing worker route and recovery.
+The [Runtime launcher](coakka-runtime/csharp/registry-basic/README.md)
+now starts the public NuGet example with `bash run.sh coakka-runtime csharp`.
+The private feed remains a separate, explicit choice.
+
 ## Python Stock API and PyPI examples — 2026-12-27
 
 The [Python Stock API](coakka-runtime/scenarios/stock-api-python/README.md)

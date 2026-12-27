@@ -10,7 +10,7 @@ before choosing a package.
 | Serve an API or files, call a URL, stream an HTTP response or handle a WebSocket | [CoAkka HTTP Runtime](../coakka-http-runtime/guides/ai-assisted-integration.md) | Method, URL, negotiated protocol, status and body or frames at the client |
 | Call a named handler, publish an event or transfer data between Runtime peers | [CoAkka Runtime](../coakka-runtime/guides/ai-assisted-integration.md) | Target, handler, reply or delivery failure, and the selected lane's completion rules |
 | Record an application event and observe logging pressure | [CoAkka Logger](../coakka-logger/guides/ai-assisted-integration.md) | Accepted and refused writes, queue reads, sink results and close |
-| Expose an HTTP endpoint backed by a named worker | [Python](#one-process-with-python), [Node.js](#one-process-with-nodejs) or [Checkout](#nodejs-with-a-python-worker) | HTTP response, worker outcome and the application's mapping between them |
+| Expose an HTTP endpoint backed by a named worker | [C#](#csharp-stock-api), [Python](#one-process-with-python), [Node.js](#one-process-with-nodejs) or [Checkout](#nodejs-with-a-python-worker) | HTTP response, worker outcome and the application's mapping between them |
 
 Each product works independently. A web handler can call ordinary local
 application code. Add Runtime when the application actually needs a named
@@ -49,10 +49,31 @@ choose the command that matches the caller.
 
 ### CSharp Stock API
 
-The [C# Stock API](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-runtime/scenarios/stock-api-csharp/README.md)
-is in preparation. Start with the [C# NuGet example](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-runtime/csharp/registry-basic/README.md)
-for a local request and reply. See [current packages](current-packages.md)
-for the HTTP Runtime, Runtime and Logger coordinates.
+Run the [C# Stock API](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-runtime/scenarios/stock-api-csharp/README.md)
+from the Samples checkout. You need a .NET 8 or newer SDK and the
+.NET 8 runtime. Look for `Microsoft.NETCore.App 8.0.x` in
+`dotnet --list-runtimes`. NuGet supplies the native libraries.
+
+| NuGet package | Namespace | Calls used here |
+| --- | --- | --- |
+| `CoAkka.Http.Runtime` 2.5.1 | `CoAkka.Http` | `HttpService.Take` and `Respond` for a buffered `POST /stock` |
+| `CoAkka.Runtime` 3.4.1 | `CoAkka.Runtime` | `RuntimeHost.StartLocal`, `RegisterPayloadHandler` and `AskPayload` |
+| `CoAkka.Logger` 1.2.3 | `CoAkka.Logger` | `LoggerHost.Start`, `TryInfo`, `AwaitNext` and `Stats` |
+
+```sh
+cd coakka-runtime/scenarios/stock-api-csharp
+dotnet restore --locked-mode
+dotnet build -c Release --no-restore
+dotnet bin/Release/net8.0/StockApi.dll
+dotnet bin/Release/net8.0/StockApi.dll --failures
+```
+
+Match the four replies (200, 404, 200, 200) to records 1, 2 and 4.
+When the queue fills, `TryInfo` returns `false`. The third HTTP reply
+still succeeds. Drain and stop HTTP before closing Runtime and Logger.
+The second run checks body rejection, one missing Runtime route and
+recovery (413, 503, 200). Use the [three-language check](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-runtime/scenarios/stock-api-csharp/README.md#compare-all-three-languages)
+to compare responses, request IDs, logs, counters and shutdown.
 
 ### One process with Python
 
@@ -73,6 +94,7 @@ cd coakka-runtime/scenarios/stock-api-python
 python3 -m venv .venv
 .venv/bin/python -m pip install --only-binary=:all: -r requirements.txt
 .venv/bin/python stock.py
+.venv/bin/python stock.py --failures
 .venv/bin/python test_stock.py
 ```
 
@@ -99,6 +121,7 @@ for all three products in one terminal. From the Samples root with Node.js
 cd coakka-runtime/scenarios/stock-api-node
 npm ci
 npm start
+node stock.mjs --failures
 npm test
 ```
 
@@ -106,6 +129,15 @@ HTTP Runtime receives `POST /stock`. Runtime calls the local
 `inventory.lookup` worker. Logger accepts three of four records.
 Match the `LOG` IDs to replies 1, 2 and 4. The third request succeeds
 while the queue is full. The program exits on its own.
+
+### Check rejection and recovery
+
+Run `--failures` in C#, Python or Node.js. A 65-byte request exceeds the
+64-byte limit and gets 413 without an application ID. The test endpoint
+`/stock/missing` asks for an absent target. Check the 503, one route miss
+and one matched deadletter, then a 200 from `/stock` and zero pending
+requests. Expect `Logger emitted=2 delivered=2 dropped=0`. The normal 404
+for an unknown SKU is a successful worker reply.
 
 ### Node.js with a Python worker
 

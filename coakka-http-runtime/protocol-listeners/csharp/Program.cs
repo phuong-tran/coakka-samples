@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System.Text;
 using CoAkka.Http;
 
@@ -29,9 +30,19 @@ Console.WriteLine($"Listening on {(tls is null ? "http" : "https")}://{address}:
 int remaining = mode == "multi" ? 3 : 1;
 byte[] body = Encoding.UTF8.GetBytes("hello");
 HttpField[] headers = [new("content-type", "text/plain; charset=utf-8")];
+const int requestTimeoutMs = 15_000;
+var wait = Stopwatch.StartNew();
 while (remaining > 0)
 {
-    var request = service.Take(250);
+    // Terminal events and stale exchanges do not extend the wait for the next request.
+    long waitMs = requestTimeoutMs - wait.ElapsedMilliseconds;
+    if (waitMs <= 0)
+    {
+        Console.Error.WriteLine($"Timed out after {requestTimeoutMs / 1000} seconds waiting for GET /hello.");
+        break;
+    }
+
+    var request = service.Take((ulong)Math.Min(250, waitMs));
     if (request is not { Kind: EventKind.Request, BindingId: helloBinding })
         continue;
 
@@ -42,10 +53,11 @@ while (remaining > 0)
         throw new InvalidOperationException($"Response refused: {status}");
 
     remaining--;
+    wait.Restart();
 }
 
 service.BeginDrain();
 var drain = service.WaitDrained(5000);
 service.Stop();
 Console.WriteLine($"Drain: {drain.State} ({drain.Status})");
-return drain.State == DrainState.Complete ? 0 : 1;
+return remaining == 0 && drain is (CoreStatus.Ok, DrainState.Complete) ? 0 : 1;

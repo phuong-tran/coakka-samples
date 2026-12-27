@@ -21,11 +21,13 @@ class ProductLayoutControls(unittest.TestCase):
         for name in ("run.sh", "scripts/sample-utils.sh", "scripts/sample-metadata.sh",
                      "coakka-http-runtime/run.sh",
                      "coakka-runtime/run.sh", "coakka-runtime/scripts/sample-metadata.sh",
+                     "coakka-runtime/csharp/registry-basic/run.sh",
                      "coakka-logger/run.sh", "coakka-logger/scripts/sample-metadata.sh"):
             destination = self.repo / name
             destination.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(REPO / name, destination)
         for name in ("coakka-runtime/rust/registry-basic", "coakka-runtime/tauri/registry-basic",
+                     "coakka-runtime/csharp/basic",
                      "coakka-http-runtime/rust/registry-basic", "coakka-runtime/rust/basic",
                      "coakka-runtime/tauri/intent-command", "coakka-runtime/node/basic", "coakka-logger/node/basic",
                      "coakka-runtime/tools/coakka-client", "coakka-runtime/tools/coakka-runtime-inspect",
@@ -42,6 +44,7 @@ class ProductLayoutControls(unittest.TestCase):
         # A caller's real checkout must never replace this test's stub runner.
         env = os.environ.copy()
         env.pop("COAKKA_PUBLISH_ROOT", None)
+        env["PATH"] = str(self.work.resolve()) + os.pathsep + env["PATH"]
         return subprocess.run(
             ["bash", str(self.repo / "run.sh"), *args],
             cwd=self.cwd,
@@ -75,8 +78,22 @@ class ProductLayoutControls(unittest.TestCase):
                     self.assertEqual(result.stdout.splitlines(), [path])
             self.assertNotEqual(self.run_entry(product, language, "missing").returncode, 0)
 
-    def test_explicit_archive_examples_keep_their_own_runner(self) -> None:
-        for language, sample in (("rust", "basic"), ("tauri", "intent-command")):
+    def test_csharp_first_run_selects_nuget_project_from_checkout_root(self) -> None:
+        # Running dotnet inside csharp/ would select the private candidate's SDK.
+        dotnet = self.work / "dotnet"
+        dotnet.write_text("#!/usr/bin/env bash\npwd -P\nprintf '%s\\n' \"$@\"\n")
+        dotnet.chmod(0o755)
+        path = "coakka-runtime/csharp/registry-basic"
+        project = f"{path}/CoAkkaRuntimeFirstRun.csproj"
+        for args in (("coakka-runtime", "csharp"), ("coakka-runtime", "csharp", "registry-basic"), (path,)):
+            with self.subTest(args=args):
+                result = self.run_entry(*args)
+                self.assertEqual(result.returncode, 0, result.stderr)
+                self.assertEqual(result.stdout.splitlines(), [str(self.repo.resolve()), "run", "--project", project])
+        self.assertNotEqual(self.run_entry("coakka-runtime", "csharp", "missing").returncode, 0)
+
+    def test_explicit_examples_keep_their_own_runner(self) -> None:
+        for language, sample in (("csharp", "basic"), ("rust", "basic"), ("tauri", "intent-command")):
             result = self.run_entry("coakka-runtime", language, sample)
             self.assertEqual(result.returncode, 0, result.stderr)
             self.assertEqual(result.stdout.splitlines(), [f"coakka-runtime/{language}/{sample}"])
@@ -105,6 +122,8 @@ class ProductLayoutControls(unittest.TestCase):
         result = self.run_entry("list")
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertIn("coakka-runtime/node/basic", result.stdout)
+        self.assertIn("coakka-runtime/csharp/registry-basic", result.stdout)
+        self.assertIn("coakka-runtime/csharp/basic", result.stdout)
         self.assertIn("coakka-logger/node/basic", result.stdout)
         self.assertIn("coakka-http-runtime/verify", result.stdout)
         for line in result.stdout.splitlines()[1:]:
