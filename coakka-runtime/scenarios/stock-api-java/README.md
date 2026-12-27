@@ -75,7 +75,7 @@ The `--failures` run adds the test route `POST /stock/missing`.
 3. The next `tea` lookup returns 200 with `7`. Expect one matched reply,
    zero pending requests, two log IDs and `Logger emitted=2 delivered=2 dropped=0`.
 
-[Compare all five languages](../stock-api-python/README.md#compare-all-five-languages)
+[Compare all six languages](../stock-api-python/README.md#compare-all-six-languages)
 to check both scenarios against the same expected events.
 
 ## Shutdown and cleanup

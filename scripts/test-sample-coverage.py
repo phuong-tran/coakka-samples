@@ -8,6 +8,7 @@ from unittest.mock import patch
 import sample_coverage as inventory
 
 CSHARP_STOCK = inventory.ROOT / inventory.RUNTIME / "scenarios/stock-api-csharp"
+GO_STOCK = inventory.ROOT / inventory.RUNTIME / "scenarios/stock-api-go"
 JVM_PARENT = inventory.ROOT / inventory.HTTP / "jvm/pom.xml"
 
 
@@ -153,6 +154,63 @@ class CoverageTest(unittest.TestCase):
             self.assertRaisesRegex(ValueError, pin),
         ):
             inventory.check_python_examples(inventory.ROOT)
+
+    def test_go_stock_requires_the_public_modules(self):
+        manifest = GO_STOCK / "go.mod"
+        text = manifest.read_text(encoding="utf-8")
+        for value in (
+            "example.com/stock-api-go",
+            "go 1.23",
+            "v2.5.1",
+            "v1.2.6",
+            "v3.4.1",
+        ):
+            with self.subTest(value=value):
+                changed = text.replace(value, value + "0")
+                self.check_rejected_go_stock(manifest, f"// {value}\n{changed}")
+        replace = "replace github.com/phuong-tran/coakka-logger-go => ../local"
+        self.check_rejected_go_stock(manifest, f"{text}\n{replace}\n")
+
+    def test_go_stock_checks_archives_and_module_files(self):
+        sums = GO_STOCK / "go.sum"
+        text = sums.read_text(encoding="utf-8")
+        for entry in text.splitlines():
+            with self.subTest(entry=entry):
+                pin, digest = entry.split(" h1:")
+                changed = f"{pin} h1:{digest.swapcase()}"
+                self.check_rejected_go_stock(sums, text.replace(entry, changed))
+
+    def test_go_stock_forwards_the_failure_mode(self):
+        launcher = GO_STOCK / "run.sh"
+        text = launcher.read_text(encoding="utf-8")
+        self.check_rejected_go_stock(launcher, text.replace('"$@"', ""))
+
+    def check_rejected_go_stock(self, path, replacement):
+        read = Path.read_text
+
+        def drift(file, **kwargs):
+            return replacement if file == path else read(file, **kwargs)
+
+        with (
+            patch.object(Path, "read_text", drift),
+            self.assertRaisesRegex(ValueError, path.name),
+        ):
+            inventory.check_go_stock(inventory.ROOT)
+
+    def test_go_stock_requires_source_and_launchers(self):
+        is_file = Path.is_file
+        for name in ("main.go", "checks.go", "run.sh", "package.sh"):
+            missing = GO_STOCK / name
+
+            def present(file, missing=missing):
+                return file != missing and is_file(file)
+
+            with (
+                self.subTest(name=name),
+                patch.object(Path, "is_file", present),
+                self.assertRaisesRegex(ValueError, f"stock-api-go/{name}"),
+            ):
+                inventory.check_sources(inventory.ROOT, inventory.catalog())
 
     def test_csharp_stock_documents_the_http_namespace(self):
         for path in (

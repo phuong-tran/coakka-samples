@@ -29,6 +29,7 @@ resolve [`io.github.phuong-tran.coakka:logger:1.2.2`](https://github.com/phuong-
 
 | Host | Read one record | Exercise pressure |
 | --- | --- | --- |
+| [Go](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-logger/go/README.md) · `coakka-logger-go@v1.2.6` | `bash run.sh coakka-logger go` | `bash run.sh coakka-logger go pressure` |
 | [Java](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-logger/jvm/README.md) | `bash run.sh coakka-logger java basic` | `bash run.sh coakka-logger java pressure` |
 | [Kotlin](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-logger/jvm/README.md) | `bash run.sh coakka-logger kotlin basic` | `bash run.sh coakka-logger kotlin pressure` |
 | [C#](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-logger/csharp/README.md) · `CoAkka.Logger` 1.2.3 | `bash run.sh coakka-logger csharp basic` | `bash run.sh coakka-logger csharp pressure` |
@@ -55,6 +56,16 @@ coakka_logger_stats emitted=2 delivered=2 dropped=6
 This result depends on the order of writes and reads. A concurrent reader
 can free space during the burst. Check the actual write results and counters
 before interpreting a different split.
+
+In [Go](../../common/ai-assistants.md#go-stock-api), `Info` returns the
+sequence, an acceptance flag and an error. Check `errors.As` for
+`*logger.StatusError`. Count only `StatusQueueFull` as pressure. The
+[pressure example](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-logger/go/pressure/main.go) verifies
+`StatusRecordTooLarge` separately. A filtered write may return `false`
+with no error. Preserve close errors and read accepted records with `Poll`
+or `AwaitNext`. For deployment, [ship the native library](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-runtime/scenarios/stock-api-go/README.md#package-for-another-machine)
+and pass its path to `Start`. A binary built with `-trimpath` cannot rely
+on the module's location.
 
 In [Java](../../common/ai-assistants.md#java-stock-api) and
 [Kotlin](../../common/ai-assistants.md#kotlin-stock-api), inspect
@@ -93,7 +104,8 @@ for a request ID shared between an HTTP response and a log record.
 
 ## Run a long-lived service
 
-The Stock API in [Java](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-runtime/scenarios/stock-api-java/README.md),
+The Stock API in [Go](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-runtime/scenarios/stock-api-go/README.md),
+[Java](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-runtime/scenarios/stock-api-java/README.md),
 [Kotlin](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-runtime/scenarios/stock-api-kotlin/README.md),
 [C#](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-runtime/scenarios/stock-api-csharp/README.md),
 [Python](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-runtime/scenarios/stock-api-python/README.md)

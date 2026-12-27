@@ -5,6 +5,18 @@ surface. It is not a repository release ledger. Artifact versions, manifests,
 and checksums live in the versioned
 [`coakka-publish`](https://github.com/phuong-tran/coakka-publish) warehouse.
 
+## Go Stock API and deployment — 2026-12-27
+
+The [Go Stock API](coakka-runtime/scenarios/stock-api-go/README.md)
+combines Runtime v3.4.1, HTTP Runtime v2.5.1 with SDK 2.5.0 and Logger
+v1.2.6. The [six-language check](coakka-runtime/scenarios/stock-api-python/README.md#compare-all-six-languages)
+includes Go alongside Java, Kotlin, Python, Node.js and C#. Public Go
+launchers use the current modules. The SDK installer verifies the archive
+checksum. Logger checks a full queue and an oversized record separately.
+[Package the sample](coakka-runtime/scenarios/stock-api-go/README.md#package-for-another-machine)
+to run it away from the build machine's SDK and Go cache.
+[Go assistant guide](docs/common/ai-assistants.md#go-stock-api).
+
 ## Java and Kotlin Stock API — 2026-12-27
 
 Run the [Java](coakka-runtime/scenarios/stock-api-java/README.md)

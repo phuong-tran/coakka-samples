@@ -10,7 +10,7 @@ before choosing a package.
 | Serve an API or files, call a URL, stream an HTTP response or handle a WebSocket | [CoAkka HTTP Runtime](../coakka-http-runtime/guides/ai-assisted-integration.md) | Method, URL, negotiated protocol, status and body or frames at the client |
 | Call a named handler, publish an event or transfer data between Runtime peers | [CoAkka Runtime](../coakka-runtime/guides/ai-assisted-integration.md) | Target, handler, reply or delivery failure, and the selected lane's completion rules |
 | Record an application event and observe logging pressure | [CoAkka Logger](../coakka-logger/guides/ai-assisted-integration.md) | Accepted and refused writes, queue reads, sink results and close |
-| Expose an HTTP endpoint backed by a named worker | [Java](#java-stock-api), [Kotlin](#kotlin-stock-api), [C#](#csharp-stock-api), [Python](#one-process-with-python), [Node.js](#one-process-with-nodejs) or [Checkout](#nodejs-with-a-python-worker) | HTTP response, worker outcome and the application's mapping between them |
+| Expose an HTTP endpoint backed by a named worker | [Go](#go-stock-api), [Java](#java-stock-api), [Kotlin](#kotlin-stock-api), [C#](#csharp-stock-api), [Python](#one-process-with-python), [Node.js](#one-process-with-nodejs) or [Checkout](#nodejs-with-a-python-worker) | HTTP response, worker outcome and the application's mapping between them |
 
 Each product works independently. A web handler can call ordinary local
 application code. Add Runtime when the application actually needs a named
@@ -49,10 +49,41 @@ choose the command that matches the caller.
 
 ### Go Stock API
 
-The [Go Stock API](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-runtime/scenarios/stock-api-go/README.md)
-is in preparation. The [current package list](current-packages.md) links
-to the three first runs. Use Runtime v3.4.1, HTTP Runtime v2.5.1 with
-native SDK 2.5.0 and Logger v1.2.6.
+Use the [Go Stock API](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-runtime/scenarios/stock-api-go/README.md)
+with Go 1.23+, cgo and a C11 compiler. On native Windows ARM64 use
+Go 1.25.5+ and a matching compiler. From the Samples root, use Bash
+to install the HTTP SDK into a new directory. If you have SDK 2.5.0,
+set `COAKKA_HTTP_SDK` to its root and skip the first command.
+
+```sh
+bash scripts/install-go-http-sdk.sh "$HOME/coakka-http-sdk-2.5.0"
+export COAKKA_HTTP_SDK="$HOME/coakka-http-sdk-2.5.0"
+cd coakka-runtime/scenarios/stock-api-go
+bash run.sh
+bash run.sh --failures
+```
+
+Use the [module pins](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-runtime/scenarios/stock-api-go/go.mod) under
+`github.com/phuong-tran/`. Preserve the major version suffixes in imports.
+
+| Module and version | Alias | Role in [main.go](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-runtime/scenarios/stock-api-go/main.go) |
+| --- | --- | --- |
+| `coakka-http-runtime-go/v2@v2.5.1` | `web` | `NewBuilder` accepts a buffered `POST /stock` on loopback with a 64-byte limit. |
+| `coakka-runtime-go/v3@v3.4.1` | `runtime` | `StartRuntimeHost` registers a local route. `AskPayload` waits up to one second. |
+| `coakka-logger-go@v1.2.6` | `logger` | `Start` opens a two-record queue. Check all three values returned by `Info`. |
+
+The worker returns `unknown` for a valid lookup with no matching SKU.
+The app maps it to 404. Check `*runtime.DeadletterError` and the original
+target for a missing route. Only `*logger.StatusError` with
+`StatusQueueFull` allows the third lookup to skip its log write.
+[Check both scenarios](#check-rejection-and-recovery), including the
+accepted log IDs. Close HTTP and inspect `PollError` before closing
+Runtime and Logger. A retained HTTP owner needs a close retry.
+
+For deployment, [package the application](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-runtime/scenarios/stock-api-go/README.md#package-for-another-machine)
+with `bash package.sh`. Runtime embeds its native image. Copy the HTTP and
+Logger libraries with the executable so a moved or `-trimpath` binary
+can run without the build machine's Go module cache.
 
 ### Maven setup for Java and Kotlin
 
@@ -133,7 +164,7 @@ Match the four replies (200, 404, 200, 200) to records 1, 2 and 4.
 When the queue fills, `TryInfo` returns `false`. The third HTTP reply
 still succeeds. Drain and stop HTTP before closing Runtime and Logger.
 The second run checks body rejection, one missing Runtime route and
-recovery (413, 503, 200). Use the [five-language check](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-runtime/scenarios/stock-api-python/README.md#compare-all-five-languages)
+recovery (413, 503, 200). Use the [six-language check](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-runtime/scenarios/stock-api-python/README.md#compare-all-six-languages)
 to compare responses, request IDs, logs, counters and shutdown.
 
 ### One process with Python
@@ -193,10 +224,10 @@ while the queue is full. The program exits on its own.
 
 ### Check rejection and recovery
 
-In Java, Kotlin, C#, Python and Node.js the first run returns 200, 404,
+In Go, Java, Kotlin, C#, Python and Node.js the first run returns 200, 404,
 200 and 200. Match the `x-correlation-id` header to `requestId` in records
 for calls 1, 2 and 4. Expect `Logger emitted=3 delivered=3 dropped=1`.
-[Compare all five languages](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-runtime/scenarios/stock-api-python/README.md#compare-all-five-languages)
+[Compare all six languages](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-runtime/scenarios/stock-api-python/README.md#compare-all-six-languages)
 with `test_stock.py --compare-all` after building the examples.
 
 Run `--failures` in the same sample. A 65-byte request exceeds the

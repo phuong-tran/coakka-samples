@@ -1,43 +1,54 @@
-# Go Logger Samples
+# CoAkka Logger for Go
 
-Go logger samples consume `github.com/phuong-tran/coakka-logger-go@v1.2.6`.
-The package embeds native logger generation `1.2.1+f50756ebff0d` for macOS,
-Linux, and Windows.
-These samples have a Go `1.18` compatibility floor. Use a currently supported
-Go release for production builds. The Linux native payload requires glibc
-`2.34` or newer independently of the Go version and reports `git=unknown` in
-its info snapshot; its manifest generation and payload digest remain pinned.
+Write an INFO record, read it back and check how a bounded queue behaves
+when its reader falls behind. Both examples use CoAkka Logger on its own.
 
-## New To CoAkka Logger
+| Example | What to check |
+| --- | --- |
+| [Basic](basic/README.md) | Match a record to its sequence, level, category and message. |
+| [Pressure](pressure/README.md) | Distinguish an oversized message from six writes refused by a full queue. |
 
-CoAkka Logger is the native-backed logging side of CoAkka. It gives a host
-application a small language-native API while the native core owns queueing,
-pressure behavior, drain semantics, and platform library loading.
+## Run from the Samples root
 
-Use these public repositories to orient first:
+Use Bash, Go 1.18 or newer and a C compiler for cgo. On macOS, install
+the Xcode Command Line Tools. The launchers select the macOS SDK with
+`xcrun` when `SDKROOT` is unset. Each launcher creates a temporary Go
+module pinned to [`github.com/phuong-tran/coakka-logger-go@v1.2.6`](https://pkg.go.dev/github.com/phuong-tran/coakka-logger-go@v1.2.6)
+and removes the temporary module on exit.
 
-- `https://github.com/phuong-tran/coakka-logger-go`
-- `https://github.com/phuong-tran/coakka-runtime-go`
-- `https://github.com/phuong-tran/coakka-publish`
-- `https://github.com/phuong-tran/coakka-samples`
+```sh
+git clone https://github.com/phuong-tran/coakka-samples.git
+cd coakka-samples
+bash run.sh coakka-logger go basic
+bash run.sh coakka-logger go pressure
+```
 
-Current samples:
+Basic prints `emitted=1 delivered=1 dropped=0`. Pressure checks the
+257-byte refusal separately, then prints `emitted=2 delivered=2 dropped=6`
+for eight valid writes. Both programs read the accepted records before
+closing Logger. Here `delivered` counts queue reads. Confirm file writes
+or durable storage separately when your application forwards logs.
 
-- `basic`: install the public Go module into a temporary workspace, load the
-  embedded native logger, emit one record, drain it, and print counters
-- `pressure`: install the public Go module, fill a queue with capacity `2`,
-  observe rejected writes, drain the accepted records, and print dropped
-  counters
+## Use the module in your application
 
-Install the package through normal Go module resolution:
+From your own Go module, run
 
 ```sh
 go get github.com/phuong-tran/coakka-logger-go@v1.2.6
 ```
 
-Run:
+The [v1.2.6 release](https://github.com/phuong-tran/coakka-logger-go/blob/v1.2.6/RELEASE_NOTES.md)
+packages native Logger `1.2.1+f50756ebff0d` (ABI 10) for macOS ARM64,
+Linux ARM64 and x86-64, and Windows ARM64 and x86-64. Linux requires
+glibc 2.34 or newer and reports `git=unknown` in `ReadInfo`.
 
-```sh
-bash coakka-logger/go/basic/run.sh
-bash coakka-logger/go/pressure/run.sh
-```
+The [Go loader](https://github.com/phuong-tran/coakka-logger-go/blob/v1.2.6/native_resolver.go)
+uses `runtime.Caller` to find the library under the module's `native/`
+directory. The executable alone does not contain the library. For a
+`go build -trimpath` build or a machine without the original module
+cache, ship the matching library and set `COAKKA_LOGGER_LIB` to its
+absolute file path. See [Package for another machine](../../coakka-runtime/scenarios/stock-api-go/README.md#package-for-another-machine).
+
+The [Go Stock API](../../coakka-runtime/scenarios/stock-api-go/README.md)
+shows how an HTTP request can succeed even when Logger refuses a write.
+For a long-running service, [choose a log consumer](../../docs/coakka-logger/guides/ai-assisted-integration.md#run-a-long-lived-service).

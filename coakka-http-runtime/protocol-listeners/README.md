@@ -81,29 +81,56 @@ python3 -m venv .venv
 
 ## Go
 
-[Prepare the samples](#prepare-the-samples) and use Go 1.23 or newer.
-Download the v2.5.1 connector pinned in [go.mod](go/go.mod).
+Use Go 1.23+, cgo and a C11 compiler. On native Windows ARM64 use Go
+1.25.5+ and a matching compiler. The [listener](go/main.go) uses the
+[v2.5.1 module](go/go.mod) and the separate HTTP SDK 2.5.0.
+
+From the **Samples root**, run these commands in Bash. If you followed
+[Prepare the samples](#prepare-the-samples), return with `cd ../..` first.
+Choose a new directory for the SDK. If you already extracted SDK 2.5.0,
+skip the installer and point `COAKKA_HTTP_SDK` at its root.
 
 ```sh
-cd go
-go mod download
+bash scripts/install-go-http-sdk.sh "$HOME/coakka-http-sdk-2.5.0"
+export COAKKA_HTTP_SDK="$HOME/coakka-http-sdk-2.5.0"
+bash run.sh coakka-http-runtime go
 ```
 
-The Go module requires cgo, a C11 compiler and the separate
-[native SDK 2.5.0 for your platform](https://github.com/phuong-tran/coakka-http-runtime-go/releases/tag/v2.5.1).
-Check the SDK archive against `SHA256SUMS`, extract it and set `sdk` to the
-absolute directory containing `include` and `lib`. Keep the SDK in place while
-running the server. Build and run the server from the same `go` directory on
-Linux or macOS.
+The [installer](../../scripts/install-go-http-sdk.sh) selects the
+[release archive](https://github.com/phuong-tran/coakka-http-runtime-go/releases/tag/v2.5.1)
+for `go env GOOS GOARCH` and verifies its [SHA-256](../../scripts/go-http-sdk.sha256)
+before extraction. Keep the SDK in place. Use a path without commas,
+double quotes or newlines. The [launcher](../../scripts/run-go-http.sh)
+configures the include and library paths, including the DLL search path
+in Git Bash. It selects the Xcode SDK on macOS if `SDKROOT` is unset.
+
+Wait for `listening on 127.0.0.1:8080`. Make the
+[HTTP/1.1 request](#prepare-the-samples) in a second terminal, check
+for `hello` and stop with Ctrl+C. After [generating certificates](#try-https),
+choose `http2`, `http3` or `multi` on port 8443. From the Samples root run
+one mode at a time.
 
 ```sh
-CGO_ENABLED=1 CGO_CFLAGS="-I$sdk/include" \
-  CGO_LDFLAGS="-L$sdk/lib -Wl,-rpath,$sdk/lib" go build -o server .
-./server http1 "$certs"
+bash run.sh coakka-http-runtime go http2 "$PWD/http-test-tls"
+bash run.sh coakka-http-runtime go multi "$PWD/http-test-tls"
 ```
 
-For Windows, follow the compiler and DLL setup in the
-[Go installation guide](https://github.com/phuong-tran/coakka-publish/blob/main/coakka-http-runtime/go/README.md).
+To compile manually on macOS or Linux, start at the Samples root with
+`COAKKA_HTTP_SDK` set to an absolute path. Use `.` for the unused certificate
+directory in HTTP/1.1 mode.
+
+```sh
+cd coakka-http-runtime/protocol-listeners/go
+CGO_ENABLED=1 CGO_CFLAGS="\"-I$COAKKA_HTTP_SDK/include\"" \
+  CGO_LDFLAGS="\"-L$COAKKA_HTTP_SDK/lib\"" \
+  go build -mod=readonly -ldflags "-r \"$COAKKA_HTTP_SDK/lib\"" -o server .
+./server http1 .
+```
+
+Use the [Go installation guide](https://github.com/phuong-tran/coakka-publish/blob/main/coakka-http-runtime/go/README.md)
+for Windows PowerShell or compiler setup. The explicit `go smoke` command
+selects the archived 1.0.0 workflow. To run a self-checking service with a
+worker and Logger, try the [Go Stock API](../../coakka-runtime/scenarios/stock-api-go/README.md).
 
 ## Java and Kotlin
 

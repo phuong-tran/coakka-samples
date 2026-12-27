@@ -228,6 +228,65 @@ def check_python_examples(root):
                 raise ValueError(f"{path.relative_to(root)}: expected {pin}")
 
 
+def check_stock_launcher(directory, helper, *arguments):
+    launcher = directory / "run.sh"
+    calls = [
+        shlex.split(line, comments=True)
+        for line in launcher.read_text(encoding="utf-8").splitlines()
+        if line.lstrip().startswith("exec ")
+    ]
+    script = f"$project/../../../scripts/{helper}"
+    expected = ["exec", "bash", script, "$project", *arguments, "$@"]
+    if calls != [expected]:
+        raise ValueError(f"{launcher}: expected {helper} with forwarded arguments")
+
+
+def check_go_stock(root):
+    directory = root / RUNTIME / "scenarios/stock-api-go"
+    manifest = directory / "go.mod"
+    # Each published module has separate checksums for its archive and go.mod.
+    pins = {
+        "github.com/phuong-tran/coakka-http-runtime-go/v2 v2.5.1": (
+            "h1:cxURUwbIAqUemkzkNkR6BliLpsoQaJ0uNq4Iux7+BlU=",
+            "h1:2B9IEEQAK1NX0p5cVjjNvbcWv8EbxIAd6EojXeq1L3E=",
+        ),
+        "github.com/phuong-tran/coakka-logger-go v1.2.6": (
+            "h1:rCdD/Y2fM89yUgNFUy92g3icUH5JXnOmpDFrYjPYQts=",
+            "h1:UG6JKsPZtIHnpzFWBc6ce1uG/wZrm0c7sz0hO1Y2bKk=",
+        ),
+        "github.com/phuong-tran/coakka-runtime-go/v3 v3.4.1": (
+            "h1:32YB8qGRNpI1H+LXosrDNDCycJD588CVhmwRzIipFww=",
+            "h1:YbxEwaKnLkDglr5ztXvOKWYeUzJV5LCOMa7D6dJj4Po=",
+        ),
+    }
+    # Match this sample's single require block without invoking Go. A replace
+    # directive could select local code even if all public pins were present.
+    lines = [
+        " ".join(line.split())
+        for line in manifest.read_text(encoding="utf-8").splitlines()
+        if line.strip() and not line.lstrip().startswith("//")
+    ]
+    if (
+        lines[:3] != ["module example.com/stock-api-go", "go 1.23", "require ("]
+        or lines[-1] != ")"
+        or sorted(lines[3:-1]) != sorted(pins)
+    ):
+        raise ValueError(
+            f"{manifest.relative_to(root)}: expected example.com/stock-api-go, "
+            f"Go 1.23 and only {list(pins)}"
+        )
+
+    sums = directory / "go.sum"
+    expected = []
+    for pin, (archive, metadata) in pins.items():
+        expected.extend([f"{pin} {archive}", f"{pin}/go.mod {metadata}"])
+    if sorted(sums.read_text(encoding="utf-8").splitlines()) != sorted(expected):
+        raise ValueError(
+            f"{sums.relative_to(root)}: expected checksums for {list(pins)}"
+        )
+    check_stock_launcher(directory, "run-go-http.sh")
+
+
 def check_csharp_stock(root):
     directory = root / RUNTIME / "scenarios/stock-api-csharp"
     project = directory / "StockApi.csproj"
@@ -362,18 +421,7 @@ def check_jvm_examples(root):
         if len(deps) != len(pins) or set(deps) != set(pins):
             raise ValueError(f"{path}: expected dependencies {pins}")
         if main:
-            launcher = directory / "run.sh"
-            lines = launcher.read_text(encoding="utf-8").splitlines()
-            calls = [
-                shlex.split(line, comments=True)
-                for line in lines
-                if line.lstrip().startswith("exec ")
-            ]
-            helper = "$project/../../../scripts/run-jvm-http.sh"
-            if calls != [["exec", "bash", helper, "$project", main, "$@"]]:
-                raise ValueError(
-                    f"{launcher}: expected {main} with forwarded arguments"
-                )
+            check_stock_launcher(directory, "run-jvm-http.sh", main)
 
 
 def check_sources(root, rows):
@@ -386,6 +434,7 @@ def check_sources(root, rows):
     http = root / HTTP
     runtime = root / RUNTIME
     check_python_examples(root)
+    check_go_stock(root)
     check_csharp_stock(root)
     check_jvm_examples(root)
     stock = runtime / "scenarios/stock-check"
@@ -402,10 +451,15 @@ def check_sources(root, rows):
         runtime / "scenarios/stock-api-node/stock.test.mjs",
         runtime / "scenarios/stock-api-python/stock.py",
         runtime / "scenarios/stock-api-python/test_stock.py",
+        runtime / "scenarios/stock-api-go/main.go",
+        runtime / "scenarios/stock-api-go/checks.go",
+        runtime / "scenarios/stock-api-go/run.sh",
+        runtime / "scenarios/stock-api-go/package.sh",
         runtime / "scenarios/stock-api-csharp/Program.cs",
         runtime / "scenarios/stock-api-csharp/StockApi.cs",
         runtime / "scenarios/stock-api-java/src/main/java/Stock.java",
         runtime / "scenarios/stock-api-kotlin/src/main/kotlin/Stock.kt",
+        root / "scripts/run-go-http.sh",
         root / "scripts/run-jvm-http.sh",
         root / "coakka-logger/python/pressure/test_pressure.py",
     ):
@@ -619,7 +673,7 @@ def render(rows):
         "- [HTTP file desk](coakka-http-runtime/operations/README.md) serves a frontend and binary data. Try streaming, credential rotation, Inspect and recovery under load.",
         "- [Warehouse](coakka-runtime/scenarios/operations/README.md) routes stock changes, switches replicas and moves files and frames.",
         "- [Stock check](coakka-runtime/scenarios/stock-check/README.md) lets any host act as the caller or worker. Check both directions and failure outcomes.",
-        "- Stock API combines HTTP Runtime, Runtime and Logger in one process. Run [Java](coakka-runtime/scenarios/stock-api-java/README.md), [Kotlin](coakka-runtime/scenarios/stock-api-kotlin/README.md), [Python](coakka-runtime/scenarios/stock-api-python/README.md), [Node.js](coakka-runtime/scenarios/stock-api-node/README.md) or [C#](coakka-runtime/scenarios/stock-api-csharp/README.md). [Compare all five languages](coakka-runtime/scenarios/stock-api-python/README.md#compare-all-five-languages) to check four replies, three log records, body rejection and recovery after a missing route.",
+        "- Stock API combines HTTP Runtime, Runtime and Logger in one process. Run [Java](coakka-runtime/scenarios/stock-api-java/README.md), [Kotlin](coakka-runtime/scenarios/stock-api-kotlin/README.md), [Python](coakka-runtime/scenarios/stock-api-python/README.md), [Node.js](coakka-runtime/scenarios/stock-api-node/README.md), [C#](coakka-runtime/scenarios/stock-api-csharp/README.md) or [Go](coakka-runtime/scenarios/stock-api-go/README.md). [Compare all six languages](coakka-runtime/scenarios/stock-api-python/README.md#compare-all-six-languages) to check four replies, three log records, body rejection and recovery after a missing route.",
         "- [Checkout](coakka-runtime/scenarios/order-quote-node-python/README.md) connects Node.js and Python. Choose the checkout API to add HTTP Runtime and Logger.",
         "- [Classification](coakka-runtime/scenarios/python-inference/README.md) includes a Go or Kotlin caller, a Python worker and a deadline test.",
         "- [Camera](coakka-runtime/demos/rpi-camera/README.md) combines native streaming with a browser UI and needs Raspberry Pi hardware.",

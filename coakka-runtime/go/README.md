@@ -6,8 +6,10 @@ v3.4.1 module. The sample prints `accepted-hello`.
 The basic/deadletter/fanout wrappers remain controlled
 [local-module qualification](../../docs/coakka-runtime/previews/3.0.0/runtime-go-candidate.md).
 
-Go runtime v3 samples have a Go 1.22 compatibility floor. Use a currently
-supported Go release for production builds.
+Run `bash run.sh coakka-runtime go` from the Samples root with Go 1.22.12+
+and a C compiler. Native Windows ARM64 needs Go 1.25.5+ and a matching
+compiler. For an HTTP handler backed by a named worker and Logger, see
+the [Go Stock API](../scenarios/stock-api-go/README.md).
 
 ## Historical v1 walkthrough
 

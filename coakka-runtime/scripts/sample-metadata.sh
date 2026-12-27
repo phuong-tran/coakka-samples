@@ -10,6 +10,7 @@ COAKKA_RUNTIME_ADDON_NATIVE_ARTIFACT="runtime/native/releases/2.5.1+26f7944de4a4
 
 COAKKA_RUNTIME_SAMPLE_ROWS=(
   "runtime|csharp|registry-basic|Use CoAkka.Runtime 3.4.1 from NuGet for a C# request and reply"
+  "runtime|go|registry-basic|Use the public Go module v3.4.1 for a request and reply"
   "runtime|rust|registry-basic|Use crates.io for a Rust request and reply"
   "runtime|tauri|registry-basic|Use crates.io for a Tauri command without a window"
   "runtime|jvm|registry-basic|Maven Central request and reply. Use coakka-runtime kotlin or coakka-runtime java"
@@ -26,8 +27,9 @@ COAKKA_RUNTIME_SAMPLE_ROWS=(
   "runtime|tauri|intent-command|Legacy 3.3.2 archive. Run one intent through the Tauri-shaped Rust command bridge"
   "runtime|tauri|desktop-intent|Legacy 3.3.2 archive. Run the Tauri desktop intent app host smoke"
   "runtime|electron|basic|Run one renderer intent through the Electron main-process runtime bridge"
-  "runtime|go|basic|Run one local request/reply echo from Go"
-  "runtime|go|deadletter|Verify a missing Go route returns a matched deadletter"
+  "runtime|go|basic|Private Go candidate. Run one local request and reply"
+  "runtime|go|deadletter|Private Go candidate. Check a missing route and matched deadletter"
+  "runtime|go|replica-file-fanout|Private Go candidate. Send a file to replicas"
   "runtime|csharp|basic|Verify a private C# candidate from a local feed"
   "runtime|rust|basic|Legacy 3.3.2 archive. Run one local request/reply echo from Rust"
   "runtime|swift|basic|Run one local request/reply echo from Swift"

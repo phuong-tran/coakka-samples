@@ -16,6 +16,20 @@ Verify 413 without a handler ID. The application maps a valid worker
 reply to 200 or 404 and a delivery failure to 503. Check `BeginDrain`,
 `WaitDrained` and `Stop` before disposing the worker and logger.
 
+For [Go](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-http-runtime/protocol-listeners/README.md#go),
+install Go 1.23+, a C11 compiler and HTTP SDK 2.5.0. Use the `/v2` module
+at v2.5.1. Set `COAKKA_HTTP_SDK`, run `bash run.sh coakka-http-runtime go`
+and request `http://127.0.0.1:8080/hello` from another terminal. Expect
+200 and `hello`. Stop with Ctrl+C. The explicit `go smoke` command runs
+an archived example.
+
+The [Go Stock API](../../common/ai-assistants.md#go-stock-api) limits
+buffered bodies with `Limits.MaxRequestBodyBytes`. Read `Request.Bytes()`
+only for an admitted request. The application returns one `NewResponse`
+with the request ID. `Service.Close` drains HTTP. Inspect both its result
+and `PollError()`. When `CloseError.RuntimeRetained` is true, keep the
+owner and dependencies alive for a retry.
+
 Start a [JVM listener](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-http-runtime/protocol-listeners/README.md#java-and-kotlin)
 with `bash run.sh coakka-http-runtime java` or
 `bash run.sh coakka-http-runtime kotlin` from the Samples root.

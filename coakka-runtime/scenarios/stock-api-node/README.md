@@ -76,7 +76,7 @@ runs the same four requests. After installing both examples, use
 `test_stock.py --compare-node` with the Python example's interpreter to
 check the event order and the response associated with each log record.
 
-To include Java and Kotlin, [compare all five languages](../stock-api-python/README.md#compare-all-five-languages).
+To include Go, Java and Kotlin, [compare all six languages](../stock-api-python/README.md#compare-all-six-languages).
 
 ## Shutdown and next steps
 

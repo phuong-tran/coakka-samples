@@ -11,6 +11,12 @@ or [HTTP Runtime 2.5.2](../coakka-http-runtime/releases/2026-12-27-crates-io-coa
 from crates.io. [Tauri 3.4.2](../coakka-runtime/releases/2026-12-27-crates-io-coakka-runtime-tauri-3.4.2.md)
 uses the same Rust Runtime package. Cargo supplies the matching native library.
 
+For the [Go Stock API](ai-assistants.md#go-stock-api), use Go 1.23+
+and a C11 compiler. Install HTTP SDK 2.5.0 alongside the `/v2` module.
+Runtime `/v3` embeds its library. Logger ships a separate library in the
+module. [Package both external libraries](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-runtime/scenarios/stock-api-go/README.md#package-for-another-machine)
+with the executable before moving it to another machine.
+
 The [Java](ai-assistants.md#java-stock-api) and
 [Kotlin](ai-assistants.md#kotlin-stock-api) Stock API projects use
 `io.github.phuong-tran.coakka` on Maven Central. Install JDK 17 and
@@ -94,7 +100,7 @@ Each first run shows the prerequisites, command and expected result.
 | Python | [`python -m pip install coakka-logger==1.2.2`](https://pypi.org/project/coakka-logger/1.2.2/) | [Run the sample](https://github.com/phuong-tran/coakka-samples/tree/main/coakka-logger/python/basic) |
 | C# / .NET | [`dotnet add package CoAkka.Logger --version 1.2.3`](https://www.nuget.org/packages/CoAkka.Logger/1.2.3) | [Run the sample](https://github.com/phuong-tran/coakka-samples/tree/main/coakka-logger/csharp/basic) |
 | Java / Kotlin | [`io.github.phuong-tran.coakka:logger:1.2.2`](https://central.sonatype.com/artifact/io.github.phuong-tran.coakka/logger/1.2.2) | [Run the sample](https://github.com/phuong-tran/coakka-samples/tree/main/coakka-logger/jvm) |
-| Go | [`go get github.com/phuong-tran/coakka-logger-go@v1.2.6`](https://pkg.go.dev/github.com/phuong-tran/coakka-logger-go@v1.2.6) | [Run the sample](https://github.com/phuong-tran/coakka-samples/tree/main/coakka-logger/go/basic) |
+| Go | [`go get github.com/phuong-tran/coakka-logger-go@v1.2.6`](https://pkg.go.dev/github.com/phuong-tran/coakka-logger-go@v1.2.6) | [Run the sample](https://github.com/phuong-tran/coakka-samples/tree/main/coakka-logger/go) |
 | Swift | [`.package(url: "https://github.com/phuong-tran/coakka-logger-swift.git", exact: "1.2.2")`](https://github.com/phuong-tran/coakka-logger-swift/releases/tag/v1.2.2) | [Run the sample](https://github.com/phuong-tran/coakka-samples/tree/main/coakka-logger/swift/basic) |
 
 <!-- /package-catalog -->

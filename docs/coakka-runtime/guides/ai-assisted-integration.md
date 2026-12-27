@@ -8,6 +8,13 @@ the runnable sample for a language.
 This guide covers **CoAkka Runtime** for named handlers, messages, File
 Lane and Stream Lane. For a listener, an outbound HTTP call, SSE or
 WebSocket, follow [AI-assisted HTTP integration](../../coakka-http-runtime/guides/ai-assisted-integration.md).
+For a Go failure check, run [stock-check](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-runtime/scenarios/stock-check/README.md)
+in `coakka-runtime/scenarios/stock-check/go` with
+`go run -mod=readonly . miss`. Inspect `*DeadletterError` using `errors.As`.
+Expect `ROUTE_MISS` and `PASS miss`. A successful worker reply containing
+`unknown` does not count as a delivery failure. Keep the host open while
+HTTP handlers can still issue requests. Return cleanup errors to the caller.
+
 In a JVM application, keep one Runtime owner per process. A framework
 adapter may already own startup. The Java and Kotlin first runs use
 JDK 17 and the Gradle wrapper. The Stock API projects use Maven.
@@ -161,7 +168,7 @@ terminal outcomes.
 | Python | [Runtime first run](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-runtime/python/registry-basic/README.md) and [Stock API](../../common/ai-assistants.md#one-process-with-python) | Import `coakka_v2_connector` from the PyPI installation. Close subscriptions before the host. Keep the host available until HTTP drains. |
 | Node.js | `coakka-runtime/node/registry-basic` | The Node process owns runtime lifecycle; do not move blocking control work onto request callbacks. |
 | Bun | `coakka-runtime/bun/registry-basic` | Use the Bun package and its exported surface; do not substitute Node-only loader assumptions. |
-| Go | `coakka-runtime/go/registry-basic` | Start one runtime host per process and defer close. |
+| Go | [Public first run](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-runtime/go/registry-basic/README.md) and [Stock API](../../common/ai-assistants.md#go-stock-api) | Use `bash run.sh coakka-runtime go` for `/v3@v3.4.1`. Register `inventory.lookup` with `RegisterPayloadHandler`. Check `AskPayload`, `ClientStats` and `Stats` before closing the host. |
 | C# | [NuGet first run](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-runtime/csharp/registry-basic/README.md) and [Stock API](../../common/ai-assistants.md#csharp-stock-api) | Run `bash run.sh coakka-runtime csharp`. In the Stock API, `AskPayload` sends bytes to the named handler. Check `Stats()` and `ClientStats()` for a route miss and its matched deadletter. Dispose the host after HTTP drains. |
 | Rust | [`coakka-runtime/rust/registry-basic`](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-runtime/rust/registry-basic/README.md) | Use `coakka-runtime-rust` 3.4.2, the `coakka_runtime` import and the bundled Core 3.4 library. Handle the reply or error before dropping the host. |
 | Swift | `coakka-runtime/swift/registry-basic` | Use the exact SwiftPM tag and check the platform evidence separately. |

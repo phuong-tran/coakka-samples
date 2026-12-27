@@ -27,7 +27,7 @@ expected output details.
 | Bun | public | `bash run.sh coakka-runtime bun basic` | Uses the published Bun package. |
 | Electron | public | `bash run.sh coakka-runtime electron basic` | Renderer sends intent through preload/IPC; Electron main owns runtime execution. |
 | Tauri | crates.io | [Tauri 3.4.2 command](../../../coakka-runtime/tauri/registry-basic/README.md) | The Rust host owns the dispatcher and command permissions. |
-| Go | public | `bash run.sh coakka-runtime go basic` | Includes basic and deadletter samples. |
+| Go | Go module v3.4.1 | `bash run.sh coakka-runtime go` | [Public first run](../../../coakka-runtime/go/registry-basic/README.md). Explicit `go basic` and `go deadletter` require a private candidate. |
 | C# | NuGet 3.4.1 | `bash run.sh coakka-runtime csharp` | [Run the public project](../../../coakka-runtime/csharp/registry-basic/README.md) with the .NET 8 runtime and SDK 8 or later. The separate `csharp basic` command requires a private feed. |
 | Rust | crates.io 3.4.2 | `cargo run --locked` in [`coakka-runtime/rust/registry-basic`](../../../coakka-runtime/rust/registry-basic/README.md) | Cargo selects the matching Core 3.4 library. |
 | Rust (legacy) | source archive 3.3.2 | `bash run.sh coakka-runtime rust basic` | This example uses the Core 3.3 library in its pinned archive. |
@@ -46,7 +46,7 @@ expected output details.
 | Bun | public | `bash run.sh coakka-logger bun basic` | Uses the published Bun logger package. |
 | Electron | public | `bash run.sh coakka-logger electron basic` | Renderer sends log intent through preload/IPC; Electron main owns logging. |
 | Tauri | public source sample | `bash run.sh coakka-logger tauri basic` | Proves the Rust command boundary used by a Tauri app. |
-| Go | public | `bash run.sh coakka-logger go basic` | Includes basic and pressure samples. |
+| Go | Go module v1.2.6 | `bash run.sh coakka-logger go` | Append `pressure` to check a full queue and an oversized record separately. |
 | C# | public | `bash run.sh coakka-logger csharp basic` | Uses the public .NET logger package. |
 | Rust | public | `bash run.sh coakka-logger rust basic` | Uses the public Rust logger package shape. |
 | Swift | public | `bash run.sh coakka-logger swift basic` | Uses the public SwiftPM tag for macOS ARM64. |
@@ -68,6 +68,7 @@ expected output details.
 
 | Lane | Status | First command | Notes |
 | --- | --- | --- | --- |
+| [Go Stock API](../../../coakka-runtime/scenarios/stock-api-go/README.md) | Go modules and HTTP SDK 2.5.0 | `bash coakka-runtime/scenarios/stock-api-go/run.sh` | Set `COAKKA_HTTP_SDK` first. Add `--failures` to check rejection and recovery. |
 | JVM Stock API | Maven Central | `bash coakka-runtime/scenarios/stock-api-java/run.sh` | Use [Java](../../../coakka-runtime/scenarios/stock-api-java/README.md) or [Kotlin](../../../coakka-runtime/scenarios/stock-api-kotlin/README.md) with JDK 17 and Maven. Add `--failures` to check rejection and recovery. |
 | Node.js -> Python container | public Docker Hub images | `bash run.sh coakka-runtime containers node-python` | Browser-visible cross-process runtime sample. |
 | Customer CRUD scenarios | public | `bash run.sh scenarios check` | Framework and desktop-local workflow shapes. |
@@ -75,6 +76,11 @@ expected output details.
 | Benchmark smoke | manual workflow | `python3 coakka-runtime/bench/run_smoke_load.py --profile runtime-native-pressure` | Regression evidence, not the primary product claim. |
 
 ## HTTP Runtime examples
+
+For [Go](../../../coakka-http-runtime/protocol-listeners/README.md#go),
+use Go 1.23+, a C11 compiler and HTTP SDK 2.5.0. Set `COAKKA_HTTP_SDK`
+and start `bash run.sh coakka-http-runtime go` for `/v2@v2.5.1`.
+The explicit `go smoke` command selects an archived 1.0.0 example.
 
 For [Java and Kotlin](../../../coakka-http-runtime/protocol-listeners/README.md#java-and-kotlin),
 use JDK 17 and Maven. Run `bash run.sh coakka-http-runtime java` or
@@ -117,8 +123,8 @@ installs it.
 
 The npm package-manager lane is current for Node.js, Bun, and Electron
 coakka-runtime/logger packages, so those JavaScript samples install registry
-coordinates. The legacy Go sample runners pin
-`github.com/phuong-tran/coakka-runtime-go@v1.8.2` and
+coordinates. Public Go launchers use `github.com/phuong-tran/coakka-runtime-go/v3@v3.4.1`,
+`github.com/phuong-tran/coakka-http-runtime-go/v2@v2.5.1` and
 `github.com/phuong-tran/coakka-logger-go@v1.2.6`. The legacy Swift Runtime sample pins
 `github.com/phuong-tran/coakka-runtime-swift@2.5.2`, which carries all five
 runtime native payloads and has Swift execution evidence on macOS ARM64. The

@@ -21,7 +21,7 @@ examples show how to submit, read and count records, then test what happens
 when producers get ahead of the consumer. Logger can be used independently
 of CoAkka Runtime and CoAkka HTTP Runtime.
 
-Try the Stock API in [Java](../coakka-runtime/scenarios/stock-api-java/README.md), [Kotlin](../coakka-runtime/scenarios/stock-api-kotlin/README.md), [C#](../coakka-runtime/scenarios/stock-api-csharp/README.md), [Python](../coakka-runtime/scenarios/stock-api-python/README.md)
+Try the Stock API in [Go](../coakka-runtime/scenarios/stock-api-go/README.md), [Java](../coakka-runtime/scenarios/stock-api-java/README.md), [Kotlin](../coakka-runtime/scenarios/stock-api-kotlin/README.md), [C#](../coakka-runtime/scenarios/stock-api-csharp/README.md), [Python](../coakka-runtime/scenarios/stock-api-python/README.md)
 or [Node.js](../coakka-runtime/scenarios/stock-api-node/README.md)
 to see how queue pressure affects logging during real HTTP requests.
 

@@ -75,6 +75,8 @@ If you changed a runnable sample, also run the narrowest relevant sample smoke.
 Examples:
 
 ```sh
+bash run.sh coakka-runtime go
+bash run.sh coakka-logger go pressure
 bash run.sh coakka-runtime java
 bash run.sh coakka-runtime kotlin
 bash run.sh coakka-runtime containers node-python smoke

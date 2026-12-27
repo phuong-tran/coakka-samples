@@ -1,0 +1,6 @@
+github.com/phuong-tran/coakka-http-runtime-go/v2 v2.5.1 h1:cxURUwbIAqUemkzkNkR6BliLpsoQaJ0uNq4Iux7+BlU=
+github.com/phuong-tran/coakka-http-runtime-go/v2 v2.5.1/go.mod h1:2B9IEEQAK1NX0p5cVjjNvbcWv8EbxIAd6EojXeq1L3E=
+github.com/phuong-tran/coakka-logger-go v1.2.6 h1:rCdD/Y2fM89yUgNFUy92g3icUH5JXnOmpDFrYjPYQts=
+github.com/phuong-tran/coakka-logger-go v1.2.6/go.mod h1:UG6JKsPZtIHnpzFWBc6ce1uG/wZrm0c7sz0hO1Y2bKk=
+github.com/phuong-tran/coakka-runtime-go/v3 v3.4.1 h1:32YB8qGRNpI1H+LXosrDNDCycJD588CVhmwRzIipFww=
+github.com/phuong-tran/coakka-runtime-go/v3 v3.4.1/go.mod h1:YbxEwaKnLkDglr5ztXvOKWYeUzJV5LCOMa7D6dJj4Po=

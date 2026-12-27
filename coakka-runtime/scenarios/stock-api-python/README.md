@@ -100,17 +100,23 @@ On Windows, use `.venv\Scripts\python.exe` for the second command.
 The check replaces each UUID with its request number before comparing
 events. A record associated with the wrong response fails the check.
 
-## Compare all five languages
+## Compare all six languages
 
 Run this optional check with CPython 3.11+ and pip, Node.js 22+ and npm,
-the .NET 8 runtime and an SDK of version 8 or later, JDK 17 and Maven.
+the .NET 8 runtime and an SDK of version 8 or later, JDK 17, Maven, Go 1.23+ and a C11 compiler for cgo.
+Use Go 1.25.5+ on native Windows ARM64.
 Use the same JDK for Maven and `java`. From the root of `coakka-samples`,
 prepare [Java](../stock-api-java/README.md), [Kotlin](../stock-api-kotlin/README.md),
-[C#](../stock-api-csharp/README.md), [Node.js](../stock-api-node/README.md)
-and Python before running the comparison.
+[C#](../stock-api-csharp/README.md), [Node.js](../stock-api-node/README.md),
+[Go](../stock-api-go/README.md) and Python. Use Bash for the commands below.
+If you already have HTTP SDK 2.5.0, skip installation and export its path.
+If you built the Go bundle already, skip its packaging step.
 
 ```sh
+bash scripts/install-go-http-sdk.sh "$HOME/coakka-http-sdk-2.5.0"
+export COAKKA_HTTP_SDK="$HOME/coakka-http-sdk-2.5.0"
 cd coakka-runtime/scenarios
+bash stock-api-go/package.sh
 mvn -f stock-api-java/pom.xml compile
 mvn -f stock-api-kotlin/pom.xml compile
 dotnet restore stock-api-csharp --locked-mode
@@ -124,13 +130,25 @@ python3 -m venv .venv
 
 On Windows, use `py -3.11` to create the environment and
 `.venv\Scripts\python.exe` in place of `.venv/bin/python`.
-Use `--compare-java` or `--compare-kotlin` instead of `--compare-all`
-to compare just that JVM sample with Python. Build only the selected projects.
+Use `--compare-java`, `--compare-kotlin` or `--compare-go` instead of
+`--compare-all` to compare just that example with Python. Build only
+the selected projects. For a relocated bundle, pass the executable path
+after `--compare-go`.
 
 Expect two `PASS` lines. [The check](test_stock.py) runs each program
 twice, allowing 15 seconds per process. It maps each unique UUID to a
 request number, then checks status codes, bodies, log order and IDs,
 counters, empty standard error and a clean exit against the same expectations.
+
+## Compare all five languages
+
+To repeat the original Python, Node.js, C#, Java and Kotlin comparison,
+follow the steps above without the Go SDK and packaging steps. From
+`stock-api-python`, select those four peers explicitly.
+
+```sh
+.venv/bin/python test_stock.py --compare-node --compare-java --compare-kotlin --compare-csharp ../stock-api-csharp/bin/Release/net8.0/StockApi.dll
+```
 
 ## Shutdown and next steps
 

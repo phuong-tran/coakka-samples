@@ -24,11 +24,8 @@ bash "${script_dir}/node/basic/run.sh"
 echo "[runtime/run-all] Node deadletter"
 bash "${script_dir}/node/deadletter/run.sh"
 
-echo "[runtime/run-all] Go basic"
-bash "${script_dir}/go/basic/run.sh"
-
-echo "[runtime/run-all] Go deadletter"
-bash "${script_dir}/go/deadletter/run.sh"
+echo "[runtime/run-all] Go registry-basic"
+bash "${script_dir}/go/registry-basic/run.sh"
 
 echo "[runtime/run-all] C# registry-basic"
 bash "${script_dir}/csharp/registry-basic/run.sh"

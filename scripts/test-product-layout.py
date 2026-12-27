@@ -26,10 +26,14 @@ class ProductLayoutControls(unittest.TestCase):
             "scripts/sample-metadata.sh",
             "coakka-http-runtime/run.sh",
             "scripts/run-jvm-http.sh",
+            "scripts/run-go-http.sh",
+            "scripts/install-go-http-sdk.sh",
+            "scripts/go-http-sdk.sha256",
             "coakka-runtime/run.sh",
             "coakka-runtime/run-all.sh",
             "coakka-runtime/scripts/sample-metadata.sh",
             "coakka-runtime/jvm/registry-basic/run.sh",
+            "coakka-runtime/go/registry-basic/run.sh",
             "coakka-runtime/csharp/registry-basic/run.sh",
             "coakka-logger/run.sh",
             "coakka-logger/scripts/sample-metadata.sh",
@@ -42,6 +46,12 @@ class ProductLayoutControls(unittest.TestCase):
             "coakka-runtime/tauri/registry-basic",
             "coakka-runtime/csharp/basic",
             "coakka-http-runtime/kotlin",
+            "coakka-http-runtime/go",
+            "coakka-runtime/go/basic",
+            "coakka-runtime/go/deadletter",
+            "coakka-runtime/go/replica-file-fanout",
+            "coakka-logger/go/basic",
+            "coakka-logger/go/pressure",
             "coakka-runtime/jvm/basic",
             "coakka-runtime/jvm/java-basic",
             "coakka-runtime/jvm/deadletter",
@@ -70,7 +80,10 @@ class ProductLayoutControls(unittest.TestCase):
         gradlew = self.repo / "gradlew"
         gradlew.write_text('#!/usr/bin/env bash\npwd -P\nprintf "%s\\n" "$@"\n')
         gradlew.chmod(0o755)
-        (self.repo / "coakka-http-runtime/protocol-listeners").mkdir()
+        (self.repo / "coakka-http-runtime/protocol-listeners/go").mkdir(parents=True)
+        self.sdk = self.cwd / "http sdk"
+        self.stub_command("go", 'pwd -P\nprintf "%s\\n" "$@"')
+        self.stub_command("uname", "echo Linux")
         self.java_home = self.work / "test JDK"
         (self.java_home / "bin").mkdir(parents=True)
         self.stub_command("mvn", 'pwd -P\nprintf "%s\\n" mvn "$@"')
@@ -93,6 +106,8 @@ class ProductLayoutControls(unittest.TestCase):
         # A caller's real checkout must never replace this test's stub runner.
         env = os.environ.copy()
         env.pop("COAKKA_PUBLISH_ROOT", None)
+        env.pop("SDKROOT", None)
+        env["COAKKA_HTTP_SDK"] = self.sdk.name
         env["JAVA_HOME"] = str(self.java_home.resolve())
         env["PATH"] = str(self.work.resolve()) + os.pathsep + env["PATH"]
         return subprocess.run(
@@ -138,6 +153,269 @@ class ProductLayoutControls(unittest.TestCase):
             self.assertNotEqual(
                 self.run_entry(product, language, "missing").returncode, 0
             )
+
+    def test_go_doctor_checks_runtime_patch_floor(self) -> None:
+        # Keep the doctor's other toolchain probes offline and independent of the host.
+        tools = self.work / "doctor-tools"
+        tools.mkdir()
+        for utility in ("bash", "cat", "dirname", "head", "sed"):
+            (tools / utility).symlink_to(shutil.which(utility))
+        for version, platform, warning in (
+            ("1.22.11", "darwin/arm64", "1.22.12"),
+            ("1.22.12", "darwin/arm64", ""),
+            ("1.25.4", "windows/arm64", "1.25.5"),
+            ("1.25.5", "windows/arm64", ""),
+        ):
+            with self.subTest(version=version, platform=platform):
+                self.stub_command(
+                    "doctor-tools/go", f"echo go version go{version} {platform}"
+                )
+                result = subprocess.run(
+                    ["bash", str(REPO / "run.sh"), "doctor"],
+                    env={
+                        "PATH": str(tools),
+                        "COAKKA_PUBLISH_ROOT": str(self.cwd / "absent"),
+                    },
+                    cwd=self.cwd,
+                    capture_output=True,
+                    text=True,
+                    check=True,
+                    timeout=10,
+                )
+                warnings = [
+                    row
+                    for row in result.stdout.splitlines()
+                    if row.startswith("[warn]") and "Runtime v3" in row
+                ]
+                if warning:
+                    self.assertIn(f"expect {warning} or newer", "\n".join(warnings))
+                else:
+                    self.assertEqual(warnings, [])
+
+    def test_go_runtime_uses_public_module_and_selected_macos_sdk(self) -> None:
+        path = "coakka-runtime/go/registry-basic"
+        self.stub_command("uname", "echo Darwin")
+        self.stub_command("xcrun", 'echo "/test Xcode/macOS.sdk"')
+        self.stub_command(
+            "go", 'pwd -P\nprintf "%s\\n" "$@" "$SDKROOT" "$GOWORK" "$CGO_ENABLED"'
+        )
+        for args in (
+            ("coakka-runtime", "go"),
+            ("coakka-runtime", "go", "registry-basic"),
+            (path,),
+        ):
+            with self.subTest(args=args):
+                result = self.run_entry(*args)
+                self.assertEqual(result.returncode, 0, result.stderr)
+                self.assertEqual(
+                    result.stdout.splitlines(),
+                    [
+                        str(self.repo.resolve() / path),
+                        "run",
+                        "-mod=readonly",
+                        ".",
+                        "/test Xcode/macOS.sdk",
+                        "off",
+                        "1",
+                    ],
+                )
+
+    def test_go_sdk_refuses_bad_archives_before_unpacking(self) -> None:
+        self.stub_command(
+            "go", 'case "$2" in GOOS) echo darwin ;; GOARCH) echo arm64 ;; esac'
+        )
+        self.stub_command(
+            "curl",
+            'while [[ $# -gt 0 && "$1" != -o ]]; do shift; done\n'
+            'printf "modified archive" > "$2"',
+        )
+        self.stub_command("tar", 'touch "$EXTRACTION_STARTED"; exit 51')
+        marker = self.work / "unexpected extraction"
+        env = dict(
+            os.environ,
+            PATH=str(self.work) + os.pathsep + os.environ["PATH"],
+            EXTRACTION_STARTED=str(marker),
+        )
+        script = self.repo / "scripts/install-go-http-sdk.sh"
+        dest = self.cwd / "new sdk"
+        result = subprocess.run(
+            ["bash", str(script), str(dest)],
+            cwd=self.cwd,
+            env=env,
+            capture_output=True,
+            text=True,
+            timeout=10,
+            check=False,
+        )
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn(
+            "coakka-http-runtime-native-2.5.0-macos-aarch64.tar.gz",
+            result.stdout + result.stderr,
+        )
+        self.assertFalse(marker.exists())
+        self.assertFalse(dest.exists())
+        self.assertEqual(list(self.cwd.glob(".coakka-http-sdk.*")), [])
+
+    def test_go_runtime_batch_skips_private_examples(self) -> None:
+        for name in (
+            "python/basic",
+            "python/deadletter",
+            "python/hot-reload",
+            "node/deadletter",
+        ):
+            directory = self.repo / "coakka-runtime" / name
+            directory.mkdir(parents=True)
+            (directory / "run.sh").write_text("exit 0\n")
+        (self.repo / "coakka-runtime/csharp/registry-basic/run.sh").write_text(
+            "exit 42\n"
+        )
+        result = self.run_entry("coakka-runtime", "all")
+        self.assertEqual(result.returncode, 42, result.stderr)
+        self.assertIn(
+            str(self.repo.resolve() / "coakka-runtime/go/registry-basic"), result.stdout
+        )
+        for name in ("basic", "deadletter", "replica-file-fanout"):
+            path = f"coakka-runtime/go/{name}"
+            self.assertNotIn(path, result.stdout)
+            explicit = self.run_entry("coakka-runtime", "go", name)
+            self.assertEqual(explicit.returncode, 0, explicit.stderr)
+            self.assertEqual(explicit.stdout.splitlines(), [path])
+
+    def test_go_logger_defaults_to_basic_and_accepts_pressure(self) -> None:
+        for sample in ("basic", "pressure"):
+            path = f"coakka-logger/go/{sample}"
+            commands = [("coakka-logger", "go", sample), (path,)]
+            if sample == "basic":
+                commands.append(("coakka-logger", "go"))
+            for args in commands:
+                with self.subTest(args=args):
+                    result = self.run_entry(*args)
+                    self.assertEqual(result.returncode, 0, result.stderr)
+                    self.assertEqual(result.stdout.splitlines(), [path])
+
+    def make_go_sdk(self) -> None:
+        header = self.sdk / "include/coakka/http/host.h"
+        header.parent.mkdir(parents=True)
+        header.touch()
+        (self.sdk / "lib").mkdir()
+
+    def test_go_http_preserves_sdk_and_certificate_paths(self) -> None:
+        self.make_go_sdk()
+        self.stub_command("uname", "echo Linux")
+        self.stub_command(
+            "go",
+            r"""pwd -P
+printf "%s\n" "$@" "$CGO_CFLAGS" "$CGO_LDFLAGS"
+cat > build/local-go-sample <<'EOF'
+#!/usr/bin/env bash
+printf "%s\n" "$@"
+EOF
+chmod +x build/local-go-sample""",
+        )
+        certificates = self.cwd / "test certificates"
+        certificates.mkdir()
+        sdk = self.sdk.resolve()
+        project = self.repo.resolve() / "coakka-http-runtime/protocol-listeners/go"
+        for mode in ("", "http1", "http2", "http3", "multi"):
+            args = ["coakka-http-runtime", "go"]
+            directory = "."
+            if mode:
+                args.append(mode)
+            if mode in ("http2", "http3", "multi"):
+                args.append(certificates.name)
+                directory = str(certificates.resolve())
+            with self.subTest(args=args):
+                result = self.run_entry(*args)
+                self.assertEqual(result.returncode, 0, result.stderr)
+                self.assertEqual(
+                    result.stdout.splitlines(),
+                    [
+                        str(project),
+                        "build",
+                        "-mod=readonly",
+                        "-ldflags",
+                        f'-r "{sdk}/lib"',
+                        "-o",
+                        "build/local-go-sample",
+                        ".",
+                        f'"-I{sdk}/include"',
+                        f'"-L{sdk}/lib"',
+                        mode or "http1",
+                        directory,
+                    ],
+                )
+
+    def test_go_http_windows_uses_sdk_bin_for_dlls(self) -> None:
+        self.make_go_sdk()
+        self.stub_command("uname", "echo MINGW64_NT")
+        self.stub_command("cygpath", 'echo "C:/http sdk"')
+        self.stub_command(
+            "go",
+            r"""printf "%s\n" "${PATH%%:*}" "$CGO_CFLAGS" "$CGO_LDFLAGS"
+printf '#!/usr/bin/env bash\nexit 0\n' > build/local-go-sample.exe
+chmod +x build/local-go-sample.exe""",
+        )
+        result = self.run_entry("coakka-http-runtime/go")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(
+            result.stdout.splitlines(),
+            [
+                str(self.sdk.resolve() / "bin"),
+                '"-IC:/http sdk/include"',
+                '"-LC:/http sdk/lib"',
+            ],
+        )
+
+    def test_go_http_does_not_start_a_previous_binary_on_build_error(self) -> None:
+        self.make_go_sdk()
+        self.stub_command("go", "exit 27")
+        (self.repo / "coakka-http-runtime/protocol-listeners/go/build").mkdir()
+        self.stub_command(
+            "repository/coakka-http-runtime/protocol-listeners/go/build/local-go-sample",
+            "echo stale",
+        )
+        result = self.run_entry("coakka-http-runtime", "go")
+        self.assertEqual(result.returncode, 27, result.stderr)
+        self.assertNotIn("stale", result.stdout)
+
+    def test_go_http_archive_commands_still_use_historical_runner(self) -> None:
+        for command in (
+            "check",
+            "smoke",
+            "run",
+            "adverse-smoke",
+            "security-smoke",
+            "tuning-smoke",
+        ):
+            with self.subTest(command=command):
+                result = self.run_entry("coakka-http-runtime", "go", command)
+                self.assertEqual(result.returncode, 0, result.stderr)
+                self.assertEqual(
+                    result.stdout.splitlines(), ["coakka-http-runtime/go", command]
+                )
+
+    def test_go_missing_sdk_and_invalid_selectors_fail_before_launch(self) -> None:
+        result = self.run_entry("coakka-http-runtime", "go")
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("COAKKA_HTTP_SDK", result.stderr)
+        self.assertEqual(result.stdout, "")
+        self.make_go_sdk()
+        for args in (
+            ("coakka-runtime", "go", "missing"),
+            ("coakka-runtime", "go", "registry-basic", "extra"),
+            ("coakka-logger", "go", "missing"),
+            ("coakka-logger", "go", "pressure", "extra"),
+            ("coakka-http-runtime", "go", "java-smoke"),
+            ("coakka-http-runtime", "go", "smoke", "extra"),
+            ("coakka-http-runtime", "go", "http1", "extra"),
+            ("coakka-http-runtime", "go", "http2"),
+            ("coakka-http-runtime", "go", "http3", "missing"),
+            ("coakka-http-runtime", "go", "multi"),
+        ):
+            with self.subTest(args=args):
+                result = self.run_entry(*args)
+                self.assertNotEqual(result.returncode, 0)
+                self.assertEqual(result.stdout, "")
 
     def test_runtime_jvm_uses_standalone_maven_central_project(self) -> None:
         project = "coakka-runtime/jvm/registry-basic"
@@ -343,6 +621,10 @@ class ProductLayoutControls(unittest.TestCase):
         self.assertIn("coakka-runtime/csharp/registry-basic", result.stdout)
         self.assertIn("coakka-runtime/csharp/basic", result.stdout)
         self.assertIn("coakka-runtime/jvm/registry-basic", result.stdout)
+        self.assertIn("coakka-runtime/go/registry-basic", result.stdout)
+        self.assertIn("coakka-http-runtime/go", result.stdout)
+        self.assertIn("coakka-logger/go/pressure", result.stdout)
+        self.assertRegex(result.stdout, r"coakka-runtime/go/basic\s+Private Go candidate")
         self.assertRegex(result.stdout, r"coakka-runtime/jvm/basic\s+Private JVM candidate")
         self.assertIn("coakka-http-runtime/java", result.stdout)
         self.assertIn("coakka-http-runtime/kotlin", result.stdout)

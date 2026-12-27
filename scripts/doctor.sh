@@ -64,7 +64,7 @@ check_command() {
   fi
 }
 
-command_major_minor() {
+command_version_fields() {
   case "$1" in
     java)
       java -version 2>&1 | sed -n '1s/.*version "\([0-9][0-9]*\).*/\1 0/p'
@@ -76,7 +76,7 @@ command_major_minor() {
       node -p 'process.versions.node.split(".").slice(0, 2).join(" ")'
       ;;
     go)
-      go version | sed -n 's/.* go\([0-9][0-9]*\)\.\([0-9][0-9]*\).*/\1 \2/p'
+      go version | sed -En 's/.* go([0-9]+)\.([0-9]+)(\.([0-9]+))?.*/\1 \2 \4/p'
       ;;
     dotnet)
       dotnet --version | sed -n 's/^\([0-9][0-9]*\)\.\([0-9][0-9]*\).*/\1 \2/p'
@@ -95,21 +95,23 @@ check_minimum_version() {
   local label="$2"
   local min_major="$3"
   local min_minor="$4"
-  local version major minor
+  local min_patch="${5:-0}"
+  local version major minor patch
 
   if ! command -v "${command_name}" >/dev/null 2>&1; then
     return 0
   fi
 
-  version="$(command_major_minor "${command_name}")"
+  version="$(command_version_fields "${command_name}")"
   if [[ -z "${version}" ]]; then
     printf '[warn]    %-8s could not parse version for %s\n' "${command_name}" "${label}"
     return 0
   fi
 
-  read -r major minor <<<"${version}"
-  if (( major < min_major || (major == min_major && minor < min_minor) )); then
-    printf '[warn]    %-8s %s expect %s.%s or newer\n' "${command_name}" "${label}" "${min_major}" "${min_minor}"
+  read -r major minor patch <<<"${version}"
+  if (( major < min_major || (major == min_major && minor < min_minor) ||
+        (major == min_major && minor == min_minor && patch < min_patch) )); then
+    printf '[warn]    %-8s %s expect %s.%s%s or newer\n' "${command_name}" "${label}" "${min_major}" "${min_minor}" "${5:+.$5}"
   fi
 }
 
@@ -222,7 +224,7 @@ check_command mvn "JVM protocol listeners" "Use Maven for automatic setup or fol
 check_command python3 "Python samples" "Install Python 3.11 or newer."
 check_command node "Node.js samples" "Install Node.js 20 or newer."
 check_command npm "Node.js samples" "Install npm."
-check_command go "Go samples" "Use Go 1.18+ for Logger, 1.22+ for Runtime and 1.23+ for HTTP protocol listeners."
+check_command go "Go samples" "Use Go 1.18+ for Logger, 1.22.12+ for Runtime and 1.23+ for HTTP and Stock API. Runtime on Windows ARM64 needs 1.25.5+."
 check_command dotnet "C# Runtime and Logger samples" "Install .NET SDK 8 or newer."
 check_command zig "Zig logger and runtime samples" "Install Zig 0.16 or newer."
 check_command mojo "Mojo logger and runtime samples" "Install Mojo 1.0 beta or newer."
@@ -236,8 +238,12 @@ check_minimum_version java "JVM samples" 17 0
 check_minimum_version python3 "Python samples" 3 11
 check_minimum_version node "Node.js samples" 20 0
 check_minimum_version go "Go logger samples" 1 18
-check_minimum_version go "HTTP protocol listeners" 1 23
-check_minimum_version go "Go runtime v2 samples" 1 22
+check_minimum_version go "HTTP protocol listeners and Stock API" 1 23
+if command -v go >/dev/null && [[ "$(go version)" == *windows/arm64 ]]; then
+  check_minimum_version go "Runtime v3 samples on Windows ARM64" 1 25 5
+else
+  check_minimum_version go "Runtime v3 samples" 1 22 12
+fi
 check_minimum_version dotnet "C# runtime samples" 10 0
 check_minimum_version zig "Zig logger and runtime samples" 0 16
 check_minimum_version mojo "Mojo logger and runtime samples" 1 0
@@ -248,6 +254,11 @@ cat <<'EOF'
 
 Runtime samples:
   The root quickstart runs the current published Python registry example.
+  Go samples need a C11 compiler. Runtime v3.4.1 and Logger v1.2.6 include
+  their native libraries. Runtime go basic, deadletter and replica-file-fanout
+  are private candidates. Choose coakka-runtime go for the public module.
+  For Go HTTP v2.5.1 and the Stock API, run bash scripts/install-go-http-sdk.sh DIR
+  and set COAKKA_HTTP_SDK to that SDK 2.5.0 directory.
   Cargo supplies the native libraries for the Rust and Tauri registry examples.
   The legacy Rust and Tauri archive checks apply only to those older examples.
   Other explicitly named samples retain their own versions and prerequisites;
@@ -262,6 +273,10 @@ EOF
 printf '\nTry:\n'
 printf '  bash run.sh\n'
 printf '  bash run.sh list\n'
+printf '  bash run.sh coakka-runtime go\n'
+printf '  bash run.sh coakka-logger go\n'
+printf '  bash run.sh coakka-logger go pressure\n'
+printf '  bash run.sh coakka-http-runtime go\n'
 printf '  bash run.sh coakka-http-runtime rust\n'
 printf '  bash run.sh coakka-runtime rust\n'
 printf '  bash run.sh coakka-runtime tauri\n'

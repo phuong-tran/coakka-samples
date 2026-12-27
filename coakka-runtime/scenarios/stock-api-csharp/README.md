@@ -87,7 +87,7 @@ for each language. It replaces each new UUID with its request number and
 checks the order, bodies, status codes, log IDs, counters and clean exit.
 Expect two `PASS` lines. Omit `--compare-node` to compare just C# and Python.
 
-To include Java and Kotlin, [compare all five languages](../stock-api-python/README.md#compare-all-five-languages).
+To include Go, Java and Kotlin, [compare all six languages](../stock-api-python/README.md#compare-all-six-languages).
 
 ## Shutdown and cleanup
 

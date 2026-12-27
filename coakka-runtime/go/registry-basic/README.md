@@ -8,7 +8,15 @@ Native Windows ARM64 uses Go 1.25.5 and a matching ARM64 C compiler.
 
 ## Run
 
-From the Samples repository root:
+From the Samples root, use Bash to run the published module.
+
+~~~sh
+bash run.sh coakka-runtime go
+~~~
+
+The launcher selects `registry-basic`, enables cgo and uses the selected
+Xcode SDK on macOS when `SDKROOT` is unset. To run the Go command
+directly instead, start at the Samples root.
 
 ~~~sh
 cd coakka-runtime/go/registry-basic
@@ -22,7 +30,12 @@ accepted-hello
 ~~~
 
 Go resolves the exact public /v3 module declared in [go.mod](go.mod).
-No separate Core installation is needed.
+No separate Core installation is needed. The `go basic` and `go deadletter`
+commands require a private candidate. For a public failure case, use the
+[stock check](../../scenarios/stock-check/README.md). Run
+`go run -mod=readonly . miss` in `coakka-runtime/scenarios/stock-check/go`
+and expect `PASS miss`. The [Go Stock API](../../scenarios/stock-api-go/README.md)
+adds an HTTP listener and a bounded Logger queue.
 
 ### Windows x64
 

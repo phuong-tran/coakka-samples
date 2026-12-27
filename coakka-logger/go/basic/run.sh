@@ -6,7 +6,7 @@ repo_root="$(cd "${script_dir}/../../.." && pwd)"
 module_path="github.com/phuong-tran/coakka-logger-go"
 source "${repo_root}/scripts/sample-utils.sh"
 
-coakka_require_command go "Install Go 1.18 or newer, then retry."
+coakka_prepare_go
 
 tmp_dir="$(mktemp -d)"
 trap 'rm -rf "${tmp_dir}"' EXIT

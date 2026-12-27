@@ -83,6 +83,8 @@ case "${command}" in
       '  coakka-runtime java|kotlin [registry-basic] (Maven Central request and reply)' \
       '  coakka-runtime jvm                         (same as kotlin)' \
       '  coakka-runtime jvm basic|java-basic|deadletter|java-deadletter (private candidates)' \
+      '  coakka-runtime go [registry-basic]         (public Go module v3.4.1)' \
+      '  coakka-runtime go basic|deadletter|replica-file-fanout (private candidates)' \
       '  coakka-runtime csharp [registry-basic]     (NuGet request and reply)' \
       '  coakka-runtime csharp basic                (private candidate with local feed)' \
       '  coakka-runtime [list|all|coakka-runtime-test|client|inspect|addons|containers|scenarios|scenario] ...' ;;
@@ -91,7 +93,7 @@ case "${command}" in
       coakka_die "Usage: coakka-runtime ${command} [registry-basic]"
     fi
     run_path jvm/registry-basic "${command}" ;;
-  jvm|csharp|rust|tauri)
+  jvm|csharp|go|rust|tauri)
     if [[ "$#" -gt 1 ]]; then
       coakka_die 'Choose one sample name or omit it for the registry example.'
     fi

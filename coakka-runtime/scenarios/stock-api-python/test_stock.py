@@ -9,6 +9,13 @@ from pathlib import Path
 from uuid import UUID
 
 HERE = Path(__file__).resolve().parent
+GO_EXECUTABLE = (
+    HERE.parent
+    / "stock-api-go"
+    / "build"
+    / "stock-api-go"
+    / ("stock-api-go.exe" if os.name == "nt" else "stock-api-go")
+)
 
 PRESSURE = [
     ("HTTP", "tea", 200, "7"),
@@ -89,6 +96,7 @@ def check_stock(
     compare_csharp: Path | None = None,
     compare_java: bool = False,
     compare_kotlin: bool = False,
+    compare_go: Path | None = None,
 ) -> None:
     programs = {"Python": [sys.executable, str(HERE / "stock.py")]}
     if compare_node:
@@ -103,6 +111,13 @@ def check_stock(
         programs["Java"] = jvm_command("java")
     if compare_kotlin:
         programs["Kotlin"] = jvm_command("kotlin")
+
+    if compare_go is not None:
+        if not compare_go.is_file():
+            raise FileNotFoundError(
+                f"Missing {compare_go}. Run bash package.sh in stock-api-go first."
+            )
+        programs["Go"] = [str(compare_go.resolve(strict=True))]
 
     for scenario, args, expected in [
         ("stock, log pressure and recovery", [], PRESSURE),
@@ -136,13 +151,23 @@ if __name__ == "__main__":
         "--compare-kotlin", action="store_true", help="run the built Kotlin sample"
     )
     parser.add_argument(
+        "--compare-go",
+        type=Path,
+        metavar="EXECUTABLE",
+        nargs="?",
+        const=GO_EXECUTABLE,
+        help="run the packaged Go example, optionally from another location",
+    )
+    parser.add_argument(
         "--compare-all",
         action="store_true",
-        help="run all five samples after building them",
+        help="run all six samples after building them",
     )
     options = parser.parse_args()
     if options.compare_all:
         options.compare_node = options.compare_java = options.compare_kotlin = True
+        if options.compare_go is None:
+            options.compare_go = GO_EXECUTABLE
         if options.compare_csharp is None:
             options.compare_csharp = (
                 HERE.parent / "stock-api-csharp/bin/Release/net8.0/StockApi.dll"
@@ -152,4 +177,5 @@ if __name__ == "__main__":
         options.compare_csharp,
         options.compare_java,
         options.compare_kotlin,
+        options.compare_go,
     )
