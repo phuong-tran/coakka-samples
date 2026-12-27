@@ -47,6 +47,13 @@ choose the command that matches the caller.
 
 ## Combine products when the application needs both
 
+### CSharp Stock API
+
+The [C# Stock API](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-runtime/scenarios/stock-api-csharp/README.md)
+is in preparation. Start with the [C# NuGet example](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-runtime/csharp/registry-basic/README.md)
+for a local request and reply. See [current packages](current-packages.md)
+for the HTTP Runtime, Runtime and Logger coordinates.
+
 ### One process with Python
 
 Use the [Python Stock API](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-runtime/scenarios/stock-api-python/README.md)
