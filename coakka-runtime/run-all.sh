@@ -3,17 +3,11 @@ set -euo pipefail
 
 script_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
-echo "[runtime/run-all] JVM basic"
-bash "${script_dir}/jvm/basic/run.sh"
+echo "[runtime/run-all] Kotlin registry-basic"
+bash "${script_dir}/jvm/registry-basic/run.sh" kotlin
 
-echo "[runtime/run-all] JVM Java basic"
-bash "${script_dir}/jvm/java-basic/run.sh"
-
-echo "[runtime/run-all] JVM deadletter"
-bash "${script_dir}/jvm/deadletter/run.sh"
-
-echo "[runtime/run-all] JVM Java deadletter observer"
-bash "${script_dir}/jvm/java-deadletter/run.sh"
+echo "[runtime/run-all] Java registry-basic"
+bash "${script_dir}/jvm/registry-basic/run.sh" java
 
 echo "[runtime/run-all] Python basic"
 bash "${script_dir}/python/basic/run.sh"

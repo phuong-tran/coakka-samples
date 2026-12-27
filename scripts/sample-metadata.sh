@@ -41,6 +41,8 @@ coakka_print_containers() {
 
 coakka_print_samples() {
   echo 'Products: coakka-runtime, coakka-http-runtime, coakka-logger'
+  printf '  %-55s %s\n' coakka-http-runtime/java 'Serve GET /hello in Java with Maven Central'
+  printf '  %-55s %s\n' coakka-http-runtime/kotlin 'Serve GET /hello in Kotlin with Maven Central'
   printf '  %-55s %s\n' coakka-http-runtime/rust/registry-basic 'Use crates.io for a Rust HTTP server'
   coakka_print_product_samples coakka-runtime
   coakka_print_product_samples coakka-logger

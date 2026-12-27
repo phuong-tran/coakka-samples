@@ -3,9 +3,9 @@
 # shellcheck disable=SC2034
 
 COAKKA_LOGGER_SAMPLE_ROWS=(
-  "logger|jvm|basic|Run one bounded logger record on JVM"
+  "logger|jvm|basic|Run one bounded logger record from Kotlin"
   "logger|jvm|java-basic|Run one bounded logger record from Java"
-  "logger|jvm|pressure|Show bounded queue pressure and dropped counters on JVM"
+  "logger|jvm|pressure|Show bounded queue pressure and dropped counters from Kotlin"
   "logger|jvm|java-pressure|Show bounded queue pressure and dropped counters from Java"
   "logger|python|basic|Run one bounded logger record from Python"
   "logger|python|pressure|Show bounded queue pressure and dropped counters from Python"

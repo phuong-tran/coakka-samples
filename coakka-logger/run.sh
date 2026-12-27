@@ -7,7 +7,17 @@ source "${repo_root}/scripts/sample-metadata.sh"
 case "${1:-all}" in
   all) exec bash "${product_root}/run-all.sh" ;;
   list) coakka_print_product_samples coakka-logger; exit 0 ;;
-  help|-h|--help) printf '%s\n' 'Usage: bash run.sh coakka-logger <language> <sample>'; exit 0 ;;
+  help|-h|--help)
+    printf '%s\n' 'Usage: bash run.sh coakka-logger <language> <sample>' \
+      '  coakka-logger java|kotlin [basic|pressure] (Maven Central)'
+    exit 0 ;;
+  java|kotlin)
+    sample="${2-basic}"
+    if [[ "$#" -gt 2 || ( "${sample}" != basic && "${sample}" != pressure ) ]]; then
+      coakka_die "Usage: coakka-logger $1 [basic|pressure]"
+    fi
+    if [[ "$1" == java ]]; then sample="java-${sample}"; fi
+    set -- jvm "${sample}" ;;
 esac
 if [[ "$1" == */* && "$#" == 1 ]]; then selected="$1"
 elif [[ "$#" == 1 ]]; then selected="jvm/$1"

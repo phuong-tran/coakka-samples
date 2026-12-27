@@ -15,6 +15,8 @@ or [Tauri command](coakka-runtime/tauri/registry-basic/README.md).
 
 [Using an AI assistant?](docs/common/ai-assistants.md) Choose the right package,
 start from a runnable example and check the result. Try the Stock API in
+[Java](coakka-runtime/scenarios/stock-api-java/README.md),
+[Kotlin](coakka-runtime/scenarios/stock-api-kotlin/README.md),
 [C#](coakka-runtime/scenarios/stock-api-csharp/README.md),
 [Python](coakka-runtime/scenarios/stock-api-python/README.md) or
 [Node.js](coakka-runtime/scenarios/stock-api-node/README.md)

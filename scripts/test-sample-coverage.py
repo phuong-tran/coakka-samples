@@ -8,6 +8,7 @@ from unittest.mock import patch
 import sample_coverage as inventory
 
 CSHARP_STOCK = inventory.ROOT / inventory.RUNTIME / "scenarios/stock-api-csharp"
+JVM_PARENT = inventory.ROOT / inventory.HTTP / "jvm/pom.xml"
 
 
 class CoverageTest(unittest.TestCase):
@@ -205,6 +206,57 @@ class CoverageTest(unittest.TestCase):
             self.assertRaisesRegex(ValueError, path.name),
         ):
             inventory.check_csharp_stock(inventory.ROOT)
+
+    def test_http_jvm_requires_matching_jar_and_zip(self):
+        for old, new in (
+            ("2.5.1", "2.5.10"),
+            ("<version>${coakka.version}", "<version>2.5.0"),
+            ("maven-dependency-plugin", "maven-clean-plugin"),
+            ("<type>zip", "<type>jar"),
+            ("${native.classifier}", "linux-x86_64"),
+        ):
+            self.check_rejected_jvm_change(JVM_PARENT, old, new)
+
+    def test_http_jvm_profiles_match_os_and_architecture(self):
+        for old, new in (
+            ("<family>mac", "<family>unix"),
+            ("<name>Linux", "<name>Solaris"),
+            ("<arch>amd64", "<arch>x86_64"),
+            ("<arch>x86_64", "<arch>x86"),
+            ("<native.classifier>windows-aarch64", "<native.classifier>windows-x86_64"),
+        ):
+            self.check_rejected_jvm_change(JVM_PARENT, old, new)
+
+    def test_jvm_inheritance_pins_and_main_classes(self):
+        listener = inventory.ROOT / inventory.HTTP / "protocol-listeners/pom.xml"
+        self.check_rejected_jvm_change(listener, "../jvm/pom.xml", "../pom.xml")
+        for language, main in (("java", "Stock"), ("kotlin", "StockKt")):
+            app = inventory.ROOT / inventory.RUNTIME / f"scenarios/stock-api-{language}"
+            for old, new in (
+                ("http-jvm-sample", "wrong-parent"),
+                ("3.4.1", "3.4.10"),
+                ("1.2.2", "1.2.3"),
+                (
+                    "</parent>",
+                    "</parent><properties><coakka.version>2.5.0</coakka.version></properties>",
+                ),
+            ):
+                self.check_rejected_jvm_change(app / "pom.xml", old, new)
+            self.check_rejected_jvm_change(app / "run.sh", main, "Server")
+
+    def check_rejected_jvm_change(self, path, old, new):
+        read = Path.read_text
+
+        def drift(file, **kwargs):
+            text = read(file, **kwargs)
+            return text.replace(old, new, 1) if file == path else text
+
+        with (
+            self.subTest(path=path, old=old),
+            patch.object(Path, "read_text", drift),
+            self.assertRaisesRegex(ValueError, str(path.relative_to(inventory.ROOT))),
+        ):
+            inventory.check_jvm_examples(inventory.ROOT)
 
 
 if __name__ == "__main__":

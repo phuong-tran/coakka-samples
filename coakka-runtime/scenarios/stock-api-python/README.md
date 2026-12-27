@@ -100,6 +100,38 @@ On Windows, use `.venv\Scripts\python.exe` for the second command.
 The check replaces each UUID with its request number before comparing
 events. A record associated with the wrong response fails the check.
 
+## Compare all five languages
+
+Run this optional check with CPython 3.11+ and pip, Node.js 22+ and npm,
+the .NET 8 runtime and an SDK of version 8 or later, JDK 17 and Maven.
+Use the same JDK for Maven and `java`. From the root of `coakka-samples`,
+prepare [Java](../stock-api-java/README.md), [Kotlin](../stock-api-kotlin/README.md),
+[C#](../stock-api-csharp/README.md), [Node.js](../stock-api-node/README.md)
+and Python before running the comparison.
+
+```sh
+cd coakka-runtime/scenarios
+mvn -f stock-api-java/pom.xml compile
+mvn -f stock-api-kotlin/pom.xml compile
+dotnet restore stock-api-csharp --locked-mode
+dotnet build stock-api-csharp -c Release --no-restore
+npm ci --prefix stock-api-node
+cd stock-api-python
+python3 -m venv .venv
+.venv/bin/python -m pip install --only-binary=:all: -r requirements.txt
+.venv/bin/python test_stock.py --compare-all
+```
+
+On Windows, use `py -3.11` to create the environment and
+`.venv\Scripts\python.exe` in place of `.venv/bin/python`.
+Use `--compare-java` or `--compare-kotlin` instead of `--compare-all`
+to compare just that JVM sample with Python. Build only the selected projects.
+
+Expect two `PASS` lines. [The check](test_stock.py) runs each program
+twice, allowing 15 seconds per process. It maps each unique UUID to a
+request number, then checks status codes, bodies, log order and IDs,
+counters, empty standard error and a clean exit against the same expectations.
+
 ## Shutdown and next steps
 
 The HTTP context drains handlers first. The program reads the remaining

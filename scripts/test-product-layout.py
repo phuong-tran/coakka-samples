@@ -1,49 +1,99 @@
-#!/usr/bin/env python3
 """Cold dispatcher regression: product ownership, argument handoff and CWD independence."""
+
 import os
-from pathlib import Path
 import shutil
 import subprocess
 import tempfile
 import unittest
+from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
 
 
 class ProductLayoutControls(unittest.TestCase):
     def setUp(self) -> None:
-        self.temporary = tempfile.TemporaryDirectory(prefix="product-layout-", dir=os.environ["COAKKA_DOC_TEST_ROOT"])
+        self.temporary = tempfile.TemporaryDirectory(
+            prefix="product-layout-", dir=os.environ["COAKKA_DOC_TEST_ROOT"]
+        )
         self.addCleanup(self.temporary.cleanup)
         self.work = Path(self.temporary.name)
         self.repo = self.work / "repository"
         self.cwd = self.work / "unrelated"
         self.cwd.mkdir()
-        for name in ("run.sh", "scripts/sample-utils.sh", "scripts/sample-metadata.sh",
-                     "coakka-http-runtime/run.sh",
-                     "coakka-runtime/run.sh", "coakka-runtime/scripts/sample-metadata.sh",
-                     "coakka-runtime/csharp/registry-basic/run.sh",
-                     "coakka-logger/run.sh", "coakka-logger/scripts/sample-metadata.sh"):
+        for name in (
+            "run.sh",
+            "scripts/sample-utils.sh",
+            "scripts/sample-metadata.sh",
+            "coakka-http-runtime/run.sh",
+            "scripts/run-jvm-http.sh",
+            "coakka-runtime/run.sh",
+            "coakka-runtime/run-all.sh",
+            "coakka-runtime/scripts/sample-metadata.sh",
+            "coakka-runtime/jvm/registry-basic/run.sh",
+            "coakka-runtime/csharp/registry-basic/run.sh",
+            "coakka-logger/run.sh",
+            "coakka-logger/scripts/sample-metadata.sh",
+        ):
             destination = self.repo / name
             destination.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(REPO / name, destination)
-        for name in ("coakka-runtime/rust/registry-basic", "coakka-runtime/tauri/registry-basic",
-                     "coakka-runtime/csharp/basic",
-                     "coakka-http-runtime/rust/registry-basic", "coakka-runtime/rust/basic",
-                     "coakka-runtime/tauri/intent-command", "coakka-runtime/node/basic", "coakka-logger/node/basic",
-                     "coakka-runtime/tools/coakka-client", "coakka-runtime/tools/coakka-runtime-inspect",
-                     "coakka-runtime/addons/artifact-publisher-https/native", "coakka-runtime/containers/node-python"):
+        for name in (
+            "coakka-runtime/rust/registry-basic",
+            "coakka-runtime/tauri/registry-basic",
+            "coakka-runtime/csharp/basic",
+            "coakka-http-runtime/kotlin",
+            "coakka-runtime/jvm/basic",
+            "coakka-runtime/jvm/java-basic",
+            "coakka-runtime/jvm/deadletter",
+            "coakka-runtime/jvm/java-deadletter",
+            "coakka-logger/jvm/basic",
+            "coakka-logger/jvm/java-basic",
+            "coakka-logger/jvm/pressure",
+            "coakka-logger/jvm/java-pressure",
+            "coakka-http-runtime/rust/registry-basic",
+            "coakka-runtime/rust/basic",
+            "coakka-runtime/tauri/intent-command",
+            "coakka-runtime/node/basic",
+            "coakka-logger/node/basic",
+            "coakka-runtime/tools/coakka-client",
+            "coakka-runtime/tools/coakka-runtime-inspect",
+            "coakka-runtime/addons/artifact-publisher-https/native",
+            "coakka-runtime/containers/node-python",
+        ):
             directory = self.repo / name
             directory.mkdir(parents=True, exist_ok=True)
-            (directory / "run.sh").write_text("#!/usr/bin/env bash\nprintf '%s\\n' '" + name + "' \"$@\"\n")
+            (directory / "run.sh").write_text(
+                "#!/usr/bin/env bash\nprintf '%s\\n' '" + name + '\' "$@"\n'
+            )
 
-        publish_entry = self.work / "coakka-publish/coakka-runtime/coakka-runtime-test/run.sh"
+        # Record the exact project and arguments without downloading a toolchain.
+        gradlew = self.repo / "gradlew"
+        gradlew.write_text('#!/usr/bin/env bash\npwd -P\nprintf "%s\\n" "$@"\n')
+        gradlew.chmod(0o755)
+        (self.repo / "coakka-http-runtime/protocol-listeners").mkdir()
+        self.java_home = self.work / "test JDK"
+        (self.java_home / "bin").mkdir(parents=True)
+        self.stub_command("mvn", 'pwd -P\nprintf "%s\\n" mvn "$@"')
+        self.stub_command("java", 'echo "Unexpected java from PATH" >&2\nexit 71')
+        self.stub_command("test JDK/bin/java", 'printf "%s\\n" java "$@"')
+        publish_entry = (
+            self.work / "coakka-publish/coakka-runtime/coakka-runtime-test/run.sh"
+        )
         publish_entry.parent.mkdir(parents=True)
-        publish_entry.write_text("#!/usr/bin/env bash\nprintf '%s\n' 'coakka-runtime/coakka-runtime-test' \"$@\"\n")
+        publish_entry.write_text(
+            "#!/usr/bin/env bash\nprintf '%s\n' 'coakka-runtime/coakka-runtime-test' \"$@\"\n"
+        )
+
+    def stub_command(self, name: str, body: str) -> None:
+        path = self.work / name
+        path.write_text(f"#!/usr/bin/env bash\n{body}\n")
+        path.chmod(0o755)
 
     def run_entry(self, *args: str) -> subprocess.CompletedProcess[str]:
         # A caller's real checkout must never replace this test's stub runner.
         env = os.environ.copy()
         env.pop("COAKKA_PUBLISH_ROOT", None)
+        env["JAVA_HOME"] = str(self.java_home.resolve())
         env["PATH"] = str(self.work.resolve()) + os.pathsep + env["PATH"]
         return subprocess.run(
             ["bash", str(self.repo / "run.sh"), *args],
@@ -56,13 +106,18 @@ class ProductLayoutControls(unittest.TestCase):
         )
 
     def test_full_products_and_semantic_selectors(self) -> None:
-        for product, alias in (("coakka-runtime", "runtime"), ("coakka-logger", "logger")):
+        for product, alias in (
+            ("coakka-runtime", "runtime"),
+            ("coakka-logger", "logger"),
+        ):
             for selector in (product, alias):
                 for args in ((selector, "node", "basic"), (selector + "/node/basic",)):
                     with self.subTest(args=args):
                         result = self.run_entry(*args)
                         self.assertEqual(result.returncode, 0, result.stderr)
-                        self.assertEqual(result.stdout.splitlines(), [product + "/node/basic"])
+                        self.assertEqual(
+                            result.stdout.splitlines(), [product + "/node/basic"]
+                        )
 
     def test_registry_first_rust_examples(self) -> None:
         for product, language in (
@@ -71,12 +126,171 @@ class ProductLayoutControls(unittest.TestCase):
             ("coakka-http-runtime", "rust"),
         ):
             path = f"{product}/{language}/registry-basic"
-            for args in ((product, language), (product, language, "registry-basic"), (path,)):
+            for args in (
+                (product, language),
+                (product, language, "registry-basic"),
+                (path,),
+            ):
                 with self.subTest(args=args):
                     result = self.run_entry(*args)
                     self.assertEqual(result.returncode, 0, result.stderr)
                     self.assertEqual(result.stdout.splitlines(), [path])
-            self.assertNotEqual(self.run_entry(product, language, "missing").returncode, 0)
+            self.assertNotEqual(
+                self.run_entry(product, language, "missing").returncode, 0
+            )
+
+    def test_runtime_jvm_uses_standalone_maven_central_project(self) -> None:
+        project = "coakka-runtime/jvm/registry-basic"
+        for language, task in (("java", "runJava"), ("kotlin", "run"), ("jvm", "run")):
+            for args in (
+                ("coakka-runtime", language),
+                ("coakka-runtime", language, "registry-basic"),
+                (f"coakka-runtime/{language}",),
+            ):
+                with self.subTest(args=args):
+                    result = self.run_entry(*args)
+                    self.assertEqual(result.returncode, 0, result.stderr)
+                    self.assertEqual(
+                        result.stdout.splitlines(),
+                        [str(self.repo.resolve()), "-p", project, task],
+                    )
+        result = self.run_entry(project)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(
+            result.stdout.splitlines(), [str(self.repo.resolve()), "-p", project, "run"]
+        )
+
+    def test_runtime_batch_uses_the_two_published_jvm_examples(self) -> None:
+        # Stop at the first non-JVM entry, without installing another language.
+        after_jvm = self.repo / "coakka-runtime/python/basic"
+        after_jvm.mkdir(parents=True)
+        (after_jvm / "run.sh").write_text("exit 42\n")
+        result = self.run_entry("coakka-runtime", "all")
+        self.assertEqual(result.returncode, 42, result.stderr)
+        calls = [
+            line
+            for line in result.stdout.splitlines()
+            if not line.startswith("[runtime/run-all]")
+        ]
+        project = [str(self.repo.resolve()), "-p", "coakka-runtime/jvm/registry-basic"]
+        self.assertEqual(calls, [*project, "run", *project, "runJava"])
+
+    def test_runtime_jvm_candidate_requires_explicit_selection(self) -> None:
+        for sample in ("basic", "java-basic", "deadletter", "java-deadletter"):
+            with self.subTest(sample=sample):
+                result = self.run_entry("coakka-runtime", "jvm", sample)
+                self.assertEqual(result.returncode, 0, result.stderr)
+                self.assertEqual(
+                    result.stdout.splitlines(), [f"coakka-runtime/jvm/{sample}"]
+                )
+
+    def test_jvm_logger_language_selects_basic_or_pressure(self) -> None:
+        for language, prefix in (("java", "java-"), ("kotlin", "")):
+            for sample in ("basic", "pressure"):
+                expected = f"coakka-logger/jvm/{prefix}{sample}"
+                commands = [("coakka-logger", language, sample), (expected,)]
+                if sample == "basic":
+                    commands.append(("coakka-logger", language))
+                for args in commands:
+                    with self.subTest(args=args):
+                        result = self.run_entry(*args)
+                        self.assertEqual(result.returncode, 0, result.stderr)
+                        self.assertEqual(result.stdout.splitlines(), [expected])
+
+    def test_http_jvm_selects_main_and_preserves_certificate_path(self) -> None:
+        project = str(self.repo.resolve() / "coakka-http-runtime/protocol-listeners")
+        self.stub_command("uname", "echo Linux")
+        expected = [
+            project,
+            "mvn",
+            "-q",
+            "compile",
+            "java",
+            "-Djava.library.path=target/coakka/native",
+            "-cp",
+            "target/classes:target/dependency/*",
+        ]
+        certificates = self.cwd / "example certificates"
+        certificates.mkdir()
+        for language, main in (("java", "Server"), ("kotlin", "ServerKt")):
+            for mode in ("", "http1", "http2", "http3", "multi"):
+                args = ["coakka-http-runtime", language]
+                directory = "."
+                if mode:
+                    args.append(mode)
+                if mode in ("http2", "http3", "multi"):
+                    args.append(certificates.name)
+                    directory = str(certificates.resolve())
+                with self.subTest(args=args):
+                    result = self.run_entry(*args)
+                    self.assertEqual(result.returncode, 0, result.stderr)
+                    self.assertEqual(
+                        result.stdout.splitlines(),
+                        [*expected, main, mode or "http1", directory],
+                    )
+
+    def test_http_jvm_does_not_run_stale_classes_after_compile_failure(self) -> None:
+        self.stub_command("mvn", "exit 27")
+        result = self.run_entry("coakka-http-runtime", "java")
+        self.assertEqual(result.returncode, 27, result.stderr)
+        self.assertEqual(result.stdout, "")
+
+    def test_http_jvm_windows_classpath_and_native_search_path(self) -> None:
+        self.stub_command("uname", "echo MINGW64_NT")
+        self.stub_command("test JDK/bin/java", 'printf "%s\\n" "${PATH%%:*}" "$@"')
+        result = self.run_entry("coakka-http-runtime", "kotlin")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        project = self.repo.resolve() / "coakka-http-runtime/protocol-listeners"
+        self.assertEqual(
+            result.stdout.splitlines(),
+            [
+                str(project),
+                "mvn",
+                "-q",
+                "compile",
+                str(project / "target/coakka/native"),
+                "-Djava.library.path=target/coakka/native",
+                "-cp",
+                "target/classes;target/dependency/*",
+                "ServerKt",
+                "http1",
+                ".",
+            ],
+        )
+
+    def test_http_kotlin_archive_commands_still_use_historical_runner(self) -> None:
+        for command in (
+            "check",
+            "smoke",
+            "security-smoke",
+            "run",
+            "java-smoke",
+            "adverse-smoke",
+            "tuning-smoke",
+        ):
+            with self.subTest(command=command):
+                result = self.run_entry("coakka-http-runtime", "kotlin", command)
+                self.assertEqual(result.returncode, 0, result.stderr)
+                self.assertEqual(
+                    result.stdout.splitlines(), ["coakka-http-runtime/kotlin", command]
+                )
+
+    def test_jvm_invalid_selectors_fail_before_launch(self) -> None:
+        for args in (
+            ("coakka-runtime", "java", "basic"),
+            ("coakka-runtime", "kotlin", "registry-basic", "extra"),
+            ("coakka-logger", "java", "unknown"),
+            ("coakka-logger", "kotlin", "basic", "extra"),
+            ("coakka-http-runtime", "java", "smoke"),
+            ("coakka-http-runtime", "kotlin", "http2"),
+            ("coakka-http-runtime", "java", "http3", "missing"),
+            ("coakka-http-runtime", "kotlin", "multi"),
+            ("coakka-http-runtime", "kotlin", "smoke", "extra"),
+        ):
+            with self.subTest(args=args):
+                result = self.run_entry(*args)
+                self.assertNotEqual(result.returncode, 0)
+                self.assertEqual(result.stdout, "")
 
     def test_csharp_first_run_selects_nuget_project_from_checkout_root(self) -> None:
         # Running dotnet inside csharp/ would select the private candidate's SDK.
@@ -85,7 +299,11 @@ class ProductLayoutControls(unittest.TestCase):
         dotnet.chmod(0o755)
         path = "coakka-runtime/csharp/registry-basic"
         project = f"{path}/CoAkkaRuntimeFirstRun.csproj"
-        for args in (("coakka-runtime", "csharp"), ("coakka-runtime", "csharp", "registry-basic"), (path,)):
+        for args in (
+            ("coakka-runtime", "csharp"),
+            ("coakka-runtime", "csharp", "registry-basic"),
+            (path,),
+        ):
             with self.subTest(args=args):
                 result = self.run_entry(*args)
                 self.assertEqual(result.returncode, 0, result.stderr)
@@ -124,6 +342,10 @@ class ProductLayoutControls(unittest.TestCase):
         self.assertIn("coakka-runtime/node/basic", result.stdout)
         self.assertIn("coakka-runtime/csharp/registry-basic", result.stdout)
         self.assertIn("coakka-runtime/csharp/basic", result.stdout)
+        self.assertIn("coakka-runtime/jvm/registry-basic", result.stdout)
+        self.assertRegex(result.stdout, r"coakka-runtime/jvm/basic\s+Private JVM candidate")
+        self.assertIn("coakka-http-runtime/java", result.stdout)
+        self.assertIn("coakka-http-runtime/kotlin", result.stdout)
         self.assertIn("coakka-logger/node/basic", result.stdout)
         self.assertIn("coakka-http-runtime/verify", result.stdout)
         for line in result.stdout.splitlines()[1:]:

@@ -21,7 +21,7 @@ basic example; you do not need to begin with Node.js.
 | Bun | [Bun Logger](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-logger/bun/README.md) |
 | Electron | [Electron Logger](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-logger/electron/README.md) |
 | Python | [Python Logger](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-logger/python/README.md) |
-| Kotlin / Java | [JVM Logger](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-logger/jvm/README.md) |
+| Kotlin / Java | [JVM Logger](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-logger/jvm/README.md) · [Maven Central guide](https://github.com/phuong-tran/coakka-publish/blob/main/coakka-logger/jvm/README.md) |
 | C# | [C# Logger](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-logger/csharp/README.md) |
 | Go | [Go Logger](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-logger/go/README.md) |
 | Swift | [Swift Logger](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-logger/swift/basic/README.md) |

@@ -1,38 +1,35 @@
 # JVM Runtime 3.4.1: First Run
 
-Choose Kotlin or Java. Both examples use Runtime 3.4.1 from Maven Central.
+Choose Kotlin or Java. Both examples ask a local handler for a reply using
+`io.github.phuong-tran.coakka:runtime:3.4.1` from Maven Central.
 
-**You need:** JDK 17 for the sample build and a
-[Samples checkout](../../../docs/coakka-runtime/getting-started.md#get-the-examples).
-Use the Gradle wrapper included in the repository.
+Use JDK 17 and a [Samples checkout](../../../docs/coakka-runtime/getting-started.md#get-the-examples).
+Run the commands below from its root. The launcher uses the included Gradle
+wrapper and the [standalone project](build.gradle.kts).
 
 ## Kotlin
 
-From the Samples repository root:
-
 ~~~sh
-./gradlew -p coakka-runtime/jvm/registry-basic run
+bash run.sh coakka-runtime kotlin
 ~~~
 
-Look for:
+The Gradle `run` task prints this reply.
 
 ~~~text
 coakka_runtime_response payload=hello-runtime-jvm
 ~~~
 
 Read [Main.kt](../basic/src/main/kotlin/coakka/samples/runtime/jvm/basic/Main.kt).
-The application starts a local Runtime in a use block, registers a handler,
+The application starts a local Runtime in a `use` block, registers a handler,
 asks for work and closes when the block ends.
 
 ## Java
 
-From the Samples repository root:
-
 ~~~sh
-./gradlew -p coakka-runtime/jvm/registry-basic runJava
+bash run.sh coakka-runtime java
 ~~~
 
-Look for:
+The Gradle `runJava` task prints this reply.
 
 ~~~text
 coakka_runtime_response payload=hello-runtime-java
@@ -44,10 +41,21 @@ shutdown while preserving operation and close failures.
 
 ## Windows and application requirements
 
-In PowerShell, replace ./gradlew with .\gradlew.bat in either command.
-Use an ARM64 JDK on native Windows ARM64.
+For direct Gradle runs on macOS or Linux, choose the matching task.
 
-The sample build uses JDK 17; the plain Runtime library retains Java 8
+~~~sh
+./gradlew -p coakka-runtime/jvm/registry-basic runJava
+./gradlew -p coakka-runtime/jvm/registry-basic run
+~~~
+
+In Windows PowerShell, use the batch wrapper. Use an ARM64 JDK on native Windows ARM64.
+
+~~~powershell
+.\gradlew.bat -p coakka-runtime/jvm/registry-basic runJava
+.\gradlew.bat -p coakka-runtime/jvm/registry-basic run
+~~~
+
+The sample build uses JDK 17. The plain Runtime library retains Java 8
 compatibility, with ARM64 JDK 11 or later required on native Windows ARM64.
 A separate Core installation is not needed.
 
@@ -60,12 +68,15 @@ and the native cache. On POSIX, give a precreated directory mode `0700`.
 
 ## Continue
 
+- Add an HTTP route and read Logger records in the [Java](../../scenarios/stock-api-java/README.md) or [Kotlin](../../scenarios/stock-api-kotlin/README.md) Stock API.
 - [Run a Spring Boot or Quarkus customer application](../../scenarios/customer-crud/framework-registry/README.md).
 - [Choose another use case](../../../docs/coakka-runtime/guides/examples-and-use-cases.md).
 - [Integrate Runtime in an application](../../../docs/coakka-runtime/guides/runtime-integration-guide.md).
 
-Local-package checks have [separate evaluation instructions](../../../docs/coakka-runtime/previews/README.md);
-they are not needed for the commands above.
+`bash run.sh coakka-runtime jvm` selects the same Kotlin first run. Both
+language commands also accept `registry-basic` explicitly. The separate
+`jvm basic`, `jvm java-basic`, `jvm deadletter` and `jvm java-deadletter`
+commands require [private candidate inputs](../../../docs/coakka-runtime/previews/3.0.0/runtime-jvm-candidate.md).
 
 ## Upgrade to CoAkka Runtime 3.4.1
 

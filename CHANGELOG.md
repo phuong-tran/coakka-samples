@@ -5,6 +5,18 @@ surface. It is not a repository release ledger. Artifact versions, manifests,
 and checksums live in the versioned
 [`coakka-publish`](https://github.com/phuong-tran/coakka-publish) warehouse.
 
+## Java and Kotlin Stock API — 2026-12-27
+
+Run the [Java](coakka-runtime/scenarios/stock-api-java/README.md)
+or [Kotlin](coakka-runtime/scenarios/stock-api-kotlin/README.md)
+example using Runtime 3.4.1, HTTP Runtime 2.5.1 and Logger 1.2.2 from
+Maven Central. The sample build selects the HTTP native ZIP for the JVM.
+The [five-language check](coakka-runtime/scenarios/stock-api-python/README.md#compare-all-five-languages)
+compares both examples with Python, Node.js and C# for queue pressure,
+body rejection, a missing route and recovery. The [AI guide](docs/common/ai-assistants.md#java-stock-api)
+covers both shutdown paths. The JVM Logger examples check oversized
+records separately from full queues.
+
 ## C# Stock API and NuGet first run — 2026-12-27
 
 The [C# Stock API](coakka-runtime/scenarios/stock-api-csharp/README.md)

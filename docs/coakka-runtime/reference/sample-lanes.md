@@ -10,7 +10,7 @@ expected output details.
 | --- | --- | --- |
 | Verify the published CLI lane | `bash run.sh coakka-runtime client` | Resolves the public `coakka-client` archive, checks its SHA256, and runs the CLI diagnostics. |
 | Run a browser-visible container path | `bash run.sh coakka-runtime containers node-python` | Starts a Node.js web surface and Python store through the runtime path. |
-| Run a same-process JVM runtime path | `bash run.sh coakka-runtime jvm basic` | Sends one typed request/reply through a JVM-owned runtime target. |
+| Ask a local JVM handler | `bash run.sh coakka-runtime java` or `bash run.sh coakka-runtime kotlin` | Check the reply and shutdown with JDK 17 and the Gradle wrapper. |
 | Run a Bun runtime path | `bash run.sh coakka-runtime bun basic` | Uses the public Bun runtime package with no separate native install. |
 | Serve a Rust HTTP request | `bash run.sh coakka-http-runtime rust` | Request `/hello` on port 8080 from another terminal. |
 | Run a local Rust request | `bash run.sh coakka-runtime rust` | Check the JSON reply from the local handler. |
@@ -21,7 +21,7 @@ expected output details.
 
 | Lane | Status | First command | Notes |
 | --- | --- | --- | --- |
-| JVM | public | `bash run.sh coakka-runtime jvm basic` | Kotlin and Java samples cover basic request/reply and deadletter paths. |
+| Java and Kotlin | Maven Central 3.4.1 | `bash run.sh coakka-runtime java` or `bash run.sh coakka-runtime kotlin` | [First run](../../../coakka-runtime/jvm/registry-basic/README.md). `jvm` defaults to Kotlin. [Explicit candidate commands](../../../coakka-runtime/jvm/README.md#private-candidate-commands) require local JARs. |
 | Python | public | `bash run.sh coakka-runtime python basic` | Includes basic, deadletter, and hot-reload samples. |
 | Node.js | public | `bash run.sh coakka-runtime node basic` | Includes basic and deadletter samples. |
 | Bun | public | `bash run.sh coakka-runtime bun basic` | Uses the published Bun package. |
@@ -40,7 +40,7 @@ expected output details.
 
 | Lane | Status | First command | Notes |
 | --- | --- | --- | --- |
-| JVM | public | `bash run.sh coakka-logger jvm basic` | Kotlin and Java samples cover basic and pressure paths. |
+| Java and Kotlin | Maven Central 1.2.2 | `bash run.sh coakka-logger java` or `bash run.sh coakka-logger kotlin` | Append `pressure` to check eight writes against a two-record queue. |
 | Python | public | `bash run.sh coakka-logger python basic` | Includes basic and pressure samples. |
 | Node.js | public | `bash run.sh coakka-logger node basic` | Includes basic and pressure samples. |
 | Bun | public | `bash run.sh coakka-logger bun basic` | Uses the published Bun logger package. |
@@ -68,12 +68,18 @@ expected output details.
 
 | Lane | Status | First command | Notes |
 | --- | --- | --- | --- |
+| JVM Stock API | Maven Central | `bash coakka-runtime/scenarios/stock-api-java/run.sh` | Use [Java](../../../coakka-runtime/scenarios/stock-api-java/README.md) or [Kotlin](../../../coakka-runtime/scenarios/stock-api-kotlin/README.md) with JDK 17 and Maven. Add `--failures` to check rejection and recovery. |
 | Node.js -> Python container | public Docker Hub images | `bash run.sh coakka-runtime containers node-python` | Browser-visible cross-process runtime sample. |
 | Customer CRUD scenarios | public | `bash run.sh scenarios check` | Framework and desktop-local workflow shapes. |
 | Two-machine Linux | manual docs | `docs/coakka-runtime/guides/two-machine-linux.md` | Manual setup path; live two-host capture is still pending. |
 | Benchmark smoke | manual workflow | `python3 coakka-runtime/bench/run_smoke_load.py --profile runtime-native-pressure` | Regression evidence, not the primary product claim. |
 
 ## HTTP Runtime examples
+
+For [Java and Kotlin](../../../coakka-http-runtime/protocol-listeners/README.md#java-and-kotlin),
+use JDK 17 and Maven. Run `bash run.sh coakka-http-runtime java` or
+`bash run.sh coakka-http-runtime kotlin`. Request `/hello` on port 8080,
+then press Ctrl+C. Maven selects the native ZIP for its JVM.
 
 For [Rust on crates.io](../../../coakka-http-runtime/rust/registry-basic/README.md),
 Cargo selects the native library from HTTP SDK 2.5.0.

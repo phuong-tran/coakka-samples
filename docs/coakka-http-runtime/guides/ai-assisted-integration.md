@@ -16,6 +16,21 @@ Verify 413 without a handler ID. The application maps a valid worker
 reply to 200 or 404 and a delivery failure to 503. Check `BeginDrain`,
 `WaitDrained` and `Stop` before disposing the worker and logger.
 
+Start a [JVM listener](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-http-runtime/protocol-listeners/README.md#java-and-kotlin)
+with `bash run.sh coakka-http-runtime java` or
+`bash run.sh coakka-http-runtime kotlin` from the Samples root.
+Use JDK 17 and Maven. Fetch `http://127.0.0.1:8080/hello` from a
+second terminal, check for a 200 response and stop the listener with Ctrl+C.
+
+The [Java](../../common/ai-assistants.md#java-stock-api) and
+[Kotlin](../../common/ai-assistants.md#kotlin-stock-api) examples use
+`ServiceBuilder.route` with a buffered `BodyPolicy`. The 65-byte check
+expects a 413 before the handler runs. For admitted requests, read
+`request.bytes()` and return one response with the request ID. Keep
+the worker and logger alive through `Service.close()`. Check
+`drainOutcome()` for `COMPLETE` and `OK` and surface any `pollError()`
+before claiming success.
+
 ## Choose the package and example
 
 Use the [HTTP package list](../../common/current-packages.md#coakka-http-runtime)

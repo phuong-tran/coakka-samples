@@ -75,9 +75,14 @@ If you changed a runnable sample, also run the narrowest relevant sample smoke.
 Examples:
 
 ```sh
-bash run.sh coakka-runtime jvm basic
+bash run.sh coakka-runtime java
+bash run.sh coakka-runtime kotlin
 bash run.sh coakka-runtime containers node-python smoke
 ```
+
+The [JVM first runs](coakka-runtime/jvm/registry-basic/README.md) use JDK 17
+and Maven Central. Reserve the [private candidate commands](coakka-runtime/jvm/README.md#private-candidate-commands)
+for checks with the pinned local JARs.
 
 ## PR Notes
 

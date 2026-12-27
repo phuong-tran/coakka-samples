@@ -12,6 +12,8 @@ from xml.etree import ElementTree
 ROOT = Path(__file__).resolve().parents[1]
 HTTP = "coakka-http-runtime"
 RUNTIME = "coakka-runtime"
+MAVEN_GROUP = "io.github.phuong-tran.coakka"
+JVM_RUNTIME = (MAVEN_GROUP, "runtime", "3.4.1")
 HOSTS = ("C", "C++", "Go", "Java", "Kotlin", "Python", "Node.js", "Bun", "C#", "Swift")
 SCENARIOS = {
     "H01": "HTTP/1.1, HTTP/2, HTTP/3 and MultiProtocol",
@@ -278,6 +280,102 @@ def check_csharp_stock(root):
             )
 
 
+def read_pom(path):
+    try:
+        project = ElementTree.fromstring(path.read_text(encoding="utf-8"))
+    except ElementTree.ParseError as error:
+        raise ValueError(f"{path}: {error}") from error
+    for node in project.iter():
+        node.tag = node.tag.removeprefix("{http://maven.apache.org/POM/4.0.0}")
+    return project
+
+
+def coordinates(artifact):
+    return tuple(artifact.findtext(key) for key in ("groupId", "artifactId", "version"))
+
+
+def check_jvm_profiles(project, path):
+    # Match the JVM's OS name or family and architecture, not the profile ID.
+    expected = {
+        (None, "mac", "aarch64"): "macos-aarch64",
+        ("Linux", None, "amd64"): "linux-x86_64",
+        ("Linux", None, "x86_64"): "linux-x86_64",
+        ("Linux", None, "aarch64"): "linux-aarch64",
+        (None, "windows", "amd64"): "windows-x86_64",
+        (None, "windows", "x86_64"): "windows-x86_64",
+        (None, "windows", "aarch64"): "windows-aarch64",
+    }
+    if project.find("properties/native.classifier") is not None:
+        raise ValueError(f"{path}: unexpected default native.classifier")
+    for profile in project.findall("profiles/profile"):
+        platform = tuple(
+            profile.findtext(f"activation/os/{key}")
+            for key in ("name", "family", "arch")
+        )
+        classifier = profile.findtext("properties/native.classifier")
+        if platform not in expected or expected.pop(platform) != classifier:
+            raise ValueError(f"{path}: unexpected mapping {platform} to {classifier}")
+    if expected:
+        raise ValueError(f"{path}: missing JVM profiles for {list(expected)}")
+
+
+def check_jvm_examples(root):
+    parent = (root / HTTP / "jvm/pom.xml").resolve()
+    project = read_pom(parent)
+    http = (MAVEN_GROUP, "coakka-http-runtime-jvm", "${coakka.version}")
+    jars = project.findall("dependencies/dependency")
+    archives = project.findall(
+        "build/plugins/plugin[artifactId='maven-dependency-plugin']"
+        "/executions/execution/configuration/artifactItems/artifactItem"
+    )
+    if (
+        project.findtext("properties/coakka.version") != "2.5.1"
+        or [coordinates(jar) for jar in jars] != [http]
+        or jars[0].findtext("type", "jar") != "jar"
+        or jars[0].find("classifier") is not None
+        or [coordinates(item) for item in archives] != [http]
+        or archives[0].findtext("type") != "zip"
+        or archives[0].findtext("classifier") != "${native.classifier}"
+    ):
+        raise ValueError(f"{parent}: expected HTTP 2.5.1 JAR and platform ZIP")
+    check_jvm_profiles(project, parent)
+
+    scenarios = root / RUNTIME / "scenarios"
+    for directory, main in (
+        (root / HTTP / "protocol-listeners", None),
+        (scenarios / "stock-api-java", "Stock"),
+        (scenarios / "stock-api-kotlin", "StockKt"),
+    ):
+        path = directory / "pom.xml"
+        child = read_pom(path)
+        reference = child.find("parent")
+        if (
+            reference is None
+            or coordinates(reference) != coordinates(project)
+            or (directory / reference.findtext("relativePath", "")).resolve() != parent
+            or child.find(".//properties/coakka.version") is not None
+            or child.find(".//properties/native.classifier") is not None
+        ):
+            raise ValueError(f"{path}: expected HTTP settings inherited from {parent}")
+        pins = [JVM_RUNTIME, (MAVEN_GROUP, "logger", "1.2.2")] if main else []
+        deps = [coordinates(dep) for dep in child.findall("dependencies/dependency")]
+        if len(deps) != len(pins) or set(deps) != set(pins):
+            raise ValueError(f"{path}: expected dependencies {pins}")
+        if main:
+            launcher = directory / "run.sh"
+            lines = launcher.read_text(encoding="utf-8").splitlines()
+            calls = [
+                shlex.split(line, comments=True)
+                for line in lines
+                if line.lstrip().startswith("exec ")
+            ]
+            helper = "$project/../../../scripts/run-jvm-http.sh"
+            if calls != [["exec", "bash", helper, "$project", main, "$@"]]:
+                raise ValueError(
+                    f"{launcher}: expected {main} with forwarded arguments"
+                )
+
+
 def check_sources(root, rows):
     for code, entries in rows.items():
         for language, (_, path) in entries.items():
@@ -289,6 +387,7 @@ def check_sources(root, rows):
     runtime = root / RUNTIME
     check_python_examples(root)
     check_csharp_stock(root)
+    check_jvm_examples(root)
     stock = runtime / "scenarios/stock-check"
     check_matrix(http / "customer-crud", "SERVERS")
     check_matrix(stock, "HOSTS")
@@ -305,6 +404,9 @@ def check_sources(root, rows):
         runtime / "scenarios/stock-api-python/test_stock.py",
         runtime / "scenarios/stock-api-csharp/Program.cs",
         runtime / "scenarios/stock-api-csharp/StockApi.cs",
+        runtime / "scenarios/stock-api-java/src/main/java/Stock.java",
+        runtime / "scenarios/stock-api-kotlin/src/main/kotlin/Stock.kt",
+        root / "scripts/run-jvm-http.sh",
         root / "coakka-logger/python/pressure/test_pressure.py",
     ):
         if not asset.is_file() or not asset.stat().st_size:
@@ -466,13 +568,8 @@ def check_sources(root, rows):
         runtime / "scenarios/python-inference/jvm-client",
     ):
         pom = project / "pom.xml"
-        dependencies = ElementTree.parse(pom).findall("./{*}dependencies/{*}dependency")
-        if not any(
-            dep.findtext("{*}groupId") == "io.github.phuong-tran.coakka"
-            and dep.findtext("{*}artifactId") == "runtime"
-            and dep.findtext("{*}version") == "3.4.1"
-            for dep in dependencies
-        ):
+        dependencies = read_pom(pom).findall("dependencies/dependency")
+        if JVM_RUNTIME not in map(coordinates, dependencies):
             raise ValueError(f"{pom.relative_to(root)}: expected Runtime 3.4.1")
 
 
@@ -522,7 +619,7 @@ def render(rows):
         "- [HTTP file desk](coakka-http-runtime/operations/README.md) serves a frontend and binary data. Try streaming, credential rotation, Inspect and recovery under load.",
         "- [Warehouse](coakka-runtime/scenarios/operations/README.md) routes stock changes, switches replicas and moves files and frames.",
         "- [Stock check](coakka-runtime/scenarios/stock-check/README.md) lets any host act as the caller or worker. Check both directions and failure outcomes.",
-        "- Stock API combines HTTP Runtime, Runtime and Logger in one process. Run [Python](coakka-runtime/scenarios/stock-api-python/README.md), [Node.js](coakka-runtime/scenarios/stock-api-node/README.md) or [C#](coakka-runtime/scenarios/stock-api-csharp/README.md) to compare four replies and three log records. Check body rejection and recovery after a missing route.",
+        "- Stock API combines HTTP Runtime, Runtime and Logger in one process. Run [Java](coakka-runtime/scenarios/stock-api-java/README.md), [Kotlin](coakka-runtime/scenarios/stock-api-kotlin/README.md), [Python](coakka-runtime/scenarios/stock-api-python/README.md), [Node.js](coakka-runtime/scenarios/stock-api-node/README.md) or [C#](coakka-runtime/scenarios/stock-api-csharp/README.md). [Compare all five languages](coakka-runtime/scenarios/stock-api-python/README.md#compare-all-five-languages) to check four replies, three log records, body rejection and recovery after a missing route.",
         "- [Checkout](coakka-runtime/scenarios/order-quote-node-python/README.md) connects Node.js and Python. Choose the checkout API to add HTTP Runtime and Logger.",
         "- [Classification](coakka-runtime/scenarios/python-inference/README.md) includes a Go or Kotlin caller, a Python worker and a deadline test.",
         "- [Camera](coakka-runtime/demos/rpi-camera/README.md) combines native streaming with a browser UI and needs Raspberry Pi hardware.",

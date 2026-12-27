@@ -10,7 +10,7 @@ before choosing a package.
 | Serve an API or files, call a URL, stream an HTTP response or handle a WebSocket | [CoAkka HTTP Runtime](../coakka-http-runtime/guides/ai-assisted-integration.md) | Method, URL, negotiated protocol, status and body or frames at the client |
 | Call a named handler, publish an event or transfer data between Runtime peers | [CoAkka Runtime](../coakka-runtime/guides/ai-assisted-integration.md) | Target, handler, reply or delivery failure, and the selected lane's completion rules |
 | Record an application event and observe logging pressure | [CoAkka Logger](../coakka-logger/guides/ai-assisted-integration.md) | Accepted and refused writes, queue reads, sink results and close |
-| Expose an HTTP endpoint backed by a named worker | [C#](#csharp-stock-api), [Python](#one-process-with-python), [Node.js](#one-process-with-nodejs) or [Checkout](#nodejs-with-a-python-worker) | HTTP response, worker outcome and the application's mapping between them |
+| Expose an HTTP endpoint backed by a named worker | [Java](#java-stock-api), [Kotlin](#kotlin-stock-api), [C#](#csharp-stock-api), [Python](#one-process-with-python), [Node.js](#one-process-with-nodejs) or [Checkout](#nodejs-with-a-python-worker) | HTTP response, worker outcome and the application's mapping between them |
 
 Each product works independently. A web handler can call ordinary local
 application code. Add Runtime when the application actually needs a named
@@ -47,17 +47,59 @@ choose the command that matches the caller.
 
 ## Combine products when the application needs both
 
+### Maven setup for Java and Kotlin
+
+For the Java and Kotlin examples, use JDK 17 and Maven from a full
+[Samples checkout](https://github.com/phuong-tran/coakka-samples).
+The [shared Maven parent](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-http-runtime/jvm/pom.xml)
+selects the HTTP ZIP for the OS and CPU of the JVM running Maven.
+Use that same JDK to launch the app. All three artifacts use the group
+`io.github.phuong-tran.coakka` on Maven Central.
+
+| Artifact | Import from | Role in the application |
+| --- | --- | --- |
+| `coakka-http-runtime-jvm:2.5.1` JAR and ZIP | `coakka.http` | `ServiceBuilder` buffers up to 64 bytes on `POST /stock`. |
+| `runtime:3.4.1` | `coakka.v2.connector` | `ConnectorOrchestrator` registers `inventory.lookup` and routes each ask. |
+| `logger:1.2.2` | `coakka.logger.jvm` | `JvmLogger` accepts two records before a reader frees a slot. |
+
 ### Java Stock API
 
-The [Java Stock API](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-runtime/scenarios/stock-api-java/README.md)
-is in preparation. Try the [Java first run](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-runtime/jvm/registry-basic/README.md#java)
-for a local request and reply using Runtime from Maven Central.
+With [JDK 17 and Maven](#maven-setup-for-java-and-kotlin), run the [Java Stock API](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-runtime/scenarios/stock-api-java/README.md)
+from the Samples root. See [Stock.java](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-runtime/scenarios/stock-api-java/src/main/java/Stock.java)
+for the complete lifecycle.
+
+```sh
+cd coakka-runtime/scenarios/stock-api-java
+bash run.sh
+bash run.sh --failures
+```
+
+Call `runtime.getJava().askText(...)` with a 1,000 ms deadline. Inspect
+`ExecutionException.getCause()` to distinguish a typed Runtime failure
+from a stalled Java wait. The app maps `unknown` to 404. For the third
+lookup, `LoggerStatusException.getStatus()` reports `QUEUE_FULL` and
+HTTP still returns 200. Keep Runtime and Logger alive through HTTP drain.
+Wait for `runtime.getJava().shutdown()` before closing Logger.
+Check [both sets of results](#check-rejection-and-recovery).
 
 ### Kotlin Stock API
 
-The [Kotlin Stock API](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-runtime/scenarios/stock-api-kotlin/README.md)
-is in preparation. Try the [Kotlin first run](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-runtime/jvm/registry-basic/README.md#kotlin)
-for a local request and reply using Runtime from Maven Central.
+With [JDK 17 and Maven](#maven-setup-for-java-and-kotlin), run the [Kotlin Stock API](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-runtime/scenarios/stock-api-kotlin/README.md)
+from the Samples root. [Stock.kt](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-runtime/scenarios/stock-api-kotlin/src/main/kotlin/Stock.kt)
+shows the coroutine boundary and resource owners.
+
+```sh
+cd coakka-runtime/scenarios/stock-api-kotlin
+bash run.sh
+bash run.sh --failures
+```
+
+The synchronous HTTP handler uses `runBlocking` to call the suspending
+`kotlin.askText(...)` with a 1,000 ms deadline. Check the deadletter reason
+and target before mapping a missing route to 503. Only `QUEUE_FULL` lets
+the handler skip the log write. Drain HTTP before calling the orchestrator's
+suspending `worker.kotlin.shutdown()`, then close Logger.
+Check [both sets of results](#check-rejection-and-recovery).
 
 ### CSharp Stock API
 
@@ -84,7 +126,7 @@ Match the four replies (200, 404, 200, 200) to records 1, 2 and 4.
 When the queue fills, `TryInfo` returns `false`. The third HTTP reply
 still succeeds. Drain and stop HTTP before closing Runtime and Logger.
 The second run checks body rejection, one missing Runtime route and
-recovery (413, 503, 200). Use the [three-language check](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-runtime/scenarios/stock-api-csharp/README.md#compare-all-three-languages)
+recovery (413, 503, 200). Use the [five-language check](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-runtime/scenarios/stock-api-python/README.md#compare-all-five-languages)
 to compare responses, request IDs, logs, counters and shutdown.
 
 ### One process with Python
@@ -144,7 +186,13 @@ while the queue is full. The program exits on its own.
 
 ### Check rejection and recovery
 
-Run `--failures` in C#, Python or Node.js. A 65-byte request exceeds the
+In Java, Kotlin, C#, Python and Node.js the first run returns 200, 404,
+200 and 200. Match the `x-correlation-id` header to `requestId` in records
+for calls 1, 2 and 4. Expect `Logger emitted=3 delivered=3 dropped=1`.
+[Compare all five languages](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-runtime/scenarios/stock-api-python/README.md#compare-all-five-languages)
+with `test_stock.py --compare-all` after building the examples.
+
+Run `--failures` in the same sample. A 65-byte request exceeds the
 64-byte limit and gets 413 without an application ID. The test endpoint
 `/stock/missing` asks for an absent target. Check the 503, one route miss
 and one matched deadletter, then a 200 from `/stock` and zero pending

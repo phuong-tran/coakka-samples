@@ -1,36 +1,14 @@
 # JVM Runtime Samples
 
-Use these samples with CoAkka Runtime 3.4.1 from Maven Central.
-
-| App host | Quickstart |
-| --- | --- |
-| Java | [Java first run](registry-basic/README.md#java) |
-| Kotlin | [Kotlin first run](registry-basic/README.md#kotlin) |
-| Spring Boot | [Spring Boot customer app](../scenarios/customer-crud/framework-registry/README.md#spring-boot) |
-| Quarkus | [Quarkus customer app](../scenarios/customer-crud/framework-registry/README.md#quarkus) |
-
-The Samples build uses JDK 17. The plain JVM connector supports Java 8, and the
-framework adapters require Java 17. See the
-[Java, Kotlin and framework package guide](https://github.com/phuong-tran/coakka-publish/blob/main/coakka-runtime/jvm/README.md)
-for Maven and Gradle coordinates, the Core pin, transport features and help.
-
-## Historical 2.x walkthrough
-
-This branch's four Kotlin/Java apps use the
-[exact private ProGuard candidate workflow](../../docs/coakka-runtime/previews/3.0.0/runtime-jvm-candidate.md).
-Their dedicated Gradle build is coakka-runtime/jvm, separate from coakka-logger/framework
-projects. Build JDK17+ is not the consumer floor: owned bytecode/APIs remain
-Java 8 and matching qualification uses actual Java 8. No private state/reflection
-or separately installed Core library. The published train/recordings/old root
-Gradle task names below are historical, not current candidate instructions.
-
-JVM runtime samples consume the `coakka.runtime` Maven Central distribution at
-`io.github.phuong-tran.coakka:runtime:2.5.2`, built against native runtime
-generation `2.5.0+4b65d0b2256037bf7fc180bfa6df8c41efc1dd6a`.
+Use JDK 17 and the Gradle wrapper in the Samples checkout to send a request
+to a local handler. The wrapper resolves `io.github.phuong-tran.coakka:runtime:3.4.1`
+from Maven Central.
 
 ## Contents
 
 - [Run](#run)
+- [Private candidate commands](#private-candidate-commands)
+- [Historical 2.x walkthrough](#historical-2x-walkthrough)
 - [Before: Backend HTTP](#before-backend-http)
 - [After: Runtime Target](#after-runtime-target)
 - [Integration Recipe](#integration-recipe)
@@ -40,29 +18,56 @@ generation `2.5.0+4b65d0b2256037bf7fc180bfa6df8c41efc1dd6a`.
 
 ## Run
 
+From the repository root, run either command.
+
 ```sh
-bash run.sh coakka-runtime basic
+bash run.sh coakka-runtime java
+bash run.sh coakka-runtime kotlin
+```
+
+Look for `hello-runtime-java` or `hello-runtime-jvm`. Each application checks
+the reply and shuts down. `bash run.sh coakka-runtime jvm` also runs Kotlin.
+
+| App host | Quickstart |
+| --- | --- |
+| Java | [Java first run](registry-basic/README.md#java) |
+| Kotlin | [Kotlin first run](registry-basic/README.md#kotlin) |
+| Spring Boot | [Spring Boot customer app](../scenarios/customer-crud/framework-registry/README.md#spring-boot) |
+| Quarkus | [Quarkus customer app](../scenarios/customer-crud/framework-registry/README.md#quarkus) |
+
+The plain JVM connector supports Java 8, and the
+framework adapters require Java 17. See the
+[Java, Kotlin and framework package guide](https://github.com/phuong-tran/coakka-publish/blob/main/coakka-runtime/jvm/README.md)
+for Maven and Gradle coordinates, the Core pin, transport features and help.
+
+For an HTTP endpoint backed by a named worker, try the Stock API in
+[Java](../scenarios/stock-api-java/README.md) or
+[Kotlin](../scenarios/stock-api-kotlin/README.md). Both use JDK 17 and Maven.
+Check which requests produced a log record and how the service recovers
+after a missing route.
+
+### Private candidate commands
+
+Only use the commands below with the local JARs and offline Gradle setup
+in the [candidate guide](../../docs/coakka-runtime/previews/3.0.0/runtime-jvm-candidate.md).
+They select a separate build from the [Maven Central first run](registry-basic/README.md).
+
+```sh
+bash run.sh coakka-runtime jvm basic
 bash run.sh coakka-runtime jvm java-basic
 bash run.sh coakka-runtime jvm deadletter
 bash run.sh coakka-runtime jvm java-deadletter
 ```
 
-Watch the JVM runtime walkthrough:
+## Historical 2.x walkthrough
+
+The walkthrough below covers `io.github.phuong-tran.coakka:runtime:2.5.2`
+with native generation `2.5.0+4b65d0b2256037bf7fc180bfa6df8c41efc1dd6a`.
+Use the [current first run](registry-basic/README.md) for new projects.
 
 ![CoAkka Runtime JVM walkthrough](../../docs/coakka-runtime/assets/coakka-runtime-jvm.gif)
 
 Full recording: [coakka-runtime-jvm.mp4](../../docs/coakka-runtime/assets/coakka-runtime-jvm.mp4)
-
-Direct Gradle runs:
-
-```sh
-./gradlew :runtime:jvm:basic:run
-./gradlew :runtime:jvm:java-basic:run
-./gradlew :runtime:jvm:deadletter:run
-./gradlew :runtime:jvm:java-deadletter:run
-```
-
-For IDE runs, open the `coakka-samples` repository root as the Gradle project.
 
 ## Before: Backend HTTP
 

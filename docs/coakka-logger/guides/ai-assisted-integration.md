@@ -24,10 +24,13 @@ request separately from the outcome of the log write.
 
 Run `bash run.sh coakka-logger list` from the root of
 [coakka-samples](https://github.com/phuong-tran/coakka-samples). Choose a
-pair below. Each launcher installs its pinned package in a temporary project.
+pair below. The JVM examples use JDK 17 and the Gradle wrapper to
+resolve [`io.github.phuong-tran.coakka:logger:1.2.2`](https://github.com/phuong-tran/coakka-publish/blob/main/coakka-logger/jvm/README.md) from Maven Central.
 
 | Host | Read one record | Exercise pressure |
 | --- | --- | --- |
+| [Java](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-logger/jvm/README.md) | `bash run.sh coakka-logger java basic` | `bash run.sh coakka-logger java pressure` |
+| [Kotlin](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-logger/jvm/README.md) | `bash run.sh coakka-logger kotlin basic` | `bash run.sh coakka-logger kotlin pressure` |
 | [C#](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-logger/csharp/README.md) · `CoAkka.Logger` 1.2.3 | `bash run.sh coakka-logger csharp basic` | `bash run.sh coakka-logger csharp pressure` |
 | [Node.js](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-logger/node/README.md) · `coakka-logger-node@1.2.7` | `bash run.sh coakka-logger node basic` | `bash run.sh coakka-logger node pressure` |
 | [Python](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-logger/python/README.md) · `coakka-logger==1.2.2` | `bash run.sh coakka-logger python basic` | `bash run.sh coakka-logger python pressure` |
@@ -52,6 +55,14 @@ coakka_logger_stats emitted=2 delivered=2 dropped=6
 This result depends on the order of writes and reads. A concurrent reader
 can free space during the burst. Check the actual write results and counters
 before interpreting a different split.
+
+In [Java](../../common/ai-assistants.md#java-stock-api) and
+[Kotlin](../../common/ai-assistants.md#kotlin-stock-api), inspect
+`LoggerStatusException` with `getStatus()` or `status`. Count only
+`CoakkaLoggerStatus.QUEUE_FULL` as queue pressure. The separate
+257-byte check expects `RECORD_TOO_LARGE` against a 256-byte limit.
+The Stock examples use `JvmLogger.poll()` to free one slot before
+the fourth write and read the remaining records after HTTP stops.
 
 In [C#](../../common/ai-assistants.md#csharp-stock-api), use `TryInfo` for
 admission. A full queue returns `false`. The [pressure example](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-logger/csharp/pressure/Program.cs)
@@ -82,7 +93,9 @@ for a request ID shared between an HTTP response and a log record.
 
 ## Run a long-lived service
 
-The Stock API in [C#](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-runtime/scenarios/stock-api-csharp/README.md),
+The Stock API in [Java](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-runtime/scenarios/stock-api-java/README.md),
+[Kotlin](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-runtime/scenarios/stock-api-kotlin/README.md),
+[C#](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-runtime/scenarios/stock-api-csharp/README.md),
 [Python](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-runtime/scenarios/stock-api-python/README.md)
 and [Node.js](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-runtime/scenarios/stock-api-node/README.md)
 fills a two-record queue on purpose. [Checkout](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-runtime/scenarios/order-quote-node-python/README.md#checkout-api-with-all-three-coakka-products)

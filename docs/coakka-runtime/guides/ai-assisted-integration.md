@@ -8,6 +8,11 @@ the runnable sample for a language.
 This guide covers **CoAkka Runtime** for named handlers, messages, File
 Lane and Stream Lane. For a listener, an outbound HTTP call, SSE or
 WebSocket, follow [AI-assisted HTTP integration](../../coakka-http-runtime/guides/ai-assisted-integration.md).
+In a JVM application, keep one Runtime owner per process. A framework
+adapter may already own startup. The Java and Kotlin first runs use
+JDK 17 and the Gradle wrapper. The Stock API projects use Maven.
+Both resolve `io.github.phuong-tran.coakka:runtime:3.4.1`.
+
 If an HTTP handler calls a named worker, use the [Stock API and Checkout walkthroughs](../../common/ai-assistants.md#combine-products-when-the-application-needs-both)
 to trace HTTP completion, the worker reply and the log outcome separately.
 
@@ -151,7 +156,8 @@ terminal outcomes.
 
 | Host lane | First runnable path | Boundary to preserve |
 | --- | --- | --- |
-| JVM/Kotlin or Java | `coakka-runtime/jvm/registry-basic` (separate Kotlin/Java commands) | One runtime owner per process; framework adapters may own startup for the app. |
+| Java | [Maven Central first run](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-runtime/jvm/registry-basic/README.md#java) and [Stock API](../../common/ai-assistants.md#java-stock-api) | Run `bash run.sh coakka-runtime java`. In Stock, check the future's cause and await `getJava().shutdown()`. |
+| Kotlin | [Maven Central first run](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-runtime/jvm/registry-basic/README.md#kotlin) and [Stock API](../../common/ai-assistants.md#kotlin-stock-api) | Run `bash run.sh coakka-runtime kotlin`. In Stock, use the orchestrator's suspending `kotlin.shutdown()` after HTTP stops. |
 | Python | [Runtime first run](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-runtime/python/registry-basic/README.md) and [Stock API](../../common/ai-assistants.md#one-process-with-python) | Import `coakka_v2_connector` from the PyPI installation. Close subscriptions before the host. Keep the host available until HTTP drains. |
 | Node.js | `coakka-runtime/node/registry-basic` | The Node process owns runtime lifecycle; do not move blocking control work onto request callbacks. |
 | Bun | `coakka-runtime/bun/registry-basic` | Use the Bun package and its exported surface; do not substitute Node-only loader assumptions. |

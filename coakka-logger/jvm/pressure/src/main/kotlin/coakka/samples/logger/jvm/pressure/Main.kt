@@ -1,54 +1,62 @@
 package coakka.samples.logger.jvm.pressure
 
 import coakka.logger.jvm.CoakkaLoggerLevel
+import coakka.logger.jvm.CoakkaLoggerStatus
 import coakka.logger.jvm.JvmLogger
 import coakka.logger.jvm.JvmLoggerSpec
 import coakka.logger.jvm.LoggerStatusException
 
-fun main() {
-    val attempts = 8
-    val category = "samples.logger.jvm.pressure"
+private const val CATEGORY = "samples.logger.jvm.pressure"
+private const val MESSAGE_CAPACITY = 256
+private const val ATTEMPTS = 8
 
-    JvmLogger.start(
-        spec = JvmLoggerSpec(
+private fun checkOversizedRecord(logger: JvmLogger) {
+    // The queue is empty. This refusal must come from the message size limit.
+    try {
+        logger.info(CATEGORY, "x".repeat(MESSAGE_CAPACITY + 1))
+        error("Expected RECORD_TOO_LARGE")
+    } catch (failure: LoggerStatusException) {
+        if (failure.status != CoakkaLoggerStatus.RECORD_TOO_LARGE) throw failure
+    }
+    val stats = logger.stats()
+    check(stats.queueDepth == 0 && stats.droppedCount == 0L)
+}
+
+fun main() {
+    val spec =
+        JvmLoggerSpec(
             systemName = "jvm-pressure-logger",
             queueCapacity = 2,
+            messageCapacity = MESSAGE_CAPACITY,
             minLevel = CoakkaLoggerLevel.INFO,
         )
-    ).use { logger ->
+    JvmLogger.start(spec = spec).use { logger ->
+        checkOversizedRecord(logger)
         var accepted = 0
         var rejected = 0
 
-        repeat(attempts) { index ->
+        repeat(ATTEMPTS) { index ->
             try {
-                val sequence = logger.info(category, """{"event":"pressure","index":$index}""")
-                if (sequence != null) {
-                    accepted += 1
-                }
-            } catch (_: LoggerStatusException) {
+                val sequence = logger.info(CATEGORY, """{"event":"pressure","index":$index}""")
+                checkNotNull(sequence) { "Unexpectedly filtered INFO record $index" }
+                accepted += 1
+            } catch (failure: LoggerStatusException) {
+                if (failure.status != CoakkaLoggerStatus.QUEUE_FULL) throw failure
                 rejected += 1
             }
         }
 
         val beforeDrain = logger.stats()
-        var drained = 0
-        while (logger.poll() != null) {
-            drained += 1
-        }
+        check(accepted == spec.queueCapacity && rejected == ATTEMPTS - accepted)
+        check(beforeDrain.queueHighWatermark == accepted && beforeDrain.queueDepth == accepted)
+        repeat(accepted) { checkNotNull(logger.poll()) { "Missing accepted log record" } }
         val afterDrain = logger.stats()
-
-        check(accepted == 2) { "expected accepted=2, got $accepted" }
-        check(rejected == attempts - accepted) { "expected rejected=${attempts - accepted}, got $rejected" }
-        check(drained == accepted) { "expected drained=$accepted, got $drained" }
-        check(beforeDrain.queueHighWatermark == 2) {
-            "expected queueHighWatermark=2, got ${beforeDrain.queueHighWatermark}"
-        }
-        check(afterDrain.droppedCount == rejected.toLong()) {
-            "expected dropped=$rejected, got ${afterDrain.droppedCount}"
-        }
+        check(afterDrain.queueDepth == 0 && afterDrain.emittedCount == accepted.toLong())
+        check(afterDrain.deliveredCount == accepted.toLong())
+        check(afterDrain.droppedCount == rejected.toLong())
 
         println(
-            "coakka_logger_pressure attempts=$attempts accepted=$accepted rejected=$rejected " +
+            "coakka_logger_pressure attempts=$ATTEMPTS accepted=$accepted rejected=$rejected " +
                 "capacity=${afterDrain.queueCapacity} highWatermark=${afterDrain.queueHighWatermark}"
         )
         println(

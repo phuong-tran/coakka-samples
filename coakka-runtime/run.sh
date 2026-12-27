@@ -80,10 +80,18 @@ case "${command}" in
     run_path "scenarios/${track}/${topology}" "$@" ;;
   help|-h|--help)
     printf '%s\n' 'Usage: bash run.sh coakka-runtime <language> <sample>' \
+      '  coakka-runtime java|kotlin [registry-basic] (Maven Central request and reply)' \
+      '  coakka-runtime jvm                         (same as kotlin)' \
+      '  coakka-runtime jvm basic|java-basic|deadletter|java-deadletter (private candidates)' \
       '  coakka-runtime csharp [registry-basic]     (NuGet request and reply)' \
       '  coakka-runtime csharp basic                (private candidate with local feed)' \
       '  coakka-runtime [list|all|coakka-runtime-test|client|inspect|addons|containers|scenarios|scenario] ...' ;;
-  csharp|rust|tauri)
+  java|kotlin)
+    if [[ "$#" -gt 1 || "${1-registry-basic}" != registry-basic ]]; then
+      coakka_die "Usage: coakka-runtime ${command} [registry-basic]"
+    fi
+    run_path jvm/registry-basic "${command}" ;;
+  jvm|csharp|rust|tauri)
     if [[ "$#" -gt 1 ]]; then
       coakka_die 'Choose one sample name or omit it for the registry example.'
     fi

@@ -57,3 +57,8 @@ bin/
 
 ### Mac OS ###
 .DS_Store
+
+### JVM examples that use Maven ###
+coakka-http-runtime/protocol-listeners/target/
+coakka-runtime/scenarios/stock-api-java/target/
+coakka-runtime/scenarios/stock-api-kotlin/target/

@@ -1,7 +1,8 @@
-"""Check the Stock API in Python and optionally compare Node.js and C#."""
+"""Check Python Stock API results and compare selected sibling applications."""
 
 import argparse
 import json
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -30,9 +31,26 @@ FAILURES = [
 ]
 
 
+def jvm_command(language: str) -> list[str]:
+    target = HERE.parent / f"stock-api-{language}" / "target"
+    main = {"java": "Stock", "kotlin": "StockKt"}[language]
+    classes = target / "classes"
+    native = target / "coakka/native"
+    if not (classes / f"{main}.class").is_file() or not native.is_dir():
+        raise FileNotFoundError(f"Run mvn compile in {target.parent} first")
+    classpath = os.pathsep.join((str(classes), str(target / "dependency/*")))
+    return ["java", f"-Djava.library.path={native}", "-cp", classpath, main]
+
+
 def transcript(command: list[str]) -> list[tuple]:
+    env = None
+    if command[0] == "java" and os.name == "nt":
+        # Windows also looks up the bridge's dependent DLLs on PATH.
+        native = command[1].removeprefix("-Djava.library.path=")
+        env = os.environ.copy()
+        env["PATH"] = native + os.pathsep + env.get("PATH", "")
     run = subprocess.run(
-        command, capture_output=True, text=True, timeout=15, check=False
+        command, capture_output=True, text=True, timeout=15, check=False, env=env
     )
     if run.returncode or run.stderr:
         raise RuntimeError(
@@ -66,7 +84,12 @@ def transcript(command: list[str]) -> list[tuple]:
     return events
 
 
-def check_stock(compare_node: bool, compare_csharp: Path | None = None) -> None:
+def check_stock(
+    compare_node: bool,
+    compare_csharp: Path | None = None,
+    compare_java: bool = False,
+    compare_kotlin: bool = False,
+) -> None:
     programs = {"Python": [sys.executable, str(HERE / "stock.py")]}
     if compare_node:
         programs["Node.js"] = [
@@ -75,6 +98,11 @@ def check_stock(compare_node: bool, compare_csharp: Path | None = None) -> None:
         ]
     if compare_csharp is not None:
         programs["C#"] = ["dotnet", str(compare_csharp.resolve(strict=True))]
+
+    if compare_java:
+        programs["Java"] = jvm_command("java")
+    if compare_kotlin:
+        programs["Kotlin"] = jvm_command("kotlin")
 
     for scenario, args, expected in [
         ("stock, log pressure and recovery", [], PRESSURE),
@@ -101,5 +129,27 @@ if __name__ == "__main__":
         metavar="PATH_TO_DLL",
         help="also run the built C# example with dotnet",
     )
+    parser.add_argument(
+        "--compare-java", action="store_true", help="run the built Java sample"
+    )
+    parser.add_argument(
+        "--compare-kotlin", action="store_true", help="run the built Kotlin sample"
+    )
+    parser.add_argument(
+        "--compare-all",
+        action="store_true",
+        help="run all five samples after building them",
+    )
     options = parser.parse_args()
-    check_stock(options.compare_node, options.compare_csharp)
+    if options.compare_all:
+        options.compare_node = options.compare_java = options.compare_kotlin = True
+        if options.compare_csharp is None:
+            options.compare_csharp = (
+                HERE.parent / "stock-api-csharp/bin/Release/net8.0/StockApi.dll"
+            )
+    check_stock(
+        options.compare_node,
+        options.compare_csharp,
+        options.compare_java,
+        options.compare_kotlin,
+    )

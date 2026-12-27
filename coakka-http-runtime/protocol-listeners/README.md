@@ -107,39 +107,58 @@ For Windows, follow the compiler and DLL setup in the
 
 ## Java and Kotlin
 
-[Prepare the samples](#prepare-the-samples) and use JDK 17 and Maven.
-The [Maven project](pom.xml) resolves
-`io.github.phuong-tran.coakka:coakka-http-runtime-jvm:2.5.1`, the Kotlin
-runtime and the matching native ZIP from Maven Central. It compiles both
-[Server.java](Server.java) and [Server.kt](Server.kt).
+Use JDK 17 and Maven. The [project](pom.xml) compiles [Server.java](Server.java)
+and [Server.kt](Server.kt). Its [parent POM](../jvm/pom.xml) resolves
+`io.github.phuong-tran.coakka:coakka-http-runtime-jvm:2.5.1`, Kotlin
+stdlib 2.3.10 and the native ZIP from Maven Central. Maven chooses the ZIP
+for its own JVM. Use the same JDK to run the server. Check `mvn -version`
+and `java -version` if the architectures differ.
 
-Choose the classifier for the JVM running the server. On Apple silicon use
-`macos-aarch64`. On Linux or WSL2 use `linux-x86_64` or `linux-aarch64`.
-On Windows use `windows-x86_64` or `windows-aarch64`. Replace the classifier
-below if needed.
+From the **Samples root**, choose one command. If you followed
+[Prepare the samples](#prepare-the-samples), first return with `cd ../..`.
 
 ```sh
-mvn -Dnative.classifier=macos-aarch64 compile
+bash run.sh coakka-http-runtime java
+bash run.sh coakka-http-runtime kotlin
 ```
 
-These commands use Unix shell syntax. On Windows use `;` between classpath entries,
-`curl.exe` to send the request, and the Python executable under
-`.venv\Scripts` if you run the Python example. From the checkout root,
-set `$certs = Join-Path $PWD "http-test-tls"` before entering the sample directory.
+Both default to `http1`. Wait for `listening on 127.0.0.1:8080`, then send
+the [HTTP/1.1 request](#prepare-the-samples) from another terminal.
+Check for `hello` and press Ctrl+C to close before switching servers.
 
-Start the Java server, send the [HTTP/1.1 request](#prepare-the-samples)
-and stop it with Ctrl+C.
+For HTTPS, [generate the test certificates](#try-https) first. From the
+Samples root pass the mode and certificate directory. Either language
+accepts `http2`, `http3` and `multi` on port 8443.
 
 ```sh
-java -Djava.library.path=target/coakka/native \
-  -cp "target/classes:target/dependency/*" Server http1 "$certs"
+bash run.sh coakka-http-runtime java http2 "$PWD/http-test-tls"
+bash run.sh coakka-http-runtime kotlin multi "$PWD/http-test-tls"
 ```
 
-The Kotlin server uses the same port.
+The explicit `kotlin smoke` command uses the historical archive workflow.
+For a self-checking HTTP endpoint with Runtime and Logger, try the Stock API
+in [Java](../../coakka-runtime/scenarios/stock-api-java/README.md) or
+[Kotlin](../../coakka-runtime/scenarios/stock-api-kotlin/README.md).
+
+### Run directly with Maven
+
+From `coakka-http-runtime/protocol-listeners`, run the Java server as shown
+or substitute `ServerKt` for `Server`. The final argument supplies the
+certificate directory and is unused for `http1`.
 
 ```sh
+mvn compile
 java -Djava.library.path=target/coakka/native \
-  -cp "target/classes:target/dependency/*" ServerKt http1 "$certs"
+  -cp "target/classes:target/dependency/*" Server http1 .
+```
+
+In Windows PowerShell, add the extracted DLL directory to the process
+`PATH` before launching. Use `curl.exe` for the request.
+
+```powershell
+mvn compile
+$env:PATH = "$(Resolve-Path target/coakka/native);$env:PATH"
+java "-Djava.library.path=target/coakka/native" -cp "target/classes;target/dependency/*" Server http1 .
 ```
 
 ### Use a manually prepared classpath
@@ -150,6 +169,11 @@ stdlib 2.3.10 at runtime. Extract the ZIP and set `native_dir` to the
 directory containing both native libraries. Set `connector_jar` and
 `kotlin_stdlib` to the absolute paths of the JARs.
 [JVM installation guide](https://github.com/phuong-tran/coakka-publish/blob/main/coakka-http-runtime/jvm/README.md)
+
+The following commands use macOS or Linux shell syntax. On Windows,
+prepend the extracted native directory to `PATH` as above and separate
+classpath entries with `;`. Set `certs` to the test certificate directory
+or `.` for `http1`.
 
 Run the Java server with your own classpath.
 
