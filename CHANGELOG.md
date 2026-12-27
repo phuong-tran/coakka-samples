@@ -5,6 +5,14 @@ surface. It is not a repository release ledger. Artifact versions, manifests,
 and checksums live in the versioned
 [`coakka-publish`](https://github.com/phuong-tran/coakka-publish) warehouse.
 
+## Rust sample and benchmark versions — 2026-12-27
+
+The [HTTP guide](coakka-http-runtime/README.md) now identifies Rust 2.5.2
+as the version used in the [Pi 5 AUTO comparison](https://github.com/phuong-tran/coakka-publish/blob/main/coakka-http-runtime/benchmark/rust-full-runs-rpi5.md).
+The [Runtime sample](coakka-runtime/rust/registry-basic/README.md) uses
+3.4.2. The [Runtime benchmark](https://github.com/phuong-tran/coakka-publish/blob/main/coakka-runtime/benchmark/README.md#rust)
+retains the pre-release 3.4.1 results on the same Core 3.4 library.
+
 ## Registry commands for Rust and Tauri — 2026-12-27
 
 From the Samples root, use `bash run.sh coakka-http-runtime rust` for

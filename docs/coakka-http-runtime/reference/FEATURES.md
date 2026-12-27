@@ -208,7 +208,8 @@ configuration and reports effective runtime state.
 
 The [archived measurements](../../../coakka-http-runtime/benchmark-rpi5/README.md#http-runtime-112-on-raspberry-pi-5)
 cover HTTP Runtime 1.1.2. The [Pi 5 report](https://github.com/phuong-tran/coakka-publish/blob/main/coakka-http-runtime/benchmark/README.md)
-covers HTTP Runtime 2.5.1. Each report identifies its own workload.
+covers Core 2.5 with Rust 2.5.2 and the other connectors at 2.5.1.
+Each report identifies its own workload.
 
 ## Try The Existing Routes
 

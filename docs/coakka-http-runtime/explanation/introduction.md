@@ -204,5 +204,5 @@ For Go, C and C++, install SDK 2.5.0 from the matching GitHub release.
 2. Try a [protocol exercise](https://github.com/phuong-tran/coakka-samples/tree/main/coakka-http-runtime/protocol-listeners) with the version listed for your language.
 3. Explore the feature index above, then [operations](https://github.com/phuong-tran/coakka-publish/blob/main/docs/coakka-http-runtime/operations/operations.md).
 4. Read [Pi 5 benchmark results](https://github.com/phuong-tran/coakka-publish/blob/main/coakka-http-runtime/benchmark/README.md)
-   measured with the 2.5.1 connectors and native SDK 2.5.0. The report identifies
-   payload, CPU configuration, machine and measurement conditions.
+   for native SDK 2.5.0, Rust 2.5.2 and the other connectors at 2.5.1.
+   The report identifies the payload, CPU configuration, machine and measurement conditions.

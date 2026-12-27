@@ -117,7 +117,8 @@ candidate archives. See [feature coverage](../docs/coakka-http-runtime/reference
 for the versions and scope of each recorded run.
 
 The [Pi 5 benchmark](https://github.com/phuong-tran/coakka-publish/blob/main/coakka-http-runtime/benchmark/README.md)
-uses the 2.5.1 connectors and native SDK 2.5.0. A native client sends
+uses native SDK 2.5.0 with [Rust 2.5.2 in AUTO mode](https://github.com/phuong-tran/coakka-publish/blob/main/coakka-http-runtime/benchmark/rust-full-runs-rpi5.md)
+and 2.5.1 for the other connectors. A native client sends
 `GET /fixed` to the app host over 64 persistent HTTP/1.1 connections.
 Each response has a 32-byte body.
 
