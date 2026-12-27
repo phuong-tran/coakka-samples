@@ -1,5 +1,14 @@
 # Rust Runtime Samples
 
+## Current crates.io example
+
+[Run the Rust 3.4.2 request and reply](registry-basic/README.md) with
+`cargo run --locked`. Cargo selects the Core 3.4 library.
+The [HTTP server](../../coakka-http-runtime/rust/registry-basic/README.md)
+uses the HTTP Runtime crate with bundled Core 2.5.
+
+## Legacy archive example
+
 The Rust 3.3.2 source archive embeds Core 3.3. The
 [3.3.2 guide](../../docs/coakka-runtime/releases/2026-12-03-rust-runtime-3.3.2-source.md)
 records the matching-host evidence and how to select the pinned archive.

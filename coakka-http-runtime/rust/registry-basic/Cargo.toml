@@ -1,0 +1,9 @@
+[package]
+name = "coakka-http-runtime-hello"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.77.2"
+publish = false
+
+[dependencies]
+coakka-http-runtime-rust = "=2.5.2"

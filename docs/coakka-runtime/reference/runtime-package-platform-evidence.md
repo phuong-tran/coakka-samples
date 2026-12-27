@@ -1,6 +1,6 @@
 # Runtime Package And Platform Evidence
 
-Registry and Git-backed Runtime 3.4.1 connectors use Core build
+Rust 3.4.2 and the registry and Git-backed Runtime 3.4.1 connectors use Core build
 `2af7d7bbff82400ef7a4193ea74e764c67c8e5e8`, ABI 1. The
 [current package ledger](../../common/current-packages.md) lists the exact
 connector revisions. See the [changelog](../CHANGELOG.md) for release records.
@@ -11,8 +11,8 @@ connector revisions. See the [changelog](../CHANGELOG.md) for release records.
   and five native builds for macOS ARM64, Linux ARM64/x86-64 and Windows ARM64/x86-64.
 - [Runtime Test](https://github.com/phuong-tran/coakka-publish/blob/main/coakka-runtime/coakka-runtime-test/README.md) gives the Core 3.4 source checks and the Core 3.3 prebuilt runners.
 - [Registry coordinates](#registry-coordinates) and the per-language sections
-  list installed-package evidence. [Rust 3.4.1 on crates.io](../releases/2026-12-27-crates-io-coakka-runtime-rust-3.4.1.md)
-  uses the separate Core 3.4 SDK. The [package ledger](../../common/current-packages.md)
+  list installed-package evidence. [Rust 3.4.2 on crates.io](../releases/2026-12-27-crates-io-coakka-runtime-rust-3.4.2.md)
+  brings its matching Core 3.4 library through Cargo. The [package ledger](../../common/current-packages.md)
   also lists the legacy Rust 3.3.2 source archive and the separate Tauri
   Intents, Zig, Mojo and Android distributions.
 - [Client and Inspect 3.3.1](../releases/2026-12-03-runtime-tools-3.3.1.md)
@@ -33,7 +33,7 @@ connector artifacts: 2.5.1+26f7944de4a4e0598845a54e4775f9463a9e33be-0ba485e
 | Term | Exact meaning |
 | --- | --- |
 | Published artifact | The immutable file is in `coakka-publish` with a release manifest and SHA-256. Older artifacts may be listed in `artifacts/public-artifacts.tsv`. |
-| Registry-published | The exact coordinate is available from npm, PyPI, NuGet, Maven, or a Git tag. |
+| Registry-published | The exact coordinate is available from crates.io, npm, PyPI, NuGet, Maven or a Git tag. |
 | Contains | The package includes a native payload for the named OS and CPU. |
 | Verified | Binary format, architecture, exports, dependency policy, and digest gates pass. |
 | Executed | The exact binary or package completed the named workload on the stated host. |
@@ -141,7 +141,7 @@ and the matching native builds.
 | NuGet | `CoAkka.Runtime 3.4.1` | `3.4+2af7d7bbff82400ef7a4193ea74e764c67c8e5e8` |
 | Go modules | `github.com/phuong-tran/coakka-runtime-go/v3@v3.4.1` | `3.4+2af7d7bbff82400ef7a4193ea74e764c67c8e5e8` |
 | SwiftPM | `github.com/phuong-tran/coakka-runtime-swift@v3.4.1` | `3.4+2af7d7bbff82400ef7a4193ea74e764c67c8e5e8` |
-| crates.io | `coakka-runtime-rust = "=3.4.1"` | `3.4+2af7d7bbff82400ef7a4193ea74e764c67c8e5e8` via the separate SDK |
+| crates.io | `coakka-runtime-rust = "=3.4.2"` | `3.4+2af7d7bbff82400ef7a4193ea74e764c67c8e5e8` through the target-specific Cargo package |
 
 Maven Runtime `2.5.3`, npm `2.5.3`, PyPI `2.5.3`, NuGet `2.5.3`, Go `v1.8.3`,
 and Swift `v2.5.3` expose typed replica-owner File and Stream Lane grants.

@@ -161,13 +161,19 @@ terminal outcomes.
 | Bun | `coakka-runtime/bun/registry-basic` | Use the Bun package and its exported surface; do not substitute Node-only loader assumptions. |
 | Go | `coakka-runtime/go/registry-basic` | Start one runtime host per process and defer close. |
 | C# | `coakka-runtime/csharp/registry-basic` | Dispose the runtime owner and keep asynchronous waits off synchronous request paths. |
-| Rust | `coakka-runtime/rust/basic` | Use the exact archive package and retain explicit result handling. |
+| Rust | [`coakka-runtime/rust/registry-basic`](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-runtime/rust/registry-basic/README.md) | Use `coakka-runtime-rust` 3.4.2, the `coakka_runtime` import and the bundled Core 3.4 library. Handle the reply or error before dropping the host. |
 | Swift | `coakka-runtime/swift/registry-basic` | Use the exact SwiftPM tag and check the platform evidence separately. |
 | Zig | `coakka-runtime/zig/basic` | Follow the source package smoke and explicit lifecycle. |
 | Mojo | `coakka-runtime/mojo/basic` | Follow the source package smoke; do not invent a higher-level wrapper surface. |
 | Native C/C++ | `coakka-runtime/native/basic` and `runtime-test` | Follow the public C contract and explicit create/start/stop/destroy ordering. |
 | Electron | `coakka-runtime/electron/registry-basic` | Renderer sends intent; Electron main owns the runtime and native resources. |
-| Tauri | `coakka-runtime/tauri/intent-command` | WebView sends intent; the Rust app host owns runtime integration. |
+| Tauri | [Tauri 3.4.1 command example](https://github.com/phuong-tran/coakka-runtime-tauri#install-and-quickstart) | Keep the two Cargo path dependencies together. The Rust host authorizes and dispatches WebView requests. |
+
+The `coakka-runtime/rust/basic` and `coakka-runtime/tauri/intent-command`
+runners still use their 3.3.2 archives. Keep those examples with their
+matching packages. For a Rust HTTP service, start with the separate
+[HTTP/1.1 server](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-http-runtime/rust/registry-basic/README.md)
+and [HTTP Runtime 2.5.2](../../coakka-http-runtime/releases/2026-12-27-crates-io-coakka-http-runtime-rust-2.5.2.md).
 
 ## Generated Answer Checklist
 

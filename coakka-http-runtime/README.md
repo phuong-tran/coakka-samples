@@ -1,7 +1,7 @@
 # CoAkka HTTP Runtime Samples
 
 CoAkka HTTP Runtime runs HTTP services and sends outbound requests from C, C++, Go,
-Kotlin, Java, Python, Node.js, Bun, C# and Swift. Each service runs its own instance.
+Kotlin, Java, Python, Node.js, Bun, C#, Swift and Rust. Each service runs its own instance.
 Application handlers use their language API while the native runtime handles
 HTTP delivery, limits and shutdown.
 
@@ -11,6 +11,7 @@ HTTP delivery, limits and shutdown.
 
 | Goal | Example | What to check |
 | --- | --- | --- |
+| Run a Rust server from crates.io | [Rust 2.5.2](rust/registry-basic/README.md) | Request `/hello` with curl, check the body and watch the service drain and close. |
 | Serve your first request | [Protocol listeners](protocol-listeners/README.md) | `GET /hello` returns `200` and `hello`. Check the HTTP version with curl. |
 | Operate a file service | [Uploads and live controls](operations/README.md) | Serve a web page, handle binary uploads, stream events, call a local origin, rotate credentials and check recovery under load. |
 | Build a JSON API | [Customer CRUD](customer-crud/README.md) in ten languages and runtimes | Create, read, update and delete a customer. Switch from memory to SQLite and read a saved record after restart. |

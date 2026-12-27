@@ -1,5 +1,11 @@
 # Tauri Runtime Samples
 
+The [Tauri 3.4.1 source checkout](https://github.com/phuong-tran/coakka-runtime-tauri)
+pairs `coakka-tauri-intents` with its Rust path dependency. It needs a
+separate Core 3.4 SDK. Follow the checkout's guide for that layout.
+
+## Legacy archive examples
+
 Both samples use the Tauri Intents 3.3.2 aggregate with Core 3.3.
 The command and WebView evidence for this aggregate covers macOS ARM64.
 

@@ -14,6 +14,15 @@ then reopen a SQLite file to check that writes survive a restart.
 
 ## Choose your language
 
+For Rust, start with the [HTTP/1.1 server example](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-http-runtime/rust/registry-basic/README.md).
+It pins [`coakka-http-runtime-rust` 2.5.2](releases/2026-12-27-crates-io-coakka-http-runtime-rust-2.5.2.md).
+Use Rust 1.77.2 or newer. Cargo selects the native library for your target.
+Run `cargo run --locked` in `coakka-http-runtime/rust/registry-basic`.
+Within ten seconds of startup, run `curl http://127.0.0.1:8080/hello` in
+another terminal. Expect `hello` in the client and `closed` on the server.
+
+### Protocol exercises
+
 The Go, C#, Java, Kotlin, Node.js, Bun, Python and Swift exercises use
 connector **2.5.1** with SDK **2.5.0**. Go requires a [separate SDK download](https://github.com/phuong-tran/coakka-http-runtime-go/releases/tag/v2.5.1).
 These exercises also offer [MultiProtocol](https://github.com/phuong-tran/coakka-samples/blob/main/docs/coakka-http-runtime/guides/http-versions/multi.md)

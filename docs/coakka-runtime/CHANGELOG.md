@@ -27,12 +27,17 @@ this Core generation.
 [Download the SDK and verify its checksum](https://github.com/phuong-tran/coakka-publish/tree/main/coakka-runtime/native/releases/3.4%2B2af7d7bbff82400ef7a4193ea74e764c67c8e5e8) ·
 [Build and run the Core 3.4 regressions](https://github.com/phuong-tran/coakka-publish/blob/main/coakka-runtime/coakka-runtime-test/README.md#core-34-installed-regression-tests)
 
+## Rust 3.4.2
+
+[Revision 2](releases/2026-12-27-crates-io-coakka-runtime-rust-3.4.2.md)
+includes the Core 3.4 library through a target-specific Cargo dependency.
+Existing exact pins need a version update. The ABI and Rust imports stay the same.
+
 ## Rust 3.4.1
 
 The [Rust package on crates.io](releases/2026-12-27-crates-io-coakka-runtime-rust-3.4.1.md)
-uses Core 3.4 with C ABI 1. Replace the earlier source archive dependency
-with `coakka-runtime-rust` and keep the `coakka_runtime` import. Deploy
-the matching SDK library separately.
+used Core 3.4 with ABI 1 and required a separate native SDK. Existing
+lockfiles can still select this revision. For a new install, use [3.4.2](#rust-342).
 
 ## Go and Swift 3.4.1
 

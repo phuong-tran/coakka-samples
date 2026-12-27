@@ -118,11 +118,10 @@ Choose the integration that matches your code:
 | JavaScript / TypeScript on Node.js and Bun; Python; Java and Kotlin; C#; Go; Swift | [Language-first Runtime examples](coakka-runtime/README.md#first-run-choose-your-language) |
 | Spring Boot and Quarkus | [Framework customer applications](coakka-runtime/scenarios/customer-crud/framework-registry/README.md) |
 | Electron and Tauri desktop apps | [Electron](coakka-runtime/electron/registry-basic/README.md) · [Tauri](coakka-runtime/tauri/README.md) |
-| Rust | [Runtime 3.4.1 on crates.io](docs/coakka-runtime/releases/2026-12-27-crates-io-coakka-runtime-rust-3.4.1.md#first-run) |
+| Rust | [Runtime 3.4.2 on crates.io](coakka-runtime/rust/registry-basic/README.md) |
 | C / C++, Zig, Android and Mojo | [Source/archive guides and previews](coakka-runtime/README.md#other-languages-and-evaluations) |
 
-Rust applications install the crate with Cargo and deploy the Core 3.4
-library separately. Tauri, C/C++ and Zig have versioned source or SDK
+Cargo installs the Rust connector and the matching Core 3.4 library. Tauri, C/C++ and Zig have versioned source or SDK
 guides. Android and Mojo are previews.
 
 ### Core and connector versions
@@ -202,7 +201,7 @@ product can also be used independently.
 
 **HTTP Runtime 2.5.1** is available for Node.js and Bun on npm, Python
 on PyPI, Go through the `/v2` module, Java and Kotlin through Maven Central,
-C# on NuGet, Swift through SwiftPM and [Rust on crates.io](docs/coakka-http-runtime/releases/2026-12-27-crates-io-coakka-http-runtime-rust-2.5.1.md#first-run).
+C# on NuGet and Swift through SwiftPM. Cargo installs [Rust 2.5.2 on crates.io](coakka-http-runtime/rust/registry-basic/README.md).
 
 The first two numbers identify the Core generation. The last number
 identifies the connector revision. Version 2.5.1 is revision 1 on Core 2.5.

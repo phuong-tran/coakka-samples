@@ -27,7 +27,8 @@ expected output details.
 | Tauri | public source sample | `bash run.sh coakka-runtime tauri intent-command` | WebView JavaScript sends intent; Rust owns runtime execution. |
 | Go | public | `bash run.sh coakka-runtime go basic` | Includes basic and deadletter samples. |
 | C# | public | `bash run.sh coakka-runtime csharp basic` | Uses the public .NET package. |
-| Rust | public artifact | `bash run.sh coakka-runtime rust basic` | The runner pins a source archive; see the Rust guide for its exact version and platform evidence. |
+| Rust | crates.io 3.4.2 | `cargo run --locked` in [`coakka-runtime/rust/registry-basic`](../../../coakka-runtime/rust/registry-basic/README.md) | Cargo selects the matching Core 3.4 library. |
+| Rust (legacy) | source archive 3.3.2 | `bash run.sh coakka-runtime rust basic` | This example uses the Core 3.3 library in its pinned archive. |
 | Swift | public | `bash run.sh coakka-runtime swift basic` | The SwiftPM tag contains all five native payloads; Swift execution is verified on macOS ARM64. |
 | Mojo | source sample | `bash run.sh coakka-runtime mojo basic` | Source connector package over the public native runtime. |
 | Zig | source sample | `bash run.sh coakka-runtime zig basic` | Source connector package over the public native runtime. |
@@ -70,7 +71,14 @@ expected output details.
 | Two-machine Linux | manual docs | `docs/coakka-runtime/guides/two-machine-linux.md` | Manual setup path; live two-host capture is still pending. |
 | Benchmark smoke | manual workflow | `python3 coakka-runtime/bench/run_smoke_load.py --profile runtime-native-pressure` | Regression evidence, not the primary product claim. |
 
-## HTTP Runtime: Separate Archive-Backed Samples
+## HTTP Runtime examples
+
+For [Rust on crates.io](../../../coakka-http-runtime/rust/registry-basic/README.md),
+Cargo selects the native library from HTTP SDK 2.5.0.
+Run `cargo run --locked` from `coakka-http-runtime/rust/registry-basic`.
+The example returns `hello` over HTTP/1.1 and closes.
+
+### Archive-backed examples
 
 CoAkka HTTP Runtime is the independent HTTP server/client product. Use its
 [sample guide](../../../coakka-http-runtime/README.md) for C/C++, Go, Kotlin/JVM,
@@ -90,8 +98,7 @@ sample directory, not the Runtime message benchmark lane.
 ## Artifact Rule
 
 Public samples consume current public distribution surfaces. JavaScript
-coakka-runtime/logger samples install registry-verified npm coordinates. Other
-artifact-backed samples consume artifacts from
+coakka-runtime/logger samples install registry-verified npm coordinates. Archive-backed samples use files from
 [`coakka-publish`](https://github.com/phuong-tran/coakka-publish); the runner
 uses a sibling `coakka-publish` checkout when available, then falls back to the
 public raw GitHub artifact URL.
@@ -102,21 +109,20 @@ installs it.
 
 The npm package-manager lane is current for Node.js, Bun, and Electron
 coakka-runtime/logger packages, so those JavaScript samples install registry
-coordinates. The Go sample runners currently pin
+coordinates. The legacy Go sample runners pin
 `github.com/phuong-tran/coakka-runtime-go@v1.8.2` and
-`github.com/phuong-tran/coakka-logger-go@v1.2.6`. The Swift Runtime sample pins
+`github.com/phuong-tran/coakka-logger-go@v1.2.6`. The legacy Swift Runtime sample pins
 `github.com/phuong-tran/coakka-runtime-swift@2.5.2`, which carries all five
 runtime native payloads and has Swift execution evidence on macOS ARM64. The
 logger package `github.com/phuong-tran/coakka-logger-swift@1.2.2` remains a
-macOS ARM64 package. These runnable sample pins are not the latest package
-catalog: [Current Packages](../../common/current-packages.md) lists newer Runtime Go
-`v1.8.3` and SwiftPM `2.5.3` releases. Documentation does not silently upgrade
-a sample dependency.
+macOS ARM64 package. The [current first runs](../../common/current-packages.md)
+use Runtime Go `/v3@v3.4.1` and SwiftPM `3.4.1`. The legacy runners keep
+their original pins.
 
-Rust applications can install [Runtime 3.4.1](../releases/2026-12-27-crates-io-coakka-runtime-rust-3.4.1.md#first-run)
-and [HTTP Runtime 2.5.1](../../coakka-http-runtime/releases/2026-12-27-crates-io-coakka-http-runtime-rust-2.5.1.md#first-run)
-from crates.io. The Rust sample runner above still exercises its pinned
-source archive. The apt/deb channel remains planned.
+Rust applications can install [Runtime 3.4.2](../releases/2026-12-27-crates-io-coakka-runtime-rust-3.4.2.md#first-run)
+and [HTTP Runtime 2.5.2](../../coakka-http-runtime/releases/2026-12-27-crates-io-coakka-http-runtime-rust-2.5.2.md#first-run)
+from crates.io. The older Rust `run.sh` example retains its pinned source
+archive. The apt/deb channel remains planned.
 
 ## Boundary Rule
 

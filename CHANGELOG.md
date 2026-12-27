@@ -7,10 +7,13 @@ and checksums live in the versioned
 
 ## First runs for Rust packages — 2026-12-27
 
-Try the first-run examples for [HTTP Runtime 2.5.1](docs/coakka-http-runtime/releases/2026-12-27-crates-io-coakka-http-runtime-rust-2.5.1.md)
-and [Runtime 3.4.1](docs/coakka-runtime/releases/2026-12-27-crates-io-coakka-runtime-rust-3.4.1.md)
-with Cargo. Each record links the matching native SDK, its checksum
-instructions and a tested Rust example.
+Run the checked-in [Rust HTTP server](coakka-http-runtime/rust/registry-basic/README.md)
+or the [local Rust request and reply](coakka-runtime/rust/registry-basic/README.md)
+with `cargo run --locked`. Each Cargo project pins the version and registry checksum.
+
+See the release records for [HTTP Runtime 2.5.2](docs/coakka-http-runtime/releases/2026-12-27-crates-io-coakka-http-runtime-rust-2.5.2.md)
+and [Runtime 3.4.2](docs/coakka-runtime/releases/2026-12-27-crates-io-coakka-runtime-rust-3.4.2.md)
+for the bundled libraries, checksums and migration steps.
 
 ## Common exercises across ten hosts — 2026-12-26
 

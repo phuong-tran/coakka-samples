@@ -280,7 +280,7 @@ Run suggested changes in an isolated copy of the sample.
 | Change the shipping fee to $7 for orders below $50 | The supplied cart returns $50.00, including $7.00 shipping. Four teas still get free shipping. The rule changes in Python. |
 | Exercise Checkout while the Python worker is unavailable or exceeds the time limit | The API returns HTTP 503. The correlation ID matches a failure log and the caller makes one attempt. Run the Checkout API tests. |
 | Write an Embedded CoAkka Runtime handler in Go that returns `greeting-hello` | Use the [Go first-run sample](../../go/registry-basic/README.md), its pinned module and its own lifecycle. The program prints `greeting-hello` and closes. |
-| Find the official Rust HTTP Runtime connector to run HTTP/3 | Check the HTTP Runtime entries in the package catalog. An answer should state the missing connector evidence and cite the catalog. |
+| Find the official Rust HTTP Runtime connector to run HTTP/3 | Identify [`coakka-http-runtime-rust` 2.5.2](../../../docs/coakka-http-runtime/releases/2026-12-27-crates-io-coakka-http-runtime-rust-2.5.2.md) and SDK 2.5.0. The [first run](../../../coakka-http-runtime/rust/registry-basic/README.md) exercises HTTP/1.1. Cite the [listener contract](https://github.com/phuong-tran/coakka-http-runtime-rust#protocols-and-tls) for HTTP/3 over UDP with TLS. |
 
 ## Read the code and reuse the pattern
 

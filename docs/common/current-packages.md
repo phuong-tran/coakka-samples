@@ -6,10 +6,9 @@ Runtime, and CoAkka Logger.
 [Runtime](#coakka-runtime) · [HTTP Runtime](#coakka-http-runtime) ·
 [Logger](#coakka-logger) · [Source archives and previews](#runtime-source-archives-and-previews)
 
-Rust applications install [Runtime 3.4.1](../coakka-runtime/releases/2026-12-27-crates-io-coakka-runtime-rust-3.4.1.md)
-or [HTTP Runtime 2.5.1](../coakka-http-runtime/releases/2026-12-27-crates-io-coakka-http-runtime-rust-2.5.1.md)
-from crates.io. Download the matching native SDK separately. HTTP Runtime
-needs it at build time and at startup. Runtime needs it at startup.
+Rust applications install [Runtime 3.4.2](../coakka-runtime/releases/2026-12-27-crates-io-coakka-runtime-rust-3.4.2.md)
+or [HTTP Runtime 2.5.2](../coakka-http-runtime/releases/2026-12-27-crates-io-coakka-http-runtime-rust-2.5.2.md)
+from crates.io. Cargo supplies the matching native library for both products.
 
 C# Runtime `3.4.1` bundles Core 3.4 for .NET 8 or later.
 [NuGet release record](../coakka-runtime/releases/2026-12-14-nuget-csharp-runtime-3.4.1.md).
@@ -22,9 +21,8 @@ Python Runtime `3.4.1` bundles Core 3.4. Both PyPI names resolve to
 the same platform wheel. [Python release record](../coakka-runtime/releases/2026-12-14-pypi-python-runtime-3.4.1.md).
 
 Runtime `3.4.1` is connector revision 1 on Core generation `3.4`, build
-`2af7d7bbff82400ef7a4193ea74e764c67c8e5e8`, with ABI 1. For Rust, install the
-SDK separately. Other registry connectors include Core directly or through
-their exact Runtime dependency. CoAkka HTTP Runtime and
+`2af7d7bbff82400ef7a4193ea74e764c67c8e5e8`, with ABI 1. Rust `3.4.2` is revision 2 on the same Core.
+Registry connectors include Core directly or through an exact dependency. CoAkka HTTP Runtime and
 CoAkka Logger publish on their own version schedules.
 
 The [Runtime changelog](../coakka-runtime/CHANGELOG.md) links each release
@@ -59,7 +57,7 @@ Each first run shows the prerequisites, command and expected result.
 | Quarkus | [`io.github.phuong-tran.coakka:quarkus-extension:3.4.1`](https://central.sonatype.com/artifact/io.github.phuong-tran.coakka/quarkus-extension/3.4.1) | [Run the sample](https://github.com/phuong-tran/coakka-samples/tree/main/coakka-runtime/scenarios/customer-crud/framework-registry) |
 | Go | [`go get github.com/phuong-tran/coakka-runtime-go/v3@v3.4.1`](https://pkg.go.dev/github.com/phuong-tran/coakka-runtime-go/v3@v3.4.1) | [Run the sample](https://github.com/phuong-tran/coakka-samples/tree/main/coakka-runtime/go/registry-basic) |
 | Swift | [`.package(url: "https://github.com/phuong-tran/coakka-runtime-swift.git", exact: "3.4.1")`](https://github.com/phuong-tran/coakka-runtime-swift/releases/tag/v3.4.1) | [Run the sample](https://github.com/phuong-tran/coakka-samples/tree/main/coakka-runtime/swift/registry-basic) |
-| Rust | [`cargo add coakka-runtime-rust@=3.4.1`](https://crates.io/crates/coakka-runtime-rust/3.4.1) | [Run the sample](https://github.com/phuong-tran/coakka-samples/blob/main/docs/coakka-runtime/releases/2026-12-27-crates-io-coakka-runtime-rust-3.4.1.md#first-run) |
+| Rust | [`cargo add coakka-runtime-rust@=3.4.2`](https://crates.io/crates/coakka-runtime-rust/3.4.2) | [Run the sample](https://github.com/phuong-tran/coakka-samples/tree/main/coakka-runtime/rust/registry-basic) |
 
 ### CoAkka HTTP Runtime
 
@@ -72,7 +70,7 @@ Each first run shows the prerequisites, command and expected result.
 | Go | [`go get github.com/phuong-tran/coakka-http-runtime-go/v2@v2.5.1`](https://pkg.go.dev/github.com/phuong-tran/coakka-http-runtime-go/v2@v2.5.1) | [Run the sample](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-http-runtime/protocol-listeners/README.md#go) |
 | C# / .NET | [`dotnet add package CoAkka.Http.Runtime --version 2.5.1`](https://www.nuget.org/packages/CoAkka.Http.Runtime/2.5.1) | [Run the sample](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-http-runtime/protocol-listeners/README.md) |
 | Swift | [`.package(url: "https://github.com/phuong-tran/coakka-http-runtime-swift.git", exact: "2.5.1")`](https://github.com/phuong-tran/coakka-http-runtime-swift/releases/tag/v2.5.1) | [Run the sample](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-http-runtime/protocol-listeners/README.md#swift) |
-| Rust | [`cargo add coakka-http-runtime-rust@=2.5.1`](https://crates.io/crates/coakka-http-runtime-rust/2.5.1) | [Run the sample](https://github.com/phuong-tran/coakka-samples/blob/main/docs/coakka-http-runtime/releases/2026-12-27-crates-io-coakka-http-runtime-rust-2.5.1.md#first-run) |
+| Rust | [`cargo add coakka-http-runtime-rust@=2.5.2`](https://crates.io/crates/coakka-http-runtime-rust/2.5.2) | [Run the sample](https://github.com/phuong-tran/coakka-samples/tree/main/coakka-http-runtime/rust/registry-basic) |
 
 ### CoAkka Logger
 
@@ -103,9 +101,11 @@ and [build a native sample](https://github.com/phuong-tran/coakka-samples/blob/m
 | Zig source archive | [`coakka-runtime-zig` 3.3.1](https://raw.githubusercontent.com/phuong-tran/coakka-publish/3a675e2fffde08c5509f05b1524b77b6d4384583/coakka-runtime/zig/releases/3.3.1%2B16bdd692faf918d1a959c073ad20318392659f4b/coakka-runtime-zig-3.3.1-source.tar.gz) | Use the application's Zig logging policy | [Checksum and host scope](../coakka-runtime/releases/2026-12-02-tauri-mojo-zig-runtime-3.3.1-source.md) |
 | Mojo source archive | [`coakka-runtime-mojo` 3.3.1](https://raw.githubusercontent.com/phuong-tran/coakka-publish/22d885f240dd9c458249fe93854a8a7ec8ba0b4a/coakka-runtime/mojo/releases/3.3.1%2B16bdd692faf918d1a959c073ad20318392659f4b/coakka-runtime-mojo-3.3.1-source.tar.gz) | Use the application's Mojo logging policy | [Checksum and host scope](../coakka-runtime/releases/2026-12-02-tauri-mojo-zig-runtime-3.3.1-source.md) |
 
+The [Tauri 3.4.1 source checkout](https://github.com/phuong-tran/coakka-runtime-tauri)
+uses a paired Rust path dependency and a separate Core 3.4 SDK.
+
 The legacy Rust and Tauri Intents 3.3.2 source archives bundle Core 3.3
-and require Rust 1.77.2 or later. The Rust 3.4.1 crate uses the separate
-Core 3.4 SDK. The Mojo and Zig 3.3.1 archives bundle Core 3.3. Mojo runs
+and require Rust 1.77.2 or later. The Rust 3.4.2 crate brings Core 3.4 through Cargo. The Mojo and Zig 3.3.1 archives bundle Core 3.3. Mojo runs
 on Linux and macOS. On Windows x64, use WSL2. See the release records for the verified host
 and runtime floor of each source archive.
 
