@@ -47,6 +47,13 @@ choose the command that matches the caller.
 
 ## Combine products when the application needs both
 
+### Go Stock API
+
+The [Go Stock API](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-runtime/scenarios/stock-api-go/README.md)
+is in preparation. The [current package list](current-packages.md) links
+to the three first runs. Use Runtime v3.4.1, HTTP Runtime v2.5.1 with
+native SDK 2.5.0 and Logger v1.2.6.
+
 ### Maven setup for Java and Kotlin
 
 For the Java and Kotlin examples, use JDK 17 and Maven from a full
