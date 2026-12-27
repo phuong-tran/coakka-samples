@@ -11,8 +11,10 @@ connector revisions. See the [changelog](../CHANGELOG.md) for release records.
   and five native builds for macOS ARM64, Linux ARM64/x86-64 and Windows ARM64/x86-64.
 - [Runtime Test](https://github.com/phuong-tran/coakka-publish/blob/main/coakka-runtime/coakka-runtime-test/README.md) gives the Core 3.4 source checks and the Core 3.3 prebuilt runners.
 - [Registry coordinates](#registry-coordinates) and the per-language sections
-  list installed-package evidence. Rust, Tauri Intents, Zig, Mojo and Android
-  have their own versioned archives in the [package ledger](../../common/current-packages.md).
+  list installed-package evidence. [Rust 3.4.1 on crates.io](../releases/2026-12-27-crates-io-coakka-runtime-rust-3.4.1.md)
+  uses the separate Core 3.4 SDK. The [package ledger](../../common/current-packages.md)
+  also lists the legacy Rust 3.3.2 source archive and the separate Tauri
+  Intents, Zig, Mojo and Android distributions.
 - [Client and Inspect 3.3.1](../releases/2026-12-03-runtime-tools-3.3.1.md)
   record the tools' bundled Core and installed checks.
 
@@ -126,11 +128,11 @@ for the published AAR and its installed execution scope.
 
 ## Registry Coordinates
 
-Maven Central, npm, PyPI, NuGet, Go modules, and SwiftPM are independent
-publication channels. Their current published and clean-install verified
-coordinates are:
+Maven Central, npm, PyPI, NuGet, Go modules, SwiftPM and crates.io are
+independent publication channels. The table lists verified installations
+and the matching native builds.
 
-| Registry | Current verified coordinate | Bundled native generation |
+| Registry | Current verified coordinate | Native generation |
 | --- | --- | --- |
 | Maven Central | `io.github.phuong-tran.coakka:runtime:3.4.1` | `3.4+2af7d7bbff82400ef7a4193ea74e764c67c8e5e8` |
 | npm (Node.js and Bun) | `coakka-runtime-{node,bun}@3.4.1` | `3.4+2af7d7bbff82400ef7a4193ea74e764c67c8e5e8` |
@@ -139,6 +141,7 @@ coordinates are:
 | NuGet | `CoAkka.Runtime 3.4.1` | `3.4+2af7d7bbff82400ef7a4193ea74e764c67c8e5e8` |
 | Go modules | `github.com/phuong-tran/coakka-runtime-go/v3@v3.4.1` | `3.4+2af7d7bbff82400ef7a4193ea74e764c67c8e5e8` |
 | SwiftPM | `github.com/phuong-tran/coakka-runtime-swift@v3.4.1` | `3.4+2af7d7bbff82400ef7a4193ea74e764c67c8e5e8` |
+| crates.io | `coakka-runtime-rust = "=3.4.1"` | `3.4+2af7d7bbff82400ef7a4193ea74e764c67c8e5e8` via the separate SDK |
 
 Maven Runtime `2.5.3`, npm `2.5.3`, PyPI `2.5.3`, NuGet `2.5.3`, Go `v1.8.3`,
 and Swift `v2.5.3` expose typed replica-owner File and Stream Lane grants.

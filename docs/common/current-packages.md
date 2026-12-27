@@ -6,6 +6,11 @@ Runtime, and CoAkka Logger.
 [Runtime](#coakka-runtime) · [HTTP Runtime](#coakka-http-runtime) ·
 [Logger](#coakka-logger) · [Source archives and previews](#runtime-source-archives-and-previews)
 
+Rust applications install [Runtime 3.4.1](../coakka-runtime/releases/2026-12-27-crates-io-coakka-runtime-rust-3.4.1.md)
+or [HTTP Runtime 2.5.1](../coakka-http-runtime/releases/2026-12-27-crates-io-coakka-http-runtime-rust-2.5.1.md)
+from crates.io. Download the matching native SDK separately. HTTP Runtime
+needs it at build time and at startup. Runtime needs it at startup.
+
 C# Runtime `3.4.1` bundles Core 3.4 for .NET 8 or later.
 [NuGet release record](../coakka-runtime/releases/2026-12-14-nuget-csharp-runtime-3.4.1.md).
 
@@ -17,13 +22,14 @@ Python Runtime `3.4.1` bundles Core 3.4. Both PyPI names resolve to
 the same platform wheel. [Python release record](../coakka-runtime/releases/2026-12-14-pypi-python-runtime-3.4.1.md).
 
 Runtime `3.4.1` is connector revision 1 on Core generation `3.4`, build
-`2af7d7bbff82400ef7a4193ea74e764c67c8e5e8`, with ABI 1. Core comes with
-the connector or its exact Runtime dependency. CoAkka HTTP Runtime and
+`2af7d7bbff82400ef7a4193ea74e764c67c8e5e8`, with ABI 1. For Rust, install the
+SDK separately. Other registry connectors include Core directly or through
+their exact Runtime dependency. CoAkka HTTP Runtime and
 CoAkka Logger publish on their own version schedules.
 
 The [Runtime changelog](../coakka-runtime/CHANGELOG.md) links each release
-record. Android, Mojo, Zig, Rust and the other archive-based surfaces use
-the versions in [Source archives and previews](#runtime-source-archives-and-previews).
+record. For Android, Mojo, Zig and earlier source distributions, see
+[Source archives and previews](#runtime-source-archives-and-previews).
 
 For package contents, execution evidence and platform limits, see
 [Runtime Package And Platform Evidence](../coakka-runtime/reference/runtime-package-platform-evidence.md).
@@ -53,6 +59,7 @@ Each first run shows the prerequisites, command and expected result.
 | Quarkus | [`io.github.phuong-tran.coakka:quarkus-extension:3.4.1`](https://central.sonatype.com/artifact/io.github.phuong-tran.coakka/quarkus-extension/3.4.1) | [Run the sample](https://github.com/phuong-tran/coakka-samples/tree/main/coakka-runtime/scenarios/customer-crud/framework-registry) |
 | Go | [`go get github.com/phuong-tran/coakka-runtime-go/v3@v3.4.1`](https://pkg.go.dev/github.com/phuong-tran/coakka-runtime-go/v3@v3.4.1) | [Run the sample](https://github.com/phuong-tran/coakka-samples/tree/main/coakka-runtime/go/registry-basic) |
 | Swift | [`.package(url: "https://github.com/phuong-tran/coakka-runtime-swift.git", exact: "3.4.1")`](https://github.com/phuong-tran/coakka-runtime-swift/releases/tag/v3.4.1) | [Run the sample](https://github.com/phuong-tran/coakka-samples/tree/main/coakka-runtime/swift/registry-basic) |
+| Rust | [`cargo add coakka-runtime-rust@=3.4.1`](https://crates.io/crates/coakka-runtime-rust/3.4.1) | [Run the sample](https://github.com/phuong-tran/coakka-samples/blob/main/docs/coakka-runtime/releases/2026-12-27-crates-io-coakka-runtime-rust-3.4.1.md#first-run) |
 
 ### CoAkka HTTP Runtime
 
@@ -65,6 +72,7 @@ Each first run shows the prerequisites, command and expected result.
 | Go | [`go get github.com/phuong-tran/coakka-http-runtime-go/v2@v2.5.1`](https://pkg.go.dev/github.com/phuong-tran/coakka-http-runtime-go/v2@v2.5.1) | [Run the sample](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-http-runtime/protocol-listeners/README.md#go) |
 | C# / .NET | [`dotnet add package CoAkka.Http.Runtime --version 2.5.1`](https://www.nuget.org/packages/CoAkka.Http.Runtime/2.5.1) | [Run the sample](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-http-runtime/protocol-listeners/README.md) |
 | Swift | [`.package(url: "https://github.com/phuong-tran/coakka-http-runtime-swift.git", exact: "2.5.1")`](https://github.com/phuong-tran/coakka-http-runtime-swift/releases/tag/v2.5.1) | [Run the sample](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-http-runtime/protocol-listeners/README.md#swift) |
+| Rust | [`cargo add coakka-http-runtime-rust@=2.5.1`](https://crates.io/crates/coakka-http-runtime-rust/2.5.1) | [Run the sample](https://github.com/phuong-tran/coakka-samples/blob/main/docs/coakka-http-runtime/releases/2026-12-27-crates-io-coakka-http-runtime-rust-2.5.1.md#first-run) |
 
 ### CoAkka Logger
 
@@ -89,15 +97,16 @@ and [build a native sample](https://github.com/phuong-tran/coakka-samples/blob/m
 
 | Channel | Runtime package | Logger package | Sample or guide |
 | --- | --- | --- | --- |
-| Rust source archive | [`coakka-runtime-rs` 3.3.2](https://raw.githubusercontent.com/phuong-tran/coakka-publish/2698310797bc1b95e3820382ea17e446ed1f7310/coakka-runtime/rust/releases/3.3.2%2B16bdd692faf918d1a959c073ad20318392659f4b/coakka-runtime-rs-3.3.2.tar.gz) | Use the application's Rust logging policy | [Checksum and host scope](../coakka-runtime/releases/2026-12-03-rust-runtime-3.3.2-source.md) |
+| Rust source archive (legacy) | [`coakka-runtime-rs` 3.3.2](https://raw.githubusercontent.com/phuong-tran/coakka-publish/2698310797bc1b95e3820382ea17e446ed1f7310/coakka-runtime/rust/releases/3.3.2%2B16bdd692faf918d1a959c073ad20318392659f4b/coakka-runtime-rs-3.3.2.tar.gz) | Use the application's Rust logging policy | [Checksum and host scope](../coakka-runtime/releases/2026-12-03-rust-runtime-3.3.2-source.md) |
 | Tauri source archive | [`coakka-runtime-tauri-intents` 3.3.2](https://raw.githubusercontent.com/phuong-tran/coakka-publish/c4a5db753c3df2c3238bf33e3fcb0a2742d91818/coakka-runtime/tauri/releases/3.3.2%2B16bdd692faf918d1a959c073ad20318392659f4b/coakka-runtime-tauri-intents-3.3.2-source.tar.gz) | [`coakka-logger-tauri-intents` 1.2.2 source](https://github.com/phuong-tran/coakka-publish/tree/main/logger/tauri/releases/1.2.1+f50756ebff0d-7718ce6) | [Checksum and host scope](../coakka-runtime/releases/2026-12-04-tauri-runtime-3.3.2-source.md) |
 | Android preview | [coakka-runtime-android-3.3.1.aar](https://raw.githubusercontent.com/phuong-tran/coakka-publish/main/coakka-runtime/android/releases/3.3.1%2B16bdd692faf918d1a959c073ad20318392659f4b/coakka-runtime-android-3.3.1.aar) | Use the app's Android logging policy | [Install and verify](../coakka-runtime/releases/2026-12-03-android-runtime-3.3.1-preview.md) |
 | Zig source archive | [`coakka-runtime-zig` 3.3.1](https://raw.githubusercontent.com/phuong-tran/coakka-publish/3a675e2fffde08c5509f05b1524b77b6d4384583/coakka-runtime/zig/releases/3.3.1%2B16bdd692faf918d1a959c073ad20318392659f4b/coakka-runtime-zig-3.3.1-source.tar.gz) | Use the application's Zig logging policy | [Checksum and host scope](../coakka-runtime/releases/2026-12-02-tauri-mojo-zig-runtime-3.3.1-source.md) |
 | Mojo source archive | [`coakka-runtime-mojo` 3.3.1](https://raw.githubusercontent.com/phuong-tran/coakka-publish/22d885f240dd9c458249fe93854a8a7ec8ba0b4a/coakka-runtime/mojo/releases/3.3.1%2B16bdd692faf918d1a959c073ad20318392659f4b/coakka-runtime-mojo-3.3.1-source.tar.gz) | Use the application's Mojo logging policy | [Checksum and host scope](../coakka-runtime/releases/2026-12-02-tauri-mojo-zig-runtime-3.3.1-source.md) |
 
-Rust and Tauri Intents 3.3.2, plus Mojo and Zig 3.3.1, bundle Core 3.3. The Rust and Tauri
-Intents crates use Rust 1.77.2 or later. Mojo runs on Linux and macOS;
-use WSL2 on Windows x64. See the release records for the verified host
+The legacy Rust and Tauri Intents 3.3.2 source archives bundle Core 3.3
+and require Rust 1.77.2 or later. The Rust 3.4.1 crate uses the separate
+Core 3.4 SDK. The Mojo and Zig 3.3.1 archives bundle Core 3.3. Mojo runs
+on Linux and macOS. On Windows x64, use WSL2. See the release records for the verified host
 and runtime floor of each source archive.
 
 Android 3.3.1 is a standalone preview AAR with Core 3.3 and four ABIs.

@@ -5,6 +5,13 @@ surface. It is not a repository release ledger. Artifact versions, manifests,
 and checksums live in the versioned
 [`coakka-publish`](https://github.com/phuong-tran/coakka-publish) warehouse.
 
+## First runs for Rust packages — 2026-12-27
+
+Try the first-run examples for [HTTP Runtime 2.5.1](docs/coakka-http-runtime/releases/2026-12-27-crates-io-coakka-http-runtime-rust-2.5.1.md)
+and [Runtime 3.4.1](docs/coakka-runtime/releases/2026-12-27-crates-io-coakka-runtime-rust-3.4.1.md)
+with Cargo. Each record links the matching native SDK, its checksum
+instructions and a tested Rust example.
+
 ## Common exercises across ten hosts — 2026-12-26
 
 - Try eight [HTTP file service exercises](coakka-http-runtime/operations/README.md)

@@ -2,6 +2,7 @@
 
 | Date | Distribution |
 | --- | --- |
+| 2026-12-27 | [Rust 2.5.1 on crates.io](2026-12-27-crates-io-coakka-http-runtime-rust-2.5.1.md) |
 | 2026-12-22 | [Inspect 2.5.0 for Linux ARM64 and macOS ARM64](https://github.com/phuong-tran/coakka-publish/blob/main/coakka-http-runtime/inspect/releases/2.5.0/README.md) |
 | 2026-12-22 | [Swift 2.5.1 on GitHub](2026-12-22-swift-2.5.1.md) |
 | 2026-12-21 | [Go, JVM, Node.js, Bun, C# and Python 2.5.1](2026-12-21-connectors-2.5.1.md) |

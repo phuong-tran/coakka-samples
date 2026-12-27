@@ -111,10 +111,12 @@ logger package `github.com/phuong-tran/coakka-logger-swift@1.2.2` remains a
 macOS ARM64 package. These runnable sample pins are not the latest package
 catalog: [Current Packages](../../common/current-packages.md) lists newer Runtime Go
 `v1.8.3` and SwiftPM `2.5.3` releases. Documentation does not silently upgrade
-a sample dependency. crates.io and apt/deb
-remain planned in `coakka-publish`; samples should not present those lanes as
-current until the matching package-manager artifact and verification path
-exists.
+a sample dependency.
+
+Rust applications can install [Runtime 3.4.1](../releases/2026-12-27-crates-io-coakka-runtime-rust-3.4.1.md#first-run)
+and [HTTP Runtime 2.5.1](../../coakka-http-runtime/releases/2026-12-27-crates-io-coakka-http-runtime-rust-2.5.1.md#first-run)
+from crates.io. The Rust sample runner above still exercises its pinned
+source archive. The apt/deb channel remains planned.
 
 ## Boundary Rule
 
