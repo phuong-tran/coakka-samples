@@ -1,5 +1,8 @@
 # Rust Runtime Basic
 
+For a new project, start with the [Rust 3.4.2 request and reply on crates.io](../registry-basic/README.md).
+This example preserves the 3.3.2 source distribution.
+
 Download the archive and SHA-256 from the [3.3.2 release record](../../../docs/coakka-runtime/releases/2026-12-03-rust-runtime-3.3.2-source.md).
 
 This standalone Cargo app consumes the exact Rust 3.3.2 source archive with

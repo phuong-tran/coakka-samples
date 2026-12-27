@@ -9,6 +9,9 @@ missing_count=0
 
 print_version() {
   case "$1" in
+    cargo|rustc)
+      "$1" --version
+      ;;
     java)
       java -version 2>&1 | head -n 1
       ;;
@@ -110,8 +113,26 @@ check_minimum_version() {
   fi
 }
 
+# The historical warehouse manifest is checked independently. Archive
+# examples use their own release pins, while Cargo resolves new projects.
+archive_sample_path() {
+  local language="$1"
+  python3 - "${repo_root}" "${language}" <<'PYTHON'
+import json
+import sys
+from pathlib import Path
+
+root, language = sys.argv[1:]
+pin = Path(root) / "coakka-runtime" / "artifacts" / f"runtime-{language}-candidate.json"
+record = json.loads(pin.read_text(encoding="utf-8"))
+version = record["version"] if language == "rust" else record["aggregateVersion"]
+release = f"{version}+{record['coreCommit']}"
+print(f"coakka-runtime/{language}/releases/{release}/{record['archive']['file']}")
+PYTHON
+}
+
 print_artifact_source() {
-  local publish_root raw_base row label relative_path missing_artifacts first_artifact verify_script
+  local publish_root raw_base row label language relative_path missing_artifacts first_artifact verify_script
   publish_root="$(coakka_default_publish_root "${repo_root}")"
   raw_base="${COAKKA_PUBLISH_RAW_BASE:-${COAKKA_PUBLISH_RAW_BASE_DEFAULT}}"
   missing_artifacts=0
@@ -125,6 +146,17 @@ print_artifact_source() {
     printf '  [ok] local public publish checkout exists\n'
     for row in "${COAKKA_ARTIFACT_ROWS[@]}"; do
       IFS='|' read -r label relative_path <<<"${row}"
+      case "${relative_path}" in
+        runtime/rust/releases/*|runtime/tauri/releases/*)
+          if ! command -v python3 >/dev/null 2>&1; then
+            printf '  [skip] %s archive check needs Python 3\n' "${label}"
+            continue
+          fi
+          language="${relative_path#runtime/}"
+          relative_path="$(archive_sample_path "${language%%/*}")"
+          label="${label} (legacy archive)"
+          ;;
+      esac
       if [[ ! -f "${publish_root}/${relative_path}" ]]; then
         printf '  [missing local] %-21s %s\n' "${label}" "${relative_path}"
         missing_artifacts=$((missing_artifacts + 1))
@@ -183,11 +215,14 @@ below only affect the matching samples.
 Toolchains:
 EOF
 
+check_command cargo "Rust and Tauri registry samples" "Install Rust 1.77.2 or newer with Cargo."
+check_command rustc "Rust and Tauri registry samples" "Install Rust 1.77.2 or newer."
 check_command java "JVM samples" "Install JDK 17 or newer."
+check_command mvn "JVM protocol listeners" "Use Maven for automatic setup or follow the manual classpath instructions."
 check_command python3 "Python samples" "Install Python 3.11 or newer."
 check_command node "Node.js samples" "Install Node.js 20 or newer."
 check_command npm "Node.js samples" "Install npm."
-check_command go "Go samples" "Install Go 1.18 or newer. Runtime Go samples require 1.22; use a supported Go release for production."
+check_command go "Go samples" "Use Go 1.18+ for Logger, 1.22+ for Runtime and 1.23+ for HTTP protocol listeners."
 check_command dotnet "C# Runtime and Logger samples" "Install .NET SDK 8 or newer."
 check_command zig "Zig logger and runtime samples" "Install Zig 0.16 or newer."
 check_command mojo "Mojo logger and runtime samples" "Install Mojo 1.0 beta or newer."
@@ -201,6 +236,7 @@ check_minimum_version java "JVM samples" 17 0
 check_minimum_version python3 "Python samples" 3 11
 check_minimum_version node "Node.js samples" 20 0
 check_minimum_version go "Go logger samples" 1 18
+check_minimum_version go "HTTP protocol listeners" 1 23
 check_minimum_version go "Go runtime v2 samples" 1 22
 check_minimum_version dotnet "C# runtime samples" 10 0
 check_minimum_version zig "Zig logger and runtime samples" 0 16
@@ -212,6 +248,8 @@ cat <<'EOF'
 
 Runtime samples:
   The root quickstart runs the current published Python registry example.
+  Cargo supplies the native libraries for the Rust and Tauri registry examples.
+  The legacy Rust and Tauri archive checks apply only to those older examples.
   Other explicitly named samples retain their own versions and prerequisites;
   the artifact inventory above describes archive-backed and legacy lanes.
   Runtime JVM, Python, Node.js, Go, C#, Rust, native C/C++, Spring Boot, and
@@ -224,6 +262,9 @@ EOF
 printf '\nTry:\n'
 printf '  bash run.sh\n'
 printf '  bash run.sh list\n'
+printf '  bash run.sh coakka-http-runtime rust\n'
+printf '  bash run.sh coakka-runtime rust\n'
+printf '  bash run.sh coakka-runtime tauri\n'
 printf '  bash run.sh logger basic\n'
 printf '  bash run.sh runtime jvm basic\n'
 printf '  bash run.sh runtime native basic\n'

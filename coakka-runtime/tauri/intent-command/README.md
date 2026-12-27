@@ -1,5 +1,8 @@
 # Tauri Intent Command
 
+For a new project, start with the [Tauri 3.4.2 command on crates.io](../registry-basic/README.md).
+This example preserves the 3.3.2 source distribution.
+
 This terminal sample sends an intent through Tauri Intents 3.3.2 and
 Runtime Core 3.3.
 

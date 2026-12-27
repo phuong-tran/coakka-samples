@@ -1,6 +1,11 @@
 # Sample coverage by language
 
 Start with [HTTP Runtime](coakka-http-runtime/README.md) or [Runtime](coakka-runtime/README.md).
+For Rust, try the [HTTP server](coakka-http-runtime/rust/registry-basic/README.md),
+[local request and reply](coakka-runtime/rust/registry-basic/README.md) or
+[Tauri command](coakka-runtime/tauri/registry-basic/README.md) from crates.io.
+These first runs are separate from the cross-language exercises below.
+
 Each row describes one exercise. **Source** opens its entry point. A named role
 or feature covers only that part of the exercise. A dash means the catalog has
 no current example for the full exercise. It says nothing about API support.

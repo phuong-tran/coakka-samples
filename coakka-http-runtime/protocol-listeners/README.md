@@ -1,7 +1,7 @@
 # Run the HTTP version samples
 
 Use connector 2.5.1 for Go, C#, Java, Kotlin, Node.js, Bun, Python and Swift.
-For C and C++ use the [SDK 2.5.0 for your platform](https://github.com/phuong-tran/coakka-http-runtime-go/releases/tag/v2.5.1) for these exercises.
+Go, C and C++ also need the [SDK 2.5.0 for your platform](https://github.com/phuong-tran/coakka-http-runtime-go/releases/tag/v2.5.1) for these exercises.
 
 Each sample serves `GET /hello` and returns `hello`. Start one mode,
 run the matching curl command, then stop the sample before starting a
@@ -81,25 +81,68 @@ python3 -m venv .venv
 
 ## Go
 
-After you [prepare the samples](#prepare-the-samples), install the platform
-[SDK 2.5.0 from the Go release](https://github.com/phuong-tran/coakka-http-runtime-go/releases/tag/v2.5.1) and set `sdk` to its absolute extracted directory. Go resolves
-the 2.5.1 module from the module path in
-[`go.mod`](go/go.mod). The following linker flags work on Linux and macOS.
-Use the platform-specific instructions for Windows.
-[Go installation guide](https://github.com/phuong-tran/coakka-publish/blob/main/coakka-http-runtime/go/README.md)
+[Prepare the samples](#prepare-the-samples) and use Go 1.23 or newer.
+Download the v2.5.1 connector pinned in [go.mod](go/go.mod).
 
 ```sh
 cd go
+go mod download
+```
+
+The Go module requires cgo, a C11 compiler and the separate
+[native SDK 2.5.0 for your platform](https://github.com/phuong-tran/coakka-http-runtime-go/releases/tag/v2.5.1).
+Check the SDK archive against `SHA256SUMS`, extract it and set `sdk` to the
+absolute directory containing `include` and `lib`. Keep the SDK in place while
+running the server. Build and run the server from the same `go` directory on
+Linux or macOS.
+
+```sh
 CGO_ENABLED=1 CGO_CFLAGS="-I$sdk/include" \
   CGO_LDFLAGS="-L$sdk/lib -Wl,-rpath,$sdk/lib" go build -o server .
 ./server http1 "$certs"
 ```
 
+For Windows, follow the compiler and DLL setup in the
+[Go installation guide](https://github.com/phuong-tran/coakka-publish/blob/main/coakka-http-runtime/go/README.md).
+
 ## Java and Kotlin
 
-After you [prepare the samples](#prepare-the-samples), use Maven coordinate
-`io.github.phuong-tran.coakka:coakka-http-runtime-jvm:2.5.1` and its matching
-native classifier.
+[Prepare the samples](#prepare-the-samples) and use JDK 17 and Maven.
+The [Maven project](pom.xml) resolves
+`io.github.phuong-tran.coakka:coakka-http-runtime-jvm:2.5.1`, the Kotlin
+runtime and the matching native ZIP from Maven Central. It compiles both
+[Server.java](Server.java) and [Server.kt](Server.kt).
+
+Choose the classifier for the JVM running the server. On Apple silicon use
+`macos-aarch64`. On Linux or WSL2 use `linux-x86_64` or `linux-aarch64`.
+On Windows use `windows-x86_64` or `windows-aarch64`. Replace the classifier
+below if needed.
+
+```sh
+mvn -Dnative.classifier=macos-aarch64 compile
+```
+
+These commands use Unix shell syntax. On Windows use `;` between classpath entries,
+`curl.exe` to send the request, and the Python executable under
+`.venv\Scripts` if you run the Python example. From the checkout root,
+set `$certs = Join-Path $PWD "http-test-tls"` before entering the sample directory.
+
+Start the Java server, send the [HTTP/1.1 request](#prepare-the-samples)
+and stop it with Ctrl+C.
+
+```sh
+java -Djava.library.path=target/coakka/native \
+  -cp "target/classes:target/dependency/*" Server http1 "$certs"
+```
+
+The Kotlin server uses the same port.
+
+```sh
+java -Djava.library.path=target/coakka/native \
+  -cp "target/classes:target/dependency/*" ServerKt http1 "$certs"
+```
+
+### Use a manually prepared classpath
 
 Resolve the JVM 2.5.1 JAR and matching platform classifier ZIP from Maven
 Central, using either Maven or Gradle. The connector requires Kotlin
@@ -108,26 +151,20 @@ directory containing both native libraries. Set `connector_jar` and
 `kotlin_stdlib` to the absolute paths of the JARs.
 [JVM installation guide](https://github.com/phuong-tran/coakka-publish/blob/main/coakka-http-runtime/jvm/README.md)
 
-With JDK 17 or newer, run [the Java sample](Server.java):
+Run the Java server with your own classpath.
 
 ```sh
 java -Djava.library.path="$native_dir" \
   -cp "$connector_jar:$kotlin_stdlib" Server.java http1 "$certs"
 ```
 
-With the Kotlin compiler on your PATH, compile and run
-[the Kotlin sample](Server.kt):
+With the Kotlin compiler on your PATH, compile and run the Kotlin server.
 
 ```sh
 kotlinc -jvm-target 17 -cp "$connector_jar:$kotlin_stdlib" Server.kt -d classes
 java -Djava.library.path="$native_dir" \
   -cp "classes:$connector_jar:$kotlin_stdlib" ServerKt http1 "$certs"
 ```
-
-These commands use Unix shell syntax. On Windows use `;` between JARs,
-`curl.exe` to send the request, and the Python executable under
-`.venv\Scripts` if you run the Python example. From the checkout root,
-set `$certs = Join-Path $PWD "http-test-tls"` before entering the sample directory.
 
 ## C and C++
 

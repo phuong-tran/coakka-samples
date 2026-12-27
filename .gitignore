@@ -1,5 +1,8 @@
 .gradle
 build/
+coakka-runtime/rust/registry-basic/target/
+coakka-runtime/tauri/registry-basic/target/
+coakka-http-runtime/rust/registry-basic/target/
 **/build/
 !gradle/wrapper/gradle-wrapper.jar
 !**/src/main/**/build/

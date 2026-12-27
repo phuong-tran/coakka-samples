@@ -44,6 +44,9 @@ case "${1:-quickstart}" in
       "  quickstart (default): Runtime ${quickstart_version} Python request/reply; CPython 3.11+ with venv" \
       '  coverage [--check | --require H02 H03]: compare HTTP and Runtime sources with Python 3.11+' \
       '  all: existing Logger and Runtime batches; each sample keeps its own prerequisites' \
+      '  bash run.sh coakka-http-runtime rust         (crates.io HTTP server)' \
+      '  bash run.sh coakka-runtime rust              (crates.io request and reply)' \
+      '  bash run.sh coakka-runtime tauri             (crates.io command without a window)' \
       '  bash run.sh coakka-runtime <language> <sample>' \
       '  bash run.sh coakka-runtime [coakka-runtime-test|client|inspect|addons|containers|scenarios|scenario] ...' \
       '  bash run.sh coakka-logger <language> <sample>' \

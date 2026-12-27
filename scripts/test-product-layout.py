@@ -19,12 +19,15 @@ class ProductLayoutControls(unittest.TestCase):
         self.cwd = self.work / "unrelated"
         self.cwd.mkdir()
         for name in ("run.sh", "scripts/sample-utils.sh", "scripts/sample-metadata.sh",
+                     "coakka-http-runtime/run.sh",
                      "coakka-runtime/run.sh", "coakka-runtime/scripts/sample-metadata.sh",
                      "coakka-logger/run.sh", "coakka-logger/scripts/sample-metadata.sh"):
             destination = self.repo / name
             destination.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(REPO / name, destination)
-        for name in ("coakka-runtime/node/basic", "coakka-logger/node/basic",
+        for name in ("coakka-runtime/rust/registry-basic", "coakka-runtime/tauri/registry-basic",
+                     "coakka-http-runtime/rust/registry-basic", "coakka-runtime/rust/basic",
+                     "coakka-runtime/tauri/intent-command", "coakka-runtime/node/basic", "coakka-logger/node/basic",
                      "coakka-runtime/tools/coakka-client", "coakka-runtime/tools/coakka-runtime-inspect",
                      "coakka-runtime/addons/artifact-publisher-https/native", "coakka-runtime/containers/node-python"):
             directory = self.repo / name
@@ -36,8 +39,18 @@ class ProductLayoutControls(unittest.TestCase):
         publish_entry.write_text("#!/usr/bin/env bash\nprintf '%s\n' 'coakka-runtime/coakka-runtime-test' \"$@\"\n")
 
     def run_entry(self, *args: str) -> subprocess.CompletedProcess[str]:
-        return subprocess.run(["bash", str(self.repo / "run.sh"), *args], cwd=self.cwd,
-                              capture_output=True, text=True, timeout=10, check=False)
+        # A caller's real checkout must never replace this test's stub runner.
+        env = os.environ.copy()
+        env.pop("COAKKA_PUBLISH_ROOT", None)
+        return subprocess.run(
+            ["bash", str(self.repo / "run.sh"), *args],
+            cwd=self.cwd,
+            env=env,
+            capture_output=True,
+            text=True,
+            timeout=10,
+            check=False,
+        )
 
     def test_full_products_and_semantic_selectors(self) -> None:
         for product, alias in (("coakka-runtime", "runtime"), ("coakka-logger", "logger")):
@@ -47,6 +60,26 @@ class ProductLayoutControls(unittest.TestCase):
                         result = self.run_entry(*args)
                         self.assertEqual(result.returncode, 0, result.stderr)
                         self.assertEqual(result.stdout.splitlines(), [product + "/node/basic"])
+
+    def test_registry_first_rust_examples(self) -> None:
+        for product, language in (
+            ("coakka-runtime", "rust"),
+            ("coakka-runtime", "tauri"),
+            ("coakka-http-runtime", "rust"),
+        ):
+            path = f"{product}/{language}/registry-basic"
+            for args in ((product, language), (product, language, "registry-basic"), (path,)):
+                with self.subTest(args=args):
+                    result = self.run_entry(*args)
+                    self.assertEqual(result.returncode, 0, result.stderr)
+                    self.assertEqual(result.stdout.splitlines(), [path])
+            self.assertNotEqual(self.run_entry(product, language, "missing").returncode, 0)
+
+    def test_explicit_archive_examples_keep_their_own_runner(self) -> None:
+        for language, sample in (("rust", "basic"), ("tauri", "intent-command")):
+            result = self.run_entry("coakka-runtime", language, sample)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertEqual(result.stdout.splitlines(), [f"coakka-runtime/{language}/{sample}"])
 
     def test_tool_harness_addon_and_container_argument_ownership(self) -> None:
         for selector, expected in (("runtime-test", "coakka-runtime-test"), ("coakka-runtime-test", "coakka-runtime-test"), ("client", "tools/coakka-client"),

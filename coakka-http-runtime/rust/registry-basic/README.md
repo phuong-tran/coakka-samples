@@ -13,7 +13,8 @@ selects the matching native library. See the [supported platforms](https://githu
 
 ## Run from the Samples checkout
 
-Start the server from the root of the samples repository.
+From the repository root, run `bash run.sh coakka-http-runtime rust`.
+To run the same example directly with Cargo, use the commands below.
 
 ```sh
 cd coakka-http-runtime/rust/registry-basic

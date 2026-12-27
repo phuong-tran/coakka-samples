@@ -14,6 +14,9 @@ the Core 3.4 library for your target. Its C ABI is 1.
 
 ## Run from the Samples checkout
 
+From the repository root, run `bash run.sh coakka-runtime tauri`.
+To run the same example directly with Cargo, use the commands below.
+
 Use Rust 1.77.2 or newer and a [supported target](https://github.com/phuong-tran/coakka-runtime-tauri/blob/v3.4.2/README.md#compatibility-and-versions).
 Keep local TCP port `19411` available.
 

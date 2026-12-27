@@ -5,6 +5,18 @@ surface. It is not a repository release ledger. Artifact versions, manifests,
 and checksums live in the versioned
 [`coakka-publish`](https://github.com/phuong-tran/coakka-publish) warehouse.
 
+## Registry commands for Rust and Tauri — 2026-12-27
+
+From the Samples root, use `bash run.sh coakka-http-runtime rust` for
+the HTTP server, `bash run.sh coakka-runtime rust` for a request and reply,
+or `bash run.sh coakka-runtime tauri` for the command example. Each command
+uses Cargo with a checked-in lockfile. The old source examples keep their
+explicit names and release pins. The local archive check follows those pins.
+
+The [protocol listeners](coakka-http-runtime/protocol-listeners/README.md)
+now use Maven to prepare the Java and Kotlin dependencies. The Go example
+resolves the module before linking with the native SDK.
+
 ## Tauri command on crates.io — 2026-12-27
 
 The [Tauri 3.4.2 command](coakka-runtime/tauri/registry-basic/README.md) uses the published adapter

@@ -1,5 +1,8 @@
 # Tauri Desktop Intent
 
+For a new project, start with the [Tauri 3.4.2 command on crates.io](../registry-basic/README.md).
+This example preserves the 3.3.2 source distribution.
+
 Download the archive and SHA-256 from the [3.3.2 release record](../../../docs/coakka-runtime/releases/2026-12-04-tauri-runtime-3.3.2-source.md).
 
 Foreground desktop sample for the Tauri Intents 3.3.2 aggregate with Core 3.3.

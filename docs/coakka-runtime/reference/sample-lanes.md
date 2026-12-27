@@ -12,7 +12,9 @@ expected output details.
 | Run a browser-visible container path | `bash run.sh coakka-runtime containers node-python` | Starts a Node.js web surface and Python store through the runtime path. |
 | Run a same-process JVM runtime path | `bash run.sh coakka-runtime jvm basic` | Sends one typed request/reply through a JVM-owned runtime target. |
 | Run a Bun runtime path | `bash run.sh coakka-runtime bun basic` | Uses the public Bun runtime package with no separate native install. |
-| Run a desktop intent path | `cargo run --locked --manifest-path coakka-runtime/tauri/registry-basic/Cargo.toml` | Send JSON through the Rust command and check its reply. |
+| Serve a Rust HTTP request | `bash run.sh coakka-http-runtime rust` | Request `/hello` on port 8080 from another terminal. |
+| Run a local Rust request | `bash run.sh coakka-runtime rust` | Check the JSON reply from the local handler. |
+| Run a Tauri command without a window | `bash run.sh coakka-runtime tauri` | Send JSON through the Rust command and check its reply. |
 | Run a logger smoke | `bash run.sh coakka-logger node basic` | Writes one bounded logger record through a public logger package. |
 
 ## Runtime Lanes
