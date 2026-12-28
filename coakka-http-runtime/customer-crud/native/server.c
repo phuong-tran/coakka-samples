@@ -83,6 +83,7 @@ int main(int argc, char **argv) {
     coakka_http_host_configuration_init(&config);
     config.bind_address = (coakka_http_host_bytes_t){(const uint8_t *)"127.0.0.1", 9};
     config.port = options.port;
+    customer_web(&options, &config);
     coakka_http_host_route_t routes[CUSTOMER_ROUTE_COUNT];
     customer_routes(routes);
 

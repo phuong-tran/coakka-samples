@@ -90,7 +90,7 @@ def exercise_boundaries(base):
     # bounds the whole request, including JSON syntax and whitespace.
     # Every language must round-trip a scalar outside the BMP and reject
     # names that would be truncated or silently replaced by a string binding.
-    customer, location = create(base, "  Trà 🍵  ")
+    customer, location = create(base, "  Cà phê 🍵  ")
     request(base, "GET", location, 200, expected=customer)
     request(base, "GET", "/customers", 200, expected=[customer])
     request(base, "DELETE", location, 204)

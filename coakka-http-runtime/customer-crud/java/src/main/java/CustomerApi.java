@@ -7,6 +7,7 @@ import coakka.http.Response;
 import coakka.http.Responses;
 import coakka.http.Service;
 import coakka.http.ServiceBuilder;
+import coakka.http.StaticMount;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -17,6 +18,7 @@ import com.google.gson.Strictness;
 import java.nio.ByteBuffer;
 import java.nio.charset.CharacterCodingException;
 import java.nio.charset.StandardCharsets;
+import java.nio.file.Path;
 import java.sql.SQLException;
 import java.util.Map;
 import java.util.UUID;
@@ -45,8 +47,17 @@ public final class CustomerApi {
     }
 
     private Service start(int port) {
-        return new ServiceBuilder()
-                .listen("127.0.0.1", port)
+        ServiceBuilder builder = new ServiceBuilder().listen("127.0.0.1", port);
+        String web = System.getenv("CUSTOMER_WEB");
+        if (web != null && !web.isEmpty()) {
+            builder.staticMount(new StaticMount(
+                    "/app", Path.of(web, "app").toString(),
+                    "index.html", "no-cache", "index.html", false));
+            builder.staticMount(new StaticMount(
+                    "/assets", Path.of(web, "assets").toString(),
+                    null, "public, max-age=31536000, immutable", null, false));
+        }
+        return builder
                 .get("/customers", handle(request -> json(200, customers.list())))
                 .route("POST", "/customers", BODY, handle(this::create))
                 .get(CUSTOMER_PATH, withId(this::find))

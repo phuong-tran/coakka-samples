@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Customers · CoAkka</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="/assets/customers.css" />
+    <script type="module" src="/assets/customers.js"></script>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <a class="brand" href="/app/"
+          ><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true">
+            <rect width="28" height="28" rx="8" fill="currentColor" />
+            <path
+              d="M20 9a8 8 0 1 0 0 10M10 14h11"
+              fill="none"
+              stroke="white"
+              stroke-width="2.5"
+              stroke-linecap="round"
+            />
+          </svg>
+          CoAkka</a
+        >
+        <span>HTTP Runtime</span>
+        <button id="language" lang="vi" type="button">Tiếng Việt</button>
+      </nav>
+    </header>
+    <main>
+      <div class="heading">
+        <h1 data-label="customers">Customers</h1>
+        <button id="new" type="button" disabled data-label="new">
+          + New customer
+        </button>
+      </div>
+      <p role="status" id="status"></p>
+      <div class="workspace">
+        <section aria-labelledby="directory">
+          <div class="row">
+            <h2 id="directory" data-label="directory">Directory</h2>
+            <span id="count"></span>
+          </div>
+          <p id="empty" hidden data-label="empty">
+            No customers yet. Enter a name to create the first one.
+          </p>
+          <ul id="list"></ul>
+        </section>
+        <section aria-labelledby="title">
+          <h2 id="title">New customer</h2>
+          <form id="editor">
+            <fieldset disabled>
+              <label for="name" data-label="name">Full name</label>
+              <input
+                id="name"
+                required
+                autocomplete="off"
+                aria-describedby="limit"
+              />
+              <small id="limit" data-label="limit"
+                >Up to 80 bytes in UTF-8.</small
+              >
+              <div class="row">
+                <button id="save" type="submit">Create</button>
+                <button
+                  id="remove"
+                  class="link danger"
+                  type="button"
+                  hidden
+                  data-label="remove"
+                >
+                  Delete
+                </button>
+              </div>
+            </fieldset>
+          </form>
+          <button id="retry" type="button" hidden data-label="retry">
+            Reload customers
+          </button>
+          <div id="record" hidden>
+            <small data-label="record">Customer ID</small><code></code>
+          </div>
+        </section>
+      </div>
+      <footer>
+        <span data-label="last">Last request</span><code id="request"></code>
+      </footer>
+    </main>
+    <dialog aria-labelledby="question">
+      <h2 id="question" data-label="question">Delete customer?</h2>
+      <p id="deleting"></p>
+      <div class="row">
+        <button
+          id="cancel"
+          class="link"
+          type="button"
+          autofocus
+          data-label="cancel"
+        >
+          Cancel
+        </button>
+        <button id="confirm" type="button" data-label="remove">Delete</button>
+      </div>
+    </dialog>
+  </body>
+</html>

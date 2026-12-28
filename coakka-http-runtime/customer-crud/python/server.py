@@ -2,12 +2,14 @@
 
 import argparse
 import json
+import os
 import re
 import signal
+from pathlib import Path
 from threading import Event
 from uuid import uuid4
 
-from coakka_http import BodyPolicy, Builder, Header, Headers, Response
+from coakka_http import BodyPolicy, Builder, Header, Headers, Response, StaticMount
 from repository import Customer, MemoryRepository, SqliteRepository
 
 JSON_HEADER = Header("content-type", "application/json")
@@ -120,6 +122,24 @@ def main():
     )
     try:
         builder = Builder().listen("127.0.0.1", args.port)
+        if web := os.getenv("CUSTOMER_WEB"):
+            root = Path(web)
+            builder.static_mount(
+                StaticMount(
+                    "/app",
+                    str(root / "app"),
+                    index_file="index.html",
+                    spa_fallback_file="index.html",
+                    cache_control="no-cache",
+                )
+            )
+            builder.static_mount(
+                StaticMount(
+                    "/assets",
+                    str(root / "assets"),
+                    cache_control="public, max-age=31536000, immutable",
+                )
+            )
         register_customer_routes(builder, repository)
         service = builder.start()
     except BaseException:

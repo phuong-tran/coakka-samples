@@ -96,7 +96,19 @@ func run() throws {
     // Keep the database alive until the HTTP service has closed, including on startup failure.
     try withExtendedLifetime(repository) {
         let listener = HttpListener.standalone(protocol: .http11, address: "127.0.0.1", port: options.port)
-        let service = try HttpService(listener: listener, routes: Operation.routes)
+        var mounts: [StaticMount] = []
+        if let web = ProcessInfo.processInfo.environment["CUSTOMER_WEB"], !web.isEmpty {
+            let root = URL(fileURLWithPath: web)
+            mounts = [
+                StaticMount(
+                    urlPrefix: "/app", root: root.appendingPathComponent("app").path,
+                    indexFile: "index.html", spaFallbackFile: "index.html", cacheControl: "no-cache"),
+                StaticMount(
+                    urlPrefix: "/assets", root: root.appendingPathComponent("assets").path,
+                    cacheControl: "public, max-age=31536000, immutable"),
+            ]
+        }
+        let service = try HttpService(listener: listener, routes: Operation.routes, staticMounts: mounts)
         do {
             try serve(service, api: CustomerAPI(customers: repository))
         } catch {

@@ -48,7 +48,14 @@ static void Serve(ushort port, string? database, CancellationToken shutdown)
     using ICustomerRepository repository = database is null ? new MemoryCustomers() : new SqliteCustomers(database);
     var api = new CustomerApi(repository);
     var listener = HttpListenerOptions.Standalone(HttpProtocol.Http11, bindAddress: "127.0.0.1", port: port);
-    using var service = new HttpService(listener, CustomerApi.Routes);
+    var web = Environment.GetEnvironmentVariable("CUSTOMER_WEB");
+    StaticMount[] mounts = string.IsNullOrEmpty(web) ? [] :
+    [
+        new("/app", Path.Combine(web, "app"), IndexFile: "index.html",
+            SpaFallbackFile: "index.html", CacheControl: "no-cache"),
+        new("/assets", Path.Combine(web, "assets"), CacheControl: "public, max-age=31536000, immutable")
+    ];
+    using var service = new HttpService(listener, CustomerApi.Routes, staticMounts: mounts);
     service.Start();
     Console.WriteLine($"READY http://127.0.0.1:{service.Port}");
 

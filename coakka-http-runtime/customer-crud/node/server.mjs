@@ -1,4 +1,5 @@
 import { randomUUID } from "node:crypto";
+import { join } from "node:path";
 import { parseArgs } from "node:util";
 import { openRepository } from "./repository.mjs";
 
@@ -119,6 +120,22 @@ const repository = await openRepository(values.db);
 let service;
 try {
   const builder = new Builder().listen("127.0.0.1", port);
+  const web = process.env.CUSTOMER_WEB;
+  if (web) {
+    builder
+      .staticMount({
+        urlPrefix: "/app",
+        rootPath: join(web, "app"),
+        indexFile: "index.html",
+        spaFallbackFile: "index.html",
+        cacheControl: "no-cache",
+      })
+      .staticMount({
+        urlPrefix: "/assets",
+        rootPath: join(web, "assets"),
+        cacheControl: "public, max-age=31536000, immutable",
+      });
+  }
   registerCustomerRoutes(builder, repository);
   service = builder.start();
 

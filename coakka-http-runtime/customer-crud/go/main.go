@@ -11,6 +11,7 @@ import (
 	"log"
 	"os"
 	"os/signal"
+	"path/filepath"
 	"regexp"
 	"strings"
 	"syscall"
@@ -146,6 +147,18 @@ func run() error {
 	limits := http.DefaultLimits()
 	limits.MaxRequestBodyBytes = 4096
 	builder := http.NewBuilder().Listen("127.0.0.1", uint16(*port)).Limits(limits)
+	if web := os.Getenv("CUSTOMER_WEB"); web != "" {
+		builder.StaticMount(http.StaticMount{
+			URLPrefix: "/app", RootPath: filepath.Join(web, "app"),
+			IndexFile: "index.html", HasIndexFile: true,
+			SPAFallbackFile: "index.html", HasSPAFallbackFile: true,
+			CacheControl: "no-cache", HasCacheControl: true,
+		})
+		builder.StaticMount(http.StaticMount{
+			URLPrefix: "/assets", RootPath: filepath.Join(web, "assets"),
+			CacheControl: "public, max-age=31536000, immutable", HasCacheControl: true,
+		})
+	}
 	routes(builder, store)
 	service, err := builder.Start()
 	if err != nil {

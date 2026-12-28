@@ -1,4 +1,4 @@
-"""Run the same contract on ten built apps and reopen one file across hosts."""
+"""Run the same contract on eleven built apps and reopen one file across hosts."""
 
 import os
 from pathlib import Path
@@ -10,6 +10,8 @@ SERVERS = {
     "C": ["./build/customer-c"],
     "C++": ["./build/customer-cpp"],
     "Go": ["./go/customer-go"],
+    # Cargo selects the registry crate's native library on macOS and Linux.
+    "Rust": ["cargo", "run", "--locked", "--manifest-path", "rust/Cargo.toml", "--"],
     "Java": [
         "java",
         "-Djava.library.path=java/target/coakka/native",
@@ -53,7 +55,7 @@ def check_handoffs(commands, directory):
                 request(base, "DELETE", location, 204)
                 print(f"PASS SQLite {writer} -> {name}", flush=True)
             if previous is None or name != first:
-                saved, location = create(base, f"Trà 🍵 {name}")
+                saved, location = create(base, f"Cà phê 🍵 {name}")
                 previous = name, saved, location
 
 
