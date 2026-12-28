@@ -1,13 +1,16 @@
 # Customer CRUD with CoAkka HTTP Runtime
 
-Build one JSON API in C, C++, Go, Java, Kotlin, Python, Node.js, Bun, C# or Swift. Each app runs
+Build one JSON API in C, C++, Go, Rust, Java, Kotlin, Python, Node.js, Bun, C# or Swift. Each app runs
 CoAkka HTTP Runtime in its own process and registers ordinary handlers
 through its language connector. Core handles HTTP and route matching. The
 app owns input validation, customer records, and storage.
 
-The connectors use [HTTP Runtime 2.5.1](https://github.com/phuong-tran/coakka-publish/blob/main/coakka-http-runtime/docs/release-2.5.1.md)
-on Core 2.5 with SDK 2.5.0 and C ABI 10.
+The sample uses [HTTP Runtime 2.5.1](https://github.com/phuong-tran/coakka-publish/blob/main/coakka-http-runtime/docs/release-2.5.1.md)
+and Rust 2.5.2 on Core 2.5 with SDK 2.5.0 and C ABI 10.
 Run one at a time. The examples listen on `127.0.0.1:8080` by default.
+
+Choose the [API only](#run-a-server) or [add the shared frontend](#run-the-shared-frontend).
+The API, storage and command-line flags stay the same.
 
 ## Run a server
 
@@ -47,6 +50,22 @@ CGO_ENABLED=1 CGO_CFLAGS="-I$sdk/include" \
   CGO_LDFLAGS="-L$sdk/lib -Wl,-rpath,$sdk/lib" go build -o customer-go .
 ./customer-go
 ```
+
+### Rust
+
+Use a recent stable Rust toolchain, Cargo and a C compiler for SQLite.
+The [server](rust/src/main.rs) registers the same buffered routes through
+the connector’s public Runtime API. [customers.rs](rust/src/customers.rs)
+owns name validation, SQL and JSON. Cargo selects the packaged native
+library for the local run.
+
+```sh
+cargo run --locked --manifest-path rust/Cargo.toml
+```
+
+Use a separator for program arguments, for example
+`cargo run --locked --manifest-path rust/Cargo.toml -- --db ./customers.sqlite`.
+The in-memory mode uses SQLite’s `:memory:` database.
 
 ### C#
 
@@ -145,6 +164,46 @@ On Windows use `"target/classes;target/dependency/*"` as the classpath.
 defines the storage boundary. Route registration takes the place of
 `@GetMapping` and `@PostMapping`. Construction and wiring are explicit.
 
+## Run the shared frontend
+
+Start in `coakka-http-runtime/customer-crud` with Python 3.9+ for the static
+build. Run the following once, then start **one** of the servers above in
+the same shell. Keep the absolute path if you change directories.
+
+```sh
+python3 web/build.py
+export CUSTOMER_WEB="$PWD/web/dist"
+```
+
+For example, with the Python environment installed, run
+`python/.venv/bin/python python/server.py`. With Node.js installed and
+`npm ci` complete in `node/`, run `node node/server.mjs` instead.
+In PowerShell set `$env:CUSTOMER_WEB = (Resolve-Path web/dist).Path`
+after the build. Leave the variable unset for the original API-only mode.
+
+Open [Customers](http://127.0.0.1:8080/app/) or
+[Khách hàng](http://127.0.0.1:8080/app/?lang=vi). Create Phuong, copy the
+address, reload and change the name to Phuong Tran. The footer shows the
+last method, path and status. Delete the customer, then revisit the copied address.
+The application still opens and reports the missing record.
+
+| URL | Owner | What to check |
+| --- | --- | --- |
+| `/app/` and `/app/customers/{id}` | HTTP Runtime serves [index.html](web/index.html) for HTML navigation | The document uses `no-cache` so it can be revalidated. |
+| `/assets/` | HTTP Runtime serves the files produced by [build.py](web/build.py) | The CSS and JS names include a content hash. A missing file returns 404. |
+| `/customers` and `/customers/{id}` | Application handlers | [customers.js](web/customers.js) uses same-origin fetch. A missing UUID returns a JSON 404. DELETE succeeds with an empty 204. |
+
+The build needs no third-party modules. Run it again after editing
+[the stylesheet](web/customers.css) or JavaScript and restart the server.
+Only the generated `app` and `assets` directories are public. Keep the
+SQLite database, secrets and source outside them. This loopback exercise
+uses small local datasets and has no sign-in. Use fictional names.
+
+To try another backend, stop the first one with Ctrl+C and start the next
+in the same shell. To keep records, give both the same absolute path with
+`--db` and run them one at a time. Use `unset CUSTOMER_WEB` to return to
+API-only startup.
+
 ## Exercise the API
 
 Wait for `READY http://127.0.0.1:8080`. Use a second terminal.
@@ -220,6 +279,7 @@ python3 smoke.py dotnet csharp/bin/Release/net8.0/CustomerApi.dll
 python3 smoke.py swift/.build/release/CustomerApi
 python3 smoke.py node node/server.mjs
 python3 smoke.py bun node/server.mjs
+python3 smoke.py cargo run --locked --manifest-path rust/Cargo.toml --
 python3 smoke.py java -Djava.library.path=java/target/coakka/native \
   -cp 'java/target/classes:java/target/dependency/*' CustomerApi
 python3 smoke.py python/.venv/bin/python python/server.py
@@ -233,8 +293,15 @@ and 4,097 request bytes on POST and PUT. Rejected writes must leave the
 record unchanged. Creation and deletion must each survive a restart.
 Every server must stop cleanly. The runner deletes its temporary database and logs.
 
-After building all ten programs, run `python3 matrix.py` here. The
+After building all 11 programs, run `python3 matrix.py` here. The
 [matrix](matrix.py) also hands one SQLite file from each program to the
 next. Each reader checks the previous writer’s Unicode name, lists and
 deletes the record, and writes a new one. Only one program opens that
 file at a time.
+
+Run `python3 web_smoke.py` from this directory after building all hosts.
+For one host, try `python3 web_smoke.py Python` or `python3 web_smoke.py Go`.
+The [web checks](web_smoke.py) build one frontend, request it through each
+listener and verify ETag revalidation, deep links, the API response after
+deletion, missing assets and clean shutdown. Use the browser steps above
+to check the interactive form.

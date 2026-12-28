@@ -3,3 +3,5 @@ python/.venv/
 kotlin/target/
 *.sqlite
 *.sqlite-*
+web/dist/
+rust/target/

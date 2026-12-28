@@ -18,6 +18,49 @@ static void request_stop(int signal_number) {
 
 bool customer_stopping(void) { return atomic_load_explicit(&stopping, memory_order_relaxed); }
 
+static coakka_http_host_bytes_t bytes(const char *text) {
+    const coakka_http_host_bytes_t view = {(const uint8_t *)text, strlen(text)};
+    return view;
+}
+
+static bool public_paths(customer_options_t *options) {
+    const char *web = getenv("CUSTOMER_WEB");
+    if (!web || !*web) {
+        options->app_root[0] = '\0';
+        return true;
+    }
+    const int app = snprintf(options->app_root, sizeof(options->app_root), "%s/app", web);
+    const int assets = snprintf(options->assets_root, sizeof(options->assets_root), "%s/assets", web);
+    if (app < 0 || (size_t)app >= sizeof(options->app_root) || assets < 0 ||
+        (size_t)assets >= sizeof(options->assets_root)) {
+        fputs("CUSTOMER_WEB path too long\n", stderr);
+        return false;
+    }
+
+    coakka_http_host_static_mount_t *page = &options->mounts[0];
+    coakka_http_host_static_mount_init(page);
+    page->url_prefix = bytes("/app");
+    page->root_path = bytes(options->app_root);
+    page->index_file = bytes("index.html");
+    page->flags = COAKKA_HTTP_HOST_STATIC_SPA_FALLBACK;
+    page->spa_fallback_file = bytes("index.html");
+    page->cache_control = bytes("no-cache");
+
+    coakka_http_host_static_mount_t *files = &options->mounts[1];
+    coakka_http_host_static_mount_init(files);
+    files->url_prefix = bytes("/assets");
+    files->root_path = bytes(options->assets_root);
+    files->cache_control = bytes("public, max-age=31536000, immutable");
+    return true;
+}
+
+void customer_web(const customer_options_t *options, coakka_http_host_configuration_t *config) {
+    if (options->app_root[0]) {
+        config->static_mounts = options->mounts;
+        config->static_mount_count = 2;
+    }
+}
+
 bool customer_options(int argc, char **argv, customer_options_t *options) {
     options->port = 8080;
     options->database = ":memory:";
@@ -41,12 +84,8 @@ bool customer_options(int argc, char **argv, customer_options_t *options) {
             return false;
         }
     }
-    return signal(SIGINT, request_stop) != SIG_ERR && signal(SIGTERM, request_stop) != SIG_ERR;
-}
-
-static coakka_http_host_bytes_t bytes(const char *text) {
-    const coakka_http_host_bytes_t view = {(const uint8_t *)text, strlen(text)};
-    return view;
+    return public_paths(options) && signal(SIGINT, request_stop) != SIG_ERR &&
+           signal(SIGTERM, request_stop) != SIG_ERR;
 }
 
 enum binding { LIST = 1, CREATE, READ_ONE, UPDATE, REMOVE };

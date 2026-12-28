@@ -18,12 +18,13 @@ void check(coakka_http_host_status_t status, std::string_view operation) {
 
 class Server {
   public:
-    explicit Server(uint16_t port) {
+    explicit Server(const customer_options_t &options) {
         coakka_http_host_configuration_t config;
         coakka_http_host_configuration_init(&config);
         constexpr std::string_view address = "127.0.0.1";
         config.bind_address = {reinterpret_cast<const uint8_t *>(address.data()), address.size()};
-        config.port = port;
+        config.port = options.port;
+        customer_web(&options, &config);
         std::array<coakka_http_host_route_t, CUSTOMER_ROUTE_COUNT> routes;
         customer_routes(routes.data());
         uint32_t failedRoute;
@@ -113,7 +114,7 @@ int main(int argc, char **argv) try {
     if (!store) {
         throw std::runtime_error("cannot open customer store");
     }
-    Server server(options.port);
+    Server server(options);
     server.run(*store);
     server.close();
     if (!customer_close(store.release())) {

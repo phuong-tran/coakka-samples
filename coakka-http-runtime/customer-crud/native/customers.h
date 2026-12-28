@@ -13,10 +13,15 @@ typedef struct customer_store customer_store_t;
 typedef struct {
     uint16_t port;
     const char *database;
+    /* These paths and descriptors stay alive through service creation. */
+    char app_root[4096];
+    char assets_root[4096];
+    coakka_http_host_static_mount_t mounts[2];
 } customer_options_t;
 
 /* The path borrows argv. Only the main thread operates the store and HTTP reader. */
 bool customer_options(int argc, char **argv, customer_options_t *options);
+void customer_web(const customer_options_t *options, coakka_http_host_configuration_t *config);
 bool customer_stopping(void);
 customer_store_t *customer_open(const char *path);
 bool customer_close(customer_store_t *store);

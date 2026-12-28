@@ -6,12 +6,14 @@ import coakka.http.Request
 import coakka.http.Response
 import coakka.http.Responses
 import coakka.http.ServiceBuilder
+import coakka.http.StaticMount
 import com.google.gson.GsonBuilder
 import com.google.gson.JsonElement
 import com.google.gson.JsonParseException
 import com.google.gson.Strictness
 import java.nio.ByteBuffer
 import java.nio.charset.CharacterCodingException
+import java.nio.file.Path
 import java.util.UUID
 import java.util.concurrent.CountDownLatch
 
@@ -143,7 +145,27 @@ fun main(args: Array<String>) {
     val controller = CustomerController(customers = CustomerService(repository = repository))
     val service =
         try {
-            controller.register(builder = ServiceBuilder().listen("127.0.0.1", port)).start()
+            val builder = ServiceBuilder().listen("127.0.0.1", port)
+            val web = System.getenv("CUSTOMER_WEB")
+            if (!web.isNullOrEmpty()) {
+                builder.staticMount(
+                    StaticMount(
+                        "/app",
+                        Path.of(web, "app").toString(),
+                        indexFile = "index.html",
+                        spaFallbackFile = "index.html",
+                        cacheControl = "no-cache",
+                    ),
+                )
+                builder.staticMount(
+                    StaticMount(
+                        "/assets",
+                        Path.of(web, "assets").toString(),
+                        cacheControl = "public, max-age=31536000, immutable",
+                    ),
+                )
+            }
+            controller.register(builder).start()
         } catch (failure: Throwable) {
             try {
                 repository.close()
