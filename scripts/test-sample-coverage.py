@@ -60,7 +60,7 @@ class StockApiTest(unittest.TestCase):
             ):
                 inventory.check_stock_api(inventory.ROOT)
 
-    def reject_change(self, path, old, new):
+    def reject_change(self, path, old, new, check=inventory.check_stock_api):
         read = Path.read_text
         original = read(path, encoding="utf-8")
         self.assertIn(old, original)
@@ -75,7 +75,7 @@ class StockApiTest(unittest.TestCase):
             patch.object(Path, "read_text", drift),
             self.assertRaisesRegex(ValueError, path.name),
         ):
-            inventory.check_stock_api(inventory.ROOT)
+            check(inventory.ROOT)
 
     def test_comparison_requires_each_host_and_the_eleven_host_option(self):
         runner = SCENARIOS / "stock-api-python/test_stock.py"
@@ -121,6 +121,17 @@ class StockApiTest(unittest.TestCase):
             self.reject_change(directory / "Package.resolved", pin, pin + "0")
         self.reject_change(directory / "Package.swift", ".package(", "// .package(")
         self.reject_change(directory / "Package.resolved", "2e839fb6", "00000000")
+
+    def test_billing_quote_requires_all_three_published_connectors(self):
+        directory = SCENARIOS / "rust-python-billing-quote"
+        for name, old, new in (
+            ("Cargo.toml", "=2.5.2", "2.5.2"),
+            ("Cargo.lock", "2.5.2", "2.5.1"),
+            ("Cargo.toml", "=3.4.2", "3.4.2"),
+            ("Cargo.lock", "3.4.2", "3.4.1"),
+            ("requirements.txt", "==3.4.1", ">=3.4.1"),
+        ):
+            self.reject_change(directory / name, old, new, inventory.check_billing_quote)
 
     def test_rust_requires_exact_crates_and_verified_logger_archive(self):
         directory = SCENARIOS / "stock-api-rust"
@@ -199,6 +210,20 @@ class CoverageTest(unittest.TestCase):
         rows["H01"]["Go"] = ("Source", "absent.go")
         with self.assertRaisesRegex(ValueError, "H01 Go"):
             inventory.check_sources(inventory.ROOT, rows)
+
+    def test_crud_runner_must_include_rust(self):
+        matrix = inventory.ROOT / inventory.HTTP / "customer-crud/matrix.py"
+        read = Path.read_text
+
+        def drift(file, **kwargs):
+            text = read(file, **kwargs)
+            return text.replace('"Rust":', '"Unknown":') if file == matrix else text
+
+        with (
+            patch.object(Path, "read_text", drift),
+            self.assertRaisesRegex(ValueError, "customer-crud: expected one command"),
+        ):
+            inventory.check_sources(inventory.ROOT, inventory.catalog())
 
     def test_runner_cannot_omit_bun(self):
         source = 'HOSTS = {"Node.js": ["node", "stock.mjs"]}'

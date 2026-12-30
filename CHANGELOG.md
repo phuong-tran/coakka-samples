@@ -5,6 +5,15 @@ surface. It is not a repository release ledger. Artifact versions, manifests,
 and checksums live in the versioned
 [`coakka-publish`](https://github.com/phuong-tran/coakka-publish) warehouse.
 
+## Rust Checkout and Python Billing — 2026-12-30
+
+- Added an [HTTP edge](coakka-runtime/scenarios/rust-python-billing-quote/README.md#rust-http-edge)
+  that reuses the same Python quote handler. Exercise HTTP status mapping,
+  client disconnect, shutdown during a call and port reuse.
+- Added a [two-process quote example](coakka-runtime/scenarios/rust-python-billing-quote/README.md)
+  with pinned crates.io and PyPI packages. Try a missing route, stop and
+  restart the worker, then check the next request after a late reply.
+
 ## Stock API and Logger across hosts — 2026-12-27
 
 - Added [Swift](coakka-runtime/scenarios/stock-api-swift/README.md),

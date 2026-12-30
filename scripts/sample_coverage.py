@@ -201,7 +201,7 @@ def catalog():
     return rows
 
 
-def check_matrix(directory, name):
+def check_matrix(directory, name, hosts=HOSTS):
     # Read the command table without executing a sample or loading any package.
     matrix = directory / "matrix.py"
     if not (directory / "smoke.py").is_file():
@@ -211,7 +211,7 @@ def check_matrix(directory, name):
             isinstance(item, ast.Name) and item.id == name for item in node.targets
         ):
             commands = ast.literal_eval(node.value)
-            if set(commands) != set(HOSTS) or len(node.value.keys) != len(HOSTS):
+            if set(commands) != set(hosts) or len(node.value.keys) != len(hosts):
                 raise ValueError(f"{directory.name}: expected one command per host")
             if (
                 any(not cmd for cmd in commands.values())
@@ -569,17 +569,13 @@ def check_swift_stock(directory):
             raise ValueError(f"{lock}: expected {name} {version} at {revision}")
 
 
-def check_rust_stock(directory):
+def check_rust_packages(directory, pins, section="dependencies"):
     manifest = directory / "Cargo.toml"
     lock = directory / "Cargo.lock"
     project = tomllib.loads(manifest.read_text(encoding="utf-8"))
-    deps = project.get("dependencies", {})
+    deps = project.get(section, {})
     packages = tomllib.loads(lock.read_text(encoding="utf-8")).get("package", [])
-    for name, version in (
-        ("coakka-http-runtime-rust", "2.5.2"),
-        ("coakka-runtime-rust", "3.4.2"),
-        ("coakka-logger-rs", "1.2.1"),
-    ):
+    for name, version in pins:
         # Logger is unpacked from a verified archive. Only HTTP and Runtime
         # resolve through crates.io, along with their platform packages.
         local = name == "coakka-logger-rs"
@@ -600,6 +596,17 @@ def check_rust_stock(directory):
             for p in matches + native
         ):
             raise ValueError(f"{lock}: expected {name} {version}")
+
+
+def check_rust_stock(directory):
+    check_rust_packages(
+        directory,
+        (
+            ("coakka-http-runtime-rust", "2.5.2"),
+            ("coakka-runtime-rust", "3.4.2"),
+            ("coakka-logger-rs", "1.2.1"),
+        ),
+    )
     check_stock_lines(
         directory / "prepare.sh",
         (
@@ -708,6 +715,29 @@ def check_stock_api(root):
     check_native_stock(root)
 
 
+def check_billing_quote(root):
+    directory = root / RUNTIME / "scenarios/rust-python-billing-quote"
+    for name in (
+        "README.md",
+        "src/main.rs",
+        "src/lib.rs",
+        "examples/edge.rs",
+        "worker.py",
+        "smoke.py",
+        "edge_smoke.py",
+    ):
+        source = directory / name
+        if not source.is_file() or not source.stat().st_size:
+            raise ValueError(f"Missing {source.relative_to(root)}")
+    check_rust_packages(directory, (("coakka-runtime-rust", "3.4.2"),))
+    check_rust_packages(
+        directory, (("coakka-http-runtime-rust", "2.5.2"),), section="dev-dependencies"
+    )
+    requirements = directory / "requirements.txt"
+    if requirements.read_text(encoding="utf-8").strip() != "coakka-runtime-python==3.4.1":
+        raise ValueError(f"{requirements}: expected coakka-runtime-python==3.4.1")
+
+
 def check_sources(root, rows):
     for code, entries in rows.items():
         for language, (_, path) in entries.items():
@@ -717,13 +747,15 @@ def check_sources(root, rows):
 
     http = root / HTTP
     runtime = root / RUNTIME
+    check_billing_quote(root)
     check_stock_api(root)
     check_python_examples(root)
     check_go_stock(root)
     check_csharp_stock(root)
     check_jvm_examples(root)
     stock = runtime / "scenarios/stock-check"
-    check_matrix(http / "customer-crud", "SERVERS")
+    # The CRUD runner also ships Rust outside the shared ten-host tables.
+    check_matrix(http / "customer-crud", "SERVERS", (*HOSTS, "Rust"))
     check_matrix(stock, "HOSTS")
     desk = http / "operations"
     warehouse = runtime / "scenarios/operations"
@@ -955,6 +987,7 @@ def render(rows):
         "  with `--compare-eleven` after setup on macOS ARM64. Check four replies, three log records,",
         "  body rejection and recovery after a missing route.",
         "- [Checkout](coakka-runtime/scenarios/order-quote-node-python/README.md) connects Node.js and Python. Choose the checkout API to add HTTP Runtime and Logger.",
+        "- [Rust Checkout and Python Billing](coakka-runtime/scenarios/rust-python-billing-quote/README.md) calls `billing.quote` directly or through a [Rust HTTP edge](coakka-runtime/scenarios/rust-python-billing-quote/README.md#rust-http-edge). Check a worker restart and a late reply.",
         "- [Classification](coakka-runtime/scenarios/python-inference/README.md) includes a Go or Kotlin caller, a Python worker and a deadline test.",
         "- [Camera](coakka-runtime/demos/rpi-camera/README.md) combines native streaming with a browser UI and needs Raspberry Pi hardware.",
         "",
