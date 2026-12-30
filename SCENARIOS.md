@@ -59,6 +59,7 @@ R11 accepts explicit host addresses. The automated check uses loopback.
   with `--compare-eleven` after setup on macOS ARM64. Check four replies, three log records,
   body rejection and recovery after a missing route.
 - [Checkout](coakka-runtime/scenarios/order-quote-node-python/README.md) connects Node.js and Python. Choose the checkout API to add HTTP Runtime and Logger.
+- [Rust Checkout and Python Billing](coakka-runtime/scenarios/rust-python-billing-quote/README.md) calls `billing.quote` and checks a missing route, a worker restart and a late reply.
 - [Classification](coakka-runtime/scenarios/python-inference/README.md) includes a Go or Kotlin caller, a Python worker and a deadline test.
 - [Camera](coakka-runtime/demos/rpi-camera/README.md) combines native streaming with a browser UI and needs Raspberry Pi hardware.
 

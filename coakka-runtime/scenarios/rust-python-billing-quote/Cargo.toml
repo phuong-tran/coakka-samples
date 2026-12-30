@@ -1,0 +1,9 @@
+[package]
+name = "billing-quote"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.77.2"
+publish = false
+
+[dependencies]
+coakka-runtime-rust = "=3.4.2"
