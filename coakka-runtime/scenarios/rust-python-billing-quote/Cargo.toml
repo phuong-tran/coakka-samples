@@ -7,3 +7,7 @@ publish = false
 
 [dependencies]
 coakka-runtime-rust = "=3.4.2"
+
+[dev-dependencies]
+coakka-http-runtime-rust = "=2.5.2"
+ctrlc = { version = "=3.5.4", features = ["termination"] }

@@ -25,15 +25,15 @@ def read_line(stream):
     return line.rstrip("\n")
 
 
-def core_hash(child):
+def core_hash(child, library="libcoakka_runtime_v2.so"):
     # Measure only the library actually mapped into this child process.
     paths = {
         line.split(maxsplit=5)[-1]
         for line in Path(f"/proc/{child.pid}/maps").read_text().splitlines()
-        if line.endswith("/libcoakka_runtime_v2.so")
+        if line.endswith("/" + library)
     }
     if len(paths) != 1:
-        raise RuntimeError(f"Unexpected Core mapping for child {child.pid}")
+        raise RuntimeError(f"Unexpected {library} mapping for child {child.pid}")
     image = Path(paths.pop())
     digest = hashlib.sha256(image.read_bytes()).hexdigest()
     print(f"pid={child.pid} Core SHA256={digest} loaded={image.name}", flush=True)

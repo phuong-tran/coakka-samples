@@ -9,6 +9,8 @@ Rust Checkout  ── billing.quote  "3" ───▶  Python Billing
 outbound only  ◀── reply       "$36.00" ─  127.0.0.1:19326
 ```
 
+Use the CLI for a direct call or try the [Rust HTTP edge](#rust-http-edge) with curl.
+
 ## Run the example
 
 Use Linux x86_64 or WSL2 with a C linker, Rust 1.77.2 or later, Cargo and
@@ -70,6 +72,88 @@ sending `5` must produce `$60.00` for the new request. A timeout alone
 cannot tell Checkout whether Billing ran. The application never retries
 automatically.
 
+## Rust HTTP edge
+
+Run the same Python handler behind a Rust HTTP/1.1 endpoint. The HTTP
+listener and outbound Runtime host share one Rust process. Only the
+second call crosses the process boundary into Python.
+
+```text
+curl ── POST /api/quote   "3" ──▶ Rust edge ── billing.quote  "3" ──▶ Python
+     ◀── HTTP 200    "$36.00" ──           ◀── reply     "$36.00" ──
+         127.0.0.1:8080                         127.0.0.1:19326
+```
+
+[examples/edge.rs](examples/edge.rs) uses `coakka-http-runtime-rust`
+2.5.2 (HTTP SDK 2.5.0, ABI 10) for HTTP. [src/lib.rs](src/lib.rs)
+shares one outbound call implementation with the command-line example.
+Rust uses `coakka-runtime-rust` 3.4.2 and [worker.py](worker.py) uses
+`coakka-runtime-python` 3.4.1 (Core 3.4, ABI 1).
+
+### Check the edge automatically
+
+Use the [setup above](#run-the-example) and run these commands in the same
+directory with the manual processes stopped. Cargo supplies the HTTP
+library search path when it runs the example.
+
+```sh
+unset COAKKA_HTTP_SDK
+cargo build --locked --example edge
+.venv/bin/python edge_smoke.py
+```
+
+[edge_smoke.py](edge_smoke.py) chooses an available HTTP port. It checks
+the actual HTTP/1.1 response, restarts Python while Rust stays up, holds
+a reply past the deadline and disconnects a client. It also requests
+shutdown during an active call and reopens the same port. Expect
+`PASS: HTTP replies, worker restart, deadline, shutdown and port reuse`.
+
+### Try it with curl
+
+Open three terminals in the example directory. Start Python in the first.
+
+```sh
+.venv/bin/python worker.py
+```
+
+Wait for the readiness message. In the second terminal, start Rust.
+
+```sh
+cargo run --locked --example edge
+```
+
+After `READY http://127.0.0.1:8080/api/quote`, send the quantity as plain
+text from the third terminal. To change the port, append `-- 8081` to the
+Cargo command and use the printed URL.
+
+```sh
+curl -i --http1.1 -H 'Content-Type: text/plain' --data-binary '3' http://127.0.0.1:8080/api/quote
+```
+
+Expect `200` and `$36.00`. Change the body to `4` for `$48.00`.
+
+| Outcome | HTTP | Owner |
+| --- | --- | --- |
+| Valid price | 200 | Python prices the items. Rust validates the response and forwards the dollar text. |
+| Empty, zero, invalid digits or greater than 4294967295 within ten bytes | 400 | Rust rejects the quantity before asking Billing. |
+| More than ten body bytes | 413 | HTTP Runtime enforces the configured limit. |
+| Invalid price or unexpected reply | 502 | Rust rejects an invalid upstream result. |
+| Runtime Deadletter, for example a stopped worker | 503 | Rust keeps the delivery reason in the process log. |
+| The two-second ask deadline expires | 504 | Python may already have processed the request. |
+| Other Runtime error | 500 | Rust logs the error and returns a generic message. |
+
+Try stopping Python and posting a valid quantity. After the 503,
+restart the worker, wait for readiness and send a new quantity. Replacing
+Python before Rust has observed a disconnect can also give a first call
+a 503 on the previous connection. The edge does not retry automatically.
+
+This loopback exercise handles one buffered call at a time. The ask budget
+starts at dispatch. It does not bound time queued before the handler runs.
+The body contains only ASCII digits. HTTP clients cannot choose the Runtime
+target. Use Ctrl+C on Rust first. It finishes the current ask, drains HTTP,
+stops and closes the listener, then drops the outbound host. Wait for
+`STOPPED` before stopping Python. See the [Portal walkthrough](https://coakka.io/en/runtime-polyglot.html#rust-http-edge).
+
 ## Read the contract
 
 - [Cargo.toml](Cargo.toml) pins `coakka-runtime-rust` 3.4.2, imported as
@@ -94,6 +178,6 @@ Use this exercise on trusted loopback with valid unsigned quantities.
 It omits authentication and production input controls. See the
 [Portal lesson](https://coakka.io/en/runtime-polyglot.html#rust-python)
 and the [package catalog](../../../docs/common/current-packages.md#coakka-runtime).
-For a browser-facing example, follow the separate
+For a JSON cart and application logs, see the
 [Node.js HTTP edge and Python pricing worker](../order-quote-node-python/README.md#checkout-api-with-all-three-coakka-products).
 That example accepts a JSON cart and calls `samples.order.quote`.

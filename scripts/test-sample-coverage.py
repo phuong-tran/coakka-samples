@@ -122,9 +122,11 @@ class StockApiTest(unittest.TestCase):
         self.reject_change(directory / "Package.swift", ".package(", "// .package(")
         self.reject_change(directory / "Package.resolved", "2e839fb6", "00000000")
 
-    def test_billing_quote_requires_both_published_connectors(self):
+    def test_billing_quote_requires_all_three_published_connectors(self):
         directory = SCENARIOS / "rust-python-billing-quote"
         for name, old, new in (
+            ("Cargo.toml", "=2.5.2", "2.5.2"),
+            ("Cargo.lock", "2.5.2", "2.5.1"),
             ("Cargo.toml", "=3.4.2", "3.4.2"),
             ("Cargo.lock", "3.4.2", "3.4.1"),
             ("requirements.txt", "==3.4.1", ">=3.4.1"),

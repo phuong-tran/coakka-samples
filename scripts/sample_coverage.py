@@ -569,11 +569,11 @@ def check_swift_stock(directory):
             raise ValueError(f"{lock}: expected {name} {version} at {revision}")
 
 
-def check_rust_packages(directory, pins):
+def check_rust_packages(directory, pins, section="dependencies"):
     manifest = directory / "Cargo.toml"
     lock = directory / "Cargo.lock"
     project = tomllib.loads(manifest.read_text(encoding="utf-8"))
-    deps = project.get("dependencies", {})
+    deps = project.get(section, {})
     packages = tomllib.loads(lock.read_text(encoding="utf-8")).get("package", [])
     for name, version in pins:
         # Logger is unpacked from a verified archive. Only HTTP and Runtime
@@ -717,11 +717,22 @@ def check_stock_api(root):
 
 def check_billing_quote(root):
     directory = root / RUNTIME / "scenarios/rust-python-billing-quote"
-    for name in ("README.md", "src/main.rs", "worker.py", "smoke.py"):
+    for name in (
+        "README.md",
+        "src/main.rs",
+        "src/lib.rs",
+        "examples/edge.rs",
+        "worker.py",
+        "smoke.py",
+        "edge_smoke.py",
+    ):
         source = directory / name
         if not source.is_file() or not source.stat().st_size:
             raise ValueError(f"Missing {source.relative_to(root)}")
     check_rust_packages(directory, (("coakka-runtime-rust", "3.4.2"),))
+    check_rust_packages(
+        directory, (("coakka-http-runtime-rust", "2.5.2"),), section="dev-dependencies"
+    )
     requirements = directory / "requirements.txt"
     if requirements.read_text(encoding="utf-8").strip() != "coakka-runtime-python==3.4.1":
         raise ValueError(f"{requirements}: expected coakka-runtime-python==3.4.1")
@@ -976,7 +987,7 @@ def render(rows):
         "  with `--compare-eleven` after setup on macOS ARM64. Check four replies, three log records,",
         "  body rejection and recovery after a missing route.",
         "- [Checkout](coakka-runtime/scenarios/order-quote-node-python/README.md) connects Node.js and Python. Choose the checkout API to add HTTP Runtime and Logger.",
-        "- [Rust Checkout and Python Billing](coakka-runtime/scenarios/rust-python-billing-quote/README.md) calls `billing.quote` and checks a missing route, a worker restart and a late reply.",
+        "- [Rust Checkout and Python Billing](coakka-runtime/scenarios/rust-python-billing-quote/README.md) calls `billing.quote` directly or through a [Rust HTTP edge](coakka-runtime/scenarios/rust-python-billing-quote/README.md#rust-http-edge). Check a worker restart and a late reply.",
         "- [Classification](coakka-runtime/scenarios/python-inference/README.md) includes a Go or Kotlin caller, a Python worker and a deadline test.",
         "- [Camera](coakka-runtime/demos/rpi-camera/README.md) combines native streaming with a browser UI and needs Raspberry Pi hardware.",
         "",
