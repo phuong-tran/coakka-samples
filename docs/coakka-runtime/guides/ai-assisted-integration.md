@@ -1,5 +1,14 @@
 # AI-Assisted Integration
 
+**Current Runtime packages.** For a new project, check the
+[package catalog](../../common/current-packages.md#coakka-runtime) and
+the sample manifest together. For Core 3.4, the registry packages use
+3.4.1 (including Go and Python), with two exceptions. The [Rust](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-runtime/rust/registry-basic/README.md)
+and [Tauri](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-runtime/tauri/registry-basic/README.md)
+examples use the 3.4.2 crates. For an existing application, start with
+its installed version. Use [compatibility notes](#historical-compatibility)
+only when maintaining an older package.
+
 This guide is for backend developers and coding agents that need to install or
 integrate CoAkka from the public repositories. It defines how to select source
 material before generating code. It does not replace the connector README or
@@ -23,13 +32,30 @@ Both resolve `io.github.phuong-tran.coakka:runtime:3.4.1`.
 If an HTTP handler calls a named worker, use the [Stock API and Checkout walkthroughs](../../common/ai-assistants.md#combine-products-when-the-application-needs-both)
 to trace HTTP completion, the worker reply and the log outcome separately.
 
+## Go calls a Python worker
+
+The [Python inference sample](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-runtime/scenarios/python-inference/README.md)
+uses a Go caller and a Python worker on separate TCP loopback peers.
+Go calls `ai.classify`. Python owns the classifier and returns a reply.
+The sample uses a deterministic rule so the delivery path can be tested
+before loading a model. Try both the stopped worker and the slow worker.
+
+A business refusal can arrive in a valid reply. A Deadletter reports a
+delivery outcome such as `ROUTE_MISS`. A deadline after dispatch can
+leave the business outcome unknown. The application decides whether
+retrying is safe. It owns payload semantics and supplies the topology
+itself or through a control plane. Core applies the published routes
+without discovering peers. Connectors pass the payload as bytes.
+
 ## Contents
 
+- [Go calls a Python worker](#go-calls-a-python-worker)
 - [Start With An Exact Surface](#start-with-an-exact-surface)
 - [Read By Task](#read-by-task)
 - [Evidence Levels](#evidence-levels)
 - [Current Feature Gates](#current-feature-gates)
 - [Language And Host Boundaries](#language-and-host-boundaries)
+- [Historical compatibility](#historical-compatibility)
 - [Generated Answer Checklist](#generated-answer-checklist)
 - [Prompt Template](#prompt-template)
 
@@ -105,11 +131,9 @@ newer credential generation, and check the structured apply result.
 
 ### File Lane
 
-File Lane begins with native runtime generation `2.1.0`. Current package
-coordinates and lane-specific versions are listed in
-[Current Packages](../../common/current-packages.md). The public C11 evidence and Kotlin
-workflow prove the shared contract, but they do not make Kotlin or C names
-valid in another language.
+Use the [File Lane guide](runtime-file-transfer.md) and the API of the
+selected package. The C and Kotlin examples illustrate the contract.
+Use the selected language's own types and method names.
 
 Generated File Lane code must include:
 
@@ -122,11 +146,9 @@ Generated File Lane code must include:
 - lane close only after concurrent calls have returned.
 
 Select the API profile deliberately. Generate Simple for a single stable
-receiver or application-pinned endpoint. Generate typed connector Owner-aware
-code only for an exact package from the corrective `2.5.2` train or later that
-documents the API; the embedded runtime must report
-`COAKKA_V2_RUNTIME_FEATURE_LANE_OWNER_GRANTS`. A native `2.5.0` payload inside
-an older connector does not imply the typed methods exist.
+receiver or application-pinned endpoint. For owner-aware transfers, check
+that the selected connector exposes typed grants and the loaded Core reports
+`COAKKA_V2_RUNTIME_FEATURE_LANE_OWNER_GRANTS`. Check both before using them.
 
 For replica File Lane code, an agent must preserve all of these rules:
 
@@ -151,11 +173,8 @@ For a new integration, select the exact Runtime package from
 the available API and grant support against that package and the
 [Stream Lane guide](runtime-streaming.md).
 
-For historical packages, Stream Lane starts with the 2.2 source line.
-Native generation `2.5.0+4b65d0b2` retains the Simple API. Typed owner-aware
-methods require a connector from the corrective `2.5.2` train or later plus
-feature detection. For `ALL`, generate one fresh publisher grant and one
-bounded source cursor, journal, or tee branch per exact owner. Never reuse a
+For `ALL`, generate one fresh publisher grant and one bounded source cursor,
+journal, or tee branch per exact owner. Never reuse a
 Stream grant after its first valid `OPEN` or hide per-owner pressure and
 terminal outcomes.
 
@@ -184,11 +203,26 @@ check which component owns the event loop and which process may call Runtime.
 The [Stock API comparison](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-runtime/scenarios/stock-api-python/README.md#compare-all-eleven-hosts)
 checks the same HTTP results and correlated records across eleven hosts.
 
-The `coakka-runtime/rust/basic` and `coakka-runtime/tauri/intent-command`
-runners still use their 3.3.2 archives. Keep those examples with their
-matching packages. For a Rust HTTP service, start with the separate
+For a Rust HTTP service, start with the separate
 [HTTP/1.1 server](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-http-runtime/rust/registry-basic/README.md)
-and [HTTP Runtime 2.5.2](../../coakka-http-runtime/releases/2026-12-27-crates-io-coakka-http-runtime-rust-2.5.2.md).
+and [HTTP package list](../../common/current-packages.md#coakka-http-runtime).
+
+## Historical compatibility
+
+These version numbers describe earlier **CoAkka Runtime** releases.
+Use them only to reproduce an existing installation. HTTP Runtime has
+a separate release history.
+
+- File Lane appeared in Runtime 2.1.0 and Stream Lane in the 2.2 source
+  line. Native `2.5.0+4b65d0b2` retained the Simple API.
+- For Runtime 2.5.x, typed owner-aware methods required the corrective
+  2.5.2 connector or later, the documented connector API and the loaded
+  Core's owner-grant feature. A 2.5.0 native payload alone did not
+  establish support for typed methods.
+- The older `coakka-runtime/rust/basic` and
+  `coakka-runtime/tauri/intent-command` runners use 3.3.2 archives.
+  Keep them with their matching archives. Use the registry examples
+  linked above for a new project.
 
 ## Generated Answer Checklist
 
