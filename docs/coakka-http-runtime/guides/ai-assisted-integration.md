@@ -1,5 +1,12 @@
 # AI-assisted integration with CoAkka HTTP Runtime
 
+**Current HTTP Runtime packages.** For Core 2.5, use SDK 2.5.0 with C ABI 10.
+The [Rust example](https://github.com/phuong-tran/coakka-samples/blob/main/coakka-http-runtime/rust/registry-basic/README.md)
+uses connector 2.5.2. The other connector examples use 2.5.1.
+C and C++ use the SDK directly. Go also needs the matching SDK.
+Check the [HTTP package list](../../common/current-packages.md#coakka-http-runtime)
+and the sample manifest before choosing an install command.
+
 Use HTTP Runtime for a listener, an HTTP client call, or both. A request
 to a URL can stay entirely in HTTP Runtime. To invoke a named Runtime
 handler from an HTTP route, see [how the products fit together](../../common/ai-assistants.md#combine-products-when-the-application-needs-both).
@@ -62,12 +69,8 @@ check which component already owns the HTTP listener.
 
 ## Choose the package and example
 
-Use the [HTTP package list](../../common/current-packages.md#coakka-http-runtime)
-and the [first run for your language](../getting-started.md). Match the
-[release record](../releases/README.md) to the app's OS and CPU. For Core
-2.5, the native SDK is 2.5.0 with ABI 10. The Rust example uses connector
-2.5.2. The other connector exercises below use 2.5.1. C and C++ use the
-SDK directly, and Go also requires the matching SDK.
+Match the [release record](../releases/README.md) and
+[first run for your language](../getting-started.md) to the application's OS and CPU.
 
 | Task | Runnable starting point in Samples | Check |
 | --- | --- | --- |
